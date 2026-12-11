@@ -28,9 +28,10 @@ NOTE_SECTIONS = (
 NOTE_OPTIONAL_LAST = "만난 곳"
 NOTE_MIN_CHARS = {1: 1500, 2: 2500, 3: 4000, 4: 4000, 5: 4000}
 # 노트 본문이 특정 프로젝트나 그때의 대화를 전제하지 않게 막는다. 코드 블록 밖에서만 본다.
+# 단어 중간에서 시작한 것은 잡지 않는다("내용이 대화", "Git이 저장소"는 "이 대화"·"이 저장소"가 아니다).
 NOTE_BANNED_RE = re.compile(
-    r"이번 대화|이번 작업|이번 실행|이 실행에서|이 대화|이 프로젝트|우리 프로젝트|우리 앱|우리 서비스|이 저장소|사용자가 (요청|말)|앞서 (말|만든)|"
-    r"(backend|frontend|harness|scripts|docs|samples)/[\w./-]+"
+    r"(?<![가-힣A-Za-z0-9])(?:이번 대화|이번 작업|이번 실행|이 실행에서|이 대화|이 프로젝트|우리 프로젝트|우리 앱|우리 서비스|이 저장소|사용자가 (요청|말)|앞서 (말|만든)|"
+    r"(backend|frontend|harness|scripts|docs|samples)/[\w./-]+)"
 )
 NOTE_META_RE = re.compile(r"`개념`\s*([a-z0-9.-]+)")
 NOTE_HEADING_RE = re.compile(r"^## (?:\d+\.\s*)?(.+?)\s*$")
@@ -107,7 +108,11 @@ def lint_note(text: str, catalog: dict) -> list[str]:
         for objective in item.get("objectives", []):
             if objective not in joined:
                 errors.append(f"{label}: 학습 목표가 빠졌다: {objective}")
-        for found in NOTE_BANNED_RE.finditer(re.sub(r"https?://\S+", "", joined)):
+        # 사전의 학습 목표는 글자 그대로 옮겨야 하므로 금지 표현 검사에서 뺀다(사전 쪽 검사를 이미 거쳤다).
+        scanned = re.sub(r"https?://\S+", "", joined)
+        for objective in item.get("objectives", []):
+            scanned = scanned.replace(objective, "")
+        for found in NOTE_BANNED_RE.finditer(scanned):
             errors.append(f"{label}: 프로젝트·대화에 묶인 표현: {found.group(0)}")
         if not re.search(r"\]\(https://", section_text(prose, "공식 문서")):
             errors.append(f"{label}: 공식 문서 링크가 없다")

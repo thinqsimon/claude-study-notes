@@ -540,6 +540,22 @@ class ConceptFlowTest(unittest.TestCase):
         text = concept_note([self.by_id["be.auth.jwt-flow"]], 3).replace("### 핵심 개념\n설명", "### 핵심 개념\n명령이 실행됩니다.")
         self.assertEqual(self.commit(self.write_note(out, text))["concepts"], ["be.auth.jwt-flow"])
 
+    def test_banned_phrase_inside_a_word_is_not_rejected(self):
+        out = self.extract("--level", "3")
+        text = concept_note([self.by_id["be.auth.jwt-flow"]], 3).replace(
+            "### 핵심 개념\n설명", "### 핵심 개념\n스킬 내용이 대화에 쌓이고, Git이 저장소를 옮긴다.")
+        self.assertEqual(self.commit(self.write_note(out, text))["concepts"], ["be.auth.jwt-flow"])
+
+    def test_objective_copied_verbatim_is_not_rejected_as_banned(self):
+        item = dict(self.by_id["be.auth.jwt-flow"])
+        item["objectives"] = item["objectives"] + ["사용자가 말한 문제와 실제 원인을 구분할 수 있다"]
+        text = concept_note([item], 3)
+        errors = concepts.lint_note(text, {"items": [item]})
+        self.assertFalse([e for e in errors if "프로젝트·대화에 묶인" in e], errors)
+        # 목표 밖 본문에 같은 표현이 있으면 여전히 막는다
+        body = text.replace("### 핵심 개념\n설명", "### 핵심 개념\n사용자가 말한 대로 고쳤다")
+        self.assertTrue([e for e in concepts.lint_note(body, {"items": [item]}) if "사용자가 말" in e])
+
     def test_commit_rejects_wrong_level_term_and_too_many_topics(self):
         out = self.extract("--level", "3")
         topics = [i for i in self.catalog["items"] if i["kind"] == "topic" and i["level"] == 3]
