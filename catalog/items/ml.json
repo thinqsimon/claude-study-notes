@@ -5027,6 +5027,143 @@
     ]
   },
   {
+    "id": "ml.nn.module-model-definition",
+    "title": "PyTorch 모델 클래스 정의하기: 층 쌓기와 forward",
+    "en": "Defining a PyTorch Model Class",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "모델 클래스의 __init__에 층을 두고 forward에 계산 순서를 적어 내 문제에 맞는 신경망을 직접 짜는 방법이다.",
+    "objectives": [
+      "__init__에 층을 만들고 forward에 계산 순서를 적어 모델 클래스를 작성할 수 있다",
+      "입력 크기와 클래스 수가 바뀌었을 때 층의 입출력 크기를 맞춰 고칠 수 있다",
+      "named_parameters로 층별 파라미터의 이름과 모양을 확인할 수 있다",
+      "층 사이 크기가 맞지 않아 나는 모양 오류의 원인을 찾아 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.first-neural-network",
+      "ml.nn.tensor-basics"
+    ],
+    "related": [
+      "ml.nn.training-loop"
+    ],
+    "aliases": [
+      "모델 클래스 정의",
+      "PyTorch 모델 정의",
+      "신경망 클래스 만들기",
+      "build the neural network",
+      "nn.Module 상속"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html",
+      "https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html"
+    ]
+  },
+  {
+    "id": "ml.nn.tensorboard-logging",
+    "title": "TensorBoard로 학습 과정 기록하고 보기",
+    "en": "Logging Training with TensorBoard",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "학습 루프에서 손실과 정확도를 SummaryWriter로 남기고 TensorBoard 화면에서 실행별 곡선을 견주는 방법이다.",
+    "objectives": [
+      "학습 루프에 SummaryWriter를 넣어 손실과 정확도를 단계마다 기록할 수 있다",
+      "tensorboard --logdir 명령으로 화면을 띄워 기록한 곡선을 볼 수 있다",
+      "실행마다 로그 폴더를 나눠 여러 실험의 곡선을 한 화면에서 견줄 수 있다",
+      "기록이 화면에 나오지 않을 때 로그 폴더 경로와 flush 여부를 점검할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.training-loop"
+    ],
+    "related": [
+      "ml.training.loss-curve"
+    ],
+    "aliases": [
+      "텐서보드",
+      "TensorBoard",
+      "torch.utils.tensorboard",
+      "학습 로그 시각화",
+      "tensorboard --logdir"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/tutorials/intermediate/tensorboard_tutorial.html",
+      "https://docs.pytorch.org/docs/stable/tensorboard.html"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.hierarchical-clustering",
+    "title": "계층적 군집화: 가까운 무리부터 차례로 합치기",
+    "en": "Hierarchical (Agglomerative) Clustering",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "데이터를 하나씩 따로 두고 가까운 무리끼리 차례로 합쳐 나무 모양의 군집 구조를 만드는 군집화 방법이다.",
+    "objectives": [
+      "AgglomerativeClustering으로 데이터를 군집으로 나누고 labels_를 읽을 수 있다",
+      "군집 수를 정하는 방식과 거리 기준으로 자르는 방식을 구분해 쓸 수 있다",
+      "덴드로그램을 그려 군집이 합쳐지는 순서와 거리를 읽을 수 있다",
+      "군집 수를 미리 정해야 하는 K-평균과 어떤 점이 다른지 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.unsupervised.kmeans-clustering"
+    ],
+    "related": [
+      "ml.unsupervised.kmeans-clustering",
+      "ml.unsupervised.dbscan"
+    ],
+    "aliases": [
+      "계층적 군집화",
+      "계층 군집",
+      "병합 군집화",
+      "agglomerative clustering",
+      "hierarchical clustering"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AgglomerativeClustering.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.ridge-lasso-regression",
+    "title": "Ridge와 Lasso: 규제를 넣은 선형 회귀",
+    "en": "Ridge and Lasso Regression",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "선형 회귀에 계수를 작게 누르는 벌점을 더해 과적합을 줄이는 두 모델이며, alpha로 누르는 세기를 정한다.",
+    "objectives": [
+      "Ridge와 Lasso를 학습시키고 alpha를 바꿔 가며 계수와 점수가 달라지는 것을 확인할 수 있다",
+      "Ridge는 계수를 줄이고 Lasso는 일부 계수를 0으로 만든다는 차이를 설명할 수 있다",
+      "RidgeCV나 LassoCV로 alpha를 교차 검증으로 고를 수 있다",
+      "규제 모델을 쓰기 전에 특성 눈금을 맞춰야 하는 이유를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.sklearn-linear-regression",
+      "ml.data.sklearn-standard-scaler"
+    ],
+    "related": [
+      "ml.supervised.linear-regression",
+      "ml.training.regularization"
+    ],
+    "aliases": [
+      "릿지 회귀",
+      "라쏘 회귀",
+      "Ridge 회귀",
+      "ridge regression",
+      "lasso regression",
+      "규제 선형 회귀"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification",
+      "https://scikit-learn.org/stable/modules/linear_model.html#lasso"
+    ]
+  },
+  {
     "id": "ml.training.learning-rate",
     "title": "학습률",
     "en": "Learning Rate",
@@ -5967,6 +6104,114 @@
     ]
   },
   {
+    "id": "ml.nn.nn-linear",
+    "title": "nn.Linear(완전 연결 층)",
+    "en": "nn.Linear (Fully Connected Layer)",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "입력에 가중치를 곱하고 편향을 더해 정해진 크기의 출력으로 바꾸는 층으로, in_features와 out_features로 크기를 정한다.",
+    "parent": "ml.nn.module-model-definition",
+    "aliases": [
+      "nn.Linear",
+      "완전 연결 층",
+      "선형 층",
+      "fully connected layer",
+      "in_features",
+      "out_features"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html"
+    ]
+  },
+  {
+    "id": "ml.nn.forward-method",
+    "title": "forward 메서드(순전파 정의)",
+    "en": "forward Method",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "모델에 입력이 들어왔을 때 층을 어떤 순서로 거칠지 적는 메서드이며, 직접 부르지 않고 model(x)로 실행한다.",
+    "parent": "ml.nn.module-model-definition",
+    "aliases": [
+      "forward 메서드",
+      "forward 함수",
+      "순전파 정의",
+      "def forward",
+      "model(x) 호출"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html"
+    ]
+  },
+  {
+    "id": "ml.nn.summary-writer",
+    "title": "SummaryWriter(텐서보드 기록기)",
+    "en": "SummaryWriter",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "학습 중 값을 TensorBoard가 읽는 로그 파일로 써 주는 객체로, 폴더를 정하지 않으면 runs 아래에 실행마다 새 폴더를 만든다.",
+    "parent": "ml.nn.tensorboard-logging",
+    "aliases": [
+      "SummaryWriter",
+      "텐서보드 기록기",
+      "torch SummaryWriter"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/stable/tensorboard.html"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.dendrogram",
+    "title": "덴드로그램(군집 나무 그림)",
+    "en": "Dendrogram",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "계층적 군집화에서 무리가 합쳐진 순서와 그때의 거리를 나무 모양으로 그린 그림으로, 표본 수가 적을 때 구조를 보기 좋다.",
+    "parent": "ml.unsupervised.hierarchical-clustering",
+    "aliases": [
+      "덴드로그램",
+      "dendrogram",
+      "군집 나무 그림",
+      "scipy dendrogram"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering",
+      "https://scikit-learn.org/stable/auto_examples/cluster/plot_agglomerative_dendrogram.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.l1-regularization",
+    "title": "L1 규제와 희소 계수",
+    "en": "L1 Regularization and Sparse Coefficients",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "계수 절댓값의 합에 벌점을 주는 규제로, 쓸모가 적은 특성의 계수를 정확히 0으로 만들어 특성을 골라내는 효과가 있다.",
+    "parent": "ml.supervised.ridge-lasso-regression",
+    "related": [
+      "ml.training.l2-regularization"
+    ],
+    "aliases": [
+      "L1 규제",
+      "L1 regularization",
+      "L1 페널티",
+      "희소 계수",
+      "sparse coefficients",
+      "L1 정규화"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/linear_model.html#lasso"
+    ]
+  },
+  {
     "id": "ml.unsupervised.silhouette-score",
     "title": "실루엣 점수",
     "en": "Silhouette Score",
@@ -6285,6 +6530,70 @@
     "refs": [
       "https://scikit-learn.org/stable/modules/generated/sklearn.mixture.GaussianMixture.html",
       "https://scikit-learn.org/stable/auto_examples/mixture/plot_gmm_selection.html"
+    ]
+  },
+  {
+    "id": "ml.nn.add-scalar",
+    "title": "add_scalar(숫자 하나 기록하기)",
+    "en": "add_scalar",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "딥러닝",
+    "summary": "손실이나 정확도 같은 숫자 하나를 이름표와 단계 번호를 붙여 기록하는 메서드로, 이름표에 빗금을 넣으면 화면에서 묶여 보인다.",
+    "parent": "ml.nn.tensorboard-logging",
+    "aliases": [
+      "add_scalar",
+      "add_scalars",
+      "global_step",
+      "스칼라 기록",
+      "writer.add_scalar"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/stable/tensorboard.html"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.distance-threshold",
+    "title": "distance_threshold(거리로 군집 자르기)",
+    "en": "distance_threshold",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "군집 수 대신 거리 기준을 주어 그보다 먼 무리는 합치지 않게 하는 인자이며, 쓸 때는 n_clusters를 None으로 둔다.",
+    "parent": "ml.unsupervised.hierarchical-clustering",
+    "aliases": [
+      "distance_threshold",
+      "거리 임계값 군집",
+      "n_clusters=None",
+      "n_clusters_",
+      "distances_"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AgglomerativeClustering.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.elastic-net",
+    "title": "엘라스틱넷(ElasticNet)",
+    "en": "Elastic-Net",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "L1과 L2 벌점을 섞어 쓰는 선형 회귀로, l1_ratio로 섞는 비율을 정하며 서로 닮은 특성이 많을 때 Lasso보다 안정적이다.",
+    "parent": "ml.supervised.ridge-lasso-regression",
+    "aliases": [
+      "엘라스틱넷",
+      "ElasticNet",
+      "elastic net",
+      "l1_ratio",
+      "ElasticNetCV"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/linear_model.html#elastic-net",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.ElasticNet.html"
     ]
   },
   {

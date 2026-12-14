@@ -5097,6 +5097,42 @@
     ]
   },
   {
+    "id": "llm.api.streaming-events",
+    "title": "Claude 스트리밍 이벤트 흐름 읽고 직접 조립하기",
+    "en": "Reading and Assembling Claude Streaming Events",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM API",
+    "summary": "SDK 도우미 없이 message_start부터 message_stop까지 오는 이벤트를 종류별로 받아 글·도구 입력·사용량을 직접 이어 붙여 답을 완성한다.",
+    "objectives": [
+      "message_start·content_block_start·content_block_delta·content_block_stop·message_delta·message_stop이 오는 순서를 보고 블록 index별로 내용을 모을 수 있다",
+      "text_delta·input_json_delta·thinking_delta를 종류별로 나눠 화면 출력과 도구 입력 조립에 쓸 수 있다",
+      "ping 이벤트와 처음 보는 이벤트 종류를 건너뛰어 스트림 처리 코드가 멈추지 않게 만들 수 있다",
+      "스트림 도중 오는 error 이벤트를 받아 사용자에게 실패를 알리는 처리를 넣을 수 있다"
+    ],
+    "prerequisites": [
+      "llm.api.sdk-streaming"
+    ],
+    "related": [
+      "llm.api.response-streaming",
+      "be.fastapi.sse",
+      "llm.api.stream-interruption-recovery"
+    ],
+    "aliases": [
+      "스트리밍 이벤트 종류",
+      "streaming event types",
+      "message_start",
+      "content_block_start",
+      "message_stop"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/streaming"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
     "id": "llm.api.image-generation-api",
     "title": "이미지 생성 API로 그림 만들고 고치기",
     "en": "Generating and Editing Images with an API",
@@ -5266,6 +5302,76 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-10"
+  },
+  {
+    "id": "llm.api.video-input",
+    "title": "영상 넣어 질문하기: Gemini 비디오 이해",
+    "en": "Asking Questions About Video with Gemini Video Understanding",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "Gemini API에 영상 파일이나 YouTube 주소를 넣어 요약·질문·시각 지정 답변을 받고, 길이와 크기에 맞는 전달 방법을 고른다.",
+    "objectives": [
+      "영상의 크기와 길이를 보고 Files API 업로드와 요청에 직접 넣기 가운데 알맞은 쪽을 골라 호출할 수 있다",
+      "MM:SS 시각을 프롬프트에 써서 영상의 특정 장면을 묻고 시각이 붙은 답을 받을 수 있다",
+      "초당 프레임 수와 해상도 설정이 토큰 사용량을 어떻게 바꾸는지 계산해 긴 영상의 비용을 어림할 수 있다",
+      "빠른 장면이 답에서 빠지는 문제를 기본 표본 속도 탓으로 보고 프레임 속도를 올려 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "llm.api.vision-input"
+    ],
+    "related": [
+      "llm.api.pdf-long-documents",
+      "llm.api.speech-to-text",
+      "llm.basics.video-generation"
+    ],
+    "aliases": [
+      "비디오 이해",
+      "video understanding",
+      "영상 입력",
+      "Gemini 영상 분석",
+      "동영상 요약 API"
+    ],
+    "refs": [
+      "https://aistudio.google.com/docs/video-understanding"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": "llm.basics.summarization-fine-tune",
+    "title": "요약 모델 미세 조정하기: Seq2SeqTrainer와 ROUGE",
+    "en": "Fine-Tuning a Summarization Model with Seq2SeqTrainer and ROUGE",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "본문과 요약 쌍을 토큰화해 인코더-디코더 모델을 Seq2SeqTrainer로 미세 조정하고, 생성한 요약을 ROUGE 점수로 확인한다.",
+    "objectives": [
+      "본문과 요약을 각각 길이 제한을 두고 토큰화해 입력과 labels를 만들 수 있다",
+      "DataCollatorForSeq2Seq와 Seq2SeqTrainer로 요약 모델을 미세 조정할 수 있다",
+      "predict_with_generate를 켜고 compute_metrics에서 생성 결과를 디코딩해 에폭마다 ROUGE를 출력할 수 있다",
+      "첫 세 문장을 그대로 뽑는 기준선과 점수를 견줘 학습한 모델이 나아졌는지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.basics.trainer-fine-tune"
+    ],
+    "related": [
+      "llm.basics.token-classification",
+      "llm.basics.encoder-decoder-model"
+    ],
+    "aliases": [
+      "요약 모델 학습",
+      "summarization fine-tuning",
+      "Seq2SeqTrainer",
+      "DataCollatorForSeq2Seq",
+      "mT5 요약"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/5",
+      "https://huggingface.co/docs/transformers/main_classes/trainer"
+    ]
   },
   {
     "id": "llm.tools.tool-schema",
@@ -6522,6 +6628,181 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-10"
+  },
+  {
+    "id": "llm.api.input-json-delta",
+    "title": "input_json_delta(도구 입력 조각)",
+    "en": "input_json_delta",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "스트리밍 중 도구 입력이 덜 끝난 JSON 문자열 조각으로 나뉘어 오는 델타로, 조각을 이어 붙였다가 블록이 끝난 뒤 한 번에 파싱한다.",
+    "parent": "llm.api.streaming-events",
+    "related": [
+      "llm.tools.eager-input-streaming",
+      "llm.tools.tool-call"
+    ],
+    "aliases": [
+      "partial_json",
+      "도구 입력 델타",
+      "partial JSON 델타",
+      "tool_use 스트리밍 조각"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/streaming"
+    ]
+  },
+  {
+    "id": "llm.api.message-delta-usage",
+    "title": "message_delta 이벤트와 누적 usage",
+    "en": "message_delta Event and Cumulative Usage",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "스트림 끝 무렵 stop_reason과 사용량을 알려 주는 이벤트로, 여기 담긴 토큰 수는 그때까지의 누적값이라 더하지 않고 마지막 값을 쓴다.",
+    "parent": "llm.api.streaming-events",
+    "related": [
+      "llm.api.usage-field",
+      "llm.api.stop-reason"
+    ],
+    "aliases": [
+      "message_delta",
+      "스트리밍 usage",
+      "누적 토큰 수",
+      "cumulative usage"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/streaming"
+    ]
+  },
+  {
+    "id": "llm.api.video-clip-fps",
+    "title": "영상 구간 자르기와 프레임 속도 지정",
+    "en": "Video Clipping Intervals and Custom Frame Rate",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "Gemini에 영상을 넣을 때 시작·끝 오프셋으로 볼 구간을 좁히고 fps로 초당 읽을 프레임 수를 바꿔 토큰과 정밀도를 조절하는 설정이다.",
+    "parent": "llm.api.video-input",
+    "related": [
+      "llm.api.visual-token"
+    ],
+    "aliases": [
+      "start_offset",
+      "end_offset",
+      "영상 클리핑",
+      "video clipping",
+      "영상 fps 설정"
+    ],
+    "refs": [
+      "https://aistudio.google.com/docs/video-understanding"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": "llm.api.youtube-url-input",
+    "title": "YouTube 주소로 영상 넣기",
+    "en": "YouTube URL Video Input",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "파일을 올리지 않고 공개 YouTube 영상의 주소를 Gemini 요청에 넣어 분석시키는 입력 방식으로, 비공개 영상은 쓸 수 없고 무료 등급에는 하루 길이 한도가 있다.",
+    "parent": "llm.api.video-input",
+    "related": [
+      "llm.api.files-api"
+    ],
+    "aliases": [
+      "YouTube URL 입력",
+      "유튜브 영상 분석",
+      "Gemini YouTube",
+      "유튜브 링크 요약"
+    ],
+    "refs": [
+      "https://aistudio.google.com/docs/video-understanding"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": "llm.basics.rouge-score",
+    "title": "ROUGE 점수",
+    "en": "ROUGE Score",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "모델이 쓴 요약과 사람이 쓴 기준 요약에서 겹치는 단어·단어쌍·가장 긴 공통 순서를 세어 0~1로 매기는 요약 평가 지표다.",
+    "parent": "llm.basics.summarization-fine-tune",
+    "related": [
+      "llm.basics.compute-metrics",
+      "ml.eval.accuracy"
+    ],
+    "aliases": [
+      "ROUGE",
+      "rouge1",
+      "rouge2",
+      "rougeL",
+      "rougeLsum",
+      "요약 평가 지표"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/5",
+      "https://github.com/huggingface/evaluate/blob/main/metrics/rouge/README.md"
+    ]
+  },
+  {
+    "id": "llm.basics.predict-with-generate",
+    "title": "predict_with_generate(평가 때 생성하기)",
+    "en": "predict_with_generate",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "Seq2SeqTrainingArguments의 설정으로, 켜면 평가 때 generate()로 실제 문장을 만들어 ROUGE·BLEU 같은 생성 지표를 계산할 수 있다.",
+    "parent": "llm.basics.summarization-fine-tune",
+    "related": [
+      "llm.basics.training-arguments",
+      "llm.internals.generate-decoding"
+    ],
+    "aliases": [
+      "predict_with_generate",
+      "generation_max_length",
+      "평가 중 생성"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/transformers/main_classes/trainer",
+      "https://huggingface.co/learn/llm-course/chapter7/5"
+    ]
+  },
+  {
+    "id": "llm.api.conversations-api",
+    "title": "Conversations API(OpenAI 대화 객체)",
+    "en": "OpenAI Conversations API",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "메시지와 도구 호출을 서버의 대화 객체에 쌓아 두고 그 ID를 Responses 요청에 넘겨 기기와 접속이 바뀌어도 같은 대화를 잇는 OpenAI 기능이다.",
+    "parent": "llm.api.multi-turn",
+    "related": [
+      "llm.api.conversation-state-tradeoffs",
+      "llm.api.responses-vs-chat-completions"
+    ],
+    "aliases": [
+      "conversations.create",
+      "OpenAI 대화 저장",
+      "OpenAI conversation ID"
+    ],
+    "refs": [
+      "https://developers.openai.com/api/docs/guides/conversation-state"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
   },
   {
     "id": "llm.security.prompt-injection",

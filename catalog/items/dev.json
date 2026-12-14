@@ -4667,6 +4667,141 @@
     ]
   },
   {
+    "id": "dev.test.pytest-failures",
+    "title": "실패한 테스트 파고들기: -x·--pdb·--tb",
+    "en": "Investigating Test Failures in pytest",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "테스트",
+    "summary": "테스트가 실패했을 때 첫 실패에서 멈추고, 그 자리에서 디버거를 열고, 오류 출력의 길이와 요약을 조절해 원인을 빨리 찾는 pytest 옵션들이다.",
+    "objectives": [
+      "-x와 --maxfail로 실패가 나면 일찍 멈추게 할 수 있다",
+      "--pdb로 실패한 지점에서 디버거를 열어 변수 값을 볼 수 있다",
+      "--tb와 --showlocals로 오류 출력의 자세한 정도를 고를 수 있다",
+      "-r 옵션으로 실패·건너뜀 요약을 끝에 모아 볼 수 있다"
+    ],
+    "prerequisites": [
+      "be.test.pytest-first"
+    ],
+    "related": [
+      "dev.test.pytest-select",
+      "dev.debug.post-mortem"
+    ],
+    "aliases": [
+      "pytest -x",
+      "--maxfail",
+      "pytest --pdb",
+      "--showlocals",
+      "pytest --tb",
+      "테스트 실패 디버깅"
+    ],
+    "refs": [
+      "https://docs.pytest.org/en/stable/how-to/failures.html",
+      "https://docs.pytest.org/en/stable/how-to/output.html"
+    ]
+  },
+  {
+    "id": "dev.robust.shutil-file-ops",
+    "title": "shutil로 파일과 폴더 복사·이동·삭제하기",
+    "en": "Copying, Moving and Removing Files with shutil",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "견고한 스크립트",
+    "summary": "스크립트에서 파일과 폴더를 통째로 복사하고 옮기고 지울 때 쓰는 표준 모듈로, 함수마다 덮어쓰기와 메타데이터 처리가 달라 골라 써야 한다.",
+    "objectives": [
+      "copy·copy2·copyfile의 차이를 알고 상황에 맞는 것을 고를 수 있다",
+      "copytree와 rmtree로 폴더를 통째로 복사하고 지울 수 있다",
+      "move가 대상이 이미 있을 때와 다른 파일 시스템일 때 어떻게 동작하는지 설명할 수 있다",
+      "이미 있는 폴더나 읽기 전용 파일 때문에 나는 오류를 옵션으로 처리할 수 있다"
+    ],
+    "prerequisites": [
+      "be.python.cli-pathlib"
+    ],
+    "related": [
+      "dev.robust.tempfile",
+      "dev.robust.atomic-replace"
+    ],
+    "aliases": [
+      "shutil",
+      "shutil.copy",
+      "shutil.move",
+      "copytree",
+      "파일 복사 스크립트",
+      "폴더 통째로 복사"
+    ],
+    "refs": [
+      "https://docs.python.org/3/library/shutil.html",
+      "https://docs.python.org/3/tutorial/stdlib.html"
+    ]
+  },
+  {
+    "id": "dev.git.tagging",
+    "title": "태그로 릴리스 지점 표시하고 공유하기",
+    "en": "Tagging Release Points in Git",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "Git",
+    "summary": "기록의 중요한 커밋에 v1.0 같은 이름을 붙이고, 목록을 보고, 원격에 올리고, 지우고, 그 시점의 파일을 꺼내 보는 방법이다.",
+    "objectives": [
+      "git tag로 태그 목록을 보고 패턴으로 골라 볼 수 있다",
+      "지금 커밋이나 지난 커밋에 주석 태그를 붙일 수 있다",
+      "태그를 원격에 올리고 로컬과 원격에서 지울 수 있다",
+      "태그 시점의 파일을 꺼내 보고 거기서 브랜치를 만들 수 있다"
+    ],
+    "prerequisites": [
+      "dev.git.first-commit",
+      "dev.git.remotes"
+    ],
+    "related": [
+      "dev.git.annotated-tag",
+      "dev.git.github-releases"
+    ],
+    "aliases": [
+      "git tag",
+      "깃 태그",
+      "버전 태그",
+      "태그 달기"
+    ],
+    "refs": [
+      "https://git-scm.com/book/en/v2/Git-Basics-Tagging"
+    ]
+  },
+  {
+    "id": "dev.git.config-customize",
+    "title": "Git 설정으로 작업 환경 맞추기: 편집기·템플릿·오타 교정",
+    "en": "Customizing Git Client Configuration",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "Git",
+    "summary": "git config로 커밋 편집기, 메시지 템플릿, 페이저, 전역 무시 파일, 오타 자동 교정, 색을 정해 Git을 손에 맞게 바꾸는 방법이다.",
+    "objectives": [
+      "git config로 설정 값을 넣고 지금 값을 확인할 수 있다",
+      "커밋 편집기와 메시지 템플릿을 정해 커밋 작성 방식을 맞출 수 있다",
+      "페이저, 색, 오타 자동 교정 설정을 바꿔 출력과 입력 습관에 맞출 수 있다"
+    ],
+    "prerequisites": [
+      "dev.git.first-setup"
+    ],
+    "related": [
+      "dev.git.config-levels",
+      "dev.git.alias"
+    ],
+    "aliases": [
+      "git config",
+      "깃 설정",
+      "core.pager",
+      "help.autocorrect"
+    ],
+    "refs": [
+      "https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration",
+      "https://git-scm.com/docs/git-config"
+    ]
+  },
+  {
     "id": "dev.git.submodules",
     "title": "Git 서브모듈로 다른 저장소 담기",
     "en": "Git Submodules",
@@ -5563,6 +5698,50 @@
     ]
   },
   {
+    "id": "dev.git.core-editor",
+    "title": "Git 편집기 설정(core.editor)",
+    "en": "core.editor",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "Git",
+    "summary": "커밋이나 태그 메시지를 쓸 때 Git이 여는 편집기를 정하는 설정으로, 정하지 않으면 환경 변수의 편집기나 시스템 기본 편집기가 열린다.",
+    "parent": "dev.git.config-customize",
+    "aliases": [
+      "core.editor",
+      "git 편집기",
+      "커밋 편집기",
+      "GIT_EDITOR",
+      "git commit vim"
+    ],
+    "refs": [
+      "https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration"
+    ]
+  },
+  {
+    "id": "dev.test.monkeypatch-setenv",
+    "title": "monkeypatch.setenv와 delenv",
+    "en": "monkeypatch.setenv and delenv",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "테스트",
+    "summary": "테스트 동안만 환경 변수를 넣거나 지워, 설정 값이 있을 때와 없을 때의 동작을 내 컴퓨터 환경과 상관없이 시험하게 해 준다.",
+    "parent": "be.test.mocking",
+    "related": [
+      "be.security.env-var"
+    ],
+    "aliases": [
+      "monkeypatch.setenv",
+      "monkeypatch.delenv",
+      "환경 변수 테스트",
+      "setenv 픽스처"
+    ],
+    "refs": [
+      "https://docs.pytest.org/en/stable/how-to/monkeypatch.html"
+    ]
+  },
+  {
     "id": "dev.git.upstream-remote",
     "title": "업스트림 원격",
     "en": "Upstream Remote",
@@ -5999,6 +6178,123 @@
     ],
     "refs": [
       "https://git-scm.com/book/en/v2/Git-Tools-Rerere"
+    ]
+  },
+  {
+    "id": "dev.git.describe",
+    "title": "git describe",
+    "en": "git describe",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "Git",
+    "summary": "커밋을 가장 가까운 태그, 그 뒤로 쌓인 커밋 수, 짧은 해시를 이은 이름으로 보여 주어 빌드 버전 문자열로 쓰기 좋은 명령이다.",
+    "parent": "dev.git.tagging",
+    "related": [
+      "dev.git.commit-hash",
+      "dev.git.semver"
+    ],
+    "aliases": [
+      "git describe",
+      "describe --tags",
+      "describe --dirty",
+      "태그 기준 버전 이름"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/git-describe"
+    ]
+  },
+  {
+    "id": "dev.git.commit-template",
+    "title": "커밋 메시지 템플릿(commit.template)",
+    "en": "commit.template",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "Git",
+    "summary": "커밋할 때 편집기에 미리 채워질 글 파일을 정하는 설정으로, 제목 길이나 적을 항목 같은 약속을 매번 떠올리게 해 준다.",
+    "parent": "dev.git.config-customize",
+    "related": [
+      "dev.git.commit-message",
+      "dev.git.pr-template"
+    ],
+    "aliases": [
+      "commit.template",
+      "커밋 템플릿",
+      "commit template",
+      ".gitmessage"
+    ],
+    "refs": [
+      "https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration"
+    ]
+  },
+  {
+    "id": "dev.git.global-excludesfile",
+    "title": "전역 무시 파일(core.excludesfile)",
+    "en": "Global Ignore File (core.excludesfile)",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "Git",
+    "summary": "편집기 임시 파일이나 OS가 만드는 파일처럼 내 컴퓨터에서만 생기는 것을 모든 저장소에서 한 번에 무시하도록 정하는 설정이다.",
+    "parent": "dev.git.config-customize",
+    "related": [
+      "dev.git.gitignore"
+    ],
+    "aliases": [
+      "core.excludesfile",
+      "전역 gitignore",
+      "global gitignore",
+      ".gitignore_global"
+    ],
+    "refs": [
+      "https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration"
+    ]
+  },
+  {
+    "id": "dev.test.pytest-param",
+    "title": "pytest.param으로 값 묶음마다 마커 붙이기",
+    "en": "pytest.param",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "테스트",
+    "summary": "parametrize에 넘기는 값 묶음 하나를 감싸 그 경우에만 xfail이나 skip 같은 마커를 붙이게 해 주는 pytest 함수다.",
+    "parent": "be.test.pytest-fixtures",
+    "related": [
+      "dev.test.skip-xfail"
+    ],
+    "aliases": [
+      "pytest.param",
+      "param marks",
+      "매개변수별 마커"
+    ],
+    "refs": [
+      "https://docs.pytest.org/en/stable/how-to/parametrize.html"
+    ]
+  },
+  {
+    "id": "dev.test.caplog",
+    "title": "caplog 픽스처",
+    "en": "caplog Fixture",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "테스트",
+    "summary": "테스트 중에 남긴 로그 기록을 모아 주는 pytest 픽스처로, 어떤 수준의 어떤 메시지가 기록됐는지 단언하고 잡을 수준도 바꿀 수 있다.",
+    "related": [
+      "dev.test.capsys",
+      "be.error.logging-basics"
+    ],
+    "aliases": [
+      "caplog",
+      "caplog.records",
+      "caplog.text",
+      "caplog.set_level",
+      "로그 캡처"
+    ],
+    "refs": [
+      "https://docs.pytest.org/en/stable/how-to/logging.html"
     ]
   },
   {

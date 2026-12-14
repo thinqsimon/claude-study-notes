@@ -5112,6 +5112,136 @@
     ]
   },
   {
+    "id": "rag.vector-db.chroma-collections",
+    "title": "Chroma로 컬렉션 만들고 문서 검색하기",
+    "en": "Creating and Querying Chroma Collections",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "Chroma 클라이언트로 컬렉션을 만들어 문서를 넣고, 질문 글과 가까운 문서를 원하는 개수만큼 꺼내는 검색 기능을 만든다.",
+    "objectives": [
+      "컬렉션을 만들고 id와 문서를 넣어 질문 글로 가까운 문서를 찾을 수 있다",
+      "다시 실행해도 중복 오류가 나지 않게 get_or_create_collection과 upsert로 바꿀 수 있다",
+      "검색 결과의 documents·ids·distances·metadatas를 읽고 결과 개수를 조절할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.embedding.similarity-search"
+    ],
+    "related": [
+      "rag.vector-db.basics"
+    ],
+    "aliases": [
+      "Chroma",
+      "크로마 DB",
+      "chromadb",
+      "Chroma 컬렉션",
+      "collection.query"
+    ],
+    "refs": [
+      "https://docs.trychroma.com/docs/overview/getting-started",
+      "https://docs.trychroma.com/docs/run-chroma/clients"
+    ]
+  },
+  {
+    "id": "rag.vector-db.qdrant-quickstart",
+    "title": "Qdrant로 컬렉션 만들고 필터 검색하기",
+    "en": "Qdrant Collections and Filtered Search",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "Qdrant를 로컬에 띄우고 컬렉션에 포인트를 넣은 뒤, 질의 벡터와 페이로드 조건으로 가까운 포인트를 찾는 검색을 만든다.",
+    "objectives": [
+      "Qdrant를 Docker로 띄우고 파이썬 클라이언트로 연결해 컬렉션을 만들 수 있다",
+      "id·벡터·페이로드를 가진 포인트를 upsert로 넣고 query_points로 가까운 포인트를 찾을 수 있다",
+      "페이로드 값이 일치하는 포인트만 찾도록 검색에 필터 조건을 붙일 수 있다"
+    ],
+    "prerequisites": [
+      "rag.embedding.similarity-search"
+    ],
+    "related": [
+      "rag.vector-db.chroma-collections",
+      "rag.vector-db.basics"
+    ],
+    "aliases": [
+      "Qdrant",
+      "큐드런트",
+      "qdrant-client",
+      "QdrantClient",
+      "query_points"
+    ],
+    "refs": [
+      "https://qdrant.tech/documentation/quickstart/"
+    ]
+  },
+  {
+    "id": "rag.agent.langchain-guardrails",
+    "title": "LangChain 가드레일 미들웨어: PII 감지와 종료 훅",
+    "en": "LangChain Guardrails with Middleware",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "LangChain 에이전트에 PII 미들웨어와 before_agent·after_agent 훅을 붙여, 위험한 입력과 출력을 가리거나 실행을 일찍 끝내게 만든다.",
+    "objectives": [
+      "PIIMiddleware로 이메일·카드 번호 같은 개인정보를 가리거나 막도록 에이전트에 붙일 수 있다",
+      "before_agent 훅으로 금지어가 든 요청을 모델 호출 전에 끝내는 가드레일을 만들 수 있다",
+      "after_agent 훅으로 최종 답을 검사해 조건에 걸리면 답을 바꾸거나 막을 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.middleware"
+    ],
+    "related": [
+      "mlops.guardrail.input-output-guardrails",
+      "rag.agent.custom-middleware"
+    ],
+    "aliases": [
+      "LangChain 가드레일",
+      "LangChain guardrails",
+      "PIIMiddleware",
+      "PII 미들웨어",
+      "before_agent 가드레일"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/guardrails"
+    ]
+  },
+  {
+    "id": "rag.agent.mcp-adapter-tools",
+    "title": "MCPAdapter로 에이전트에 MCP 도구 붙이기",
+    "en": "Using MCP Server Tools in LangChain Agents",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "MCPAdapter로 MCP 서버에 연결해 도구 목록을 받아 create_agent에 넘기고, 도구 결과와 오류가 어떤 메시지로 돌아오는지 다룬다.",
+    "objectives": [
+      "MCPAdapter를 열어 list_tools로 받은 도구를 create_agent에 넘길 수 있다",
+      "URL·스크립트 경로·인프로세스 서버 중 대상에 따라 어떤 전송이 쓰이는지 구분할 수 있다",
+      "서버가 오류로 표시한 결과가 status가 error인 ToolMessage로 돌아오는 것을 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.first-agent"
+    ],
+    "related": [
+      "rag.agent.mcp-build-client",
+      "rag.agent.mcp-adapter-connections"
+    ],
+    "aliases": [
+      "langchain[mcp]",
+      "LangChain MCP 어댑터",
+      "MCP 도구 불러오기",
+      "adapter.list_tools"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/mcp",
+      "https://docs.langchain.com/oss/python/langchain/mcp/tools"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
     "id": "rag.agent.node-config",
     "title": "LangGraph 노드 설정: 시간 제한·오류 처리·캐시",
     "en": "Configuring LangGraph Nodes: Timeouts, Error Handlers and Caching",
@@ -5874,6 +6004,163 @@
     ]
   },
   {
+    "id": "rag.vector-db.chroma-client-types",
+    "title": "Chroma 클라이언트 종류(메모리·디스크·클라우드)",
+    "en": "Chroma Client Types",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "Chroma에 붙는 방식으로, 메모리에만 두는 Client, 디스크에 저장하는 PersistentClient, 클라우드에 붙는 CloudClient 가운데 고른다.",
+    "parent": "rag.vector-db.chroma-collections",
+    "aliases": [
+      "PersistentClient",
+      "chromadb.Client",
+      "CloudClient",
+      "Chroma 인메모리 클라이언트",
+      "Chroma 영구 저장"
+    ],
+    "refs": [
+      "https://docs.trychroma.com/docs/run-chroma/clients"
+    ]
+  },
+  {
+    "id": "rag.vector-db.chroma-where-filter",
+    "title": "Chroma 메타데이터 필터(where·where_document)",
+    "en": "Chroma Metadata Filtering",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "Chroma 검색에서 $eq·$in·$and 같은 연산자로 메타데이터 조건을 걸거나, 문서 글에 특정 문자열이 든 것만 고르는 조건이다.",
+    "parent": "rag.vector-db.chroma-collections",
+    "related": [
+      "rag.retrieval.top-k-filter"
+    ],
+    "aliases": [
+      "where_document",
+      "Chroma where",
+      "Chroma 메타데이터 필터링"
+    ],
+    "refs": [
+      "https://docs.trychroma.com/docs/querying-collections/metadata-filtering",
+      "https://docs.trychroma.com/docs/querying-collections/full-text-search"
+    ]
+  },
+  {
+    "id": "rag.vector-db.qdrant-point-payload",
+    "title": "Qdrant 포인트와 페이로드",
+    "en": "Qdrant Points and Payloads",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "Qdrant가 저장하는 한 건이 포인트로 id와 벡터를 가지며, 도시 이름처럼 벡터에 붙여 두는 부가 데이터를 페이로드라고 한다.",
+    "parent": "rag.vector-db.qdrant-quickstart",
+    "aliases": [
+      "PointStruct",
+      "Qdrant 포인트",
+      "Qdrant payload",
+      "페이로드 필터",
+      "with_payload"
+    ],
+    "refs": [
+      "https://qdrant.tech/documentation/quickstart/"
+    ]
+  },
+  {
+    "id": "rag.vector-db.qdrant-vector-params",
+    "title": "Qdrant 컬렉션 벡터 설정(size·distance)",
+    "en": "Qdrant VectorParams",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "Qdrant 컬렉션을 만들 때 벡터의 차원 수와 거리 계산 방식을 정하는 설정으로, 넣는 임베딩의 차원과 맞아야 한다.",
+    "parent": "rag.vector-db.qdrant-quickstart",
+    "related": [
+      "rag.retrieval.score-vs-distance"
+    ],
+    "aliases": [
+      "VectorParams",
+      "Distance.COSINE",
+      "Distance.DOT",
+      "Qdrant 벡터 크기",
+      "Qdrant 거리 지표"
+    ],
+    "refs": [
+      "https://qdrant.tech/documentation/quickstart/"
+    ]
+  },
+  {
+    "id": "rag.vector-db.pgvector-distance-operators",
+    "title": "pgvector 거리 연산자(<->·<=>·<#>)",
+    "en": "pgvector Distance Operators",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "pgvector에서 ORDER BY에 쓰는 기호로, <->는 L2 거리, <=>는 코사인 거리, <#>는 부호를 뒤집은 내적이라 고르는 기호에 따라 순위가 달라진다.",
+    "parent": "rag.vector-db.basics",
+    "related": [
+      "rag.retrieval.score-vs-distance"
+    ],
+    "aliases": [
+      "pgvector 연산자",
+      "코사인 거리 연산자",
+      "L2 거리 연산자",
+      "음수 내적",
+      "vector_cosine_ops"
+    ],
+    "refs": [
+      "https://github.com/pgvector/pgvector"
+    ]
+  },
+  {
+    "id": "rag.vector-db.pgvector-vector-type",
+    "title": "pgvector vector 열 타입과 차원",
+    "en": "pgvector vector Column Type",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "CREATE EXTENSION vector 뒤에 쓸 수 있는 열 타입으로, vector(3)처럼 차원 수를 정하며 임베딩 모델의 차원과 같아야 값이 들어간다.",
+    "parent": "rag.vector-db.basics",
+    "aliases": [
+      "vector(1536)",
+      "CREATE EXTENSION vector",
+      "벡터 열",
+      "pgvector vector 타입"
+    ],
+    "refs": [
+      "https://github.com/pgvector/pgvector"
+    ]
+  },
+  {
+    "id": "rag.agent.pii-strategy",
+    "title": "PII 처리 전략(redact·mask·hash·block)",
+    "en": "PII Middleware Strategies",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "PIIMiddleware가 찾은 개인정보를 통째로 지울지, 일부만 가릴지, 해시로 바꿀지, 오류로 막을지 정하는 값으로 기본은 redact다.",
+    "parent": "rag.agent.langchain-guardrails",
+    "related": [
+      "ax.security.pii-redaction"
+    ],
+    "aliases": [
+      "PII strategy",
+      "PII 전략",
+      "apply_to_input",
+      "apply_to_tool_results",
+      "pii_type"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/guardrails"
+    ]
+  },
+  {
     "id": "rag.retrieval.mmr",
     "title": "MMR(최대 한계 관련성)",
     "en": "Maximum Marginal Relevance",
@@ -6354,6 +6641,30 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-10"
+  },
+  {
+    "id": "rag.agent.mcp-tool-artifact",
+    "title": "MCP 도구 아티팩트(MCPToolArtifact)",
+    "en": "MCPToolArtifact",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "MCP 도구가 돌려준 구조화된 결과를 모델에 보이는 글과 따로 ToolMessage의 artifact에 담아 두는 객체로, 구조화된 결과가 없으면 None이다.",
+    "parent": "rag.agent.mcp-adapter-tools",
+    "related": [
+      "rag.agent.call-tool-result"
+    ],
+    "aliases": [
+      "MCPToolArtifact",
+      "structured_content",
+      "ToolMessage.artifact"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/mcp/tools"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
   },
   {
     "id": "rag.retrieval.quality",
