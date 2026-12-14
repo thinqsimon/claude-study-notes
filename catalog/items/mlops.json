@@ -617,6 +617,74 @@
     ]
   },
   {
+    "id": "mlops.basics.first-ml-launch",
+    "title": "ML 첫 출시의 원칙: 단순한 첫 모델과 튼튼한 기반",
+    "en": "Principles for a First ML Launch",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "처음에는 화려한 모델보다 숫자를 재는 장치와 데이터가 흐르는 길을 먼저 갖추고, 단순한 모델로 내놓은 뒤 여러 번 고쳐 가는 방식이다.",
+    "objectives": [
+      "첫 ML 출시를 식당 개업 때 화려한 메뉴보다 주방 동선과 장부부터 갖추는 일에 빗대어 설명할 수 있다",
+      "모델을 만들기 전에 지금 서비스의 숫자부터 재 두어야 하는 이유를 말할 수 있다",
+      "첫 모델을 단순하게 두면 문제가 모델 탓인지 주변 장치 탓인지 가리기 쉬워지는 까닭을 말할 수 있다",
+      "한 번에 완성하지 않고 내놓고 고치기를 되풀이한다는 계획이 왜 필요한지 예를 들어 말할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.basics.what-is-mlops"
+    ],
+    "related": [
+      "ml.basics.heuristic",
+      "mlops.basics.ml-system-picture"
+    ],
+    "aliases": [
+      "Rules of ML",
+      "ML 규칙",
+      "첫 ML 모델",
+      "첫 모델 출시",
+      "first ML pipeline"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/guides/rules-of-ml"
+    ]
+  },
+  {
+    "id": "mlops.serve.model-packaging-picture",
+    "title": "모델 포장의 큰 그림: 어디서나 여는 모델 상자",
+    "en": "The Big Picture of Model Packaging",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "학습한 모델이나 LLM 앱을 필요한 라이브러리 목록·입력 예시·설명서와 함께 정해진 모양의 폴더로 묶어, 다른 컴퓨터와 서버에서도 똑같이 열어 쓰게 하는 일이다.",
+    "objectives": [
+      "모델 포장을 조립 설명서와 부품 목록이 든 가구 상자에 빗대어 설명할 수 있다",
+      "모델 파일만 따로 건네면 다른 컴퓨터에서 왜 잘 안 돌아가는지 말할 수 있다",
+      "포장된 모델 상자에 무엇이 함께 들어가는지 세 가지 이상 말할 수 있다",
+      "정해진 모양으로 포장해 두면 배치 추론과 API 서빙에 같은 상자를 쓸 수 있다는 흐름을 그림으로 그릴 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.basics.what-is-mlops"
+    ],
+    "related": [
+      "mlops.track.model-flavor",
+      "mlops.serve.bento-package",
+      "mlops.serve.model-serving"
+    ],
+    "aliases": [
+      "모델 패키징",
+      "model packaging",
+      "MLflow Model",
+      "MLflow 모델 형식",
+      "모델 포장"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/ml/model/",
+      "https://mlflow.org/docs/latest/genai/flavors/"
+    ]
+  },
+  {
     "id": "mlops.prompt.optimization-picture",
     "title": "프롬프트 최적화의 큰 그림: 채점하며 고쳐 쓰기",
     "en": "The Big Picture of Prompt Optimization",
@@ -677,6 +745,37 @@
     "refs": [
       "https://docs.vllm.ai/en/latest/",
       "https://huggingface.co/docs/transformers/main/en/continuous_batching"
+    ]
+  },
+  {
+    "id": "mlops.basics.production-readiness-questions",
+    "title": "운영 전에 던질 세 질문: 피처·데이터 원천·되먹임",
+    "en": "Questions to Ask Before Running an ML System",
+    "kind": "topic",
+    "level": 1,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "모델을 운영에 올리기 전에 입력 하나하나가 값을 하는지, 들어오는 데이터가 믿을 만한지, 모델의 답이 다음 데이터를 바꾸지 않는지를 점검하는 질문 묶음이다.",
+    "objectives": [
+      "운영 전 점검 질문을 이사 전에 집의 배관·전기·창문을 살피는 일에 빗대어 설명할 수 있다",
+      "정확도를 조금 올려 주는 입력이 운영에서는 짐이 될 수 있는 이유를 말할 수 있다",
+      "다른 팀이 만든 데이터를 받아 쓸 때 생길 수 있는 문제를 예를 들어 말할 수 있다",
+      "모델의 답이 다음 학습 데이터를 바꾸는 경우를 생활 속 예로 들 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.basics.ml-system-picture"
+    ],
+    "related": [
+      "mlops.basics.data-checks"
+    ],
+    "aliases": [
+      "운영 점검 질문",
+      "ML 운영 체크리스트",
+      "production ML questions",
+      "운영 전 질문"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/crash-course/production-ml-systems/questions"
     ]
   },
   {
@@ -1294,6 +1393,69 @@
     ],
     "refs": [
       "https://www.promptfoo.dev/docs/red-team/"
+    ]
+  },
+  {
+    "id": "mlops.basics.metrics-before-ml",
+    "title": "ML보다 지표 먼저 심기",
+    "en": "Instrument Metrics Before ML",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "모델을 들이기 전에 지금 서비스에서 일어나는 일을 숫자로 기록해 두어, 나중에 모델이 무엇을 바꿨는지 견줄 바탕을 만드는 습관이다.",
+    "parent": "mlops.basics.first-ml-launch",
+    "aliases": [
+      "metrics first",
+      "instrumentation first",
+      "ML 전 지표 설계"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/guides/rules-of-ml"
+    ]
+  },
+  {
+    "id": "mlops.observe.silent-failure",
+    "title": "조용한 실패(오류 없이 나빠지는 모델)",
+    "en": "Silent Failure in ML Systems",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "오류 메시지 하나 없이 오래된 데이터나 빠진 입력 때문에 모델의 답이 조금씩 나빠지는 일이다.",
+    "parent": "mlops.observe.why-monitor",
+    "related": [
+      "mlops.observe.drift"
+    ],
+    "aliases": [
+      "silent failure",
+      "조용한 장애",
+      "모델 조용한 실패",
+      "소리 없는 품질 저하"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/guides/rules-of-ml"
+    ]
+  },
+  {
+    "id": "mlops.serve.model-environment-files",
+    "title": "모델 환경 기록 파일(requirements.txt·conda.yaml)",
+    "en": "Model Environment Files",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "포장한 모델이 돌아가려면 어떤 라이브러리가 어느 버전으로 필요한지 적어 두어, 다른 곳에서도 같은 실행 환경을 다시 꾸릴 수 있게 하는 파일이다.",
+    "parent": "mlops.serve.model-packaging-picture",
+    "aliases": [
+      "모델 의존성 파일",
+      "model dependencies",
+      "conda.yaml",
+      "python_env.yaml",
+      "모델 실행 환경 기록"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/ml/model/"
     ]
   },
   {
@@ -2082,6 +2244,47 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-11"
+  },
+  {
+    "id": "mlops.basics.first-objective-metric",
+    "title": "첫 목표 지표(재기 쉽고 모델 탓이 분명한 숫자)",
+    "en": "First Objective Metric",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "첫 모델이 올리려고 애쓸 숫자로, 만족도처럼 재기 어려운 것 대신 클릭처럼 바로 보이고 모델의 행동과 곧장 이어지는 것을 고른다.",
+    "parent": "mlops.basics.first-ml-launch",
+    "related": [
+      "mlops.observe.real-world-metric"
+    ],
+    "aliases": [
+      "first objective",
+      "최적화 목표 지표"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/guides/rules-of-ml"
+    ]
+  },
+  {
+    "id": "mlops.basics.upstream-data-reliability",
+    "title": "데이터 원천의 신뢰성(남이 주는 데이터 믿기)",
+    "en": "Upstream Data Source Reliability",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "모델에 들어갈 데이터를 다른 시스템에서 받아 쓸 때 그 데이터가 늘 제때 오는지, 몰래 바뀌지 않는지를 따져 보는 일이다.",
+    "parent": "mlops.basics.production-readiness-questions",
+    "aliases": [
+      "상류 데이터",
+      "upstream data",
+      "데이터 원천 신뢰성",
+      "data source reliability"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/crash-course/production-ml-systems/questions"
+    ]
   },
   {
     "id": "mlops.eval.first-eval",

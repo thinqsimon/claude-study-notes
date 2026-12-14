@@ -480,6 +480,68 @@
     ]
   },
   {
+    "id": "be.security.injection-idea",
+    "title": "주입 공격의 큰 그림: 입력에 명령 섞어 넣기",
+    "en": "Injection Attacks: The Big Picture",
+    "kind": "topic",
+    "level": 1,
+    "importance": 1,
+    "group": "웹 보안",
+    "summary": "주문서 빈칸에 주문 대신 주방에 내리는 지시를 적어 넣듯, 입력값에 명령을 섞어 서버가 그대로 실행하게 만드는 공격이다.",
+    "objectives": [
+      "주입 공격을 주문서 빈칸에 지시문을 몰래 적는 일에 빗대어 설명할 수 있다",
+      "데이터와 명령을 섞지 않는 것이 왜 핵심 방어인지 말할 수 있다",
+      "SQL 주입과 명령어 주입이 같은 뿌리의 공격임을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "be.security.untrusted-input-idea",
+      "be.security.web-security-idea"
+    ],
+    "related": [
+      "be.security.injection",
+      "be.security.sql-injection",
+      "llm.security.injection-basics"
+    ],
+    "aliases": [
+      "주입 공격",
+      "injection attack",
+      "인젝션 공격 개념",
+      "입력값 주입"
+    ],
+    "refs": [
+      "https://top10.owasp.org/2025/A05_2025-Injection/"
+    ]
+  },
+  {
+    "id": "be.security.misconfiguration-idea",
+    "title": "보안 설정 실수: 기본값 그대로 열어 둔 문",
+    "en": "Security Misconfiguration: The Big Picture",
+    "kind": "topic",
+    "level": 1,
+    "importance": 1,
+    "group": "웹 보안",
+    "summary": "새 집 현관 비밀번호를 공장 출고값 그대로 두듯, 서버와 서비스의 설정을 안전하게 바꾸지 않아 생기는 보안 구멍이다.",
+    "objectives": [
+      "보안 설정 실수를 출고값 그대로인 현관 비밀번호에 빗대어 설명할 수 있다",
+      "기본 계정, 켜 둔 채 쓰지 않는 기능, 자세한 오류 화면이 왜 위험한지 말할 수 있다",
+      "쓰지 않는 것을 끄고 설정을 똑같이 되풀이해 만드는 습관이 왜 필요한지 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "be.security.web-security-idea"
+    ],
+    "related": [
+      "be.security.headers-config"
+    ],
+    "aliases": [
+      "보안 설정 오류",
+      "잘못된 보안 설정",
+      "설정 실수로 생긴 취약점"
+    ],
+    "refs": [
+      "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+    ]
+  },
+  {
     "id": "be.basics.web-framework-idea",
     "title": "웹 프레임워크: 서버를 빨리 만드는 도구 상자",
     "en": "What a Web Framework Does",
@@ -685,6 +747,34 @@
       "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words",
       "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers",
       "https://top10.owasp.org/2025/A07_2025-Authentication_Failures/"
+    ]
+  },
+  {
+    "id": "be.rest.rest-idea",
+    "title": "REST의 큰 그림: 주소와 동작으로 자료 다루기",
+    "en": "REST: The Big Picture",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "REST",
+    "summary": "도서관 책마다 번호를 붙이고 빌리기·반납하기 같은 정해진 동작으로 다루듯, 자료마다 주소를 주고 HTTP의 정해진 방식으로 주고받게 하는 API 설계 약속이다.",
+    "objectives": [
+      "REST를 번호 붙은 책과 정해진 대출 절차에 빗대어 설명할 수 있다",
+      "REST API가 표준 웹 도구로 부를 수 있는 HTTP 서비스라는 점을 말할 수 있다",
+      "REST라고 불리는 API가 모든 규칙을 다 지키지는 않는다는 점을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "be.basics.what-is-api",
+      "be.http.web-conversation"
+    ],
+    "aliases": [
+      "REST 개념",
+      "REST란",
+      "레스트 API 개념",
+      "REST 아키텍처"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Glossary/REST"
     ]
   },
   {
@@ -1127,6 +1217,27 @@
     ],
     "refs": [
       "https://csrc.nist.gov/glossary/term/decryption"
+    ]
+  },
+  {
+    "id": "be.security.default-credentials",
+    "title": "기본 계정과 비밀번호",
+    "en": "Default Credentials",
+    "kind": "term",
+    "level": 1,
+    "importance": 1,
+    "group": "웹 보안",
+    "summary": "장비나 프로그램을 처음 설치할 때 미리 정해져 나오는 계정과 비밀번호로, 바꾸지 않으면 누구나 알아내 들어올 수 있다.",
+    "parent": "be.security.misconfiguration-idea",
+    "aliases": [
+      "기본 비밀번호",
+      "default password",
+      "초기 비밀번호",
+      "공장 출고 비밀번호",
+      "admin/admin"
+    ],
+    "refs": [
+      "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
     ]
   },
   {
@@ -1699,6 +1810,91 @@
     ]
   },
   {
+    "id": "be.security.command-injection",
+    "title": "명령어 주입",
+    "en": "OS Command Injection",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "서버가 운영체제 명령을 실행할 때 넘기는 입력에 다른 명령을 덧붙여, 공격자가 원하는 명령까지 서버 권한으로 돌게 하는 공격이다.",
+    "parent": "be.security.injection-idea",
+    "related": [
+      "dev.robust.shell-true-risk"
+    ],
+    "aliases": [
+      "명령어 주입 공격",
+      "OS command injection",
+      "command injection",
+      "OS 명령 주입"
+    ],
+    "refs": [
+      "https://community.owasp.org/attacks/Command_Injection"
+    ]
+  },
+  {
+    "id": "be.security.verbose-error",
+    "title": "자세한 오류 메시지 노출",
+    "en": "Verbose Error Messages",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "오류가 났을 때 서버 내부 정보가 담긴 긴 오류 내용을 사용자 화면에 그대로 보여 주어 공격자에게 단서를 주는 설정 실수다.",
+    "parent": "be.security.misconfiguration-idea",
+    "aliases": [
+      "오류 정보 노출",
+      "verbose errors",
+      "error information leakage",
+      "에러 메시지 노출"
+    ],
+    "refs": [
+      "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "id": "be.security.hardening",
+    "title": "보안 강화(하드닝)",
+    "en": "Hardening",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "쓰지 않는 기능을 끄고 알려진 구멍을 막아 시스템이 공격받을 길을 줄여 두는 일이다.",
+    "parent": "be.security.misconfiguration-idea",
+    "aliases": [
+      "시스템 하드닝",
+      "security hardening",
+      "서버 하드닝",
+      "보안 강화 작업"
+    ],
+    "refs": [
+      "https://csrc.nist.gov/glossary/term/hardening",
+      "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+    ]
+  },
+  {
+    "id": "be.security.attack-surface",
+    "title": "공격 표면",
+    "en": "Attack Surface",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "입력 칸·API·파일 올리기처럼 공격자가 자료를 넣거나 빼낼 수 있는 입구를 모두 합친 것으로, 입구가 많을수록 지킬 곳도 늘어난다.",
+    "parent": "be.security.misconfiguration-idea",
+    "aliases": [
+      "공격 면",
+      "attack surface area",
+      "공격 표면 줄이기",
+      "공격 지점"
+    ],
+    "refs": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html"
+    ]
+  },
+  {
     "id": "be.run.capacity-buffer",
     "title": "여유 용량",
     "en": "Capacity Buffer (Headroom)",
@@ -1816,6 +2012,63 @@
     ],
     "refs": [
       "https://csrc.nist.gov/glossary/term/trojan_horse"
+    ]
+  },
+  {
+    "id": "be.security.fuzzing",
+    "title": "퍼징",
+    "en": "Fuzzing",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "웹 보안",
+    "summary": "엉뚱하거나 망가진 입력을 프로그램에 자동으로 잔뜩 넣어 보며 멈춤이나 보안 구멍을 찾아내는 시험 방법이다.",
+    "aliases": [
+      "퍼즈 테스트",
+      "fuzz testing",
+      "퍼저",
+      "fuzzer"
+    ],
+    "refs": [
+      "https://community.owasp.org/Fuzzing"
+    ]
+  },
+  {
+    "id": "be.basics.uri",
+    "title": "URI",
+    "en": "Uniform Resource Identifier",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "백엔드 기초",
+    "summary": "웹에서 무언가를 가리키는 글자 이름표를 통틀어 부르는 말로, 위치로 가리키는 URL과 이름으로 가리키는 URN이 그 안에 든다.",
+    "parent": "be.rest.rest-idea",
+    "aliases": [
+      "URI와 URL 차이",
+      "통합 자원 식별자",
+      "URN"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Glossary/URI"
+    ]
+  },
+  {
+    "id": "be.rest.soap",
+    "title": "SOAP",
+    "en": "Simple Object Access Protocol",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "REST",
+    "summary": "주고받을 자료를 XML 형식의 정해진 봉투에 담아 보내는 웹 서비스 프로토콜로, REST보다 먼저 널리 쓰였다.",
+    "parent": "be.rest.rest-idea",
+    "aliases": [
+      "SOAP 프로토콜",
+      "SOAP API",
+      "SOAP 웹 서비스"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Glossary/SOAP"
     ]
   },
   {
