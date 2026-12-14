@@ -1,5 +1,5 @@
 {
- "version": "0.93.0",
+ "version": "0.94.0",
  "domains": [
   {
    "prefix": "dev",
@@ -16140,6 +16140,41 @@
    "domain": "cs"
   },
   {
+   "id": "cs.os.fork-exec-wait",
+   "title": "프로세스 만들기: fork·exec·wait",
+   "en": "Creating Processes with fork, exec, and wait",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "운영체제",
+   "summary": "fork로 자신을 복제하고 자식이 exec로 다른 프로그램이 되면 부모가 wait로 끝나기를 기다려 결과를 거두는 프로그램 실행의 기본 흐름이다.",
+   "objectives": [
+    "fork의 반환값으로 부모와 자식이 서로 다른 코드를 실행하게 나눌 수 있다",
+    "exec가 성공하면 돌아오지 않고 PID와 열린 파일 디스크립터를 이어받는다는 점을 써서 자식에서 다른 프로그램을 실행할 수 있다",
+    "wait·waitpid로 자식이 정상 종료했는지 시그널로 끝났는지 가리고 종료 코드를 읽을 수 있다"
+   ],
+   "prerequisites": [
+    "cs.os.process-vs-thread"
+   ],
+   "related": [
+    "cs.os.fork-with-threads",
+    "cs.os.zombie-reaping"
+   ],
+   "aliases": [
+    "fork와 exec",
+    "fork exec",
+    "fork-exec",
+    "waitpid",
+    "프로세스 생성"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man2/fork.2.html",
+    "https://man7.org/linux/man-pages/man2/execve.2.html",
+    "https://man7.org/linux/man-pages/man2/wait.2.html"
+   ],
+   "domain": "cs"
+  },
+  {
    "id": "cs.dsa.trie",
    "title": "트라이로 접두사 검색하기",
    "en": "Prefix Search with Tries",
@@ -17234,6 +17269,31 @@
    ],
    "refs": [
     "https://www.postgresql.org/docs/current/high-availability.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.exec-family",
+   "title": "exec 계열 함수(execve·execvp)",
+   "en": "exec Family of Functions",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "운영체제",
+   "summary": "지금 프로세스의 프로그램을 새 프로그램으로 바꾸는 함수 묶음으로, 이름의 l·v·p·e가 인자 넘기는 방식과 PATH 검색, 환경 변수 지정을 뜻한다.",
+   "parent": "cs.os.fork-exec-wait",
+   "related": [
+    "cs.os.process"
+   ],
+   "aliases": [
+    "execve",
+    "execvp",
+    "exec 함수",
+    "exec family"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man3/exec.3.html",
+    "https://man7.org/linux/man-pages/man2/execve.2.html"
    ],
    "domain": "cs"
   },
