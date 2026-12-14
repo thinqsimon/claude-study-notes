@@ -1,5 +1,5 @@
 {
- "version": "0.96.0",
+ "version": "0.97.0",
  "domains": [
   {
    "prefix": "dev",
@@ -45693,6 +45693,39 @@
    "domain": "db"
   },
   {
+   "id": "db.basics.data-integrity-idea",
+   "title": "데이터 무결성: 자료가 맞게 남도록 지키기",
+   "en": "Data Integrity",
+   "kind": "topic",
+   "level": 1,
+   "importance": 1,
+   "group": "DB 기초",
+   "summary": "음수 가격이나 없는 도시의 날씨처럼 말이 안 되는 자료가 들어오지 않게 데이터베이스가 규칙으로 막아 주는 성질이다.",
+   "objectives": [
+    "데이터 무결성이 무엇인지 도서관 대출 장부 같은 일상 비유로 설명할 수 있다",
+    "앱에서 손으로 확인하는 것보다 데이터베이스가 규칙으로 막는 편이 안전한 까닭을 말할 수 있다",
+    "없는 대상을 가리키는 자료가 생기면 어떤 문제가 나는지 예를 들 수 있다"
+   ],
+   "prerequisites": [
+    "db.basics.table-row-column",
+    "db.basics.what-is-database"
+   ],
+   "related": [
+    "db.sql.constraints",
+    "db.sql.foreign-key"
+   ],
+   "aliases": [
+    "데이터 무결성",
+    "data integrity",
+    "자료 무결성"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/tutorial-fk.html",
+    "https://www.postgresql.org/docs/current/ddl-constraints.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.cache.cache-idea",
    "title": "캐시: 자주 찾는 자료를 손 닿는 곳에 두기",
    "en": "The Idea of Caching",
@@ -47010,6 +47043,30 @@
    ],
    "refs": [
     "https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/2-explore-job-roles"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.basics.orphan-record",
+   "title": "고아 레코드: 짝 잃은 자료",
+   "en": "Orphan Record",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "DB 기초",
+   "summary": "주문이 가리키던 상품이 지워진 경우처럼 가리키는 대상이 사라져 홀로 남은 행이다.",
+   "parent": "db.basics.data-integrity-idea",
+   "related": [
+    "db.sql.on-delete-cascade"
+   ],
+   "aliases": [
+    "고아 레코드",
+    "고아 행",
+    "orphaned rows",
+    "orphan row"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/ddl-constraints.html"
    ],
    "domain": "db"
   },
@@ -57311,6 +57368,30 @@
    ],
    "refs": [
     "https://developer.mozilla.org/en-US/docs/Glossary/Element"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.basics.html-attribute",
+   "title": "HTML 속성(attribute)",
+   "en": "HTML Attribute",
+   "kind": "term",
+   "level": 1,
+   "importance": 1,
+   "group": "웹 기초",
+   "summary": "HTML 속성은 요소의 여는 표시 안에 이름과 값을 붙여, 그 요소에 내용 말고 덧붙일 정보나 동작을 알려 주는 꼬리표다.",
+   "related": [
+    "fe.basics.html-element"
+   ],
+   "aliases": [
+    "HTML attribute",
+    "태그 속성",
+    "요소 속성",
+    "HTML 불리언 속성"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Glossary/Attribute",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
    ],
    "domain": "fe"
   },
@@ -129552,6 +129633,33 @@
    ],
    "refs": [
     "https://developers.google.com/machine-learning/crash-course/production-ml-systems/questions"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.shadow-test",
+   "title": "섀도 테스트(그림자로 새 모델 돌려 보기)",
+   "en": "Shadow Testing for Models",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "실제 요청의 사본을 새 모델에도 보내 몰래 답하게 하되 사용자에게는 지금 모델의 답만 돌려주며 속도와 오류를 비교하는 출시 전 시험이다.",
+   "parent": "mlops.serve.safe-release-picture",
+   "related": [
+    "mlops.serve.canary-release",
+    "mlops.serve.model-ab-test"
+   ],
+   "aliases": [
+    "섀도 테스트",
+    "shadow test",
+    "shadow testing",
+    "섀도 배포",
+    "shadow deployment",
+    "그림자 모델 시험"
+   ],
+   "refs": [
+    "https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html"
    ],
    "domain": "mlops"
   },
