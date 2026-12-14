@@ -674,6 +674,100 @@
     ]
   },
   {
+    "id": "ml.eval.precision-recall-idea",
+    "title": "정밀도와 재현율 맛보기: 헛짚음과 놓침 재기",
+    "en": "Precision and Recall at a Glance",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "모델 평가",
+    "summary": "모델이 맞다고 고른 것 중 진짜가 얼마나 되는지와 진짜 중 몇 개를 찾아냈는지를 따로 재는 두 점수의 뜻을 알아본다.",
+    "objectives": [
+      "스팸 필터 예로 정밀도와 재현율이 각각 무엇을 재는지 비유로 설명할 수 있다",
+      "드문 사건을 찾는 문제에서 정확도만 보면 속을 수 있는 이유를 말할 수 있다",
+      "놓치면 큰일인 상황과 헛짚으면 큰일인 상황에서 어느 점수를 더 챙길지 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.eval.classification-outcomes"
+    ],
+    "related": [
+      "ml.eval.metrics-tradeoffs",
+      "ml.eval.accuracy-first-evaluation"
+    ],
+    "aliases": [
+      "정밀도 재현율",
+      "precision and recall",
+      "정밀도와 재현율 차이"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    ]
+  },
+  {
+    "id": "ml.data.imbalanced-data-idea",
+    "title": "불균형 데이터 맛보기: 드문 정답 찾기",
+    "en": "Class-Imbalanced Data at a Glance",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "카드 사기나 희귀병처럼 한쪽 정답이 아주 드문 데이터에서는 모델이 드문 쪽을 배우기 어렵다는 큰 그림을 잡는다.",
+    "objectives": [
+      "카드 사기·희귀병 예로 클래스 불균형이 무엇인지 비유로 설명할 수 있다",
+      "드문 정답이 학습 묶음에 거의 안 들어오면 모델이 그 쪽을 못 배우는 이유를 말할 수 있다",
+      "늘 '아니오'만 답하는 모델도 정확도가 높게 나올 수 있다는 점을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.basics.data-quality",
+      "ml.eval.classification-outcomes"
+    ],
+    "related": [
+      "ml.data.imbalanced-datasets",
+      "ml.eval.precision-recall-idea"
+    ],
+    "aliases": [
+      "드문 정답 데이터",
+      "희귀 사건 데이터",
+      "imbalanced data idea",
+      "rare class problem"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets",
+      "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.kmeans-idea",
+    "title": "K-평균 맛보기: 중심점을 옮기며 무리 짓기",
+    "en": "K-Means Clustering at a Glance",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "무리 수 k를 정하고 중심점에 가까운 것끼리 모은 뒤 중심점을 다시 옮기기를 되풀이해 정답 없는 데이터를 나누는 방법의 큰 그림이다.",
+    "objectives": [
+      "운동장에 깃발을 꽂고 가까운 사람끼리 모이는 비유로 K-평균의 순서를 설명할 수 있다",
+      "고객 묶기처럼 K-평균이 쓰이는 예를 들 수 있다",
+      "처음 중심점을 무작위로 정하기 때문에 돌릴 때마다 결과가 달라질 수 있음을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.basics.types-of-ml"
+    ],
+    "related": [
+      "ml.unsupervised.kmeans-clustering",
+      "ml.supervised.knn-idea"
+    ],
+    "aliases": [
+      "K-평균 원리",
+      "k-means idea",
+      "케이민즈"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/clustering/kmeans/overview",
+      "https://developers.google.com/machine-learning/clustering/overview"
+    ]
+  },
+  {
     "id": "ml.basics.automl",
     "title": "AutoML: 모델 만들기를 자동으로 맡기기",
     "en": "AutoML",
@@ -1683,6 +1777,86 @@
     ]
   },
   {
+    "id": "ml.eval.precision",
+    "title": "정밀도(분류 모델 평가)",
+    "en": "Precision in Classification",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "모델 평가",
+    "summary": "모델이 맞다고 고른 것 가운데 실제로 맞는 것의 비율로, 스팸함에 든 메일 중 진짜 스팸의 몫과 같다.",
+    "parent": "ml.eval.precision-recall-idea",
+    "aliases": [
+      "precision score",
+      "양성 예측도",
+      "정밀도 점수"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    ]
+  },
+  {
+    "id": "ml.eval.recall",
+    "title": "재현율(분류 모델 평가)",
+    "en": "Recall in Classification",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "모델 평가",
+    "summary": "실제로 맞는 것 가운데 모델이 찾아낸 것의 비율로, 들어온 스팸 중 스팸함으로 걸러진 몫과 같다.",
+    "parent": "ml.eval.precision-recall-idea",
+    "related": [
+      "rag.vector-index.recall"
+    ],
+    "aliases": [
+      "분류 재현율",
+      "classification recall",
+      "true positive rate",
+      "참 양성 비율"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    ]
+  },
+  {
+    "id": "ml.data.majority-minority-class",
+    "title": "다수 클래스와 소수 클래스",
+    "en": "Majority and Minority Class",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "불균형 데이터에서 흔한 쪽 레이블을 다수 클래스, 드문 쪽 레이블을 소수 클래스라고 부른다.",
+    "parent": "ml.data.imbalanced-data-idea",
+    "aliases": [
+      "다수 클래스",
+      "minority class",
+      "드문 클래스"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.centroid",
+    "title": "중심점(센트로이드)",
+    "en": "Centroid",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "한 무리에 속한 점들의 한가운데 자리로, K-평균은 이 자리를 옮겨 가며 무리를 다시 나눈다.",
+    "parent": "ml.unsupervised.kmeans-idea",
+    "aliases": [
+      "센트로이드",
+      "군집 중심점",
+      "cluster centroid"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/clustering/kmeans/overview"
+    ]
+  },
+  {
     "id": "ml.basics.reinforcement-learning",
     "title": "강화 학습",
     "en": "Reinforcement Learning",
@@ -2082,6 +2256,63 @@
     ],
     "refs": [
       "https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-classification"
+    ]
+  },
+  {
+    "id": "ml.eval.f1-score",
+    "title": "F1 점수",
+    "en": "F1 Score",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "모델 평가",
+    "summary": "정밀도와 재현율을 하나로 합친 점수로, 둘 중 약한 쪽에 끌려 내려가서 한쪽만 좋은 모델을 걸러 준다.",
+    "parent": "ml.eval.precision-recall-idea",
+    "aliases": [
+      "F1 score",
+      "F1 스코어",
+      "F-점수"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.cluster-count-k",
+    "title": "군집 개수 k",
+    "en": "Number of Clusters (k)",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "K-평균을 돌리기 전에 사람이 정해 주는 무리의 개수로, 처음엔 짐작으로 정하고 결과를 보며 바꾼다.",
+    "parent": "ml.unsupervised.kmeans-idea",
+    "aliases": [
+      "군집 수",
+      "클러스터 개수",
+      "number of clusters"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/clustering/kmeans/overview"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.similarity-measure",
+    "title": "유사도 측정(얼마나 닮았는지 재는 잣대)",
+    "en": "Similarity Measure",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "두 예시가 특성으로 보아 얼마나 닮았는지 재는 잣대로, 군집화는 이 잣대로 비슷한 것끼리 묶는다.",
+    "parent": "ml.unsupervised.kmeans-idea",
+    "aliases": [
+      "유사도 척도",
+      "similarity metric",
+      "닮은 정도 재기"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/clustering/overview"
     ]
   },
   {

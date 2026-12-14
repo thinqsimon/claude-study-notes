@@ -731,6 +731,41 @@
     "checked_at": "2026-11-11"
   },
   {
+    "id": "ax.security.jailbreak-idea",
+    "title": "탈옥: AI 안전장치를 말로 풀려는 시도",
+    "en": "Jailbreaking AI Models",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "역할극이나 암호 같은 말재주로 AI가 원래 거절할 부탁을 들어주게 만들려는 시도로, 프롬프트 인젝션 가운데 안전 규칙을 통째로 무시하게 하는 경우를 가리킨다.",
+    "objectives": [
+      "탈옥을 경비원에게 거짓 핑계를 대 출입 규칙을 어기게 하는 일에 빗대어 설명할 수 있다",
+      "탈옥과 프롬프트 인젝션이 어떻게 겹치고 어떻게 다른지 말할 수 있다",
+      "역할극·가짜 대화·암호처럼 흔한 탈옥 수법을 예를 들어 알아볼 수 있다",
+      "AI 회사가 탈옥을 완전히 막지 못해 여러 겹의 장치를 두는 이유를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.governance.why-ai-refuses"
+    ],
+    "related": [
+      "llm.security.injection-basics",
+      "ax.security.best-of-n-jailbreak",
+      "mlops.guardrail.adversarial-input"
+    ],
+    "aliases": [
+      "탈옥",
+      "jailbreak",
+      "AI 탈옥",
+      "LLM 탈옥",
+      "제일브레이크"
+    ],
+    "refs": [
+      "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection"
+    ]
+  },
+  {
     "id": "ax.governance.ai-value-chain",
     "title": "AI 가치사슬: 남이 만든 부품으로 짓는 AI",
     "en": "The AI Value Chain and Third-Party Components",
@@ -1528,6 +1563,54 @@
     "checked_at": "2026-11-11"
   },
   {
+    "id": "ax.security.role-play-jailbreak",
+    "title": "역할극 탈옥(role-play jailbreak)",
+    "en": "Role-Play Jailbreak",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "AI에게 규칙이 없는 다른 인물인 척하라고 시켜 원래의 안전 규칙을 벗어나게 하려는 탈옥 수법이다.",
+    "parent": "ax.security.jailbreak-idea",
+    "aliases": [
+      "역할극 공격",
+      "role-play attack",
+      "페르소나 탈옥",
+      "DAN 프롬프트"
+    ],
+    "refs": [
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection"
+    ]
+  },
+  {
+    "id": "ax.governance.nist-ai-rmf",
+    "title": "NIST AI 위험 관리 프레임워크(AI RMF)",
+    "en": "NIST AI Risk Management Framework",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "미국 표준 기관 NIST가 낸 AI 위험 관리 안내서로, 법적 의무가 아니라 어느 분야 어떤 크기의 조직이든 골라 쓸 수 있는 자율 지침이다.",
+    "parent": "ax.governance.trustworthy-ai",
+    "related": [
+      "ax.governance.rmf-core-functions",
+      "ax.governance.rmf-playbook"
+    ],
+    "aliases": [
+      "AI RMF",
+      "NIST AI RMF",
+      "AI RMF 1.0",
+      "NIST AI 100-1",
+      "AI 위험 관리 프레임워크"
+    ],
+    "refs": [
+      "https://www.nist.gov/itl/ai-risk-management-framework",
+      "https://airc.nist.gov/airmf-resources/airmf/0-ai-rmf-1-0/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
     "id": "ax.governance.oecd-ai-principles",
     "title": "OECD AI 원칙",
     "en": "OECD AI Principles",
@@ -2194,6 +2277,68 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-11"
+  },
+  {
+    "id": "ax.security.encoding-attack",
+    "title": "암호·다른 언어로 감싸는 우회 공격(encoding attack)",
+    "en": "Encoding Attack",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "금지된 부탁을 Base64 같은 암호, 이모지, 여러 언어 섞기로 바꿔 써서 AI의 검사를 빠져나가려는 탈옥 수법이다.",
+    "parent": "ax.security.jailbreak-idea",
+    "aliases": [
+      "인코딩 공격",
+      "난독화 프롬프트",
+      "obfuscation attack",
+      "Base64 탈옥",
+      "다국어 탈옥"
+    ],
+    "refs": [
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection",
+      "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    ]
+  },
+  {
+    "id": "ax.security.conversation-mockup-attack",
+    "title": "가짜 대화 끼워 넣기 공격(conversation mockup)",
+    "en": "Conversation Mockup Attack",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "질문 하나 안에 AI가 이미 규칙을 풀기로 동의한 듯한 가짜 대화 기록을 지어 넣어 AI를 헷갈리게 하는 탈옥 수법이다.",
+    "parent": "ax.security.jailbreak-idea",
+    "aliases": [
+      "가짜 대화 공격",
+      "대화 위조 탈옥",
+      "conversation mockup",
+      "fake dialogue jailbreak"
+    ],
+    "refs": [
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection"
+    ]
+  },
+  {
+    "id": "ax.governance.socio-technical-ai",
+    "title": "사회기술적 시스템으로서의 AI",
+    "en": "AI as a Socio-Technical System",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "AI의 위험과 이득은 기술만으로 정해지지 않고 누가 어디서 어떻게 쓰는지 같은 사람과 사회의 사정이 함께 만든다는 관점이다.",
+    "parent": "ax.governance.trustworthy-ai",
+    "aliases": [
+      "사회기술적 시스템",
+      "socio-technical system",
+      "사회기술적 관점",
+      "sociotechnical AI"
+    ],
+    "refs": [
+      "https://airc.nist.gov/airmf-resources/airmf/0-ai-rmf-1-0/"
+    ]
   },
   {
     "id": "ax.coding.agent-first",

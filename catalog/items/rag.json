@@ -137,6 +137,40 @@
     ]
   },
   {
+    "id": "rag.retrieval.chunking-idea",
+    "title": "청킹: 긴 문서를 조각내 넣는 이유",
+    "en": "Chunking at a Glance",
+    "kind": "topic",
+    "level": 1,
+    "importance": 1,
+    "group": "RAG",
+    "summary": "긴 문서를 검색하기 좋은 크기의 조각으로 나눠 두는 일로, 어디서 자르느냐에 따라 RAG가 찾아오는 내용과 답의 질이 달라진다.",
+    "objectives": [
+      "책을 통째로가 아니라 쪽지 크기로 잘라 색인 카드에 붙이는 비유로 청킹을 설명할 수 있다",
+      "조각이 너무 작을 때와 너무 클 때 각각 생기는 문제를 말할 수 있다",
+      "글자 수로 자르기·제목 구조로 자르기·뜻이 바뀌는 곳에서 자르기의 차이를 말로 구분할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.basics.rag-big-picture",
+      "rag.embedding.meaning-as-numbers"
+    ],
+    "related": [
+      "rag.retrieval.indexing",
+      "rag.vector-db.chunk",
+      "rag.retrieval.load-split"
+    ],
+    "aliases": [
+      "청킹",
+      "chunking",
+      "문서 쪼개기",
+      "문서 조각내기",
+      "document chunking"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/chunking"
+    ]
+  },
+  {
     "id": "rag.agent.mcp-idea",
     "title": "MCP: AI를 바깥 도구에 꽂는 공용 규격",
     "en": "MCP at a Glance",
@@ -604,6 +638,38 @@
       "https://www.anthropic.com/engineering/building-effective-agents",
       "https://learn.microsoft.com/en-us/agent-framework/overview/",
       "https://adk.dev/"
+    ]
+  },
+  {
+    "id": "rag.basics.agent-sandbox-idea",
+    "title": "샌드박스: 에이전트가 일하는 격리된 작업실",
+    "en": "Agent Sandboxes at a Glance",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "에이전트 기초",
+    "summary": "에이전트가 코드와 명령을 내 컴퓨터가 아닌 따로 떼어 둔 환경에서 돌리게 해, 실수하거나 속아도 내 파일과 비밀값에 닿지 못하게 하는 장치다.",
+    "objectives": [
+      "샌드박스를 아이가 마음껏 어지르는 모래놀이 상자에 빗대어 설명할 수 있다",
+      "코딩 에이전트와 데이터 분석 에이전트가 샌드박스를 쓰는 이유를 예로 들 수 있다",
+      "샌드박스 안에 비밀번호나 API 키를 넣으면 안 되는 이유를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.basics.agent-big-picture"
+    ],
+    "related": [
+      "ax.coding.agent-sandbox",
+      "rag.agent.sandbox-backend-design",
+      "ax.basics.coding-agent-safeguards"
+    ],
+    "aliases": [
+      "코드 실행 샌드박스",
+      "격리된 실행 환경",
+      "AI 샌드박스",
+      "sandboxed agent"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/deepagents/sandboxes"
     ]
   },
   {
@@ -1249,6 +1315,54 @@
     "refs": [
       "https://docs.langchain.com/oss/python/langchain/voice-agent",
       "https://developers.openai.com/api/docs/guides/voice-agents"
+    ]
+  },
+  {
+    "id": "rag.retrieval.chunk-size",
+    "title": "청크 크기(chunk size)",
+    "en": "Chunk Size",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "RAG",
+    "summary": "문서 한 조각을 몇 글자나 몇 토큰으로 만들지 정한 목표 길이로, 작으면 정확히 맞지만 앞뒤 맥락이 빠지고 크면 여러 주제가 섞인다.",
+    "parent": "rag.retrieval.chunking-idea",
+    "related": [
+      "rag.retrieval.chunk-overlap",
+      "rag.vector-db.chunk"
+    ],
+    "aliases": [
+      "청크 크기",
+      "chunk_size",
+      "조각 크기",
+      "청크 길이"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/chunking"
+    ]
+  },
+  {
+    "id": "rag.retrieval.chunk-metadata",
+    "title": "청크 메타데이터: 조각에 붙이는 꼬리표",
+    "en": "Chunk Metadata",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "RAG",
+    "summary": "조각마다 어느 문서·어느 절·몇 번째 위치에서 왔는지 적어 둔 꼬리표로, 검색 범위를 좁히고 답에 출처를 달 때 쓴다.",
+    "parent": "rag.retrieval.chunking-idea",
+    "related": [
+      "rag.retrieval.document-object",
+      "rag.retrieval.top-k-filter"
+    ],
+    "aliases": [
+      "청크 메타데이터",
+      "chunk metadata",
+      "조각 꼬리표",
+      "청크 출처 정보"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/chunking"
     ]
   },
   {
@@ -2202,6 +2316,78 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-11"
+  },
+  {
+    "id": "rag.retrieval.semantic-chunking",
+    "title": "의미 단위 청킹(semantic chunking)",
+    "en": "Semantic Chunking",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "글자 수가 아니라 이웃 문장끼리 뜻이 크게 달라지는 곳을 찾아 자르는 방식으로, 나누는 동안에도 임베딩을 계산해 비용이 더 든다.",
+    "parent": "rag.retrieval.chunking-idea",
+    "related": [
+      "rag.retrieval.chunk-size",
+      "rag.embedding.meaning-as-numbers"
+    ],
+    "aliases": [
+      "의미 단위 청킹",
+      "시맨틱 청킹",
+      "SemanticChunker",
+      "뜻으로 자르기"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/chunking"
+    ]
+  },
+  {
+    "id": "rag.retrieval.small-to-big",
+    "title": "작게 찾고 크게 돌려주기(small-to-big 검색)",
+    "en": "Small-to-Big Retrieval",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "작은 조각으로 질문과 정확히 맞는 곳을 찾은 뒤 모델에게는 그 조각이 속한 더 큰 문단을 넘겨 맥락까지 함께 주는 검색 방식이다.",
+    "parent": "rag.retrieval.chunking-idea",
+    "related": [
+      "rag.retrieval.chunk-size",
+      "rag.retrieval.retriever"
+    ],
+    "aliases": [
+      "small-to-big",
+      "small to big retrieval",
+      "부모 문서 검색",
+      "ParentDocumentRetriever",
+      "부모 문단 돌려주기"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/chunking"
+    ]
+  },
+  {
+    "id": "rag.basics.sandbox-provider",
+    "title": "샌드박스 제공 서비스(sandbox provider)",
+    "en": "Sandbox Provider",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "에이전트 기초",
+    "summary": "에이전트가 쓸 격리된 실행 환경을 빌려주는 클라우드 서비스로, 켜 둔 동안 요금이 나간다.",
+    "parent": "rag.basics.agent-sandbox-idea",
+    "related": [
+      "rag.agent.sandbox-scope"
+    ],
+    "aliases": [
+      "샌드박스 제공자",
+      "sandbox provider",
+      "샌드박스 서비스",
+      "클라우드 샌드박스"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/deepagents/sandboxes"
+    ]
   },
   {
     "id": "rag.embedding.similarity-search",

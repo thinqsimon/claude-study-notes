@@ -1,5 +1,5 @@
 {
- "version": "0.95.0",
+ "version": "0.96.0",
  "domains": [
   {
    "prefix": "dev",
@@ -414,6 +414,70 @@
    ],
    "refs": [
     "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.package-manager-idea",
+   "title": "패키지 관리자: 남이 만든 부품 받아 쓰기",
+   "en": "Package Managers",
+   "kind": "topic",
+   "level": 1,
+   "importance": 1,
+   "group": "개발 환경",
+   "summary": "남이 만들어 공개한 코드 묶음을 공용 창고에서 찾아 내려받고 업데이트하고 지워 주는 도구다.",
+   "objectives": [
+    "패키지 관리자가 하는 일을 앱 스토어에 빗대어 설명할 수 있다",
+    "패키지 관리자와 패키지가 모여 있는 공용 창고(레지스트리)의 관계를 말할 수 있다",
+    "pip·npm처럼 언어마다 쓰는 것과 Homebrew·WinGet처럼 운영체제에서 쓰는 것을 구분할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.basics.terminal"
+   ],
+   "related": [
+    "be.python.venv-packages"
+   ],
+   "aliases": [
+    "패키지 관리자",
+    "package manager",
+    "패키지 매니저",
+    "패키지 설치 도구"
+   ],
+   "refs": [
+    "https://packaging.python.org/en/latest/tutorials/installing-packages/",
+    "https://docs.npmjs.com/about-npm"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.terminal.command-anatomy",
+   "title": "명령 한 줄 읽기: 명령 이름·옵션·인수",
+   "en": "Anatomy of a Command Line",
+   "kind": "topic",
+   "level": 1,
+   "importance": 1,
+   "group": "터미널",
+   "summary": "터미널에 치는 한 줄이 무엇을 할지(명령 이름), 어떻게 할지(옵션), 무엇에 할지(인수)로 나뉜다는 읽는 법이다.",
+   "objectives": [
+    "명령 한 줄을 동사·부사·목적어에 빗대어 세 부분으로 나눠 설명할 수 있다",
+    "빼기 기호(-)로 시작하는 부분이 옵션이라는 것을 알아볼 수 있다",
+    "모르는 명령을 만나면 --help로 사용법을 찾아볼 수 있다"
+   ],
+   "prerequisites": [
+    "dev.basics.terminal"
+   ],
+   "related": [
+    "dev.terminal.basic-commands"
+   ],
+   "aliases": [
+    "명령어 구조",
+    "명령줄 문법",
+    "command syntax",
+    "명령 한 줄"
+   ],
+   "refs": [
+    "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html",
+    "https://www.gnu.org/prep/standards/html_node/_002d_002dhelp.html"
    ],
    "domain": "dev"
   },
@@ -884,6 +948,38 @@
    "domain": "dev"
   },
   {
+   "id": "dev.basics.virtual-env-idea",
+   "title": "가상 환경: 프로젝트마다 따로 쓰는 부품 상자",
+   "en": "Virtual Environments: The Big Picture",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "개발 환경",
+   "summary": "프로젝트마다 필요한 패키지와 버전이 달라도 서로 부딪치지 않게 프로젝트별로 따로 떼어 둔 설치 공간이다.",
+   "objectives": [
+    "두 프로젝트가 같은 패키지의 다른 버전을 원할 때 생기는 문제를 예로 들어 설명할 수 있다",
+    "가상 환경을 프로젝트마다 따로 쓰는 공구함에 빗대어 설명할 수 있다",
+    "가상 환경을 켜면 그 안의 파이썬과 패키지가 쓰인다는 것을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.basics.package-manager-idea"
+   ],
+   "related": [
+    "be.python.venv-packages",
+    "be.python.venv"
+   ],
+   "aliases": [
+    "가상 환경 개념",
+    "파이썬 가상 환경",
+    "venv 큰 그림",
+    "프로젝트별 환경"
+   ],
+   "refs": [
+    "https://docs.python.org/3/tutorial/venv.html"
+   ],
+   "domain": "dev"
+  },
+  {
    "id": "dev.git.open-source-contribute",
    "title": "오픈소스 프로젝트에 참여하는 큰 그림",
    "en": "Contributing to Open Source",
@@ -1005,6 +1101,31 @@
    ],
    "refs": [
     "https://man7.org/linux/man-pages/man1/bash.1.html"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.terminal.command-option",
+   "title": "명령 옵션(플래그)",
+   "en": "Command-Line Option (Flag)",
+   "kind": "term",
+   "level": 1,
+   "importance": 1,
+   "group": "터미널",
+   "summary": "명령 뒤에 -l이나 --help처럼 빼기 기호로 시작해 붙여서 명령이 일하는 방식을 바꾸는 부분이다.",
+   "parent": "dev.terminal.command-anatomy",
+   "related": [
+    "dev.terminal.command-argument"
+   ],
+   "aliases": [
+    "명령 옵션",
+    "명령줄 옵션",
+    "command-line option",
+    "명령어 플래그",
+    "CLI 플래그"
+   ],
+   "refs": [
+    "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html"
    ],
    "domain": "dev"
   },
@@ -1590,6 +1711,97 @@
    ],
    "refs": [
     "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/changing-the-layout-of-a-view"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.pypi",
+   "title": "PyPI(파이썬 패키지 색인)",
+   "en": "Python Package Index (PyPI)",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "개발 환경",
+   "summary": "파이썬 개발자가 만든 패키지를 올리고 내려받는 공용 창고로, pip가 기본으로 찾아가는 곳이다.",
+   "parent": "dev.basics.package-manager-idea",
+   "related": [
+    "be.python.pip"
+   ],
+   "aliases": [
+    "PyPI",
+    "pypi.org",
+    "파이피아이",
+    "파이썬 패키지 저장소"
+   ],
+   "refs": [
+    "https://packaging.python.org/en/latest/glossary/"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.npm-registry",
+   "title": "npm 레지스트리",
+   "en": "npm Registry",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "개발 환경",
+   "summary": "JavaScript 패키지와 그 설명 정보를 모아 둔 큰 공용 창고로, npm 명령이 패키지를 받아 오는 곳이다.",
+   "parent": "dev.basics.package-manager-idea",
+   "aliases": [
+    "npm registry",
+    "npm 저장소",
+    "npmjs"
+   ],
+   "refs": [
+    "https://docs.npmjs.com/about-npm"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.terminal.command-argument",
+   "title": "명령 인수(argument)",
+   "en": "Command-Line Argument",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "터미널",
+   "summary": "명령이 다룰 대상을 알려 주려고 명령 뒤에 적는 파일 이름이나 값 같은 말이다.",
+   "parent": "dev.terminal.command-anatomy",
+   "related": [
+    "dev.terminal.command-option",
+    "dev.basics.sys-argv"
+   ],
+   "aliases": [
+    "명령 인수",
+    "명령줄 인수",
+    "command-line argument",
+    "명령 피연산자"
+   ],
+   "refs": [
+    "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.venv-activate",
+   "title": "가상 환경 켜기와 끄기(activate·deactivate)",
+   "en": "Activating and Deactivating a Virtual Environment",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "개발 환경",
+   "summary": "터미널이 어느 가상 환경의 파이썬과 패키지를 쓸지 정하는 일로, 켜면 프롬프트 앞에 환경 이름이 붙는다.",
+   "parent": "dev.basics.virtual-env-idea",
+   "aliases": [
+    "가상 환경 활성화",
+    "venv 활성화",
+    "activate venv",
+    "venv deactivate",
+    "가상 환경 비활성화"
+   ],
+   "refs": [
+    "https://docs.python.org/3/tutorial/venv.html"
    ],
    "domain": "dev"
   },
@@ -2253,6 +2465,54 @@
    "refs": [
     "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects",
     "https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-text-and-number-fields"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.homebrew",
+   "title": "Homebrew(macOS 패키지 관리자)",
+   "en": "Homebrew",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "개발 환경",
+   "summary": "macOS와 리눅스에서 개발 도구를 터미널 명령 한 줄로 설치하고 관리하게 해 주는 패키지 관리자다.",
+   "parent": "dev.basics.package-manager-idea",
+   "related": [
+    "dev.basics.winget"
+   ],
+   "aliases": [
+    "Homebrew",
+    "brew",
+    "홈브루",
+    "brew install"
+   ],
+   "refs": [
+    "https://docs.brew.sh/Manpage"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.winget",
+   "title": "WinGet(Windows 패키지 관리자)",
+   "en": "WinGet (Windows Package Manager)",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "개발 환경",
+   "summary": "Windows 10·11에서 프로그램을 명령줄로 찾고 설치하고 업그레이드하고 지우는 마이크로소프트의 패키지 관리자다.",
+   "parent": "dev.basics.package-manager-idea",
+   "related": [
+    "dev.basics.homebrew"
+   ],
+   "aliases": [
+    "WinGet",
+    "winget install",
+    "Windows Package Manager",
+    "윈겟"
+   ],
+   "refs": [
+    "https://learn.microsoft.com/en-us/windows/package-manager/winget/"
    ],
    "domain": "dev"
   },
@@ -68216,6 +68476,73 @@
    "domain": "llm"
   },
   {
+   "id": "llm.basics.long-chat-limits",
+   "title": "긴 대화가 꽉 찰 때: 대화 길이 한계와 새로 시작하기",
+   "en": "When a Long Chat Fills Up: Conversation Length Limits",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "LLM 기초",
+   "summary": "대화 하나에 담을 수 있는 양에는 끝이 있어서, 너무 길어지면 요약해 새 대화로 옮기거나 앞부분에서 갈래를 내 이어 가야 한다.",
+   "objectives": [
+    "대화 길이 한계를 공책 한 권의 남은 쪽수에 빗대어 설명할 수 있다",
+    "긴 글·큰 파일·연결한 앱의 결과도 대화의 자리를 차지한다는 점을 말할 수 있다",
+    "대화가 꽉 찼을 때 요약을 들고 새 대화를 시작하거나 앞선 답에서 갈래를 내는 방법을 고를 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.first-chat"
+   ],
+   "related": [
+    "llm.basics.chat-usage-limit",
+    "llm.basics.chat-memory"
+   ],
+   "aliases": [
+    "대화창 꽉 참",
+    "Context window full",
+    "Chat memory full",
+    "긴 대화 한계",
+    "대화가 너무 길어요"
+   ],
+   "refs": [
+    "https://help.openai.com/en/articles/20001639-why-does-chatgpt-say-context-window-full-or-chat-memory-full",
+    "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.chat-connectors",
+   "title": "챗봇에 내 앱 연결하기: 커넥터",
+   "en": "Connecting Your Apps to a Chatbot: Connectors",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "LLM 기초",
+   "summary": "커넥터를 켜면 챗봇이 메일·일정·드라이브 같은 내 앱에 로그인한 권한으로 들어가 자료를 찾아 읽고 일부 일을 대신한다.",
+   "objectives": [
+    "커넥터를 챗봇에게 건네는 출입증에 빗대어 설명할 수 있다",
+    "커넥터 목록에서 앱을 골라 로그인으로 연결하고 대화에서 켜고 끌 수 있다",
+    "메일 보내기처럼 되돌리기 어려운 일은 실행 전에 확인을 받도록 둬야 하는 이유를 말할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.first-chat"
+   ],
+   "related": [
+    "llm.basics.chat-file-upload",
+    "llm.basics.desktop-extensions"
+   ],
+   "aliases": [
+    "챗봇 앱 연결",
+    "AI 앱 연동",
+    "Claude 앱 연결",
+    "챗봇 커넥터"
+   ],
+   "refs": [
+    "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+    "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+   ],
+   "domain": "llm"
+  },
+  {
    "id": "llm.basics.image-generation",
    "title": "이미지 생성 AI: 글로 주문하는 그림",
    "en": "Image Generation from Text",
@@ -68456,6 +68783,43 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-11",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.chatbot-personality",
+   "title": "챗봇 말투 고르기: 성격과 스타일 설정",
+   "en": "Choosing a Chatbot's Tone: Personality Settings",
+   "kind": "topic",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "설정에서 친근함·간결함 같은 기본 말투를 고르면 모든 대화의 답 분위기가 바뀌지만, 챗봇이 할 수 있는 일이나 안전 규칙은 그대로다.",
+   "objectives": [
+    "성격 설정을 같은 사람이 옷을 갈아입는 일에 빗대어, 말투만 바뀌고 실력은 그대로임을 설명할 수 있다",
+    "설정 화면에서 기본 말투를 바꾸고 따뜻함·이모지 같은 세부 특성을 늘리거나 줄일 수 있다",
+    "이메일이나 이력서처럼 내가 말투를 따로 정한 글에서는 내 지시가 더 앞선다는 점을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.first-chat"
+   ],
+   "related": [
+    "llm.basics.custom-instructions",
+    "llm.basics.chat-memory-feature"
+   ],
+   "aliases": [
+    "ChatGPT 성격",
+    "ChatGPT personality",
+    "기본 스타일과 톤",
+    "Base style and tone",
+    "챗봇 말투 설정",
+    "AI 성격 설정"
+   ],
+   "refs": [
+    "https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality",
+    "https://help.openai.com/en/articles/20001038-characteristics-in-chatgpt"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
    "domain": "llm"
   },
   {
@@ -69082,6 +69446,52 @@
    ],
    "refs": [
     "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.conversation-length-limit",
+   "title": "대화 길이 한계(length limit)",
+   "en": "Conversation Length Limit",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "LLM 기초",
+   "summary": "대화 하나가 담을 수 있는 양의 끝으로, 시간마다 다시 차는 사용량 한도와 달리 그 대화 안에서만 정해진다.",
+   "parent": "llm.basics.long-chat-limits",
+   "related": [
+    "llm.basics.chat-usage-limit",
+    "llm.basics.context-window"
+   ],
+   "aliases": [
+    "대화 길이 제한",
+    "length limit",
+    "대화 최대 길이",
+    "maximum length for this conversation"
+   ],
+   "refs": [
+    "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.connector-inherited-permissions",
+   "title": "커넥터가 이어받는 내 권한",
+   "en": "Inherited Permissions of Connectors",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "LLM 기초",
+   "summary": "커넥터로 연결한 챗봇은 그 앱에서 내가 볼 수 있고 고칠 수 있는 만큼만 손댈 수 있어서, 내 권한이 곧 챗봇의 권한이 된다.",
+   "parent": "llm.basics.chat-connectors",
+   "aliases": [
+    "커넥터 권한",
+    "connector permissions",
+    "커넥터 권한 상속",
+    "내 계정 권한 그대로"
+   ],
+   "refs": [
+    "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
    ],
    "domain": "llm"
   },
@@ -69860,6 +70270,100 @@
    "refs": [
     "https://support.claude.com/en/articles/14503520-available-beta-and-research-preview-features"
    ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.branch-chat",
+   "title": "대화 갈래 내기(Branch in new chat)",
+   "en": "Branch in New Chat",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "앞선 답 하나를 골라 거기까지의 대화만 새 대화로 복사해, 원래 대화는 그대로 두고 다른 방향으로 이어 가는 기능이다.",
+   "parent": "llm.basics.long-chat-limits",
+   "related": [
+    "llm.basics.edit-prompt",
+    "llm.basics.regenerate-response"
+   ],
+   "aliases": [
+    "대화 분기",
+    "채팅 분기",
+    "새 채팅으로 분기",
+    "branch chat",
+    "ChatGPT 분기"
+   ],
+   "refs": [
+    "https://help.openai.com/en/articles/20001639-why-does-chatgpt-say-context-window-full-or-chat-memory-full"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.connectors-directory",
+   "title": "커넥터 디렉터리(Connectors Directory)",
+   "en": "Connectors Directory",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "챗봇에 붙일 수 있는 앱들을 분야별로 모아 보여 주고, 골라서 바로 연결하게 해 주는 목록 화면이다.",
+   "parent": "llm.basics.chat-connectors",
+   "aliases": [
+    "커넥터 목록",
+    "connector directory",
+    "Claude 커넥터 디렉터리",
+    "Manage connectors"
+   ],
+   "refs": [
+    "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.google-workspace-connectors",
+   "title": "Gmail·캘린더·드라이브 커넥터",
+   "en": "Google Workspace Connectors",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "구글 계정으로 로그인해 챗봇이 메일을 찾아 읽고, 일정을 보고 잡고, 드라이브 문서를 찾아 읽게 하는 연결이다.",
+   "parent": "llm.basics.chat-connectors",
+   "aliases": [
+    "Google Workspace 커넥터",
+    "Gmail 커넥터",
+    "구글 캘린더 커넥터",
+    "구글 드라이브 커넥터",
+    "Google Drive connector"
+   ],
+   "refs": [
+    "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.chat-characteristics",
+   "title": "답의 특성 조절(characteristics)",
+   "en": "Response Characteristics",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "따뜻함·열정·제목과 목록 쓰기·이모지 같은 답의 느낌을 하나씩 더 많이, 기본, 더 적게로 고르는 설정이다.",
+   "parent": "llm.basics.chatbot-personality",
+   "aliases": [
+    "ChatGPT 특성",
+    "응답 특성 설정",
+    "이모지 줄이기 설정",
+    "따뜻함 설정"
+   ],
+   "refs": [
+    "https://help.openai.com/en/articles/20001038-characteristics-in-chatgpt"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
    "domain": "llm"
   },
   {
@@ -79662,6 +80166,41 @@
    "domain": "rag"
   },
   {
+   "id": "rag.retrieval.chunking-idea",
+   "title": "청킹: 긴 문서를 조각내 넣는 이유",
+   "en": "Chunking at a Glance",
+   "kind": "topic",
+   "level": 1,
+   "importance": 1,
+   "group": "RAG",
+   "summary": "긴 문서를 검색하기 좋은 크기의 조각으로 나눠 두는 일로, 어디서 자르느냐에 따라 RAG가 찾아오는 내용과 답의 질이 달라진다.",
+   "objectives": [
+    "책을 통째로가 아니라 쪽지 크기로 잘라 색인 카드에 붙이는 비유로 청킹을 설명할 수 있다",
+    "조각이 너무 작을 때와 너무 클 때 각각 생기는 문제를 말할 수 있다",
+    "글자 수로 자르기·제목 구조로 자르기·뜻이 바뀌는 곳에서 자르기의 차이를 말로 구분할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.basics.rag-big-picture",
+    "rag.embedding.meaning-as-numbers"
+   ],
+   "related": [
+    "rag.retrieval.indexing",
+    "rag.vector-db.chunk",
+    "rag.retrieval.load-split"
+   ],
+   "aliases": [
+    "청킹",
+    "chunking",
+    "문서 쪼개기",
+    "문서 조각내기",
+    "document chunking"
+   ],
+   "refs": [
+    "https://docs.langchain.com/oss/python/langchain/chunking"
+   ],
+   "domain": "rag"
+  },
+  {
    "id": "rag.agent.mcp-idea",
    "title": "MCP: AI를 바깥 도구에 꽂는 공용 규격",
    "en": "MCP at a Glance",
@@ -80142,6 +80681,39 @@
     "https://www.anthropic.com/engineering/building-effective-agents",
     "https://learn.microsoft.com/en-us/agent-framework/overview/",
     "https://adk.dev/"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.basics.agent-sandbox-idea",
+   "title": "샌드박스: 에이전트가 일하는 격리된 작업실",
+   "en": "Agent Sandboxes at a Glance",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "에이전트 기초",
+   "summary": "에이전트가 코드와 명령을 내 컴퓨터가 아닌 따로 떼어 둔 환경에서 돌리게 해, 실수하거나 속아도 내 파일과 비밀값에 닿지 못하게 하는 장치다.",
+   "objectives": [
+    "샌드박스를 아이가 마음껏 어지르는 모래놀이 상자에 빗대어 설명할 수 있다",
+    "코딩 에이전트와 데이터 분석 에이전트가 샌드박스를 쓰는 이유를 예로 들 수 있다",
+    "샌드박스 안에 비밀번호나 API 키를 넣으면 안 되는 이유를 말할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.basics.agent-big-picture"
+   ],
+   "related": [
+    "ax.coding.agent-sandbox",
+    "rag.agent.sandbox-backend-design",
+    "ax.basics.coding-agent-safeguards"
+   ],
+   "aliases": [
+    "코드 실행 샌드박스",
+    "격리된 실행 환경",
+    "AI 샌드박스",
+    "sandboxed agent"
+   ],
+   "refs": [
+    "https://docs.langchain.com/oss/python/deepagents/sandboxes"
    ],
    "domain": "rag"
   },
@@ -80813,6 +81385,56 @@
    "refs": [
     "https://docs.langchain.com/oss/python/langchain/voice-agent",
     "https://developers.openai.com/api/docs/guides/voice-agents"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.retrieval.chunk-size",
+   "title": "청크 크기(chunk size)",
+   "en": "Chunk Size",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "RAG",
+   "summary": "문서 한 조각을 몇 글자나 몇 토큰으로 만들지 정한 목표 길이로, 작으면 정확히 맞지만 앞뒤 맥락이 빠지고 크면 여러 주제가 섞인다.",
+   "parent": "rag.retrieval.chunking-idea",
+   "related": [
+    "rag.retrieval.chunk-overlap",
+    "rag.vector-db.chunk"
+   ],
+   "aliases": [
+    "청크 크기",
+    "chunk_size",
+    "조각 크기",
+    "청크 길이"
+   ],
+   "refs": [
+    "https://docs.langchain.com/oss/python/langchain/chunking"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.retrieval.chunk-metadata",
+   "title": "청크 메타데이터: 조각에 붙이는 꼬리표",
+   "en": "Chunk Metadata",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "RAG",
+   "summary": "조각마다 어느 문서·어느 절·몇 번째 위치에서 왔는지 적어 둔 꼬리표로, 검색 범위를 좁히고 답에 출처를 달 때 쓴다.",
+   "parent": "rag.retrieval.chunking-idea",
+   "related": [
+    "rag.retrieval.document-object",
+    "rag.retrieval.top-k-filter"
+   ],
+   "aliases": [
+    "청크 메타데이터",
+    "chunk metadata",
+    "조각 꼬리표",
+    "청크 출처 정보"
+   ],
+   "refs": [
+    "https://docs.langchain.com/oss/python/langchain/chunking"
    ],
    "domain": "rag"
   },
@@ -81807,6 +82429,81 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-11",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.retrieval.semantic-chunking",
+   "title": "의미 단위 청킹(semantic chunking)",
+   "en": "Semantic Chunking",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "RAG",
+   "summary": "글자 수가 아니라 이웃 문장끼리 뜻이 크게 달라지는 곳을 찾아 자르는 방식으로, 나누는 동안에도 임베딩을 계산해 비용이 더 든다.",
+   "parent": "rag.retrieval.chunking-idea",
+   "related": [
+    "rag.retrieval.chunk-size",
+    "rag.embedding.meaning-as-numbers"
+   ],
+   "aliases": [
+    "의미 단위 청킹",
+    "시맨틱 청킹",
+    "SemanticChunker",
+    "뜻으로 자르기"
+   ],
+   "refs": [
+    "https://docs.langchain.com/oss/python/langchain/chunking"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.retrieval.small-to-big",
+   "title": "작게 찾고 크게 돌려주기(small-to-big 검색)",
+   "en": "Small-to-Big Retrieval",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "RAG",
+   "summary": "작은 조각으로 질문과 정확히 맞는 곳을 찾은 뒤 모델에게는 그 조각이 속한 더 큰 문단을 넘겨 맥락까지 함께 주는 검색 방식이다.",
+   "parent": "rag.retrieval.chunking-idea",
+   "related": [
+    "rag.retrieval.chunk-size",
+    "rag.retrieval.retriever"
+   ],
+   "aliases": [
+    "small-to-big",
+    "small to big retrieval",
+    "부모 문서 검색",
+    "ParentDocumentRetriever",
+    "부모 문단 돌려주기"
+   ],
+   "refs": [
+    "https://docs.langchain.com/oss/python/langchain/chunking"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.basics.sandbox-provider",
+   "title": "샌드박스 제공 서비스(sandbox provider)",
+   "en": "Sandbox Provider",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "에이전트 기초",
+   "summary": "에이전트가 쓸 격리된 실행 환경을 빌려주는 클라우드 서비스로, 켜 둔 동안 요금이 나간다.",
+   "parent": "rag.basics.agent-sandbox-idea",
+   "related": [
+    "rag.agent.sandbox-scope"
+   ],
+   "aliases": [
+    "샌드박스 제공자",
+    "sandbox provider",
+    "샌드박스 서비스",
+    "클라우드 샌드박스"
+   ],
+   "refs": [
+    "https://docs.langchain.com/oss/python/deepagents/sandboxes"
+   ],
    "domain": "rag"
   },
   {
@@ -92184,6 +92881,42 @@
    "domain": "ax"
   },
   {
+   "id": "ax.security.jailbreak-idea",
+   "title": "탈옥: AI 안전장치를 말로 풀려는 시도",
+   "en": "Jailbreaking AI Models",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "역할극이나 암호 같은 말재주로 AI가 원래 거절할 부탁을 들어주게 만들려는 시도로, 프롬프트 인젝션 가운데 안전 규칙을 통째로 무시하게 하는 경우를 가리킨다.",
+   "objectives": [
+    "탈옥을 경비원에게 거짓 핑계를 대 출입 규칙을 어기게 하는 일에 빗대어 설명할 수 있다",
+    "탈옥과 프롬프트 인젝션이 어떻게 겹치고 어떻게 다른지 말할 수 있다",
+    "역할극·가짜 대화·암호처럼 흔한 탈옥 수법을 예를 들어 알아볼 수 있다",
+    "AI 회사가 탈옥을 완전히 막지 못해 여러 겹의 장치를 두는 이유를 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.governance.why-ai-refuses"
+   ],
+   "related": [
+    "llm.security.injection-basics",
+    "ax.security.best-of-n-jailbreak",
+    "mlops.guardrail.adversarial-input"
+   ],
+   "aliases": [
+    "탈옥",
+    "jailbreak",
+    "AI 탈옥",
+    "LLM 탈옥",
+    "제일브레이크"
+   ],
+   "refs": [
+    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection"
+   ],
+   "domain": "ax"
+  },
+  {
    "id": "ax.governance.ai-value-chain",
    "title": "AI 가치사슬: 남이 만든 부품으로 짓는 AI",
    "en": "The AI Value Chain and Third-Party Components",
@@ -93014,6 +93747,56 @@
    "domain": "ax"
   },
   {
+   "id": "ax.security.role-play-jailbreak",
+   "title": "역할극 탈옥(role-play jailbreak)",
+   "en": "Role-Play Jailbreak",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "AI에게 규칙이 없는 다른 인물인 척하라고 시켜 원래의 안전 규칙을 벗어나게 하려는 탈옥 수법이다.",
+   "parent": "ax.security.jailbreak-idea",
+   "aliases": [
+    "역할극 공격",
+    "role-play attack",
+    "페르소나 탈옥",
+    "DAN 프롬프트"
+   ],
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.nist-ai-rmf",
+   "title": "NIST AI 위험 관리 프레임워크(AI RMF)",
+   "en": "NIST AI Risk Management Framework",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "미국 표준 기관 NIST가 낸 AI 위험 관리 안내서로, 법적 의무가 아니라 어느 분야 어떤 크기의 조직이든 골라 쓸 수 있는 자율 지침이다.",
+   "parent": "ax.governance.trustworthy-ai",
+   "related": [
+    "ax.governance.rmf-core-functions",
+    "ax.governance.rmf-playbook"
+   ],
+   "aliases": [
+    "AI RMF",
+    "NIST AI RMF",
+    "AI RMF 1.0",
+    "NIST AI 100-1",
+    "AI 위험 관리 프레임워크"
+   ],
+   "refs": [
+    "https://www.nist.gov/itl/ai-risk-management-framework",
+    "https://airc.nist.gov/airmf-resources/airmf/0-ai-rmf-1-0/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
+   "domain": "ax"
+  },
+  {
    "id": "ax.governance.oecd-ai-principles",
    "title": "OECD AI 원칙",
    "en": "OECD AI Principles",
@@ -93710,6 +94493,71 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-11",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.encoding-attack",
+   "title": "암호·다른 언어로 감싸는 우회 공격(encoding attack)",
+   "en": "Encoding Attack",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "금지된 부탁을 Base64 같은 암호, 이모지, 여러 언어 섞기로 바꿔 써서 AI의 검사를 빠져나가려는 탈옥 수법이다.",
+   "parent": "ax.security.jailbreak-idea",
+   "aliases": [
+    "인코딩 공격",
+    "난독화 프롬프트",
+    "obfuscation attack",
+    "Base64 탈옥",
+    "다국어 탈옥"
+   ],
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection",
+    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.conversation-mockup-attack",
+   "title": "가짜 대화 끼워 넣기 공격(conversation mockup)",
+   "en": "Conversation Mockup Attack",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "질문 하나 안에 AI가 이미 규칙을 풀기로 동의한 듯한 가짜 대화 기록을 지어 넣어 AI를 헷갈리게 하는 탈옥 수법이다.",
+   "parent": "ax.security.jailbreak-idea",
+   "aliases": [
+    "가짜 대화 공격",
+    "대화 위조 탈옥",
+    "conversation mockup",
+    "fake dialogue jailbreak"
+   ],
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.socio-technical-ai",
+   "title": "사회기술적 시스템으로서의 AI",
+   "en": "AI as a Socio-Technical System",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "AI의 위험과 이득은 기술만으로 정해지지 않고 누가 어디서 어떻게 쓰는지 같은 사람과 사회의 사정이 함께 만든다는 관점이다.",
+   "parent": "ax.governance.trustworthy-ai",
+   "aliases": [
+    "사회기술적 시스템",
+    "socio-technical system",
+    "사회기술적 관점",
+    "sociotechnical AI"
+   ],
+   "refs": [
+    "https://airc.nist.gov/airmf-resources/airmf/0-ai-rmf-1-0/"
+   ],
    "domain": "ax"
   },
   {
@@ -115319,6 +116167,103 @@
    "domain": "ml"
   },
   {
+   "id": "ml.eval.precision-recall-idea",
+   "title": "정밀도와 재현율 맛보기: 헛짚음과 놓침 재기",
+   "en": "Precision and Recall at a Glance",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "모델 평가",
+   "summary": "모델이 맞다고 고른 것 중 진짜가 얼마나 되는지와 진짜 중 몇 개를 찾아냈는지를 따로 재는 두 점수의 뜻을 알아본다.",
+   "objectives": [
+    "스팸 필터 예로 정밀도와 재현율이 각각 무엇을 재는지 비유로 설명할 수 있다",
+    "드문 사건을 찾는 문제에서 정확도만 보면 속을 수 있는 이유를 말할 수 있다",
+    "놓치면 큰일인 상황과 헛짚으면 큰일인 상황에서 어느 점수를 더 챙길지 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.eval.classification-outcomes"
+   ],
+   "related": [
+    "ml.eval.metrics-tradeoffs",
+    "ml.eval.accuracy-first-evaluation"
+   ],
+   "aliases": [
+    "정밀도 재현율",
+    "precision and recall",
+    "정밀도와 재현율 차이"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.data.imbalanced-data-idea",
+   "title": "불균형 데이터 맛보기: 드문 정답 찾기",
+   "en": "Class-Imbalanced Data at a Glance",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 기초",
+   "summary": "카드 사기나 희귀병처럼 한쪽 정답이 아주 드문 데이터에서는 모델이 드문 쪽을 배우기 어렵다는 큰 그림을 잡는다.",
+   "objectives": [
+    "카드 사기·희귀병 예로 클래스 불균형이 무엇인지 비유로 설명할 수 있다",
+    "드문 정답이 학습 묶음에 거의 안 들어오면 모델이 그 쪽을 못 배우는 이유를 말할 수 있다",
+    "늘 '아니오'만 답하는 모델도 정확도가 높게 나올 수 있다는 점을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.basics.data-quality",
+    "ml.eval.classification-outcomes"
+   ],
+   "related": [
+    "ml.data.imbalanced-datasets",
+    "ml.eval.precision-recall-idea"
+   ],
+   "aliases": [
+    "드문 정답 데이터",
+    "희귀 사건 데이터",
+    "imbalanced data idea",
+    "rare class problem"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets",
+    "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.kmeans-idea",
+   "title": "K-평균 맛보기: 중심점을 옮기며 무리 짓기",
+   "en": "K-Means Clustering at a Glance",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 기초",
+   "summary": "무리 수 k를 정하고 중심점에 가까운 것끼리 모은 뒤 중심점을 다시 옮기기를 되풀이해 정답 없는 데이터를 나누는 방법의 큰 그림이다.",
+   "objectives": [
+    "운동장에 깃발을 꽂고 가까운 사람끼리 모이는 비유로 K-평균의 순서를 설명할 수 있다",
+    "고객 묶기처럼 K-평균이 쓰이는 예를 들 수 있다",
+    "처음 중심점을 무작위로 정하기 때문에 돌릴 때마다 결과가 달라질 수 있음을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.basics.types-of-ml"
+   ],
+   "related": [
+    "ml.unsupervised.kmeans-clustering",
+    "ml.supervised.knn-idea"
+   ],
+   "aliases": [
+    "K-평균 원리",
+    "k-means idea",
+    "케이민즈"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/clustering/kmeans/overview",
+    "https://developers.google.com/machine-learning/clustering/overview"
+   ],
+   "domain": "ml"
+  },
+  {
    "id": "ml.basics.automl",
    "title": "AutoML: 모델 만들기를 자동으로 맡기기",
    "en": "AutoML",
@@ -116373,6 +117318,90 @@
    "domain": "ml"
   },
   {
+   "id": "ml.eval.precision",
+   "title": "정밀도(분류 모델 평가)",
+   "en": "Precision in Classification",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "모델 평가",
+   "summary": "모델이 맞다고 고른 것 가운데 실제로 맞는 것의 비율로, 스팸함에 든 메일 중 진짜 스팸의 몫과 같다.",
+   "parent": "ml.eval.precision-recall-idea",
+   "aliases": [
+    "precision score",
+    "양성 예측도",
+    "정밀도 점수"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.eval.recall",
+   "title": "재현율(분류 모델 평가)",
+   "en": "Recall in Classification",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "모델 평가",
+   "summary": "실제로 맞는 것 가운데 모델이 찾아낸 것의 비율로, 들어온 스팸 중 스팸함으로 걸러진 몫과 같다.",
+   "parent": "ml.eval.precision-recall-idea",
+   "related": [
+    "rag.vector-index.recall"
+   ],
+   "aliases": [
+    "분류 재현율",
+    "classification recall",
+    "true positive rate",
+    "참 양성 비율"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.data.majority-minority-class",
+   "title": "다수 클래스와 소수 클래스",
+   "en": "Majority and Minority Class",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 기초",
+   "summary": "불균형 데이터에서 흔한 쪽 레이블을 다수 클래스, 드문 쪽 레이블을 소수 클래스라고 부른다.",
+   "parent": "ml.data.imbalanced-data-idea",
+   "aliases": [
+    "다수 클래스",
+    "minority class",
+    "드문 클래스"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.centroid",
+   "title": "중심점(센트로이드)",
+   "en": "Centroid",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 기초",
+   "summary": "한 무리에 속한 점들의 한가운데 자리로, K-평균은 이 자리를 옮겨 가며 무리를 다시 나눈다.",
+   "parent": "ml.unsupervised.kmeans-idea",
+   "aliases": [
+    "센트로이드",
+    "군집 중심점",
+    "cluster centroid"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/clustering/kmeans/overview"
+   ],
+   "domain": "ml"
+  },
+  {
    "id": "ml.basics.reinforcement-learning",
    "title": "강화 학습",
    "en": "Reinforcement Learning",
@@ -116789,6 +117818,66 @@
    ],
    "refs": [
     "https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-classification"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.eval.f1-score",
+   "title": "F1 점수",
+   "en": "F1 Score",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "모델 평가",
+   "summary": "정밀도와 재현율을 하나로 합친 점수로, 둘 중 약한 쪽에 끌려 내려가서 한쪽만 좋은 모델을 걸러 준다.",
+   "parent": "ml.eval.precision-recall-idea",
+   "aliases": [
+    "F1 score",
+    "F1 스코어",
+    "F-점수"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.cluster-count-k",
+   "title": "군집 개수 k",
+   "en": "Number of Clusters (k)",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "K-평균을 돌리기 전에 사람이 정해 주는 무리의 개수로, 처음엔 짐작으로 정하고 결과를 보며 바꾼다.",
+   "parent": "ml.unsupervised.kmeans-idea",
+   "aliases": [
+    "군집 수",
+    "클러스터 개수",
+    "number of clusters"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/clustering/kmeans/overview"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.similarity-measure",
+   "title": "유사도 측정(얼마나 닮았는지 재는 잣대)",
+   "en": "Similarity Measure",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "두 예시가 특성으로 보아 얼마나 닮았는지 재는 잣대로, 군집화는 이 잣대로 비슷한 것끼리 묶는다.",
+   "parent": "ml.unsupervised.kmeans-idea",
+   "aliases": [
+    "유사도 척도",
+    "similarity metric",
+    "닮은 정도 재기"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/clustering/overview"
    ],
    "domain": "ml"
   },
