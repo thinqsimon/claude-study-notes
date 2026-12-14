@@ -2844,6 +2844,118 @@
     ]
   },
   {
+    "id": "ops.linux.scp-file-copy",
+    "title": "scp로 서버와 파일 주고받기",
+    "en": "Copying Files to a Server with scp",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "리눅스",
+    "summary": "SSH 연결 위에서 내 컴퓨터와 원격 서버 사이에 파일과 폴더를 복사하는 scp 명령의 첫 사용법이다.",
+    "objectives": [
+      "user@host:경로 형식으로 원격 위치를 적어 파일을 서버에 올리고 내려받을 수 있다",
+      "-r로 폴더를 통째로 복사할 수 있다",
+      "-P로 기본이 아닌 SSH 포트를 지정해 복사할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.linux.ssh-idea"
+    ],
+    "aliases": [
+      "scp 명령",
+      "scp 복사",
+      "서버로 파일 올리기",
+      "secure copy"
+    ],
+    "refs": [
+      "https://man.openbsd.org/scp"
+    ]
+  },
+  {
+    "id": "ops.linux.directory-layout",
+    "title": "리눅스 디렉터리 구조: /etc·/var·/home",
+    "en": "Linux Directory Layout (FHS)",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "리눅스",
+    "summary": "리눅스 서버에서 설정 파일, 로그, 사용자 폴더, 임시 파일이 어느 디렉터리에 놓이는지 정한 약속을 익힌다.",
+    "objectives": [
+      "/etc·/var/log·/home·/tmp에 각각 무엇이 들어 있는지 말할 수 있다",
+      "프로그램의 설정 파일과 로그 파일을 찾아 해당 디렉터리로 이동할 수 있다",
+      "/tmp에 둔 파일이 언제든 지워질 수 있음을 알고 보관할 파일을 다른 곳에 둘 수 있다"
+    ],
+    "prerequisites": [
+      "ops.linux.what-is-linux"
+    ],
+    "related": [
+      "cs.os.files-directories"
+    ],
+    "aliases": [
+      "파일 시스템 계층 표준",
+      "Filesystem Hierarchy Standard",
+      "FHS",
+      "hier(7)",
+      "리눅스 폴더 구조"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man7/hier.7.html"
+    ]
+  },
+  {
+    "id": "ops.linux.nano-editor",
+    "title": "nano로 서버 설정 파일 고치기",
+    "en": "Editing Files with nano",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "리눅스",
+    "summary": "터미널 안에서 바로 쓰는 편집기 nano로 서버의 설정 파일을 열고 고쳐 저장하는 법이다.",
+    "objectives": [
+      "nano 파일이름으로 파일을 열고 내용을 고칠 수 있다",
+      "화면 아래 단축키 표의 ^와 M-가 각각 어떤 키인지 읽을 수 있다",
+      "Ctrl+O로 저장하고 Ctrl+X로 나갈 수 있다",
+      "Ctrl+F(8.0 이후)나 Ctrl+W로 파일 안에서 글자를 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "ops.linux.what-is-linux"
+    ],
+    "aliases": [
+      "nano 편집기",
+      "nano editor",
+      "GNU nano"
+    ],
+    "refs": [
+      "https://www.nano-editor.org/dist/latest/nano.html"
+    ]
+  },
+  {
+    "id": "ops.ci.nodejs-test-workflow",
+    "title": "GitHub Actions로 Node.js 테스트 자동 실행하기",
+    "en": "Building and Testing Node.js with GitHub Actions",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "CI/CD",
+    "summary": "Node.js 워크플로 템플릿을 가져와 푸시할 때마다 의존성을 설치하고 npm test를 돌리게 만든다.",
+    "objectives": [
+      "Actions 탭에서 Node.js 템플릿을 골라 저장소에 워크플로를 추가할 수 있다",
+      "actions/setup-node로 쓸 Node.js 버전을 정할 수 있다",
+      "npm ci와 npm test 스텝을 넣어 푸시마다 테스트가 돌게 할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.ci.actions-quickstart"
+    ],
+    "aliases": [
+      "Node.js CI",
+      "Node CI 워크플로",
+      "npm test 자동 실행",
+      "Actions Node.js 테스트"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs"
+    ]
+  },
+  {
     "id": "ops.k8s.minikube-first-cluster",
     "title": "minikube로 내 컴퓨터에 첫 클러스터 띄우기",
     "en": "Your First Local Cluster with minikube",
@@ -3661,6 +3773,167 @@
     ]
   },
   {
+    "id": "ops.linux.scp-recursive",
+    "title": "scp -r로 폴더 통째로 복사",
+    "en": "Recursive Copy with scp -r",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "리눅스",
+    "summary": "scp에 -r을 붙이면 폴더 안의 하위 폴더와 파일까지 한 번에 원격으로 복사한다.",
+    "parent": "ops.linux.scp-file-copy",
+    "aliases": [
+      "scp -r",
+      "scp 폴더 복사",
+      "scp recursive"
+    ],
+    "refs": [
+      "https://man.openbsd.org/scp"
+    ]
+  },
+  {
+    "id": "ops.linux.scp-remote-path",
+    "title": "원격 경로 표기(user@host:경로)",
+    "en": "Remote Path Notation (user@host:path)",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "리눅스",
+    "summary": "scp와 rsync에서 콜론 앞은 접속할 계정과 서버, 콜론 뒤는 그 서버 안의 경로를 뜻하는 표기다.",
+    "parent": "ops.linux.scp-file-copy",
+    "aliases": [
+      "user@host:path",
+      "scp 원격 경로",
+      "호스트 콜론 경로"
+    ],
+    "refs": [
+      "https://man.openbsd.org/scp"
+    ]
+  },
+  {
+    "id": "ops.linux.rsync-basics",
+    "title": "rsync로 바뀐 파일만 옮기기",
+    "en": "rsync",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "리눅스",
+    "summary": "rsync는 SSH로 원격과 파일을 맞추며 이미 있는 파일과 다른 부분만 보내 반복 복사를 빠르게 한다.",
+    "related": [
+      "ops.linux.scp-file-copy",
+      "ops.basics.aws-s3-sync"
+    ],
+    "aliases": [
+      "rsync -av",
+      "rsync 동기화",
+      "rsync 복사",
+      "증분 복사"
+    ],
+    "refs": [
+      "https://download.samba.org/pub/rsync/rsync.1"
+    ]
+  },
+  {
+    "id": "ops.linux.etc-directory",
+    "title": "/etc 설정 디렉터리",
+    "en": "/etc Configuration Directory",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "리눅스",
+    "summary": "/etc는 그 컴퓨터에만 해당하는 프로그램과 시스템의 설정 파일을 모아 두는 디렉터리다.",
+    "parent": "ops.linux.directory-layout",
+    "aliases": [
+      "/etc",
+      "etc 폴더",
+      "리눅스 설정 디렉터리"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man7/hier.7.html"
+    ]
+  },
+  {
+    "id": "ops.linux.var-log-directory",
+    "title": "/var/log 로그 디렉터리",
+    "en": "/var/log Directory",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "리눅스",
+    "summary": "/var/log는 시스템과 서버 프로그램이 남기는 로그 파일이 쌓이는 디렉터리다.",
+    "parent": "ops.linux.directory-layout",
+    "related": [
+      "ops.linux.read-log-files"
+    ],
+    "aliases": [
+      "/var/log",
+      "리눅스 로그 폴더",
+      "var log"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man7/hier.7.html"
+    ]
+  },
+  {
+    "id": "ops.linux.nano-save-exit",
+    "title": "nano 저장과 종료(Ctrl+O·Ctrl+X)",
+    "en": "Saving and Exiting nano",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "리눅스",
+    "summary": "nano에서 Ctrl+O는 지금 내용을 파일에 쓰고 Ctrl+X는 나가며, 고친 내용이 있으면 저장할지 먼저 묻는다.",
+    "parent": "ops.linux.nano-editor",
+    "aliases": [
+      "nano 저장",
+      "nano 종료",
+      "nano Ctrl+O",
+      "nano Ctrl+X",
+      "Write Out"
+    ],
+    "refs": [
+      "https://www.nano-editor.org/dist/latest/nano.html"
+    ]
+  },
+  {
+    "id": "ops.ci.setup-node",
+    "title": "actions/setup-node로 Node.js 버전 정하기",
+    "en": "actions/setup-node",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "CI/CD",
+    "summary": "actions/setup-node는 러너에 원하는 Node.js 버전을 설치해 PATH에 올리고 npm 의존성 캐시도 켤 수 있는 액션이다.",
+    "parent": "ops.ci.nodejs-test-workflow",
+    "aliases": [
+      "setup-node",
+      "node-version",
+      "Node.js 버전 지정"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs"
+    ]
+  },
+  {
+    "id": "ops.k8s.kubectl-delete",
+    "title": "kubectl delete로 리소스 지우기",
+    "en": "kubectl delete",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "kubectl delete는 매니페스트 파일, 종류와 이름, 레이블로 고른 Kubernetes 오브젝트를 클러스터에서 지운다.",
+    "parent": "ops.k8s.apply-manifest",
+    "aliases": [
+      "kubectl delete -f",
+      "파드 삭제",
+      "kubectl 삭제"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_delete/"
+    ]
+  },
+  {
     "id": "ops.k8s.kubeconfig-context",
     "title": "kubeconfig와 kubectl 컨텍스트",
     "en": "kubeconfig and kubectl Contexts",
@@ -4229,6 +4502,26 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-11"
+  },
+  {
+    "id": "ops.ci.status-badge",
+    "title": "워크플로 상태 배지",
+    "en": "Workflow Status Badge",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "CI/CD",
+    "summary": "README에 붙이는 작은 그림으로, 워크플로의 마지막 실행이 통과했는지 실패했는지를 보여 준다.",
+    "parent": "ops.ci.actions-quickstart",
+    "aliases": [
+      "status badge",
+      "CI 배지",
+      "badge.svg",
+      "빌드 배지"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge"
+    ]
   },
   {
     "id": "ops.linux.file-permissions",

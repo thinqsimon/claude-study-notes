@@ -2825,6 +2825,36 @@
     "checked_at": "2026-11-11"
   },
   {
+    "id": "be.security.owasp-top10",
+    "title": "OWASP Top 10: 웹 앱 10대 보안 위험",
+    "en": "OWASP Top 10 Web Application Security Risks",
+    "kind": "topic",
+    "level": 2,
+    "importance": 1,
+    "group": "웹 보안",
+    "summary": "OWASP가 웹 앱에서 가장 심각하다고 꼽은 보안 위험 열 가지를 모은 목록이다.",
+    "objectives": [
+      "OWASP Top 10이 무엇이고 왜 개발자가 보는지 설명할 수 있다",
+      "A01 같은 범주 번호를 보고 해당 위험 페이지를 찾아 읽을 수 있다",
+      "열 가지 위험 이름을 한 줄씩 자기 말로 풀어 말할 수 있다"
+    ],
+    "prerequisites": [
+      "be.security.web-security-idea"
+    ],
+    "related": [
+      "be.security.api-top10"
+    ],
+    "aliases": [
+      "OWASP 10대 위험",
+      "OWASP Top 10 2025",
+      "웹 보안 10대 위험",
+      "오와스프 탑텐"
+    ],
+    "refs": [
+      "https://top10.owasp.org/2025/"
+    ]
+  },
+  {
     "id": "be.test.postman-first",
     "title": "Postman으로 API 호출하기",
     "en": "Calling APIs with Postman",
@@ -3011,6 +3041,40 @@
     ]
   },
   {
+    "id": "be.http.cache-basics",
+    "title": "HTTP 캐시가 하는 일",
+    "en": "What HTTP Caching Does",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "HTTP",
+    "summary": "한 번 받은 응답을 브라우저가 보관했다가 다시 쓰고, 기한이 지나면 서버에 새로 묻는 흐름이다.",
+    "objectives": [
+      "개발자 도구에서 캐시에서 꺼낸 응답을 찾아볼 수 있다",
+      "새로고침과 강력 새로고침이 캐시를 다르게 다룬다는 것을 직접 확인할 수 있다",
+      "수정한 화면이 안 바뀌어 보일 때 캐시를 의심하고 비워 볼 수 있다"
+    ],
+    "prerequisites": [
+      "be.http.methods-status",
+      "be.http.devtools-network"
+    ],
+    "related": [
+      "be.http.caching",
+      "be.http.cookie-basics"
+    ],
+    "aliases": [
+      "브라우저가 응답 재사용",
+      "캐시된 응답",
+      "새로고침과 캐시",
+      "강력 새로고침",
+      "hard reload",
+      "캐시 때문에 옛 화면"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+    ]
+  },
+  {
     "id": "be.python.pep8-style",
     "title": "읽기 좋은 파이썬 코드 쓰기",
     "en": "Readable Python Style",
@@ -3038,6 +3102,34 @@
     "refs": [
       "https://peps.python.org/pep-0008/",
       "https://docs.astral.sh/ruff/"
+    ]
+  },
+  {
+    "id": "be.python.match-statement",
+    "title": "match 문으로 경우 나누기",
+    "en": "The match Statement",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "Python",
+    "summary": "값 하나를 여러 case와 차례로 맞춰 보고 처음 맞는 case의 코드만 실행하는 파이썬 문법이다.",
+    "objectives": [
+      "상태 코드 같은 값을 match와 case로 나누는 예제를 따라 쓸 수 있다",
+      "case _로 나머지 모든 경우를 받을 수 있다",
+      "|로 여러 값을 한 case에 묶을 수 있다"
+    ],
+    "prerequisites": [
+      "be.python.control-flow"
+    ],
+    "aliases": [
+      "match case",
+      "match-case 문",
+      "파이썬 패턴 매칭",
+      "structural pattern matching",
+      "구조적 패턴 매칭"
+    ],
+    "refs": [
+      "https://docs.python.org/3/tutorial/controlflow.html#match-statements"
     ]
   },
   {
@@ -3611,6 +3703,26 @@
     ]
   },
   {
+    "id": "be.python.range-function",
+    "title": "range() 함수",
+    "en": "The range() Function",
+    "kind": "term",
+    "level": 2,
+    "importance": 1,
+    "group": "Python",
+    "summary": "시작·끝·간격을 주면 끝값을 뺀 차례대로의 정수를 하나씩 만들어 주는 내장 함수다.",
+    "parent": "be.python.control-flow",
+    "aliases": [
+      "range 함수",
+      "파이썬 range",
+      "range(len())",
+      "정수 범위 반복"
+    ],
+    "refs": [
+      "https://docs.python.org/3/tutorial/controlflow.html#the-range-function"
+    ]
+  },
+  {
     "id": "be.python.tuple",
     "title": "튜플",
     "en": "Tuple",
@@ -3749,6 +3861,87 @@
     ]
   },
   {
+    "id": "be.http.browser-cache",
+    "title": "브라우저 캐시(개인 캐시)",
+    "en": "Browser Cache (Private Cache)",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "HTTP",
+    "summary": "사용자 한 사람의 브라우저 안에 받은 응답을 보관해 두는 캐시로, 다른 사람과 나눠 쓰지 않는다.",
+    "parent": "be.http.cache-basics",
+    "aliases": [
+      "private cache",
+      "개인 캐시",
+      "브라우저 캐시 지우기",
+      "clear browser cache"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#private_caches"
+    ]
+  },
+  {
+    "id": "be.http.fresh-stale",
+    "title": "신선한 응답과 오래된 응답(fresh·stale)",
+    "en": "Fresh and Stale Responses",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "HTTP",
+    "summary": "보관한 응답이 정해진 기한 안이면 그대로 다시 쓰고, 기한이 지나면 서버에 다시 확인하는 기준이다.",
+    "parent": "be.http.cache-basics",
+    "aliases": [
+      "캐시 신선도",
+      "cache freshness",
+      "stale 응답",
+      "HTTP 캐시 만료"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age"
+    ]
+  },
+  {
+    "id": "be.security.cwe",
+    "title": "CWE(공통 약점 목록)",
+    "en": "Common Weakness Enumeration",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "취약점으로 이어질 수 있는 코드·설계의 약점 종류에 번호를 붙여 정리한 공개 목록이다.",
+    "parent": "be.security.owasp-top10",
+    "related": [
+      "be.security.cve"
+    ],
+    "aliases": [
+      "CWE 번호",
+      "CWE ID",
+      "공통 약점 열거",
+      "약점 분류 번호"
+    ],
+    "refs": [
+      "https://cwe.mitre.org/about/index.html"
+    ]
+  },
+  {
+    "id": "be.python.input-function",
+    "title": "input() 함수",
+    "en": "The input() Function",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "Python",
+    "summary": "터미널에서 사용자가 친 한 줄을 읽어 문자열로 돌려주는 내장 함수다.",
+    "aliases": [
+      "input 함수",
+      "파이썬 input",
+      "파이썬 입력 받기"
+    ],
+    "refs": [
+      "https://docs.python.org/3/library/functions.html#input"
+    ]
+  },
+  {
     "id": "be.python.top-level-code",
     "title": "최상위 코드 환경",
     "en": "Top-level Code Environment",
@@ -3856,6 +4049,65 @@
     ],
     "refs": [
       "https://docs.python.org/3/library/http.server.html#http.server.SimpleHTTPRequestHandler"
+    ]
+  },
+  {
+    "id": "be.security.logging-alerting-failures",
+    "title": "보안 로깅·경보 실패",
+    "en": "Security Logging and Alerting Failures",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "웹 보안",
+    "summary": "로그인 실패 같은 중요한 일을 기록하지 않거나 경보를 보지 않아 공격을 늦게 알아채는 위험이다.",
+    "parent": "be.security.owasp-top10",
+    "aliases": [
+      "A09:2025",
+      "보안 로그 누락",
+      "보안 모니터링 실패",
+      "로깅 및 모니터링 실패"
+    ],
+    "refs": [
+      "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/"
+    ]
+  },
+  {
+    "id": "be.python.wildcard-pattern",
+    "title": "와일드카드 패턴 case _",
+    "en": "Wildcard Pattern",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "Python",
+    "summary": "match 문에서 어떤 값과도 맞아 앞의 case에 걸리지 않은 나머지를 모두 받는 패턴이다.",
+    "parent": "be.python.match-statement",
+    "aliases": [
+      "case _",
+      "match 와일드카드",
+      "wildcard case"
+    ],
+    "refs": [
+      "https://docs.python.org/3/tutorial/controlflow.html#match-statements"
+    ]
+  },
+  {
+    "id": "be.python.pass-statement",
+    "title": "pass 문",
+    "en": "The pass Statement",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "Python",
+    "summary": "아무 일도 하지 않지만 문법상 문장이 있어야 하는 자리를 채워 주는 파이썬 문장이다.",
+    "parent": "be.python.control-flow",
+    "aliases": [
+      "pass 키워드",
+      "파이썬 pass",
+      "빈 블록 채우기",
+      "pass statement"
+    ],
+    "refs": [
+      "https://docs.python.org/3/tutorial/controlflow.html#pass-statements"
     ]
   },
   {

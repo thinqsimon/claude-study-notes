@@ -2560,6 +2560,39 @@
     ]
   },
   {
+    "id": "ax.security.render-ai-output-safely",
+    "title": "AI 답을 웹 화면에 안전하게 보여 주기",
+    "en": "Displaying LLM Output Safely in a Web Page",
+    "kind": "topic",
+    "level": 2,
+    "importance": 1,
+    "group": "AI 보안과 윤리",
+    "summary": "모델의 답을 사용자 입력처럼 믿지 않고, 웹 화면에 넣을 때 HTML로 해석되지 않게 글자로만 넣어 XSS를 막는 첫 습관이다.",
+    "objectives": [
+      "AI 답을 innerHTML로 넣으면 스크립트가 실행될 수 있는 까닭을 예로 설명할 수 있다",
+      "AI 답을 textContent로 넣어 글자로만 보여 주는 코드를 따라 쓸 수 있다",
+      "HTML 서식이 꼭 필요할 때 검증된 정화(sanitize) 도구를 거쳐야 한다는 것을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.security.injection-basics"
+    ],
+    "related": [
+      "ax.security.model-output-handling",
+      "be.security.xss"
+    ],
+    "aliases": [
+      "AI 답변 XSS",
+      "LLM 출력 XSS",
+      "LLM 출력 화면 표시",
+      "AI 응답 렌더링",
+      "LLM output rendering"
+    ],
+    "refs": [
+      "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML"
+    ]
+  },
+  {
     "id": "ax.security.misinformation",
     "title": "AI의 잘못된 정보 알아채기: 환각 패키지와 가짜 근거",
     "en": "Spotting LLM Misinformation (LLM09)",
@@ -2986,6 +3019,114 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-11"
+  },
+  {
+    "id": "ax.coding.codex-cli-quickstart",
+    "title": "Codex CLI 설치하고 첫 작업 맡기기",
+    "en": "Codex CLI Quickstart",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "OpenAI의 코딩 에이전트 Codex CLI를 설치해 프로젝트 폴더에서 codex로 세션을 열고, 로그인한 뒤 작은 작업을 맡겨 결과를 확인하는 첫 사용법이다.",
+    "objectives": [
+      "설치 명령을 실행하고 프로젝트 폴더에서 codex로 첫 세션을 열 수 있다",
+      "ChatGPT 계정으로 로그인해 프로젝트 설명 같은 작은 작업을 맡길 수 있다",
+      "/init으로 AGENTS.md를 만들어 프로젝트 지시를 적어 둘 수 있다",
+      "작업 전후에 Git 커밋을 남겨 변경을 되돌릴 길을 만들어 둘 수 있다"
+    ],
+    "prerequisites": [
+      "ax.basics.ai-coding-tools"
+    ],
+    "related": [
+      "ax.coding.claude-code-quickstart",
+      "ax.coding.copilot-cli"
+    ],
+    "aliases": [
+      "Codex CLI",
+      "OpenAI Codex CLI",
+      "Codex 설치",
+      "codex 명령",
+      "Codex 시작하기"
+    ],
+    "refs": [
+      "https://learn.chatgpt.com/docs/codex/cli",
+      "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.coding.permission-modes-basics",
+    "title": "Shift+Tab으로 Claude Code 권한 모드 바꾸기",
+    "en": "Switching Claude Code Permission Modes",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "Claude Code가 묻지 않고 해도 되는 일의 폭을 Shift+Tab이나 시작 옵션으로 바꾸고, 지금 어느 모드인지 확인하며 쓰는 첫 사용법이다.",
+    "objectives": [
+      "Shift+Tab을 눌러 모드를 돌려 가며 화면의 현재 모드 표시를 읽을 수 있다",
+      "파일 수정만 자동으로 받는 모드와 하나하나 묻는 모드 가운데 작업에 맞는 쪽을 고를 수 있다",
+      "claude --permission-mode로 원하는 모드에서 세션을 시작할 수 있다",
+      "어떤 모드에서도 deny 규칙은 막힌다는 것을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.coding.permission-rules"
+    ],
+    "related": [
+      "ax.coding.permission-mode",
+      "ax.coding.plan-mode"
+    ],
+    "aliases": [
+      "권한 모드 전환",
+      "Shift+Tab 모드 전환",
+      "--permission-mode",
+      "permission modes",
+      "Claude Code 모드 바꾸기"
+    ],
+    "refs": [
+      "https://code.claude.com/docs/en/permission-modes"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.coding.sandbox-basics",
+    "title": "/sandbox로 Claude Code 샌드박스 켜기",
+    "en": "Turning On Claude Code Bash Sandboxing",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "/sandbox로 Bash 샌드박스를 켜서 에이전트의 셸 명령이 작업 폴더 밖에 쓰거나 허락 안 한 서버에 접속하지 못하게 하고, 막히는지 직접 확인하는 첫 사용법이다.",
+    "objectives": [
+      "/sandbox에서 샌드박스 모드를 골라 켜고 확인 문구를 읽을 수 있다",
+      "홈 폴더 쓰기와 외부 접속 명령으로 샌드박스가 막는지 시험해 볼 수 있다",
+      "샌드박스가 셸 명령만 막고 Read·Edit 도구와 훅은 막지 않는다는 것을 말할 수 있다",
+      "샌드박스가 보안 경계가 아니라 실수를 줄이는 장치라는 점을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.coding.permission-rules"
+    ],
+    "related": [
+      "ax.coding.sandbox-troubleshooting",
+      "ax.coding.agent-sandbox",
+      "ax.coding.devcontainer"
+    ],
+    "aliases": [
+      "샌드박스 켜기",
+      "Bash 샌드박싱",
+      "Bash sandboxing",
+      "Claude Code 샌드박스",
+      "샌드박스 시작하기"
+    ],
+    "refs": [
+      "https://code.claude.com/docs/en/sandboxing",
+      "https://code.claude.com/docs/en/sandbox-setup"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "ax.coding.agent-write-docs",
@@ -3690,6 +3831,104 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-11"
+  },
+  {
+    "id": "ax.security.markdown-image-exfiltration",
+    "title": "마크다운 이미지로 대화 내용 빼내기",
+    "en": "Markdown Image Exfiltration",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "숨은 지시에 속은 모델이 대화 내용을 붙인 외부 주소의 이미지를 답에 넣고, 화면이 그 이미지를 불러오는 순간 정보가 공격자 서버로 새는 공격이다.",
+    "parent": "ax.security.render-ai-output-safely",
+    "related": [
+      "llm.security.injection-basics"
+    ],
+    "aliases": [
+      "마크다운 이미지 유출",
+      "markdown image exfiltration",
+      "이미지 URL 데이터 유출",
+      "이미지 링크로 대화 유출"
+    ],
+    "refs": [
+      "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+      "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    ]
+  },
+  {
+    "id": "ax.coding.codex-sign-in",
+    "title": "Codex 로그인 방식(ChatGPT 계정·API 키)",
+    "en": "Codex Sign-in Methods",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "Codex는 ChatGPT 계정으로 로그인하면 요금제 안에서 쓰고, API 키로 로그인하면 API 요금으로 따로 청구되며 일부 기능이 빠진다.",
+    "parent": "ax.coding.codex-cli-quickstart",
+    "aliases": [
+      "codex login",
+      "codex login --with-api-key",
+      "Codex API 키 로그인",
+      "Codex ChatGPT 로그인",
+      "codex logout"
+    ],
+    "refs": [
+      "https://learn.chatgpt.com/docs/auth"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.coding.codex-permission-modes",
+    "title": "Codex 권한 모드(/permissions)",
+    "en": "Codex Permission Modes",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "Codex가 작업 폴더 밖 파일 수정이나 인터넷 사용 전에 물을지, 자동 검토에 맡길지, 모두 허용할지를 /permissions로 고르는 설정이다.",
+    "parent": "ax.coding.codex-cli-quickstart",
+    "related": [
+      "ax.coding.codex-sandbox-approvals",
+      "ax.coding.permission-modes-basics"
+    ],
+    "aliases": [
+      "Codex /permissions",
+      "Codex 승인 모드",
+      "Codex Full access",
+      "Codex Ask for approval",
+      "Codex Approve for me"
+    ],
+    "refs": [
+      "https://learn.chatgpt.com/docs/permission-modes"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.governance.risk-prioritization",
+    "title": "AI 위험 우선순위(risk prioritization)",
+    "en": "AI Risk Prioritization",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "모든 AI 위험을 없앨 수는 없으니 평가한 위험과 피해 크기가 큰 것부터 관리에 힘을 쏟고, 감당할 수 없는 위험이면 멈추는 원칙이다.",
+    "parent": "ax.governance.ai-risk-framing",
+    "related": [
+      "ax.governance.risk-tolerance",
+      "ax.governance.residual-risk"
+    ],
+    "aliases": [
+      "AI risk prioritization",
+      "AI 위험 우선순위",
+      "위험 우선순위 정하기",
+      "위험 큰 AI부터 관리"
+    ],
+    "refs": [
+      "https://airc.nist.gov/airmf-resources/airmf/1-sec-risk/"
+    ]
   },
   {
     "id": "ax.coding.auto-memory",
@@ -4404,6 +4643,105 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-11"
+  },
+  {
+    "id": "ax.coding.codex-review-command",
+    "title": "Codex /review로 변경 검토받기",
+    "en": "Codex /review Command",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "Codex CLI에서 /review를 실행해 커밋하지 않은 변경이나 기준 브랜치와의 차이를 코드 리뷰 모드로 살펴보게 하는 명령이다.",
+    "parent": "ax.coding.codex-cli-quickstart",
+    "related": [
+      "ax.coding.code-review-command"
+    ],
+    "aliases": [
+      "Codex /review",
+      "Codex 코드 리뷰 모드",
+      "codex review 명령"
+    ],
+    "refs": [
+      "https://learn.chatgpt.com/docs/reference/slash-commands",
+      "https://learn.chatgpt.com/docs/codex/cli"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.coding.default-permission-mode",
+    "title": "기본 권한 모드 설정(defaultMode)",
+    "en": "Default Permission Mode Setting",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "settings.json의 permissions.defaultMode에 모드 이름을 적어 Claude Code가 늘 그 권한 모드로 시작하게 하는 설정이다.",
+    "parent": "ax.coding.permission-modes-basics",
+    "related": [
+      "ax.coding.settings-file"
+    ],
+    "aliases": [
+      "permissions.defaultMode",
+      "defaultMode",
+      "시작 권한 모드"
+    ],
+    "refs": [
+      "https://code.claude.com/docs/en/permission-modes"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.coding.sandbox-auto-allow",
+    "title": "샌드박스 자동 허용(auto-allow)",
+    "en": "Sandbox Auto-allow Mode",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "샌드박스 안에서 도는 Bash 명령 대부분을 묻지 않고 승인해 확인 질문을 줄이는 샌드박스 모드로, 쓰기가 허용된 폴더의 파일은 묻지 않고 바뀔 수 있다.",
+    "parent": "ax.coding.sandbox-basics",
+    "related": [
+      "ax.coding.permission-mode"
+    ],
+    "aliases": [
+      "autoAllowBashIfSandboxed",
+      "auto-allow 모드",
+      "샌드박스 자동 승인",
+      "Sandbox commands with auto-allow"
+    ],
+    "refs": [
+      "https://code.claude.com/docs/en/sandbox-setup"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.coding.sandbox-credentials-deny",
+    "title": "샌드박스에서 비밀 파일 숨기기(sandbox.credentials)",
+    "en": "Hiding Credentials from the Sandbox",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "sandbox.credentials 설정에 ~/.npmrc 같은 파일과 GITHUB_TOKEN 같은 환경 변수를 deny로 적어 샌드박스 안 명령이 그 내용을 읽지 못하게 하는 설정이다.",
+    "parent": "ax.coding.sandbox-basics",
+    "related": [
+      "ax.coding.file-deny-rule-scope"
+    ],
+    "aliases": [
+      "sandbox.credentials",
+      "샌드박스 자격 증명 차단",
+      "샌드박스 비밀 파일 차단",
+      "샌드박스 환경 변수 숨기기"
+    ],
+    "refs": [
+      "https://code.claude.com/docs/en/sandbox-setup"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "ax.security.sensitive-info-disclosure",
