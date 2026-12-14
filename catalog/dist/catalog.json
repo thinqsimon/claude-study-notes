@@ -1,5 +1,5 @@
 {
- "version": "0.92.0",
+ "version": "0.93.0",
  "domains": [
   {
    "prefix": "dev",
@@ -16103,6 +16103,43 @@
    "domain": "cs"
   },
   {
+   "id": "cs.os.pipe-ipc",
+   "title": "파이프로 프로세스 사이에 데이터 넘기기",
+   "en": "Pipes for interprocess communication",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "운영체제",
+   "summary": "한쪽으로만 흐르는 커널 버퍼인 파이프의 읽기 끝·쓰기 끝, 비었을 때와 찼을 때의 대기, 쓰기 끝을 모두 닫아야 오는 EOF를 익힌다.",
+   "objectives": [
+    "파이프의 읽기 끝과 쓰기 끝이 하는 일과 데이터가 흐르는 방향을 설명할 수 있다",
+    "파이프가 비었을 때와 가득 찼을 때 읽기·쓰기가 기다리는 이유를 설명할 수 있다",
+    "쓰기 끝을 모두 닫지 않아 읽는 쪽이 EOF를 받지 못하는 실수를 찾아 고칠 수 있다",
+    "자식 프로세스의 출력을 파이프로 받을 때 버퍼가 차서 멈추는 교착을 피하도록 코드를 고칠 수 있다"
+   ],
+   "prerequisites": [
+    "cs.os.process-vs-thread",
+    "cs.os.standard-streams"
+   ],
+   "related": [
+    "dev.terminal.pipe",
+    "cs.os.broken-pipe",
+    "dev.robust.subprocess-run"
+   ],
+   "aliases": [
+    "파이프 IPC",
+    "익명 파이프",
+    "anonymous pipe",
+    "pipe(2)",
+    "파이프 버퍼"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man7/pipe.7.html",
+    "https://docs.python.org/3/library/subprocess.html"
+   ],
+   "domain": "cs"
+  },
+  {
    "id": "cs.dsa.trie",
    "title": "트라이로 접두사 검색하기",
    "en": "Prefix Search with Tries",
@@ -17459,6 +17496,30 @@
    ],
    "refs": [
     "https://www.rfc-editor.org/rfc/rfc5952.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.named-pipe",
+   "title": "이름 있는 파이프(FIFO)",
+   "en": "Named pipe (FIFO)",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "파일 시스템에 이름을 둔 파이프로, 관계없는 프로세스도 그 경로를 열어 데이터를 주고받으며 양쪽 끝이 다 열릴 때까지 open이 기다린다.",
+   "parent": "cs.os.pipe-ipc",
+   "related": [
+    "cs.os.files-directories"
+   ],
+   "aliases": [
+    "named pipe",
+    "네임드 파이프",
+    "FIFO 파일",
+    "mkfifo"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man7/fifo.7.html"
    ],
    "domain": "cs"
   },
@@ -28045,6 +28106,26 @@
    "refs": [
     "https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html",
     "https://www.gov.uk/service-manual/design/writing-for-user-interfaces"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.flow-description",
+   "title": "Figma 흐름 설명(flow description)",
+   "en": "Figma Flow Description",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "프레젠테이션 뷰 왼쪽 목록에서 흐름 이름 아래에 보이는 글로, 테스트 과제 안내나 팀 메모를 목록·링크와 함께 적어 둘 수 있다.",
+   "parent": "plan.figma.prototype-interactions",
+   "aliases": [
+    "flow description",
+    "Figma 흐름 설명",
+    "프로토타입 흐름 설명"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/360039823894-Create-and-manage-flows-and-starting-points"
    ],
    "domain": "plan"
   },
@@ -96879,6 +96960,36 @@
    "refs": [
     "https://www.ncsc.gov.uk/sites/default/files/2026-09/The-hidden-risks-of-shadow-AI.pdf"
    ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.headless-run-limits",
+   "title": "비대화 실행의 턴·비용 상한(--max-turns)",
+   "en": "Turn and Budget Limits for Headless Runs",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "AI 네이티브 개발",
+   "summary": "claude -p로 돌리는 에이전트가 끝없이 돌지 않게 도구 호출 턴 수와 예상 비용에 상한을 걸어, 넘으면 오류 결과로 멈추게 하는 옵션이다.",
+   "parent": "ax.coding.headless-mode",
+   "related": [
+    "ax.security.llm-cost-guards",
+    "ax.coding.agent-token-usage",
+    "rag.agent.claude-agent-result-message"
+   ],
+   "aliases": [
+    "max-turns",
+    "max-budget-usd",
+    "에이전트 실행 상한",
+    "claude -p 턴 상한"
+   ],
+   "refs": [
+    "https://code.claude.com/docs/en/cli-reference",
+    "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+    "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
    "domain": "ax"
   },
   {
