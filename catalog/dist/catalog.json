@@ -1,5 +1,5 @@
 {
- "version": "0.91.0",
+ "version": "0.92.0",
  "domains": [
   {
    "prefix": "dev",
@@ -49477,6 +49477,68 @@
    "domain": "db"
   },
   {
+   "id": "db.orm.prisma-client-crud",
+   "title": "Prisma Client로 읽고 쓰기",
+   "en": "CRUD with Prisma Client",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "ORM",
+   "summary": "Prisma Client의 create·findUnique·findMany·update·upsert·delete로 조건을 주어 행을 넣고 찾고 고치고 지운다.",
+   "objectives": [
+    "where·orderBy를 넣어 findMany와 findUnique로 원하는 행을 가져올 수 있다",
+    "create·update·upsert·delete로 행을 바꾸고 바뀐 결과를 받아 쓸 수 있다",
+    "select와 include로 돌려받을 필드와 관계를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "db.orm.prisma-quickstart"
+   ],
+   "related": [
+    "db.orm.sqlalchemy-basics"
+   ],
+   "aliases": [
+    "Prisma Client",
+    "prisma.user.findMany",
+    "프리즈마 클라이언트",
+    "Prisma CRUD"
+   ],
+   "refs": [
+    "https://www.prisma.io/docs/orm/prisma-client/queries/crud"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
+   "domain": "db"
+  },
+  {
+   "id": "db.nosql.dynamodb-query-scan",
+   "title": "DynamoDB Query와 Scan으로 항목 찾기",
+   "en": "DynamoDB Query and Scan",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "NoSQL",
+   "summary": "파티션 키로 좁혀 읽는 Query와 표 전체를 읽는 Scan의 차이를 알고, 키 조건과 필터 식으로 원하는 항목만 가져온다.",
+   "objectives": [
+    "파티션 키와 정렬 키 조건으로 Query 요청을 만들 수 있다",
+    "필터 식이 읽은 뒤에 걸러서 읽기 비용을 줄이지 못한다는 점을 설명할 수 있다",
+    "Query로 풀 수 있는 조회를 Scan으로 하는 실수를 찾아 고칠 수 있다"
+   ],
+   "prerequisites": [
+    "db.nosql.dynamodb-first-table"
+   ],
+   "aliases": [
+    "DynamoDB Query",
+    "DynamoDB Scan",
+    "다이나모DB 쿼리",
+    "FilterExpression"
+   ],
+   "refs": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.sql.join",
    "title": "JOIN: 두 표 이어 붙이기",
    "en": "JOIN",
@@ -50529,6 +50591,69 @@
    "domain": "db"
   },
   {
+   "id": "db.orm.prisma-select-include",
+   "title": "Prisma select와 include: 받을 필드와 관계 고르기",
+   "en": "Prisma select and include",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "ORM",
+   "summary": "select는 돌려받을 필드만 고르고 include는 기본 필드에 관계로 이어진 행을 덧붙여 받게 하는 Prisma Client 쿼리 옵션이다.",
+   "parent": "db.orm.prisma-client-crud",
+   "aliases": [
+    "Prisma include",
+    "Prisma select"
+   ],
+   "refs": [
+    "https://www.prisma.io/docs/orm/prisma-client/queries/select-fields"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
+   "domain": "db"
+  },
+  {
+   "id": "db.nosql.dynamodb-key-condition",
+   "title": "DynamoDB 키 조건식: KeyConditionExpression",
+   "en": "Key Condition Expression",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "NoSQL",
+   "summary": "Query에서 파티션 키는 같음으로, 정렬 키는 비교·BETWEEN·begins_with로 조건을 거는 식이며 값은 :이름 자리표시자로 넘긴다.",
+   "parent": "db.nosql.dynamodb-query-scan",
+   "related": [
+    "db.nosql.dynamodb-partition-sort-key"
+   ],
+   "aliases": [
+    "KeyConditionExpression",
+    "키 조건식"
+   ],
+   "refs": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.nosql.dynamodb-last-evaluated-key",
+   "title": "LastEvaluatedKey: DynamoDB 결과 다음 쪽 읽기",
+   "en": "LastEvaluatedKey Pagination",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "NoSQL",
+   "summary": "Query·Scan 응답이 1MB나 Limit에서 끊기면 주는 LastEvaluatedKey를 다음 요청의 ExclusiveStartKey로 넘겨 이어 읽는 방법이다.",
+   "parent": "db.nosql.dynamodb-query-scan",
+   "aliases": [
+    "LastEvaluatedKey",
+    "ExclusiveStartKey",
+    "DynamoDB 페이지네이션"
+   ],
+   "refs": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.sql.view",
    "title": "뷰: 쿼리에 이름 붙여 표처럼 쓰기",
    "en": "View",
@@ -50934,6 +51059,31 @@
    "refs": [
     "https://www.postgresql.org/docs/current/functions-matching.html"
    ],
+   "domain": "db"
+  },
+  {
+   "id": "db.orm.prisma-nested-write",
+   "title": "Prisma 중첩 쓰기: 관계 행 함께 만들고 connect",
+   "en": "Prisma Nested Writes",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "ORM",
+   "summary": "부모 행을 만들거나 고칠 때 관계 필드 안에 create·connect·disconnect를 넣어 딸린 행을 한 번에 만들거나 잇고 끊는 Prisma 쓰기 방식이다.",
+   "parent": "db.orm.prisma-client-crud",
+   "related": [
+    "db.orm.relationship-patterns"
+   ],
+   "aliases": [
+    "Prisma connect",
+    "Prisma nested write",
+    "Prisma 중첩 쓰기"
+   ],
+   "refs": [
+    "https://www.prisma.io/docs/orm/prisma-client/queries/relation-queries"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
    "domain": "db"
   },
   {
@@ -59956,6 +60106,40 @@
    "domain": "fe"
   },
   {
+   "id": "fe.js.form-submit-fetch",
+   "title": "JavaScript로 폼 데이터 보내기",
+   "en": "Sending Forms through JavaScript",
+   "kind": "topic",
+   "level": 3,
+   "importance": 1,
+   "group": "JavaScript",
+   "summary": "폼 제출을 가로채 FormData에 담아 fetch로 보내면 페이지를 새로 읽지 않고 서버에 저장할 수 있다.",
+   "objectives": [
+    "submit 이벤트에서 기본 제출을 막고 직접 요청을 보낼 수 있다",
+    "new FormData(form)으로 입력 칸 값을 모아 fetch의 body로 보낼 수 있다",
+    "FormData를 보낼 때 Content-Type을 직접 쓰지 않아야 하는 까닭을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.html.forms",
+    "fe.js.fetch-first",
+    "fe.js.dom-events"
+   ],
+   "related": [
+    "fe.next.server-actions",
+    "fe.html.form-validation"
+   ],
+   "aliases": [
+    "폼 비동기 제출",
+    "fetch 폼 전송",
+    "submit 이벤트 처리",
+    "AJAX 폼 전송"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_forms_through_JavaScript"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.internals.render-and-commit",
    "title": "React 렌더링 과정: 트리거·렌더·커밋",
    "en": "React Rendering: Trigger, Render, Commit",
@@ -60320,6 +60504,70 @@
    "refs": [
     "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries",
     "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.js.classes",
+   "title": "JavaScript 클래스로 객체 틀 만들기",
+   "en": "Classes in JavaScript",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "JavaScript",
+   "summary": "class와 constructor로 같은 모양의 객체를 찍어 내고, extends로 기능을 물려받아 넓힌다.",
+   "objectives": [
+    "class와 constructor로 필드와 메서드를 가진 객체를 만들 수 있다",
+    "extends와 super()로 부모 클래스를 넓힌 자식 클래스를 만들 수 있다",
+    "# 비공개 필드로 바깥에서 바꾸면 안 되는 값을 숨길 수 있다"
+   ],
+   "prerequisites": [
+    "fe.js.objects-first",
+    "fe.js.functions-first"
+   ],
+   "related": [
+    "fe.ts.object-types"
+   ],
+   "aliases": [
+    "JS 클래스",
+    "자바스크립트 클래스",
+    "class 문법"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Classes_in_JavaScript"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.js.timers",
+   "title": "setTimeout과 setInterval로 시간 맞춰 실행하기",
+   "en": "Timers: setTimeout and setInterval",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "JavaScript",
+   "summary": "정한 시간 뒤에 한 번 또는 일정 간격으로 함수를 실행하고, 필요 없어지면 타이머 ID로 멈춘다.",
+   "objectives": [
+    "setTimeout과 setInterval 중 상황에 맞는 것을 골라 쓸 수 있다",
+    "타이머 ID를 저장해 두었다가 clearTimeout·clearInterval로 멈출 수 있다",
+    "지연 시간이 정확히 지켜지지 않는 경우와 메서드를 넘길 때 this를 잃는 실수를 고칠 수 있다"
+   ],
+   "prerequisites": [
+    "fe.js.functions-first",
+    "fe.js.dom-events"
+   ],
+   "related": [
+    "fe.js.promises-async",
+    "fe.react.effect-cleanup"
+   ],
+   "aliases": [
+    "자바스크립트 타이머",
+    "JS 타이머",
+    "반복 실행 타이머"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval"
    ],
    "domain": "fe"
   },
@@ -61512,6 +61760,98 @@
    "domain": "fe"
   },
   {
+   "id": "fe.js.extends-super",
+   "title": "JavaScript extends와 super",
+   "en": "extends and super in JavaScript",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "JavaScript",
+   "summary": "extends로 부모 클래스를 물려받고, 자식 생성자에서는 this를 쓰기 전에 super()를 먼저 부른다.",
+   "parent": "fe.js.classes",
+   "related": [
+    "be.python.inheritance"
+   ],
+   "aliases": [
+    "클래스 상속 extends",
+    "super() 호출",
+    "JS 자식 클래스"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Classes_in_JavaScript"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.js.this-binding",
+   "title": "this를 잃는 실수와 bind·화살표 함수",
+   "en": "Losing this: bind and Arrow Functions",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "JavaScript",
+   "summary": "메서드를 콜백으로 떼어 넘기면 this가 바뀌므로 bind나 화살표 함수로 원래 객체를 붙잡아 둔다.",
+   "parent": "fe.js.classes",
+   "related": [
+    "fe.js.timers",
+    "fe.js.closures"
+   ],
+   "aliases": [
+    "this 바인딩",
+    "this 키워드",
+    "bind 메서드",
+    "this is undefined"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.js.formdata",
+   "title": "FormData 객체",
+   "en": "FormData",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "JavaScript",
+   "summary": "폼 입력 값을 이름과 값의 쌍으로 담는 객체로, 파일도 함께 담아 fetch로 그대로 보낼 수 있다.",
+   "parent": "fe.js.form-submit-fetch",
+   "aliases": [
+    "폼데이터",
+    "new FormData",
+    "formData.append"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/FormData"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.js.clear-timer",
+   "title": "clearTimeout과 clearInterval",
+   "en": "clearTimeout and clearInterval",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "JavaScript",
+   "summary": "setTimeout·setInterval이 돌려준 타이머 ID를 넘겨 아직 실행되지 않은 타이머를 취소한다.",
+   "parent": "fe.js.timers",
+   "related": [
+    "fe.react.effect-cleanup"
+   ],
+   "aliases": [
+    "타이머 취소",
+    "타이머 ID",
+    "인터벌 멈추기",
+    "clearTimeout()"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.html.constraint-validation",
    "title": "Constraint Validation API",
    "en": "Constraint Validation API",
@@ -61643,6 +61983,50 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-10",
+   "domain": "fe"
+  },
+  {
+   "id": "fe.js.private-fields",
+   "title": "# 비공개 클래스 필드",
+   "en": "Private Class Fields",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "JavaScript",
+   "summary": "이름 앞에 #을 붙인 필드와 메서드는 클래스 안에서만 읽고 부를 수 있다.",
+   "parent": "fe.js.classes",
+   "aliases": [
+    "#field",
+    "JS 비공개 필드",
+    "# private field"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Classes_in_JavaScript"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.ts.enums",
+   "title": "TypeScript 열거형(enum)",
+   "en": "TypeScript Enums",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "TypeScript",
+   "summary": "이름 붙은 상수 묶음을 만드는 TypeScript 문법으로, 숫자 열거형은 0부터 자동으로 값이 붙는다.",
+   "related": [
+    "fe.ts.union-narrowing",
+    "db.sql.enum-type"
+   ],
+   "aliases": [
+    "TS enum",
+    "타입스크립트 enum",
+    "문자열 열거형",
+    "const enum"
+   ],
+   "refs": [
+    "https://www.typescriptlang.org/docs/handbook/enums.html"
+   ],
    "domain": "fe"
   },
   {
@@ -71769,6 +72153,104 @@
    "domain": "llm"
   },
   {
+   "id": "llm.basics.qa-fine-tune",
+   "title": "추출형 질의응답 모델 미세 조정하기",
+   "en": "Fine-Tuning an Extractive Question Answering Model",
+   "kind": "topic",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "질문과 본문을 함께 토큰화해 답이 시작하고 끝나는 토큰 위치를 라벨로 만들고, 모델이 내놓은 시작·끝 점수에서 본문 속 답 구간을 골라낸다.",
+   "objectives": [
+    "긴 본문을 stride로 겹쳐 잘라 여러 조각으로 만들고 각 조각의 답 시작·끝 토큰 위치를 라벨로 붙일 수 있다",
+    "오프셋 매핑으로 문자 단위 답 위치를 토큰 위치로 바꾸고, 답이 없는 조각은 [CLS] 위치로 표시할 수 있다",
+    "시작·끝 로짓에서 점수가 높은 후보를 골라 본문 밖이거나 너무 긴 구간을 걸러 답 문장을 꺼낼 수 있다",
+    "SQuAD 지표로 정확 일치와 F1을 계산해 미세 조정 전후 모델을 견줄 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.trainer-fine-tune"
+   ],
+   "related": [
+    "llm.basics.extractive-qa",
+    "llm.basics.token-classification"
+   ],
+   "aliases": [
+    "질의응답 미세 조정",
+    "QA 모델 학습",
+    "question answering fine-tuning",
+    "AutoModelForQuestionAnswering",
+    "SQuAD 학습"
+   ],
+   "refs": [
+    "https://huggingface.co/learn/llm-course/chapter7/7"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.translation-fine-tune",
+   "title": "번역 모델 미세 조정하기: text_target과 SacreBLEU",
+   "en": "Fine-Tuning a Translation Model with SacreBLEU",
+   "kind": "topic",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "원문과 번역문 쌍을 각자 맞는 토크나이저 설정으로 토큰화해 사전 학습된 번역 모델을 내 분야 말투에 맞게 다시 학습하고 SacreBLEU로 점수를 확인한다.",
+   "objectives": [
+    "검증 분할이 없는 병렬 말뭉치를 train_test_split으로 나눠 학습·검증 데이터를 만들 수 있다",
+    "번역문을 text_target으로 넘겨 labels를 만들고, 원문 토크나이저로 잘못 토큰화하는 실수를 알아챌 수 있다",
+    "Seq2SeqTrainer에서 생성 결과를 디코딩해 SacreBLEU 점수를 학습 전후로 비교할 수 있다",
+    "학습한 모델을 translation pipeline에 넣어 문장을 번역할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.trainer-fine-tune"
+   ],
+   "related": [
+    "llm.basics.summarization-fine-tune",
+    "llm.basics.encoder-decoder-model"
+   ],
+   "aliases": [
+    "번역 미세 조정",
+    "translation fine-tuning",
+    "기계 번역 학습"
+   ],
+   "refs": [
+    "https://huggingface.co/learn/llm-course/chapter7/4"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.mlm-domain-adaptation",
+   "title": "마스크 언어 모델을 내 분야 글로 적응시키기",
+   "en": "Domain Adaptation of a Masked Language Model",
+   "kind": "topic",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "라벨 없는 내 분야 글로 BERT 계열 모델의 빈칸 채우기 학습을 이어 해서 그 분야 어휘를 익히게 한 뒤, 분류 같은 본 작업 학습의 출발점으로 쓴다.",
+   "objectives": [
+    "토큰화한 글을 이어 붙여 같은 길이 조각으로 나누고 labels 열을 복사해 학습 데이터를 만들 수 있다",
+    "DataCollatorForLanguageModeling으로 배치마다 무작위 마스킹을 걸어 Trainer로 학습할 수 있다",
+    "학습 전후 퍼플렉시티와 fill-mask 예측을 비교해 모델이 분야 어휘를 익혔는지 확인할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.trainer-fine-tune"
+   ],
+   "related": [
+    "llm.basics.masked-language-modeling",
+    "llm.basics.pretraining"
+   ],
+   "aliases": [
+    "MLM 추가 학습",
+    "AutoModelForMaskedLM",
+    "fill-mask 미세 조정",
+    "MLM 도메인 적응"
+   ],
+   "refs": [
+    "https://huggingface.co/learn/llm-course/chapter7/3"
+   ],
+   "domain": "llm"
+  },
+  {
    "id": "llm.tools.tool-schema",
    "title": "도구 스키마",
    "en": "Tool Schema",
@@ -73257,6 +73739,159 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-14",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.qa-doc-stride",
+   "title": "긴 본문 겹쳐 자르기(stride와 overflow)",
+   "en": "Splitting Long Contexts with Stride",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "최대 길이를 넘는 본문을 앞 조각과 일부 겹치게 여러 조각으로 나눠, 답이 잘린 자리에 걸려 사라지지 않게 하는 토크나이저 설정이다.",
+   "parent": "llm.basics.qa-fine-tune",
+   "related": [
+    "llm.basics.padding-truncation",
+    "llm.basics.offset-mapping"
+   ],
+   "aliases": [
+    "return_overflowing_tokens",
+    "overflow_to_sample_mapping",
+    "doc stride",
+    "only_second 자르기"
+   ],
+   "refs": [
+    "https://huggingface.co/learn/llm-course/chapter7/7"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.squad-metric",
+   "title": "SQuAD 지표(정확 일치와 F1)",
+   "en": "SQuAD Metric",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "질의응답 모델이 고른 답이 정답과 글자 그대로 같은 비율과 단어가 겹치는 정도를 함께 매기는 evaluate 라이브러리의 지표다.",
+   "parent": "llm.basics.qa-fine-tune",
+   "related": [
+    "llm.basics.compute-metrics",
+    "mlops.eval.exact-match-grading"
+   ],
+   "aliases": [
+    "squad metric",
+    "SQuAD 평가",
+    "EM·F1 점수",
+    "질의응답 평가 지표"
+   ],
+   "refs": [
+    "https://huggingface.co/learn/llm-course/chapter7/7",
+    "https://github.com/huggingface/evaluate/blob/main/metrics/squad/README.md"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.sacrebleu",
+   "title": "SacreBLEU 점수",
+   "en": "SacreBLEU",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "모델 번역과 기준 번역에서 겹치는 단어 묶음을 세고 너무 짧은 답에 벌점을 줘 0~100으로 매기며, 토큰화 방식을 고정해 비교가 가능하게 한 BLEU 계산법이다.",
+   "parent": "llm.basics.translation-fine-tune",
+   "related": [
+    "llm.basics.rouge-score",
+    "llm.basics.compute-metrics"
+   ],
+   "aliases": [
+    "BLEU 점수",
+    "BLEU score",
+    "sacrebleu",
+    "번역 평가 지표"
+   ],
+   "refs": [
+    "https://huggingface.co/learn/llm-course/chapter7/4",
+    "https://github.com/huggingface/evaluate/blob/main/metrics/sacrebleu/README.md"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.text-target",
+   "title": "text_target(정답 문장 토큰화)",
+   "en": "Tokenizing Targets with text_target",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "토크나이저에 정답 문장을 text_target으로 넘겨 대상 언어 설정으로 토큰화하고 그 결과를 labels 칸에 담게 하는 인자다.",
+   "parent": "llm.basics.translation-fine-tune",
+   "related": [
+    "llm.basics.summarization-fine-tune"
+   ],
+   "aliases": [
+    "text_target 인자",
+    "타깃 토큰화",
+    "target tokenization",
+    "번역문 labels 만들기"
+   ],
+   "refs": [
+    "https://huggingface.co/learn/llm-course/chapter7/4"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.mlm-data-collator",
+   "title": "MLM 데이터 콜레이터(mlm_probability)",
+   "en": "DataCollatorForLanguageModeling",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "배치를 만들 때마다 정한 비율의 토큰을 무작위로 가리고 가린 자리만 정답으로 남겨, 같은 글로도 매번 다른 빈칸 문제를 내는 Transformers 콜레이터다.",
+   "parent": "llm.basics.mlm-domain-adaptation",
+   "related": [
+    "llm.basics.dynamic-padding",
+    "llm.basics.masked-language-modeling"
+   ],
+   "aliases": [
+    "mlm_probability",
+    "랜덤 마스킹 콜레이터",
+    "language modeling collator",
+    "마스킹 비율"
+   ],
+   "refs": [
+    "https://huggingface.co/learn/llm-course/chapter7/3",
+    "https://huggingface.co/docs/transformers/main_classes/data_collator"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.whole-word-masking",
+   "title": "전체 단어 마스킹(whole word masking)",
+   "en": "Whole Word Masking",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "하위 토큰 하나만 가리지 않고 한 단어에 속한 토큰을 모두 함께 가려서, 단어 조각만 보고 나머지를 맞히는 쉬운 문제를 없애는 마스킹 방식이다.",
+   "parent": "llm.basics.mlm-domain-adaptation",
+   "related": [
+    "llm.basics.subword-tokenization",
+    "llm.basics.label-alignment"
+   ],
+   "aliases": [
+    "whole_word_mask",
+    "단어 단위 마스킹",
+    "WWM",
+    "전체 단어 마스크"
+   ],
+   "refs": [
+    "https://huggingface.co/learn/llm-course/chapter7/3",
+    "https://huggingface.co/docs/transformers/main_classes/data_collator"
+   ],
    "domain": "llm"
   },
   {
@@ -83338,6 +83973,40 @@
    "domain": "rag"
   },
   {
+   "id": "rag.agent.openai-agents-sessions",
+   "title": "OpenAI Agents SDK 세션으로 대화 이어 가기",
+   "en": "Conversation Memory with OpenAI Agents SDK Sessions",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "에이전트",
+   "summary": "Runner에 세션을 넘겨 이전 턴의 입력·응답·도구 호출을 자동으로 불러오고 저장하게 해서, 여러 번 실행해도 대화가 이어지는 에이전트를 만든다.",
+   "objectives": [
+    "SQLiteSession을 만들어 Runner.run의 session 인자로 넘기고 두 번째 질문이 앞 대화를 기억하는지 확인할 수 있다",
+    "세션 id를 사용자마다 다르게 정하고, 메모리 저장과 파일 저장 중 필요한 쪽을 고를 수 있다",
+    "get_items·pop_item·clear_session으로 저장된 기록을 보고 마지막 항목을 되돌리거나 비울 수 있다",
+    "세션과 conversation_id·previous_response_id를 한 실행에 함께 쓰면 안 되는 이유를 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.agent.openai-agents-quickstart"
+   ],
+   "related": [
+    "rag.agent.short-term-memory",
+    "rag.agent.memory-overview"
+   ],
+   "aliases": [
+    "OpenAI Agents SDK 세션",
+    "OpenAI Agents sessions",
+    "Runner session 인자"
+   ],
+   "refs": [
+    "https://openai.github.io/openai-agents-python/sessions/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
+   "domain": "rag"
+  },
+  {
    "id": "rag.agent.node-config",
    "title": "LangGraph 노드 설정: 시간 제한·오류 처리·캐시",
    "en": "Configuring LangGraph Nodes: Timeouts, Error Handlers and Caching",
@@ -83370,6 +84039,44 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-10",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.adk-session-state",
+   "title": "Google ADK 세션과 상태 다루기",
+   "en": "Sessions and State in Google ADK",
+   "kind": "topic",
+   "level": 3,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "ADK의 Session에 대화 이벤트와 state를 담고, SessionService로 저장 위치를 정해 에이전트가 대화 중 기억할 값을 읽고 쓰게 만든다.",
+   "objectives": [
+    "Session의 id·user_id·events·state가 각각 무엇을 담는지 구분할 수 있다",
+    "output_key와 지시문의 {key} 자리표시로 한 에이전트의 답을 다른 에이전트의 지시문에 넘길 수 있다",
+    "도구나 콜백 안에서 context.state에 값을 써서 상태를 바꾸고, get_session으로 받은 객체를 직접 고치면 안 되는 이유를 설명할 수 있다",
+    "state 키 접두어와 SessionService 종류에 따라 값이 어디까지 공유되고 언제 사라지는지 말할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.agent.adk-quickstart"
+   ],
+   "related": [
+    "rag.agent.openai-agents-sessions",
+    "rag.agent.graph-api",
+    "rag.agent.memory-overview"
+   ],
+   "aliases": [
+    "ADK 세션",
+    "ADK session state",
+    "ADK 상태 관리",
+    "session.state",
+    "ADK 세션 상태"
+   ],
+   "refs": [
+    "https://adk.dev/sessions/session/",
+    "https://adk.dev/sessions/state/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
    "domain": "rag"
   },
   {
@@ -84296,6 +85003,30 @@
    "domain": "rag"
   },
   {
+   "id": "rag.agent.sqlite-session",
+   "title": "SQLiteSession",
+   "en": "SQLiteSession",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "에이전트",
+   "summary": "OpenAI Agents SDK의 기본 세션 구현으로, 파일 경로를 주지 않으면 프로세스가 끝날 때 사라지고 주면 SQLite 파일에 대화 기록을 남긴다.",
+   "parent": "rag.agent.openai-agents-sessions",
+   "related": [
+    "rag.agent.checkpointer"
+   ],
+   "aliases": [
+    "SQLiteSession",
+    "OpenAI Agents SQLite 세션"
+   ],
+   "refs": [
+    "https://openai.github.io/openai-agents-python/sessions/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
+   "domain": "rag"
+  },
+  {
    "id": "rag.retrieval.mmr",
    "title": "MMR(최대 한계 관련성)",
    "en": "Maximum Marginal Relevance",
@@ -84818,6 +85549,112 @@
    ],
    "refs": [
     "https://docs.langchain.com/oss/python/langchain/mcp/tools"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.session-memory-operations",
+   "title": "세션 기록 메서드(get_items·pop_item)",
+   "en": "Session Memory Operations",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "OpenAI Agents SDK 세션에 쌓인 기록을 읽고, 덧붙이고, 마지막 항목을 꺼내 고치거나, 전부 지우는 네 가지 메서드다.",
+   "parent": "rag.agent.openai-agents-sessions",
+   "related": [
+    "rag.agent.trim-messages"
+   ],
+   "aliases": [
+    "get_items",
+    "pop_item",
+    "clear_session",
+    "add_items"
+   ],
+   "refs": [
+    "https://openai.github.io/openai-agents-python/sessions/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.adk-state-prefix",
+   "title": "ADK 상태 키 접두어(user:·app:·temp:)",
+   "en": "ADK State Key Prefixes",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "ADK state 키 앞에 붙여 값의 범위를 정하는 표시로, 없으면 그 세션, user:는 같은 사용자의 모든 세션, app:은 앱 전체, temp:는 한 번의 호출 동안만 쓴다.",
+   "parent": "rag.agent.adk-session-state",
+   "related": [
+    "rag.agent.store-namespace-isolation"
+   ],
+   "aliases": [
+    "user: 접두어",
+    "app: 접두어",
+    "temp: 접두어",
+    "ADK state prefix",
+    "상태 키 범위"
+   ],
+   "refs": [
+    "https://adk.dev/sessions/state/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.adk-output-key",
+   "title": "ADK output_key",
+   "en": "ADK output_key",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "LlmAgent에 지정하면 그 에이전트의 마지막 텍스트 답을 같은 이름의 state 키에 자동으로 저장하는 설정이다.",
+   "parent": "rag.agent.adk-session-state",
+   "related": [
+    "rag.agent.state-reducer"
+   ],
+   "aliases": [
+    "ADK 출력 키",
+    "LlmAgent output_key",
+    "ADK output_key"
+   ],
+   "refs": [
+    "https://adk.dev/sessions/state/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-14",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.adk-session-service",
+   "title": "ADK SessionService 종류",
+   "en": "ADK SessionService Implementations",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "ADK 세션의 저장 위치를 정하는 객체로, 메모리용 InMemory, 관계형 DB용 Database, Google Cloud용 VertexAi 구현이 있다.",
+   "parent": "rag.agent.adk-session-state",
+   "related": [
+    "rag.agent.checkpointer",
+    "rag.agent.sqlite-session"
+   ],
+   "aliases": [
+    "SessionService",
+    "InMemorySessionService",
+    "DatabaseSessionService",
+    "VertexAiSessionService",
+    "ADK 세션 저장소"
+   ],
+   "refs": [
+    "https://adk.dev/sessions/session/"
    ],
    "volatile": true,
    "checked_at": "2026-12-14",
@@ -95008,6 +95845,108 @@
    "domain": "ax"
   },
   {
+   "id": "ax.security.llm-cost-guards",
+   "title": "LLM 기능의 비용 폭주 막기: 입력 길이·출력 상한·사용 한도",
+   "en": "Guarding LLM Features Against Runaway Cost",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "LLM을 부르는 기능에 입력 길이 제한, 출력 토큰 상한, 사용자별·워크스페이스별 한도를 걸어 요금이 끝없이 늘지 않게 하는 방법이다.",
+   "objectives": [
+    "LLM 기능에 입력 길이 제한과 출력 토큰 상한을 넣을 수 있다",
+    "사용자별 호출 횟수 한도를 두고 넘으면 알맞은 오류를 돌려줄 수 있다",
+    "API 콘솔의 지출 한도와 워크스페이스 한도를 설정하고 한도 도달 오류를 속도 제한 오류와 구분할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.api.first-call"
+   ],
+   "related": [
+    "ax.security.unbounded-consumption-defenses",
+    "llm.api.errors-rate-limits",
+    "mlops.guardrail.unbounded-consumption"
+   ],
+   "aliases": [
+    "LLM 비용 폭주",
+    "LLM 사용량 제한",
+    "토큰 비용 제한",
+    "LLM cost guard"
+   ],
+   "refs": [
+    "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/",
+    "https://platform.claude.com/docs/en/api/rate-limits"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.third-party-model-checks",
+   "title": "남이 만든 AI 모델 가져다 쓰기 전 확인할 것",
+   "en": "Checking Third-Party Models Before Use",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "공개 저장소의 모델을 기능에 쓰기 전에 올린 사람, 라이선스, 파일 형식, 함께 실행되는 코드를 확인해 공급망 위험을 줄이는 방법이다.",
+   "objectives": [
+    "모델 저장소의 게시자·커밋 이력·라이선스를 보고 써도 되는 모델인지 판단할 수 있다",
+    "pickle 가중치와 safetensors 가중치의 위험 차이를 설명하고 safetensors를 고를 수 있다",
+    "사용자 정의 코드가 든 모델을 불러올 때 커밋 해시로 버전을 고정할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.hub-download"
+   ],
+   "related": [
+    "ax.security.model-supply-chain",
+    "mlops.guardrail.modelaudit-scan",
+    "mlops.guardrail.safetensors-vs-pickle"
+   ],
+   "aliases": [
+    "모델 공급망 점검",
+    "오픈 모델 안전하게 쓰기",
+    "외부 모델 검증"
+   ],
+   "refs": [
+    "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+    "https://huggingface.co/docs/hub/security-pickle",
+    "https://huggingface.co/docs/transformers/models#custom-models"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.ai-tool-use-policy",
+   "title": "팀의 AI 도구 사용 규칙 정하기",
+   "en": "Setting a Team AI Tool Use Policy",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "팀이 쓸 AI 도구를 승인하고, 넣어도 되는 데이터와 책임자를 정하고, 쓰는 도구를 목록으로 남겨 몰래 쓰는 AI를 줄이는 방법이다.",
+   "objectives": [
+    "팀에서 승인한 AI 도구와 넣으면 안 되는 데이터를 적은 사용 규칙을 쓸 수 있다",
+    "쓰고 있는 AI 도구와 기능을 책임자와 함께 목록으로 정리할 수 있다",
+    "승인되지 않은 AI 도구를 쓰는 이유를 듣고 안전한 대안을 제시할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.governance.ai-risk-framing"
+   ],
+   "related": [
+    "ax.governance.usage-policy",
+    "ax.coding.agent-data-usage",
+    "ax.coding.managed-settings"
+   ],
+   "aliases": [
+    "AI 사용 지침",
+    "사내 AI 정책",
+    "AI 도구 승인",
+    "AI 사용 가이드라인"
+   ],
+   "refs": [
+    "https://airc.nist.gov/airmf-resources/playbook/govern/",
+    "https://www.ncsc.gov.uk/sites/default/files/2026-09/The-hidden-risks-of-shadow-AI.pdf"
+   ],
+   "domain": "ax"
+  },
+  {
    "id": "ax.coding.scheduled-tasks",
    "title": "에이전트 작업 예약하기: /loop와 클라우드 예약 작업",
    "en": "Scheduling Agent Work with /loop and Cloud Scheduled Tasks",
@@ -95901,6 +96840,48 @@
    "domain": "ax"
   },
   {
+   "id": "ax.security.trust-remote-code",
+   "title": "trust_remote_code(모델 저장소 코드 실행 허용)",
+   "en": "trust_remote_code",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "Transformers가 모델 저장소에 든 파이썬 코드를 내 컴퓨터에서 실행하도록 허락하는 옵션으로, 켜기 전에 코드를 읽고 커밋을 고정해야 한다.",
+   "parent": "ax.security.third-party-model-checks",
+   "aliases": [
+    "trust_remote_code=True",
+    "원격 코드 신뢰",
+    "사용자 정의 모델 코드",
+    "custom model code"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/transformers/models#custom-models"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.shadow-ai",
+   "title": "섀도 AI(shadow AI)",
+   "en": "Shadow AI",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "조직이 승인하지 않아 관리 밖에 있는 AI 도구를 직원이 업무에 쓰는 것으로, 회사 데이터가 보이지 않는 곳으로 새어 나갈 수 있다.",
+   "parent": "ax.governance.ai-tool-use-policy",
+   "aliases": [
+    "섀도우 AI",
+    "그림자 AI",
+    "미승인 AI 도구",
+    "unapproved AI tools"
+   ],
+   "refs": [
+    "https://www.ncsc.gov.uk/sites/default/files/2026-09/The-hidden-risks-of-shadow-AI.pdf"
+   ],
+   "domain": "ax"
+  },
+  {
    "id": "ax.governance.gpai-model",
    "title": "범용 AI 모델(GPAI)",
    "en": "General-Purpose AI Model",
@@ -96519,6 +97500,54 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-13",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.pickle-import-scan",
+   "title": "Hub 피클 import 검사",
+   "en": "Hub Pickle Import Scan",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "Hugging Face Hub가 올라온 pickle 파일을 실행하지 않고 읽어 어떤 모듈을 import하는지 보여 주고 수상한 것을 표시하는 검사다.",
+   "parent": "ax.security.third-party-model-checks",
+   "related": [
+    "mlops.guardrail.modelaudit-scan"
+   ],
+   "aliases": [
+    "피클 스캔",
+    "pickle scanning",
+    "피클 import 목록",
+    "Hub 보안 스캐너"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/hub/security-pickle"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.ai-system-inventory",
+   "title": "AI 시스템 목록(AI inventory)",
+   "en": "AI System Inventory",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "조직이 쓰거나 만든 AI 시스템마다 책임자, 문서, 사고 대응 계획, 연락처를 적어 두는 목록이다.",
+   "parent": "ax.governance.ai-tool-use-policy",
+   "related": [
+    "ax.security.ai-bom"
+   ],
+   "aliases": [
+    "AI 인벤토리",
+    "AI 자산 목록",
+    "AI system inventory",
+    "AI 사용 현황 목록"
+   ],
+   "refs": [
+    "https://airc.nist.gov/airmf-resources/playbook/govern/"
+   ],
    "domain": "ax"
   },
   {

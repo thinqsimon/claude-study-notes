@@ -5242,6 +5242,39 @@
     "checked_at": "2026-12-14"
   },
   {
+    "id": "rag.agent.openai-agents-sessions",
+    "title": "OpenAI Agents SDK 세션으로 대화 이어 가기",
+    "en": "Conversation Memory with OpenAI Agents SDK Sessions",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "Runner에 세션을 넘겨 이전 턴의 입력·응답·도구 호출을 자동으로 불러오고 저장하게 해서, 여러 번 실행해도 대화가 이어지는 에이전트를 만든다.",
+    "objectives": [
+      "SQLiteSession을 만들어 Runner.run의 session 인자로 넘기고 두 번째 질문이 앞 대화를 기억하는지 확인할 수 있다",
+      "세션 id를 사용자마다 다르게 정하고, 메모리 저장과 파일 저장 중 필요한 쪽을 고를 수 있다",
+      "get_items·pop_item·clear_session으로 저장된 기록을 보고 마지막 항목을 되돌리거나 비울 수 있다",
+      "세션과 conversation_id·previous_response_id를 한 실행에 함께 쓰면 안 되는 이유를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.openai-agents-quickstart"
+    ],
+    "related": [
+      "rag.agent.short-term-memory",
+      "rag.agent.memory-overview"
+    ],
+    "aliases": [
+      "OpenAI Agents SDK 세션",
+      "OpenAI Agents sessions",
+      "Runner session 인자"
+    ],
+    "refs": [
+      "https://openai.github.io/openai-agents-python/sessions/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
     "id": "rag.agent.node-config",
     "title": "LangGraph 노드 설정: 시간 제한·오류 처리·캐시",
     "en": "Configuring LangGraph Nodes: Timeouts, Error Handlers and Caching",
@@ -5274,6 +5307,43 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-10"
+  },
+  {
+    "id": "rag.agent.adk-session-state",
+    "title": "Google ADK 세션과 상태 다루기",
+    "en": "Sessions and State in Google ADK",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "ADK의 Session에 대화 이벤트와 state를 담고, SessionService로 저장 위치를 정해 에이전트가 대화 중 기억할 값을 읽고 쓰게 만든다.",
+    "objectives": [
+      "Session의 id·user_id·events·state가 각각 무엇을 담는지 구분할 수 있다",
+      "output_key와 지시문의 {key} 자리표시로 한 에이전트의 답을 다른 에이전트의 지시문에 넘길 수 있다",
+      "도구나 콜백 안에서 context.state에 값을 써서 상태를 바꾸고, get_session으로 받은 객체를 직접 고치면 안 되는 이유를 설명할 수 있다",
+      "state 키 접두어와 SessionService 종류에 따라 값이 어디까지 공유되고 언제 사라지는지 말할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.adk-quickstart"
+    ],
+    "related": [
+      "rag.agent.openai-agents-sessions",
+      "rag.agent.graph-api",
+      "rag.agent.memory-overview"
+    ],
+    "aliases": [
+      "ADK 세션",
+      "ADK session state",
+      "ADK 상태 관리",
+      "session.state",
+      "ADK 세션 상태"
+    ],
+    "refs": [
+      "https://adk.dev/sessions/session/",
+      "https://adk.dev/sessions/state/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
   },
   {
     "id": "rag.vector-db.chunk",
@@ -6161,6 +6231,29 @@
     ]
   },
   {
+    "id": "rag.agent.sqlite-session",
+    "title": "SQLiteSession",
+    "en": "SQLiteSession",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "OpenAI Agents SDK의 기본 세션 구현으로, 파일 경로를 주지 않으면 프로세스가 끝날 때 사라지고 주면 SQLite 파일에 대화 기록을 남긴다.",
+    "parent": "rag.agent.openai-agents-sessions",
+    "related": [
+      "rag.agent.checkpointer"
+    ],
+    "aliases": [
+      "SQLiteSession",
+      "OpenAI Agents SQLite 세션"
+    ],
+    "refs": [
+      "https://openai.github.io/openai-agents-python/sessions/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
     "id": "rag.retrieval.mmr",
     "title": "MMR(최대 한계 관련성)",
     "en": "Maximum Marginal Relevance",
@@ -6662,6 +6755,108 @@
     ],
     "refs": [
       "https://docs.langchain.com/oss/python/langchain/mcp/tools"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": "rag.agent.session-memory-operations",
+    "title": "세션 기록 메서드(get_items·pop_item)",
+    "en": "Session Memory Operations",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "OpenAI Agents SDK 세션에 쌓인 기록을 읽고, 덧붙이고, 마지막 항목을 꺼내 고치거나, 전부 지우는 네 가지 메서드다.",
+    "parent": "rag.agent.openai-agents-sessions",
+    "related": [
+      "rag.agent.trim-messages"
+    ],
+    "aliases": [
+      "get_items",
+      "pop_item",
+      "clear_session",
+      "add_items"
+    ],
+    "refs": [
+      "https://openai.github.io/openai-agents-python/sessions/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": "rag.agent.adk-state-prefix",
+    "title": "ADK 상태 키 접두어(user:·app:·temp:)",
+    "en": "ADK State Key Prefixes",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "ADK state 키 앞에 붙여 값의 범위를 정하는 표시로, 없으면 그 세션, user:는 같은 사용자의 모든 세션, app:은 앱 전체, temp:는 한 번의 호출 동안만 쓴다.",
+    "parent": "rag.agent.adk-session-state",
+    "related": [
+      "rag.agent.store-namespace-isolation"
+    ],
+    "aliases": [
+      "user: 접두어",
+      "app: 접두어",
+      "temp: 접두어",
+      "ADK state prefix",
+      "상태 키 범위"
+    ],
+    "refs": [
+      "https://adk.dev/sessions/state/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": "rag.agent.adk-output-key",
+    "title": "ADK output_key",
+    "en": "ADK output_key",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "LlmAgent에 지정하면 그 에이전트의 마지막 텍스트 답을 같은 이름의 state 키에 자동으로 저장하는 설정이다.",
+    "parent": "rag.agent.adk-session-state",
+    "related": [
+      "rag.agent.state-reducer"
+    ],
+    "aliases": [
+      "ADK 출력 키",
+      "LlmAgent output_key",
+      "ADK output_key"
+    ],
+    "refs": [
+      "https://adk.dev/sessions/state/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": "rag.agent.adk-session-service",
+    "title": "ADK SessionService 종류",
+    "en": "ADK SessionService Implementations",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "ADK 세션의 저장 위치를 정하는 객체로, 메모리용 InMemory, 관계형 DB용 Database, Google Cloud용 VertexAi 구현이 있다.",
+    "parent": "rag.agent.adk-session-state",
+    "related": [
+      "rag.agent.checkpointer",
+      "rag.agent.sqlite-session"
+    ],
+    "aliases": [
+      "SessionService",
+      "InMemorySessionService",
+      "DatabaseSessionService",
+      "VertexAiSessionService",
+      "ADK 세션 저장소"
+    ],
+    "refs": [
+      "https://adk.dev/sessions/session/"
     ],
     "volatile": true,
     "checked_at": "2026-12-14"

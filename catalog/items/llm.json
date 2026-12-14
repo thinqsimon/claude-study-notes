@@ -5374,6 +5374,101 @@
     ]
   },
   {
+    "id": "llm.basics.qa-fine-tune",
+    "title": "추출형 질의응답 모델 미세 조정하기",
+    "en": "Fine-Tuning an Extractive Question Answering Model",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "질문과 본문을 함께 토큰화해 답이 시작하고 끝나는 토큰 위치를 라벨로 만들고, 모델이 내놓은 시작·끝 점수에서 본문 속 답 구간을 골라낸다.",
+    "objectives": [
+      "긴 본문을 stride로 겹쳐 잘라 여러 조각으로 만들고 각 조각의 답 시작·끝 토큰 위치를 라벨로 붙일 수 있다",
+      "오프셋 매핑으로 문자 단위 답 위치를 토큰 위치로 바꾸고, 답이 없는 조각은 [CLS] 위치로 표시할 수 있다",
+      "시작·끝 로짓에서 점수가 높은 후보를 골라 본문 밖이거나 너무 긴 구간을 걸러 답 문장을 꺼낼 수 있다",
+      "SQuAD 지표로 정확 일치와 F1을 계산해 미세 조정 전후 모델을 견줄 수 있다"
+    ],
+    "prerequisites": [
+      "llm.basics.trainer-fine-tune"
+    ],
+    "related": [
+      "llm.basics.extractive-qa",
+      "llm.basics.token-classification"
+    ],
+    "aliases": [
+      "질의응답 미세 조정",
+      "QA 모델 학습",
+      "question answering fine-tuning",
+      "AutoModelForQuestionAnswering",
+      "SQuAD 학습"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/7"
+    ]
+  },
+  {
+    "id": "llm.basics.translation-fine-tune",
+    "title": "번역 모델 미세 조정하기: text_target과 SacreBLEU",
+    "en": "Fine-Tuning a Translation Model with SacreBLEU",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "원문과 번역문 쌍을 각자 맞는 토크나이저 설정으로 토큰화해 사전 학습된 번역 모델을 내 분야 말투에 맞게 다시 학습하고 SacreBLEU로 점수를 확인한다.",
+    "objectives": [
+      "검증 분할이 없는 병렬 말뭉치를 train_test_split으로 나눠 학습·검증 데이터를 만들 수 있다",
+      "번역문을 text_target으로 넘겨 labels를 만들고, 원문 토크나이저로 잘못 토큰화하는 실수를 알아챌 수 있다",
+      "Seq2SeqTrainer에서 생성 결과를 디코딩해 SacreBLEU 점수를 학습 전후로 비교할 수 있다",
+      "학습한 모델을 translation pipeline에 넣어 문장을 번역할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.basics.trainer-fine-tune"
+    ],
+    "related": [
+      "llm.basics.summarization-fine-tune",
+      "llm.basics.encoder-decoder-model"
+    ],
+    "aliases": [
+      "번역 미세 조정",
+      "translation fine-tuning",
+      "기계 번역 학습"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/4"
+    ]
+  },
+  {
+    "id": "llm.basics.mlm-domain-adaptation",
+    "title": "마스크 언어 모델을 내 분야 글로 적응시키기",
+    "en": "Domain Adaptation of a Masked Language Model",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "라벨 없는 내 분야 글로 BERT 계열 모델의 빈칸 채우기 학습을 이어 해서 그 분야 어휘를 익히게 한 뒤, 분류 같은 본 작업 학습의 출발점으로 쓴다.",
+    "objectives": [
+      "토큰화한 글을 이어 붙여 같은 길이 조각으로 나누고 labels 열을 복사해 학습 데이터를 만들 수 있다",
+      "DataCollatorForLanguageModeling으로 배치마다 무작위 마스킹을 걸어 Trainer로 학습할 수 있다",
+      "학습 전후 퍼플렉시티와 fill-mask 예측을 비교해 모델이 분야 어휘를 익혔는지 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.basics.trainer-fine-tune"
+    ],
+    "related": [
+      "llm.basics.masked-language-modeling",
+      "llm.basics.pretraining"
+    ],
+    "aliases": [
+      "MLM 추가 학습",
+      "AutoModelForMaskedLM",
+      "fill-mask 미세 조정",
+      "MLM 도메인 적응"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/3"
+    ]
+  },
+  {
     "id": "llm.tools.tool-schema",
     "title": "도구 스키마",
     "en": "Tool Schema",
@@ -6803,6 +6898,153 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-14"
+  },
+  {
+    "id": "llm.basics.qa-doc-stride",
+    "title": "긴 본문 겹쳐 자르기(stride와 overflow)",
+    "en": "Splitting Long Contexts with Stride",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "최대 길이를 넘는 본문을 앞 조각과 일부 겹치게 여러 조각으로 나눠, 답이 잘린 자리에 걸려 사라지지 않게 하는 토크나이저 설정이다.",
+    "parent": "llm.basics.qa-fine-tune",
+    "related": [
+      "llm.basics.padding-truncation",
+      "llm.basics.offset-mapping"
+    ],
+    "aliases": [
+      "return_overflowing_tokens",
+      "overflow_to_sample_mapping",
+      "doc stride",
+      "only_second 자르기"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/7"
+    ]
+  },
+  {
+    "id": "llm.basics.squad-metric",
+    "title": "SQuAD 지표(정확 일치와 F1)",
+    "en": "SQuAD Metric",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "질의응답 모델이 고른 답이 정답과 글자 그대로 같은 비율과 단어가 겹치는 정도를 함께 매기는 evaluate 라이브러리의 지표다.",
+    "parent": "llm.basics.qa-fine-tune",
+    "related": [
+      "llm.basics.compute-metrics",
+      "mlops.eval.exact-match-grading"
+    ],
+    "aliases": [
+      "squad metric",
+      "SQuAD 평가",
+      "EM·F1 점수",
+      "질의응답 평가 지표"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/7",
+      "https://github.com/huggingface/evaluate/blob/main/metrics/squad/README.md"
+    ]
+  },
+  {
+    "id": "llm.basics.sacrebleu",
+    "title": "SacreBLEU 점수",
+    "en": "SacreBLEU",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "모델 번역과 기준 번역에서 겹치는 단어 묶음을 세고 너무 짧은 답에 벌점을 줘 0~100으로 매기며, 토큰화 방식을 고정해 비교가 가능하게 한 BLEU 계산법이다.",
+    "parent": "llm.basics.translation-fine-tune",
+    "related": [
+      "llm.basics.rouge-score",
+      "llm.basics.compute-metrics"
+    ],
+    "aliases": [
+      "BLEU 점수",
+      "BLEU score",
+      "sacrebleu",
+      "번역 평가 지표"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/4",
+      "https://github.com/huggingface/evaluate/blob/main/metrics/sacrebleu/README.md"
+    ]
+  },
+  {
+    "id": "llm.basics.text-target",
+    "title": "text_target(정답 문장 토큰화)",
+    "en": "Tokenizing Targets with text_target",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "토크나이저에 정답 문장을 text_target으로 넘겨 대상 언어 설정으로 토큰화하고 그 결과를 labels 칸에 담게 하는 인자다.",
+    "parent": "llm.basics.translation-fine-tune",
+    "related": [
+      "llm.basics.summarization-fine-tune"
+    ],
+    "aliases": [
+      "text_target 인자",
+      "타깃 토큰화",
+      "target tokenization",
+      "번역문 labels 만들기"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/4"
+    ]
+  },
+  {
+    "id": "llm.basics.mlm-data-collator",
+    "title": "MLM 데이터 콜레이터(mlm_probability)",
+    "en": "DataCollatorForLanguageModeling",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "배치를 만들 때마다 정한 비율의 토큰을 무작위로 가리고 가린 자리만 정답으로 남겨, 같은 글로도 매번 다른 빈칸 문제를 내는 Transformers 콜레이터다.",
+    "parent": "llm.basics.mlm-domain-adaptation",
+    "related": [
+      "llm.basics.dynamic-padding",
+      "llm.basics.masked-language-modeling"
+    ],
+    "aliases": [
+      "mlm_probability",
+      "랜덤 마스킹 콜레이터",
+      "language modeling collator",
+      "마스킹 비율"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/3",
+      "https://huggingface.co/docs/transformers/main_classes/data_collator"
+    ]
+  },
+  {
+    "id": "llm.basics.whole-word-masking",
+    "title": "전체 단어 마스킹(whole word masking)",
+    "en": "Whole Word Masking",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "하위 토큰 하나만 가리지 않고 한 단어에 속한 토큰을 모두 함께 가려서, 단어 조각만 보고 나머지를 맞히는 쉬운 문제를 없애는 마스킹 방식이다.",
+    "parent": "llm.basics.mlm-domain-adaptation",
+    "related": [
+      "llm.basics.subword-tokenization",
+      "llm.basics.label-alignment"
+    ],
+    "aliases": [
+      "whole_word_mask",
+      "단어 단위 마스킹",
+      "WWM",
+      "전체 단어 마스크"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/3",
+      "https://huggingface.co/docs/transformers/main_classes/data_collator"
+    ]
   },
   {
     "id": "llm.security.prompt-injection",

@@ -4704,6 +4704,39 @@
     ]
   },
   {
+    "id": "fe.js.form-submit-fetch",
+    "title": "JavaScript로 폼 데이터 보내기",
+    "en": "Sending Forms through JavaScript",
+    "kind": "topic",
+    "level": 3,
+    "importance": 1,
+    "group": "JavaScript",
+    "summary": "폼 제출을 가로채 FormData에 담아 fetch로 보내면 페이지를 새로 읽지 않고 서버에 저장할 수 있다.",
+    "objectives": [
+      "submit 이벤트에서 기본 제출을 막고 직접 요청을 보낼 수 있다",
+      "new FormData(form)으로 입력 칸 값을 모아 fetch의 body로 보낼 수 있다",
+      "FormData를 보낼 때 Content-Type을 직접 쓰지 않아야 하는 까닭을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.html.forms",
+      "fe.js.fetch-first",
+      "fe.js.dom-events"
+    ],
+    "related": [
+      "fe.next.server-actions",
+      "fe.html.form-validation"
+    ],
+    "aliases": [
+      "폼 비동기 제출",
+      "fetch 폼 전송",
+      "submit 이벤트 처리",
+      "AJAX 폼 전송"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_forms_through_JavaScript"
+    ]
+  },
+  {
     "id": "fe.internals.render-and-commit",
     "title": "React 렌더링 과정: 트리거·렌더·커밋",
     "en": "React Rendering: Trigger, Render, Commit",
@@ -5058,6 +5091,68 @@
     "refs": [
       "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries",
       "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container"
+    ]
+  },
+  {
+    "id": "fe.js.classes",
+    "title": "JavaScript 클래스로 객체 틀 만들기",
+    "en": "Classes in JavaScript",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "JavaScript",
+    "summary": "class와 constructor로 같은 모양의 객체를 찍어 내고, extends로 기능을 물려받아 넓힌다.",
+    "objectives": [
+      "class와 constructor로 필드와 메서드를 가진 객체를 만들 수 있다",
+      "extends와 super()로 부모 클래스를 넓힌 자식 클래스를 만들 수 있다",
+      "# 비공개 필드로 바깥에서 바꾸면 안 되는 값을 숨길 수 있다"
+    ],
+    "prerequisites": [
+      "fe.js.objects-first",
+      "fe.js.functions-first"
+    ],
+    "related": [
+      "fe.ts.object-types"
+    ],
+    "aliases": [
+      "JS 클래스",
+      "자바스크립트 클래스",
+      "class 문법"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Classes_in_JavaScript"
+    ]
+  },
+  {
+    "id": "fe.js.timers",
+    "title": "setTimeout과 setInterval로 시간 맞춰 실행하기",
+    "en": "Timers: setTimeout and setInterval",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "JavaScript",
+    "summary": "정한 시간 뒤에 한 번 또는 일정 간격으로 함수를 실행하고, 필요 없어지면 타이머 ID로 멈춘다.",
+    "objectives": [
+      "setTimeout과 setInterval 중 상황에 맞는 것을 골라 쓸 수 있다",
+      "타이머 ID를 저장해 두었다가 clearTimeout·clearInterval로 멈출 수 있다",
+      "지연 시간이 정확히 지켜지지 않는 경우와 메서드를 넘길 때 this를 잃는 실수를 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "fe.js.functions-first",
+      "fe.js.dom-events"
+    ],
+    "related": [
+      "fe.js.promises-async",
+      "fe.react.effect-cleanup"
+    ],
+    "aliases": [
+      "자바스크립트 타이머",
+      "JS 타이머",
+      "반복 실행 타이머"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval"
     ]
   },
   {
@@ -6197,6 +6292,94 @@
     ]
   },
   {
+    "id": "fe.js.extends-super",
+    "title": "JavaScript extends와 super",
+    "en": "extends and super in JavaScript",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "JavaScript",
+    "summary": "extends로 부모 클래스를 물려받고, 자식 생성자에서는 this를 쓰기 전에 super()를 먼저 부른다.",
+    "parent": "fe.js.classes",
+    "related": [
+      "be.python.inheritance"
+    ],
+    "aliases": [
+      "클래스 상속 extends",
+      "super() 호출",
+      "JS 자식 클래스"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Classes_in_JavaScript"
+    ]
+  },
+  {
+    "id": "fe.js.this-binding",
+    "title": "this를 잃는 실수와 bind·화살표 함수",
+    "en": "Losing this: bind and Arrow Functions",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "JavaScript",
+    "summary": "메서드를 콜백으로 떼어 넘기면 this가 바뀌므로 bind나 화살표 함수로 원래 객체를 붙잡아 둔다.",
+    "parent": "fe.js.classes",
+    "related": [
+      "fe.js.timers",
+      "fe.js.closures"
+    ],
+    "aliases": [
+      "this 바인딩",
+      "this 키워드",
+      "bind 메서드",
+      "this is undefined"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+    ]
+  },
+  {
+    "id": "fe.js.formdata",
+    "title": "FormData 객체",
+    "en": "FormData",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "JavaScript",
+    "summary": "폼 입력 값을 이름과 값의 쌍으로 담는 객체로, 파일도 함께 담아 fetch로 그대로 보낼 수 있다.",
+    "parent": "fe.js.form-submit-fetch",
+    "aliases": [
+      "폼데이터",
+      "new FormData",
+      "formData.append"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/FormData"
+    ]
+  },
+  {
+    "id": "fe.js.clear-timer",
+    "title": "clearTimeout과 clearInterval",
+    "en": "clearTimeout and clearInterval",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "JavaScript",
+    "summary": "setTimeout·setInterval이 돌려준 타이머 ID를 넘겨 아직 실행되지 않은 타이머를 취소한다.",
+    "parent": "fe.js.timers",
+    "related": [
+      "fe.react.effect-cleanup"
+    ],
+    "aliases": [
+      "타이머 취소",
+      "타이머 ID",
+      "인터벌 멈추기",
+      "clearTimeout()"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval"
+    ]
+  },
+  {
     "id": "fe.html.constraint-validation",
     "title": "Constraint Validation API",
     "en": "Constraint Validation API",
@@ -6323,6 +6506,48 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-10"
+  },
+  {
+    "id": "fe.js.private-fields",
+    "title": "# 비공개 클래스 필드",
+    "en": "Private Class Fields",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "JavaScript",
+    "summary": "이름 앞에 #을 붙인 필드와 메서드는 클래스 안에서만 읽고 부를 수 있다.",
+    "parent": "fe.js.classes",
+    "aliases": [
+      "#field",
+      "JS 비공개 필드",
+      "# private field"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Classes_in_JavaScript"
+    ]
+  },
+  {
+    "id": "fe.ts.enums",
+    "title": "TypeScript 열거형(enum)",
+    "en": "TypeScript Enums",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "TypeScript",
+    "summary": "이름 붙은 상수 묶음을 만드는 TypeScript 문법으로, 숫자 열거형은 0부터 자동으로 값이 붙는다.",
+    "related": [
+      "fe.ts.union-narrowing",
+      "db.sql.enum-type"
+    ],
+    "aliases": [
+      "TS enum",
+      "타입스크립트 enum",
+      "문자열 열거형",
+      "const enum"
+    ],
+    "refs": [
+      "https://www.typescriptlang.org/docs/handbook/enums.html"
+    ]
   },
   {
     "id": "fe.internals.rendering-strategy",

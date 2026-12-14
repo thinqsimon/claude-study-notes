@@ -5057,6 +5057,66 @@
     ]
   },
   {
+    "id": "db.orm.prisma-client-crud",
+    "title": "Prisma Client로 읽고 쓰기",
+    "en": "CRUD with Prisma Client",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "Prisma Client의 create·findUnique·findMany·update·upsert·delete로 조건을 주어 행을 넣고 찾고 고치고 지운다.",
+    "objectives": [
+      "where·orderBy를 넣어 findMany와 findUnique로 원하는 행을 가져올 수 있다",
+      "create·update·upsert·delete로 행을 바꾸고 바뀐 결과를 받아 쓸 수 있다",
+      "select와 include로 돌려받을 필드와 관계를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "db.orm.prisma-quickstart"
+    ],
+    "related": [
+      "db.orm.sqlalchemy-basics"
+    ],
+    "aliases": [
+      "Prisma Client",
+      "prisma.user.findMany",
+      "프리즈마 클라이언트",
+      "Prisma CRUD"
+    ],
+    "refs": [
+      "https://www.prisma.io/docs/orm/prisma-client/queries/crud"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": "db.nosql.dynamodb-query-scan",
+    "title": "DynamoDB Query와 Scan으로 항목 찾기",
+    "en": "DynamoDB Query and Scan",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "파티션 키로 좁혀 읽는 Query와 표 전체를 읽는 Scan의 차이를 알고, 키 조건과 필터 식으로 원하는 항목만 가져온다.",
+    "objectives": [
+      "파티션 키와 정렬 키 조건으로 Query 요청을 만들 수 있다",
+      "필터 식이 읽은 뒤에 걸러서 읽기 비용을 줄이지 못한다는 점을 설명할 수 있다",
+      "Query로 풀 수 있는 조회를 Scan으로 하는 실수를 찾아 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "db.nosql.dynamodb-first-table"
+    ],
+    "aliases": [
+      "DynamoDB Query",
+      "DynamoDB Scan",
+      "다이나모DB 쿼리",
+      "FilterExpression"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
+    ]
+  },
+  {
     "id": "db.sql.join",
     "title": "JOIN: 두 표 이어 붙이기",
     "en": "JOIN",
@@ -6064,6 +6124,66 @@
     ]
   },
   {
+    "id": "db.orm.prisma-select-include",
+    "title": "Prisma select와 include: 받을 필드와 관계 고르기",
+    "en": "Prisma select and include",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "select는 돌려받을 필드만 고르고 include는 기본 필드에 관계로 이어진 행을 덧붙여 받게 하는 Prisma Client 쿼리 옵션이다.",
+    "parent": "db.orm.prisma-client-crud",
+    "aliases": [
+      "Prisma include",
+      "Prisma select"
+    ],
+    "refs": [
+      "https://www.prisma.io/docs/orm/prisma-client/queries/select-fields"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": "db.nosql.dynamodb-key-condition",
+    "title": "DynamoDB 키 조건식: KeyConditionExpression",
+    "en": "Key Condition Expression",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "Query에서 파티션 키는 같음으로, 정렬 키는 비교·BETWEEN·begins_with로 조건을 거는 식이며 값은 :이름 자리표시자로 넘긴다.",
+    "parent": "db.nosql.dynamodb-query-scan",
+    "related": [
+      "db.nosql.dynamodb-partition-sort-key"
+    ],
+    "aliases": [
+      "KeyConditionExpression",
+      "키 조건식"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html"
+    ]
+  },
+  {
+    "id": "db.nosql.dynamodb-last-evaluated-key",
+    "title": "LastEvaluatedKey: DynamoDB 결과 다음 쪽 읽기",
+    "en": "LastEvaluatedKey Pagination",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "Query·Scan 응답이 1MB나 Limit에서 끊기면 주는 LastEvaluatedKey를 다음 요청의 ExclusiveStartKey로 넘겨 이어 읽는 방법이다.",
+    "parent": "db.nosql.dynamodb-query-scan",
+    "aliases": [
+      "LastEvaluatedKey",
+      "ExclusiveStartKey",
+      "DynamoDB 페이지네이션"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html"
+    ]
+  },
+  {
     "id": "db.sql.view",
     "title": "뷰: 쿼리에 이름 붙여 표처럼 쓰기",
     "en": "View",
@@ -6452,6 +6572,30 @@
     "refs": [
       "https://www.postgresql.org/docs/current/functions-matching.html"
     ]
+  },
+  {
+    "id": "db.orm.prisma-nested-write",
+    "title": "Prisma 중첩 쓰기: 관계 행 함께 만들고 connect",
+    "en": "Prisma Nested Writes",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "ORM",
+    "summary": "부모 행을 만들거나 고칠 때 관계 필드 안에 create·connect·disconnect를 넣어 딸린 행을 한 번에 만들거나 잇고 끊는 Prisma 쓰기 방식이다.",
+    "parent": "db.orm.prisma-client-crud",
+    "related": [
+      "db.orm.relationship-patterns"
+    ],
+    "aliases": [
+      "Prisma connect",
+      "Prisma nested write",
+      "Prisma 중첩 쓰기"
+    ],
+    "refs": [
+      "https://www.prisma.io/docs/orm/prisma-client/queries/relation-queries"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-14"
   },
   {
     "id": "db.internals.index-design",
