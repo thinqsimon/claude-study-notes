@@ -10000,6 +10000,109 @@
     ]
   },
   {
+    "id": "ops.docker.buildkit-cache-internals",
+    "title": "BuildKit 캐시 무효화 규칙과 원격 캐시 백엔드",
+    "en": "BuildKit Cache Invalidation and Cache Backends",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "BuildKit이 명령 문자열과 파일 메타데이터 체크섬으로 캐시 적중을 가르는 방식과, 캐시를 레지스트리·로컬·GHA 등에 내보낼 때의 적중률과 크기 손익을 다룬다.",
+    "objectives": [
+      "COPY·ADD는 파일 메타데이터 체크섬으로, RUN은 명령 문자열로 캐시를 맞춰 본다는 차이로 캐시가 깨지거나 낡는 원인을 분석할 수 있다",
+      "빌드 시크릿 값이나 SOURCE_DATE_EPOCH 변경이 캐시에 미치는 영향을 설명할 수 있다",
+      "inline·registry·local·gha 캐시 백엔드와 min·max 내보내기 모드의 적중률·전송량·저장 비용 손익을 비교할 수 있다",
+      "브랜치별 캐시 위치와 main 캐시를 함께 가져오는 구성으로 CI 빌드 캐시를 설계할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.container.image-layers",
+      "ops.docker.multi-stage-build"
+    ],
+    "related": [
+      "ops.ci.cache-key",
+      "ops.docker.build-secrets"
+    ],
+    "aliases": [
+      "BuildKit 캐시",
+      "buildkit cache",
+      "cache-to",
+      "cache-from",
+      "BuildKit 레지스트리 캐시"
+    ],
+    "refs": [
+      "https://docs.docker.com/build/cache/invalidation/",
+      "https://docs.docker.com/build/cache/backends/"
+    ]
+  },
+  {
+    "id": "ops.k8s.topology-aware-routing",
+    "title": "영역 인식 라우팅과 트래픽 분배 선호",
+    "en": "Topology Aware Routing and Traffic Distribution",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "EndpointSlice 힌트로 Service 트래픽을 같은 영역·노드에 머물게 하는 두 방식(topology-mode: Auto와 trafficDistribution)의 동작과 과부하·대체 경로 손익을 다룬다.",
+    "objectives": [
+      "EndpointSlice 컨트롤러가 영역별 할당 CPU 비율로 힌트를 쓰고 kube-proxy가 그 힌트로 엔드포인트를 거르는 과정을 설명할 수 있다",
+      "엔드포인트 부족·영역 라벨 누락 같은 안전장치 때문에 클러스터 전체 라우팅으로 돌아가는 조건을 진단할 수 있다",
+      "topology-mode: Auto와 trafficDistribution: PreferSameZone의 균형·예측 가능성 손익과 우선순위를 비교할 수 있다",
+      "한 영역에 트래픽이 몰릴 때 엔드포인트 과부하를 막는 배치 설계를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.kube-proxy-modes"
+    ],
+    "related": [
+      "ops.k8s.external-traffic-policy-local",
+      "ops.k8s.topology-spread",
+      "ops.k8s.endpointslice"
+    ],
+    "aliases": [
+      "토폴로지 인식 라우팅",
+      "topology aware routing",
+      "topology-mode",
+      "영역 내 라우팅"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/services-networking/topology-aware-routing/",
+      "https://kubernetes.io/docs/reference/networking/virtual-ips/"
+    ]
+  },
+  {
+    "id": "ops.k8s.sidecar-lifecycle-resources",
+    "title": "네이티브 사이드카의 시작·종료 순서와 자원 계산",
+    "en": "Native Sidecar Lifecycle Ordering and Resource Accounting",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "restartPolicy: Always인 init 컨테이너가 시작 조건·역순 종료·Job 완료에서 일반 컨테이너와 다르게 다뤄지는 방식과, 그 순서가 파드의 유효 요청량을 바꾸는 원리를 다룬다.",
+    "objectives": [
+      "사이드카의 started 상태와 startupProbe가 다음 init 컨테이너 시작을 막는 순서를 설명할 수 있다",
+      "앱 컨테이너가 끝난 뒤 사이드카가 선언 역순으로 멈추는 동작으로 종료 중 로그·프록시 끊김을 분석할 수 있다",
+      "initContainers 안의 사이드카 위치에 따라 유효 init 요청량과 스케줄링 예약량이 달라지는 것을 계산할 수 있다",
+      "사이드카 readinessProbe가 파드 준비 상태에 미치는 영향과 Job 완료 판정을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.init-containers",
+      "ops.k8s.pod-graceful-termination"
+    ],
+    "related": [
+      "ops.k8s.sidecar-container",
+      "ops.k8s.scheduling"
+    ],
+    "aliases": [
+      "사이드카 종료 순서",
+      "sidecar termination order",
+      "사이드카 자원 계산",
+      "sidecar resource accounting"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/",
+      "https://kubernetes.io/docs/concepts/resource-management/effective-pod-requests-limits/"
+    ]
+  },
+  {
     "id": "ops.observe.incident-analysis",
     "title": "장애 분석과 회고",
     "en": "Incident Analysis and Postmortems",
@@ -10533,6 +10636,41 @@
     "checked_at": "2026-11-12"
   },
   {
+    "id": "ops.k8s.node-swap",
+    "title": "Kubernetes 노드 스왑 사용과 그 위험",
+    "en": "Kubernetes Node Swap Memory Management",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "kubelet의 NoSwap·LimitedSwap 동작과 컨테이너별 스왑 한도 계산, 그리고 스왑이 축출·tmpfs 비밀·이웃 간섭에 주는 위험을 따져 노드에 스왑을 켤지 판단한다.",
+    "objectives": [
+      "NoSwap과 LimitedSwap의 차이와 failSwapOn 설정의 관계를 설명할 수 있다",
+      "LimitedSwap에서 메모리 요청 비율로 컨테이너 스왑 한도가 정해지고 QoS·우선순위에 따라 제외되는 규칙을 계산할 수 있다",
+      "축출 임계값과 vm.min_free_kbytes의 관계, tmpfs noswap 지원 여부가 장애와 보안에 주는 영향을 분석할 수 있다",
+      "스케줄러가 스왑을 계산하지 않아 생기는 이웃 간섭 위험을 근거로 스왑 사용 여부를 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.node-pressure-eviction"
+    ],
+    "related": [
+      "ops.container.cgroup-v2-memory-controller",
+      "cs.os.zswap"
+    ],
+    "aliases": [
+      "쿠버네티스 스왑",
+      "kubernetes swap",
+      "노드 스왑",
+      "node swap",
+      "swapBehavior"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/cluster-administration/swap-memory-management/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
     "id": "ops.k8s.resource-version-410-gone",
     "title": "resourceVersion 만료와 410 Gone",
     "en": "Expired resourceVersion and 410 Gone",
@@ -10833,6 +10971,48 @@
     "refs": [
       "https://docs.kernel.org/admin-guide/cgroup-v2.html",
       "https://docs.kernel.org/scheduler/sched-bwc.html"
+    ]
+  },
+  {
+    "id": "ops.k8s.traffic-distribution",
+    "title": "Service trafficDistribution 필드",
+    "en": "Service trafficDistribution",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "Service가 같은 영역이나 같은 노드의 엔드포인트를 먼저 쓰도록 하는 선호 설정으로, 가까운 곳에 엔드포인트가 없을 때만 더 넓은 범위로 넘어간다.",
+    "parent": "ops.k8s.topology-aware-routing",
+    "aliases": [
+      "PreferSameZone",
+      "PreferSameNode",
+      "PreferClose",
+      "트래픽 분배 선호"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/reference/networking/virtual-ips/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ops.k8s.effective-pod-request",
+    "title": "유효 파드 요청량",
+    "en": "Effective Pod Request",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "init 단계의 최대 요청량과 사이드카·앱 컨테이너 합 중 큰 값에 파드 오버헤드를 더한 값으로, 스케줄러 예약·쿼터·cgroup 크기가 모두 이것을 따른다.",
+    "parent": "ops.k8s.sidecar-lifecycle-resources",
+    "aliases": [
+      "effective request",
+      "유효 요청량",
+      "effective init request",
+      "파드 유효 요청"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/resource-management/effective-pod-requests-limits/"
     ]
   },
   {
@@ -11472,5 +11652,64 @@
     "refs": [
       "https://docs.docker.com/engine/network/port-publishing/"
     ]
+  },
+  {
+    "id": "ops.docker.cache-mode-max",
+    "title": "캐시 내보내기 모드(mode=min·max)",
+    "en": "Cache Export Mode (min and max)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Docker",
+    "summary": "--cache-to에서 최종 이미지 레이어만 남기는 min과 중간 단계까지 모두 남기는 max를 골라 캐시 크기와 적중률을 맞바꾸는 설정이다.",
+    "parent": "ops.docker.buildkit-cache-internals",
+    "aliases": [
+      "mode=max",
+      "cache mode max",
+      "캐시 모드 max"
+    ],
+    "refs": [
+      "https://docs.docker.com/build/cache/backends/"
+    ]
+  },
+  {
+    "id": "ops.k8s.endpointslice-zone-hints",
+    "title": "EndpointSlice 영역 힌트(hints.forZones)",
+    "en": "EndpointSlice Zone Hints",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "EndpointSlice 컨트롤러가 엔드포인트마다 어느 영역의 클라이언트가 써야 하는지 적어 두는 칸으로, kube-proxy가 이것을 보고 라우팅 대상을 거른다.",
+    "parent": "ops.k8s.topology-aware-routing",
+    "aliases": [
+      "forZones",
+      "topology hints",
+      "토폴로지 힌트",
+      "영역 힌트"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/services-networking/topology-aware-routing/"
+    ]
+  },
+  {
+    "id": "ops.k8s.limited-swap",
+    "title": "LimitedSwap 동작",
+    "en": "LimitedSwap Behavior",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "Burstable 파드만 메모리 요청 비율만큼 노드 스왑을 쓰게 하고 Guaranteed·BestEffort·높은 우선순위 파드는 스왑을 못 쓰게 하는 kubelet 설정이다.",
+    "parent": "ops.k8s.node-swap",
+    "aliases": [
+      "LimitedSwap",
+      "LimitedSwap 모드"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/cluster-administration/swap-memory-management/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   }
 ]

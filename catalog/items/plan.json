@@ -9785,6 +9785,73 @@
     "checked_at": "2026-11-13"
   },
   {
+    "id": "plan.figma.rest-file-query-scope",
+    "title": "Figma REST 파일 조회 범위와 응답 크기",
+    "en": "Scoping Figma REST File Queries: ids, depth, and geometry",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "Figma와 디자인 시스템",
+    "summary": "Figma 파일 API에서 노드 지정·깊이 제한·벡터 데이터 생략으로 응답 크기와 완전성 사이의 손익을 정하는 연동 설계다.",
+    "objectives": [
+      "파일 전체 조회와 노드 조회 엔드포인트가 돌려주는 범위의 차이를 설명할 수 있다",
+      "ids로 노드를 지정해도 조상 체인과 의존 컴포넌트가 함께 오는 이유를 근거로 응답 크기를 예측할 수 있다",
+      "depth·geometry·version 파라미터를 조합해 동기화 작업의 비용과 필요한 데이터를 맞출 수 있다",
+      "nodes 맵과 이미지 맵의 null 값을 원인별로 구분해 처리할 수 있다"
+    ],
+    "prerequisites": [
+      "plan.figma.rest-api-rate-limits"
+    ],
+    "related": [
+      "plan.figma.variables-rest-api-sync"
+    ],
+    "aliases": [
+      "Figma 파일 API",
+      "GET file nodes",
+      "Figma depth 파라미터",
+      "geometry=paths",
+      "Figma 노드 조회"
+    ],
+    "refs": [
+      "https://developers.figma.com/docs/rest-api/file-endpoints/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "plan.basics.act-rules-format",
+    "title": "ACT 규칙 형식으로 접근성 검사 규칙 설계하기",
+    "en": "Accessibility Conformance Testing (ACT) Rules Format",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "기획 기초",
+    "summary": "자동·수동 접근성 검사 결과가 도구마다 갈리지 않도록 적용 대상·기대 조건·결과값·요구사항 연결을 정해 검사 규칙을 쓰는 W3C 표준이다.",
+    "objectives": [
+      "원자 규칙과 복합 규칙의 입력과 기대 조건 차이를 설명할 수 있다",
+      "적용 대상과 기대 조건을 나눠 검사 규칙의 결과가 passed·failed·inapplicable 중 무엇인지 판정할 수 있다",
+      "실패 결과만 요구사항 불충족을 뜻하는 이유를 근거로 자동 검사 보고서를 해석할 수 있다",
+      "검사 도구가 규칙과 일치·부분 일치하는지 예제로 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "plan.basics.wcag-conformance-model",
+      "plan.basics.accessibility-testing-strategy"
+    ],
+    "related": [
+      "plan.basics.wcag-conformance-model"
+    ],
+    "aliases": [
+      "ACT 규칙",
+      "ACT Rules",
+      "접근성 적합성 테스트 규칙",
+      "ACT Rules Format",
+      "접근성 검사 규칙"
+    ],
+    "refs": [
+      "https://www.w3.org/TR/act-rules-format/"
+    ]
+  },
+  {
     "id": "plan.basics.wcag2ict",
     "title": "WCAG2ICT로 앱·문서에 WCAG 적용하기",
     "en": "Applying WCAG to Non-Web ICT with WCAG2ICT",
@@ -10232,6 +10299,38 @@
       "https://www.itl.nist.gov/div898/handbook/pri/section3/pri334.htm",
       "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3343.htm",
       "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3344.htm"
+    ]
+  },
+  {
+    "id": "plan.basics.response-surface-design-comparison",
+    "title": "반응 표면 설계 비교: 중심 합성 설계와 Box-Behnken",
+    "en": "Comparing Response Surface Designs: Central Composite vs Box-Behnken",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "기획 기초",
+    "summary": "곡률까지 잡는 2차 모형 실험에서 중심 합성 설계와 Box-Behnken 설계를 실행 횟수·수준 수·예측 품질·극단 조합 회피로 비교해 고르는 방법이다.",
+    "objectives": [
+      "중심점을 넣은 2수준 설계가 곡률을 감지만 하고 2차 항을 추정하지 못하는 이유를 설명할 수 있다",
+      "CCC·CCI·CCF의 축점 위치에 따른 수준 수와 예측 품질의 손익을 비교할 수 있다",
+      "요인 수와 극단 조합의 위험을 근거로 중심 합성 설계와 Box-Behnken 설계 중 하나를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "plan.basics.fractional-factorial-aliasing"
+    ],
+    "related": [
+      "plan.basics.experimental-unit-restricted-randomization"
+    ],
+    "aliases": [
+      "반응 표면 설계",
+      "response surface methodology",
+      "RSM 실험",
+      "Box-Behnken 설계",
+      "2차 모형 실험"
+    ],
+    "refs": [
+      "https://www.itl.nist.gov/div898/handbook/pri/section3/pri336.htm",
+      "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3363.htm"
     ]
   },
   {
@@ -11243,6 +11342,88 @@
     ],
     "refs": [
       "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3344.htm"
+    ]
+  },
+  {
+    "id": "plan.basics.central-composite-design",
+    "title": "중심 합성 설계(CCD)",
+    "en": "Central Composite Design",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "기획 기초",
+    "summary": "2수준 요인 설계에 중심점과 요인마다 두 개의 축점을 더해 2차 곡률을 추정하는 실험 설계다.",
+    "parent": "plan.basics.response-surface-design-comparison",
+    "aliases": [
+      "중심 합성 설계",
+      "CCD 설계",
+      "축점",
+      "star points",
+      "face-centered design"
+    ],
+    "refs": [
+      "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3361.htm"
+    ]
+  },
+  {
+    "id": "plan.basics.design-rotatability",
+    "title": "실험 설계의 회전 가능성(rotatability)",
+    "en": "Rotatability",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "기획 기초",
+    "summary": "예측값의 분산이 방향과 상관없이 설계 중심에서의 거리에만 달려 있게 하는 실험 설계의 성질이다.",
+    "parent": "plan.basics.response-surface-design-comparison",
+    "aliases": [
+      "회전 가능 설계",
+      "rotatable design",
+      "RSM 회전 가능성"
+    ],
+    "refs": [
+      "https://www.itl.nist.gov/div898/handbook/pri/section3/pri336.htm"
+    ]
+  },
+  {
+    "id": "plan.figma.image-render-limits",
+    "title": "Figma 이미지 렌더 한도와 실패 결과",
+    "en": "Figma Image Render Limits",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Figma와 디자인 시스템",
+    "summary": "Figma 이미지 API가 큰 렌더를 축소하고, URL을 일정 기간 뒤 만료하며, 그릴 것이 없는 노드에는 null을 돌려주는 규칙이다.",
+    "parent": "plan.figma.rest-file-query-scope",
+    "aliases": [
+      "Figma 이미지 내보내기 API",
+      "Figma GET images",
+      "Figma 렌더 한도",
+      "Figma image export limit"
+    ],
+    "refs": [
+      "https://developers.figma.com/docs/rest-api/file-endpoints/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "plan.basics.act-rule-outcome",
+    "title": "ACT 규칙 결과값(outcome)",
+    "en": "ACT Rule Outcome",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "기획 기초",
+    "summary": "ACT 규칙이 검사 대상마다 내는 passed·failed·inapplicable과 판단 보류인 cantTell·untested의 결과 표기다.",
+    "parent": "plan.basics.act-rules-format",
+    "aliases": [
+      "ACT 결과값",
+      "cantTell",
+      "inapplicable 결과",
+      "검사 결과값 outcome"
+    ],
+    "refs": [
+      "https://www.w3.org/TR/act-rules-format/"
     ]
   }
 ]

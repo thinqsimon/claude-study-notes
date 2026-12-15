@@ -10575,6 +10575,40 @@
     ]
   },
   {
+    "id": "llm.internals.vlm-internals",
+    "title": "비전-언어 모델의 내부: 비전 인코더·프로젝터·이미지 토큰",
+    "en": "Vision-Language Model Internals: Vision Encoder, Projector and Image Tokens",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "LLM 내부",
+    "summary": "오픈 비전-언어 모델이 이미지를 비전 인코더 특징으로 바꾸고 프로젝터로 언어 모델 임베딩에 맞춘 뒤 이미지 자리 토큰 위치에 끼워 넣는 과정과 해상도에 따른 토큰 수·정확도 손익을 분석한다.",
+    "objectives": [
+      "비전 인코더의 어느 층 특징을 고르고(vision_feature_layer) 프로젝터가 이를 언어 모델 임베딩 공간으로 옮기는 흐름을 설명할 수 있다",
+      "텍스트의 이미지 자리 토큰이 패치 수만큼 늘어나 이미지 특징과 합쳐지는 방식과, 이 수가 어긋나거나 잘리면 병합이 실패하는 원인을 분석할 수 있다",
+      "고해상도 이미지를 여러 타일과 축소본으로 나누는 방식이 작은 글씨 인식을 높이는 대신 이미지 토큰 수와 지연을 늘리는 손익을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.api.vision-input",
+      "llm.internals.tokenization-sampling"
+    ],
+    "related": [
+      "llm.api.visual-token"
+    ],
+    "aliases": [
+      "비전-언어 모델",
+      "vision-language model",
+      "VLM 내부",
+      "멀티모달 프로젝터",
+      "multimodal projector",
+      "LLaVA"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/transformers/main/en/model_doc/llava",
+      "https://huggingface.co/docs/transformers/main/en/model_doc/llava_next"
+    ]
+  },
+  {
     "id": "llm.internals.structured-decoding",
     "title": "구조화 출력의 보장과 한계",
     "en": "Guarantees of Structured Output",
@@ -11296,6 +11330,117 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-13"
+  },
+  {
+    "id": "llm.internals.contrastive-decoding",
+    "title": "대조 탐색과 DoLa 디코딩의 내부와 손익",
+    "en": "Contrastive Search and DoLa Decoding Internals",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "후보 토큰을 문맥 유사도나 얕은 층의 예측과 견주어 고르는 대조 탐색과 DoLa가 되풀이·사실성·계산량을 어떻게 맞바꾸는지 분석한다.",
+    "objectives": [
+      "대조 탐색이 top_k 후보마다 모델 확률과 기존 문맥과의 최대 유사도를 penalty_alpha로 섞어 점수를 매기는 원리와, alpha가 0이면 greedy와 같아지는 이유를 설명할 수 있다",
+      "DoLa가 마지막 층의 로짓을 앞쪽 층의 로짓과 대조해 특정 층에 모인 사실 지식을 키우는 방식과, 짧은 답·긴 답에 따라 높은 층·낮은 층을 고르는 기준을 설명할 수 있다",
+      "대조 탐색은 top_k가 클수록 계산이 늘고, DoLa는 GPT-2 같은 작은 모델에서 효과가 미미하며 디코더 전용 모델만 지원한다는 한계를 근거로 적용 여부를 판단할 수 있다",
+      "Transformers 본체에서 빠져 Hub의 custom_generate 저장소로 옮겨진 생성 방식을 쓸 때 원격 코드 실행과 버전 고정의 위험을 따질 수 있다"
+    ],
+    "prerequisites": [
+      "llm.internals.generate-decoding",
+      "llm.internals.tokenization-sampling"
+    ],
+    "related": [
+      "llm.internals.assisted-decoding",
+      "llm.internals.beam-search"
+    ],
+    "aliases": [
+      "대조 탐색",
+      "contrastive search",
+      "DoLa 디코딩",
+      "Decoding by Contrasting Layers",
+      "penalty_alpha"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/transformers/main/en/generation_strategies",
+      "https://huggingface.co/transformers-community/contrastive-search",
+      "https://huggingface.co/transformers-community/dola"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "llm.internals.lycoris-ia3-adapters",
+    "title": "LoRA 밖의 가벼운 어댑터 비교: LoHa·LoKr·IA3",
+    "en": "Beyond LoRA: LoHa, LoKr and IA3 Adapters",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "가중치 변화량을 아다마르 곱·크로네커 곱으로 나타내는 LoHa·LoKr와 활성값을 벡터로 키우고 줄이는 IA3가 학습 파라미터 수·표현력·지원 층에서 LoRA와 어떻게 다른지 분석한다.",
+    "objectives": [
+      "LoHa가 저랭크 행렬 두 쌍을 원소별 곱으로 합쳐 같은 파라미터 수로 LoRA보다 높은 실효 랭크를 얻는 원리를 설명할 수 있다",
+      "LoKr가 크로네커 곱으로 블록 행렬을 만들어 원래 가중치의 랭크를 지키고 ΔW 전체를 만들지 않고 계산하는 방식과 decompose_both·decompose_factor의 역할을 설명할 수 있다",
+      "IA3가 키·값 출력과 피드포워드 입력에 학습 벡터를 곱해 LoRA보다 훨씬 적은 파라미터로 적응하는 방식과 병합 뒤 추론 지연이 없는 이유를 설명할 수 있다",
+      "저장 공간·표현력·임베딩층과 Conv 층 지원·생태계 성숙도를 근거로 LoRA·LoHa·LoKr·IA3 중 무엇을 쓸지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.finetune.lora-internals"
+    ],
+    "related": [
+      "llm.internals.dora",
+      "llm.internals.adalora",
+      "llm.internals.orthogonal-finetuning"
+    ],
+    "aliases": [
+      "LoHa",
+      "LoKr",
+      "LyCORIS 어댑터",
+      "아다마르 곱 어댑터",
+      "크로네커 곱 어댑터"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/peft/main/en/package_reference/loha",
+      "https://huggingface.co/docs/peft/main/en/package_reference/lokr",
+      "https://huggingface.co/docs/peft/main/en/conceptual_guides/ia3"
+    ]
+  },
+  {
+    "id": "llm.internals.ssm-hybrid-models",
+    "title": "상태 공간 모델과 하이브리드 구조의 손익: Mamba·Jamba",
+    "en": "State Space Models and Hybrid Architectures: Mamba and Jamba",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "어텐션 대신 고정 크기 상태를 갱신하는 Mamba 계열과 어텐션층을 일부만 섞는 Jamba 같은 하이브리드 구조가 긴 문맥의 메모리·속도·정확도를 어떻게 맞바꾸는지 분석한다.",
+    "objectives": [
+      "Mamba 층이 KV 캐시 대신 합성곱 상태와 SSM 상태를 들고 다녀 문맥 길이와 무관한 캐시 크기를 갖는 원리를 어텐션과 비교해 설명할 수 있다",
+      "Jamba가 여러 층 중 일부에만 어텐션을 두고 MoE를 섞는 구성이 긴 문맥 처리량과 품질 사이에서 노리는 손익을 설명할 수 있다",
+      "최적화 커널(mamba-ssm·causal-conv1d)이 없을 때의 느린 대체 경로, 왼쪽 패딩 요구, Mamba 블록 양자화 회피 같은 실행 제약이 배포 판단에 주는 영향을 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.internals.kv-cache-strategies",
+      "llm.internals.moe-experts"
+    ],
+    "related": [
+      "mlops.serve.vllm-hybrid-kv-cache",
+      "llm.internals.sparse-attention"
+    ],
+    "aliases": [
+      "상태 공간 모델",
+      "state space model",
+      "Mamba 모델",
+      "Jamba",
+      "하이브리드 Mamba-어텐션",
+      "SSM 언어 모델"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/transformers/main/en/model_doc/mamba2",
+      "https://huggingface.co/docs/transformers/main/en/model_doc/jamba"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "llm.internals.kv-cache",
@@ -12307,6 +12452,112 @@
     ],
     "refs": [
       "https://huggingface.co/docs/peft/main/en/developer_guides/lora"
+    ]
+  },
+  {
+    "id": "llm.internals.custom-generate",
+    "title": "custom_generate(Hub 생성 방식 불러오기)",
+    "en": "custom_generate (Hub-hosted Generation Methods)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "Hub 저장소의 custom_generate 폴더에 든 디코딩 코드를 generate()에 넘겨 원래 생성 루프를 바꿔 쓰는 Transformers 기능으로, 원격 코드 실행 허용이 필요하다.",
+    "parent": "llm.internals.contrastive-decoding",
+    "aliases": [
+      "custom_generate",
+      "사용자 정의 생성 방식",
+      "custom generation method",
+      "transformers-community 생성 방식"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/transformers/main/en/generation_strategies"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "llm.internals.dola-layers",
+    "title": "dola_layers(DoLa 대조 층 선택)",
+    "en": "dola_layers (DoLa Premature Layer Selection)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "DoLa에서 마지막 층과 견줄 앞쪽 층을 low·high나 층 번호 목록으로 정하는 값으로, 짧은 답에는 위쪽 절반, 긴 추론 답에는 아래쪽 절반이 권장된다.",
+    "parent": "llm.internals.contrastive-decoding",
+    "aliases": [
+      "dola_layers",
+      "DoLa 층 선택",
+      "DoLa 대조 층"
+    ],
+    "refs": [
+      "https://huggingface.co/transformers-community/dola"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "llm.internals.ia3",
+    "title": "IA3(활성값 배율 학습 어댑터)",
+    "en": "IA3 (Infused Adapter by Inhibiting and Amplifying Inner Activations)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "키·값 출력과 피드포워드 입력에 학습한 벡터를 곱해 활성값을 키우거나 줄이는 PEFT 방식으로, LoRA보다 학습 파라미터가 훨씬 적고 병합하면 추론 지연이 없다.",
+    "parent": "llm.internals.lycoris-ia3-adapters",
+    "aliases": [
+      "IA3",
+      "(IA)3",
+      "IA3Config",
+      "feedforward_modules"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/peft/main/en/conceptual_guides/ia3"
+    ]
+  },
+  {
+    "id": "llm.internals.ssm-state-cache",
+    "title": "SSM 상태 캐시(합성곱 상태·SSM 상태)",
+    "en": "SSM State Cache (Convolutional and SSM States)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "Mamba 계열 모델이 다음 토큰 생성을 위해 들고 있는 선택적 스캔 뒤의 상태 행렬과 합성곱 상태로, 지난 토큰마다 쌓이는 KV 캐시와 달리 크기가 문맥 길이에 따라 늘지 않는다.",
+    "parent": "llm.internals.ssm-hybrid-models",
+    "related": [
+      "llm.internals.kv-cache"
+    ],
+    "aliases": [
+      "SSM 상태",
+      "SSM state",
+      "Mamba 상태 캐시",
+      "conv state",
+      "합성곱 상태"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/transformers/main/en/model_doc/mamba2"
+    ]
+  },
+  {
+    "id": "llm.internals.image-grid-pinpoints",
+    "title": "image_grid_pinpoints(고해상도 이미지 타일 해상도 목록)",
+    "en": "image_grid_pinpoints (AnyRes Tiling Resolutions)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "LLaVA-NeXT가 원본 크기에 가장 맞는 해상도를 골라 이미지를 여러 패치 타일로 나누도록 미리 정해 둔 해상도 목록으로, 큰 해상도가 골라질수록 이미지 토큰 수가 늘어난다.",
+    "parent": "llm.internals.vlm-internals",
+    "aliases": [
+      "image_grid_pinpoints",
+      "AnyRes",
+      "동적 고해상도 타일"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/transformers/main/en/model_doc/llava_next"
     ]
   }
 ]

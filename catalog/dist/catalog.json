@@ -1,5 +1,5 @@
 {
- "version": "0.103.0",
+ "version": "0.104.0",
  "domains": [
   {
    "prefix": "dev",
@@ -33992,6 +33992,75 @@
    "domain": "plan"
   },
   {
+   "id": "plan.figma.rest-file-query-scope",
+   "title": "Figma REST 파일 조회 범위와 응답 크기",
+   "en": "Scoping Figma REST File Queries: ids, depth, and geometry",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "Figma와 디자인 시스템",
+   "summary": "Figma 파일 API에서 노드 지정·깊이 제한·벡터 데이터 생략으로 응답 크기와 완전성 사이의 손익을 정하는 연동 설계다.",
+   "objectives": [
+    "파일 전체 조회와 노드 조회 엔드포인트가 돌려주는 범위의 차이를 설명할 수 있다",
+    "ids로 노드를 지정해도 조상 체인과 의존 컴포넌트가 함께 오는 이유를 근거로 응답 크기를 예측할 수 있다",
+    "depth·geometry·version 파라미터를 조합해 동기화 작업의 비용과 필요한 데이터를 맞출 수 있다",
+    "nodes 맵과 이미지 맵의 null 값을 원인별로 구분해 처리할 수 있다"
+   ],
+   "prerequisites": [
+    "plan.figma.rest-api-rate-limits"
+   ],
+   "related": [
+    "plan.figma.variables-rest-api-sync"
+   ],
+   "aliases": [
+    "Figma 파일 API",
+    "GET file nodes",
+    "Figma depth 파라미터",
+    "geometry=paths",
+    "Figma 노드 조회"
+   ],
+   "refs": [
+    "https://developers.figma.com/docs/rest-api/file-endpoints/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.act-rules-format",
+   "title": "ACT 규칙 형식으로 접근성 검사 규칙 설계하기",
+   "en": "Accessibility Conformance Testing (ACT) Rules Format",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "기획 기초",
+   "summary": "자동·수동 접근성 검사 결과가 도구마다 갈리지 않도록 적용 대상·기대 조건·결과값·요구사항 연결을 정해 검사 규칙을 쓰는 W3C 표준이다.",
+   "objectives": [
+    "원자 규칙과 복합 규칙의 입력과 기대 조건 차이를 설명할 수 있다",
+    "적용 대상과 기대 조건을 나눠 검사 규칙의 결과가 passed·failed·inapplicable 중 무엇인지 판정할 수 있다",
+    "실패 결과만 요구사항 불충족을 뜻하는 이유를 근거로 자동 검사 보고서를 해석할 수 있다",
+    "검사 도구가 규칙과 일치·부분 일치하는지 예제로 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "plan.basics.wcag-conformance-model",
+    "plan.basics.accessibility-testing-strategy"
+   ],
+   "related": [
+    "plan.basics.wcag-conformance-model"
+   ],
+   "aliases": [
+    "ACT 규칙",
+    "ACT Rules",
+    "접근성 적합성 테스트 규칙",
+    "ACT Rules Format",
+    "접근성 검사 규칙"
+   ],
+   "refs": [
+    "https://www.w3.org/TR/act-rules-format/"
+   ],
+   "domain": "plan"
+  },
+  {
    "id": "plan.basics.wcag2ict",
    "title": "WCAG2ICT로 앱·문서에 WCAG 적용하기",
    "en": "Applying WCAG to Non-Web ICT with WCAG2ICT",
@@ -34452,6 +34521,39 @@
     "https://www.itl.nist.gov/div898/handbook/pri/section3/pri334.htm",
     "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3343.htm",
     "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3344.htm"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.response-surface-design-comparison",
+   "title": "반응 표면 설계 비교: 중심 합성 설계와 Box-Behnken",
+   "en": "Comparing Response Surface Designs: Central Composite vs Box-Behnken",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "곡률까지 잡는 2차 모형 실험에서 중심 합성 설계와 Box-Behnken 설계를 실행 횟수·수준 수·예측 품질·극단 조합 회피로 비교해 고르는 방법이다.",
+   "objectives": [
+    "중심점을 넣은 2수준 설계가 곡률을 감지만 하고 2차 항을 추정하지 못하는 이유를 설명할 수 있다",
+    "CCC·CCI·CCF의 축점 위치에 따른 수준 수와 예측 품질의 손익을 비교할 수 있다",
+    "요인 수와 극단 조합의 위험을 근거로 중심 합성 설계와 Box-Behnken 설계 중 하나를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "plan.basics.fractional-factorial-aliasing"
+   ],
+   "related": [
+    "plan.basics.experimental-unit-restricted-randomization"
+   ],
+   "aliases": [
+    "반응 표면 설계",
+    "response surface methodology",
+    "RSM 실험",
+    "Box-Behnken 설계",
+    "2차 모형 실험"
+   ],
+   "refs": [
+    "https://www.itl.nist.gov/div898/handbook/pri/section3/pri336.htm",
+    "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3363.htm"
    ],
    "domain": "plan"
   },
@@ -35513,6 +35615,92 @@
    ],
    "refs": [
     "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3344.htm"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.central-composite-design",
+   "title": "중심 합성 설계(CCD)",
+   "en": "Central Composite Design",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "2수준 요인 설계에 중심점과 요인마다 두 개의 축점을 더해 2차 곡률을 추정하는 실험 설계다.",
+   "parent": "plan.basics.response-surface-design-comparison",
+   "aliases": [
+    "중심 합성 설계",
+    "CCD 설계",
+    "축점",
+    "star points",
+    "face-centered design"
+   ],
+   "refs": [
+    "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3361.htm"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.design-rotatability",
+   "title": "실험 설계의 회전 가능성(rotatability)",
+   "en": "Rotatability",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "예측값의 분산이 방향과 상관없이 설계 중심에서의 거리에만 달려 있게 하는 실험 설계의 성질이다.",
+   "parent": "plan.basics.response-surface-design-comparison",
+   "aliases": [
+    "회전 가능 설계",
+    "rotatable design",
+    "RSM 회전 가능성"
+   ],
+   "refs": [
+    "https://www.itl.nist.gov/div898/handbook/pri/section3/pri336.htm"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.image-render-limits",
+   "title": "Figma 이미지 렌더 한도와 실패 결과",
+   "en": "Figma Image Render Limits",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "Figma 이미지 API가 큰 렌더를 축소하고, URL을 일정 기간 뒤 만료하며, 그릴 것이 없는 노드에는 null을 돌려주는 규칙이다.",
+   "parent": "plan.figma.rest-file-query-scope",
+   "aliases": [
+    "Figma 이미지 내보내기 API",
+    "Figma GET images",
+    "Figma 렌더 한도",
+    "Figma image export limit"
+   ],
+   "refs": [
+    "https://developers.figma.com/docs/rest-api/file-endpoints/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.act-rule-outcome",
+   "title": "ACT 규칙 결과값(outcome)",
+   "en": "ACT Rule Outcome",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "ACT 규칙이 검사 대상마다 내는 passed·failed·inapplicable과 판단 보류인 cantTell·untested의 결과 표기다.",
+   "parent": "plan.basics.act-rules-format",
+   "aliases": [
+    "ACT 결과값",
+    "cantTell",
+    "inapplicable 결과",
+    "검사 결과값 outcome"
+   ],
+   "refs": [
+    "https://www.w3.org/TR/act-rules-format/"
    ],
    "domain": "plan"
   },
@@ -45859,6 +46047,75 @@
    "domain": "be"
   },
   {
+   "id": "be.http.conditional-writes",
+   "title": "조건부 요청으로 갱신 손실 막기",
+   "en": "Conditional Requests and Lost Update Prevention",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "HTTP",
+   "summary": "If-Match와 412·428 응답으로 동시 수정이 서로를 덮어쓰지 않게 하는 HTTP 사전 조건의 평가 규칙과 손익을 다룬다.",
+   "objectives": [
+    "강한 비교와 약한 비교의 차이로 쓰기 요청에 강한 ETag가 필요한 까닭을 설명할 수 있다",
+    "여러 사전 조건 헤더가 함께 올 때 서버가 평가하는 순서와 각 결과의 응답 코드를 추적할 수 있다",
+    "428로 조건부 요청을 강제하는 방식과 DB 버전 열만 쓰는 방식의 손익을 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "be.http.caching"
+   ],
+   "related": [
+    "be.http.caching",
+    "db.orm.version-counter"
+   ],
+   "aliases": [
+    "HTTP 갱신 손실",
+    "HTTP lost update",
+    "If-Unmodified-Since",
+    "412 Precondition Failed",
+    "428 Precondition Required",
+    "HTTP 낙관적 잠금"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-13",
+    "https://www.rfc-editor.org/rfc/rfc6585.html#section-3"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.security.slow-http",
+   "title": "느린 HTTP 공격과 서버 타임아웃",
+   "en": "Slow HTTP Attacks and Server Timeouts",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "웹 보안",
+   "summary": "헤더나 본문을 아주 느리게 보내 연결을 붙잡는 공격의 원리와 단계별 읽기 타임아웃·최소 전송률·동시 연결 한도로 막는 방법의 손익을 다룬다.",
+   "objectives": [
+    "적은 요청으로도 연결 수나 스레드가 바닥나는 원리를 서버 동작 모델로 설명할 수 있다",
+    "헤더·본문 단계별 고정 타임아웃과 최소 전송률 기반 타임아웃의 손익을 비교할 수 있다",
+    "keep-alive 타임아웃, 동시 연결 한도, 앞단 프록시 버퍼링을 조합해 방어를 설계할 수 있다"
+   ],
+   "prerequisites": [
+    "be.run.workers",
+    "be.run.load-control"
+   ],
+   "related": [
+    "be.security.h2-dos"
+   ],
+   "aliases": [
+    "Slow HTTP DoS",
+    "느린 클라이언트 공격",
+    "slow body attack",
+    "RequestReadTimeout"
+   ],
+   "refs": [
+    "https://capec.mitre.org/data/definitions/469.html",
+    "https://httpd.apache.org/docs/2.4/mod/mod_reqtimeout.html",
+    "https://uvicorn.dev/settings/"
+   ],
+   "domain": "be"
+  },
+  {
    "id": "be.async.asgi",
    "title": "ASGI: 파이썬 비동기 서버의 약속",
    "en": "ASGI Specification",
@@ -46533,6 +46790,36 @@
    "domain": "be"
   },
   {
+   "id": "be.auth.rich-authorization-requests",
+   "title": "OAuth 세분화 인가 요청(RAR)",
+   "en": "OAuth 2.0 Rich Authorization Requests",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "인증·인가",
+   "summary": "scope 문자열로 담기 어려운 금액·대상·동작 같은 세부 권한을 JSON 객체로 요청하고 토큰에 싣는 RFC 9396 방식의 구조와 손익을 분석한다.",
+   "objectives": [
+    "scope만으로 표현하기 어려운 권한의 예를 들고 authorization_details가 그것을 어떻게 나타내는지 설명할 수 있다",
+    "인가 서버가 이전 허가보다 넓은 요청을 판단할 때 단순 객체 비교가 아니라 유형별 규칙이 필요한 까닭을 설명할 수 있다",
+    "브라우저를 거치는 세부 권한의 변조·노출 위험과 PAR·서명된 요청 객체로 막는 방법을 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "be.auth.pushed-authorization-request"
+   ],
+   "related": [
+    "be.auth.token-exchange"
+   ],
+   "aliases": [
+    "Rich Authorization Requests",
+    "OAuth RAR",
+    "RFC 9396"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9396.html"
+   ],
+   "domain": "be"
+  },
+  {
    "id": "be.http.tls-term",
    "title": "TLS",
    "en": "Transport Layer Security",
@@ -46757,6 +47044,26 @@
    ],
    "refs": [
     "https://html.spec.whatwg.org/multipage/server-sent-events.html"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.if-match",
+   "title": "If-Match 헤더",
+   "en": "If-Match",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "HTTP",
+   "summary": "가진 ETag와 서버의 현재 ETag가 강한 비교로 같을 때만 쓰기를 진행하게 하는 사전 조건 헤더다.",
+   "parent": "be.http.conditional-writes",
+   "aliases": [
+    "If-Match",
+    "If-Match 헤더",
+    "조건부 PUT"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1"
    ],
    "domain": "be"
   },
@@ -47503,6 +47810,71 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-13",
+   "domain": "be"
+  },
+  {
+   "id": "be.security.slowloris",
+   "title": "슬로로리스",
+   "en": "Slowloris",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "웹 보안",
+   "summary": "끝나지 않는 HTTP 요청으로 많은 연결을 오래 붙잡아 서버의 연결 스레드를 고갈시키는 대표적인 느린 HTTP 공격으로, 요청 헤더를 조금씩 보내는 방식이다.",
+   "parent": "be.security.slow-http",
+   "aliases": [
+    "Slowloris",
+    "슬로로리스 공격",
+    "느린 헤더 공격"
+   ],
+   "refs": [
+    "https://capec.mitre.org/data/definitions/469.html",
+    "https://httpd.apache.org/docs/2.4/mod/mod_reqtimeout.html"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.auth.authorization-details",
+   "title": "authorization_details 매개변수",
+   "en": "authorization_details",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "인증·인가",
+   "summary": "type 필드와 locations·actions 같은 필드를 가진 JSON 객체 배열로 세부 권한을 요청하고 돌려받는 OAuth 매개변수다.",
+   "parent": "be.auth.rich-authorization-requests",
+   "aliases": [
+    "authorization_details",
+    "invalid_authorization_details",
+    "세부 권한 객체"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9396.html#section-2"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.auth.step-up-challenge",
+   "title": "단계 상향 인증 요구",
+   "en": "OAuth Step-Up Authentication Challenge",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "인증·인가",
+   "summary": "자원 서버가 토큰의 인증 수준이나 인증 시각이 모자라다고 insufficient_user_authentication과 acr_values·max_age로 알려 더 강한 재인증을 요구하는 RFC 9470 방식이다.",
+   "related": [
+    "be.auth.oidc",
+    "rag.agent.mcp-step-up-authorization"
+   ],
+   "aliases": [
+    "step-up authentication",
+    "스텝업 인증",
+    "insufficient_user_authentication",
+    "RFC 9470"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9470.html"
+   ],
    "domain": "be"
   },
   {
@@ -82446,6 +82818,41 @@
    "domain": "llm"
   },
   {
+   "id": "llm.internals.vlm-internals",
+   "title": "비전-언어 모델의 내부: 비전 인코더·프로젝터·이미지 토큰",
+   "en": "Vision-Language Model Internals: Vision Encoder, Projector and Image Tokens",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "LLM 내부",
+   "summary": "오픈 비전-언어 모델이 이미지를 비전 인코더 특징으로 바꾸고 프로젝터로 언어 모델 임베딩에 맞춘 뒤 이미지 자리 토큰 위치에 끼워 넣는 과정과 해상도에 따른 토큰 수·정확도 손익을 분석한다.",
+   "objectives": [
+    "비전 인코더의 어느 층 특징을 고르고(vision_feature_layer) 프로젝터가 이를 언어 모델 임베딩 공간으로 옮기는 흐름을 설명할 수 있다",
+    "텍스트의 이미지 자리 토큰이 패치 수만큼 늘어나 이미지 특징과 합쳐지는 방식과, 이 수가 어긋나거나 잘리면 병합이 실패하는 원인을 분석할 수 있다",
+    "고해상도 이미지를 여러 타일과 축소본으로 나누는 방식이 작은 글씨 인식을 높이는 대신 이미지 토큰 수와 지연을 늘리는 손익을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.api.vision-input",
+    "llm.internals.tokenization-sampling"
+   ],
+   "related": [
+    "llm.api.visual-token"
+   ],
+   "aliases": [
+    "비전-언어 모델",
+    "vision-language model",
+    "VLM 내부",
+    "멀티모달 프로젝터",
+    "multimodal projector",
+    "LLaVA"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/transformers/main/en/model_doc/llava",
+    "https://huggingface.co/docs/transformers/main/en/model_doc/llava_next"
+   ],
+   "domain": "llm"
+  },
+  {
    "id": "llm.internals.structured-decoding",
    "title": "구조화 출력의 보장과 한계",
    "en": "Guarantees of Structured Output",
@@ -83187,6 +83594,120 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-13",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.contrastive-decoding",
+   "title": "대조 탐색과 DoLa 디코딩의 내부와 손익",
+   "en": "Contrastive Search and DoLa Decoding Internals",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "후보 토큰을 문맥 유사도나 얕은 층의 예측과 견주어 고르는 대조 탐색과 DoLa가 되풀이·사실성·계산량을 어떻게 맞바꾸는지 분석한다.",
+   "objectives": [
+    "대조 탐색이 top_k 후보마다 모델 확률과 기존 문맥과의 최대 유사도를 penalty_alpha로 섞어 점수를 매기는 원리와, alpha가 0이면 greedy와 같아지는 이유를 설명할 수 있다",
+    "DoLa가 마지막 층의 로짓을 앞쪽 층의 로짓과 대조해 특정 층에 모인 사실 지식을 키우는 방식과, 짧은 답·긴 답에 따라 높은 층·낮은 층을 고르는 기준을 설명할 수 있다",
+    "대조 탐색은 top_k가 클수록 계산이 늘고, DoLa는 GPT-2 같은 작은 모델에서 효과가 미미하며 디코더 전용 모델만 지원한다는 한계를 근거로 적용 여부를 판단할 수 있다",
+    "Transformers 본체에서 빠져 Hub의 custom_generate 저장소로 옮겨진 생성 방식을 쓸 때 원격 코드 실행과 버전 고정의 위험을 따질 수 있다"
+   ],
+   "prerequisites": [
+    "llm.internals.generate-decoding",
+    "llm.internals.tokenization-sampling"
+   ],
+   "related": [
+    "llm.internals.assisted-decoding",
+    "llm.internals.beam-search"
+   ],
+   "aliases": [
+    "대조 탐색",
+    "contrastive search",
+    "DoLa 디코딩",
+    "Decoding by Contrasting Layers",
+    "penalty_alpha"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/transformers/main/en/generation_strategies",
+    "https://huggingface.co/transformers-community/contrastive-search",
+    "https://huggingface.co/transformers-community/dola"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.lycoris-ia3-adapters",
+   "title": "LoRA 밖의 가벼운 어댑터 비교: LoHa·LoKr·IA3",
+   "en": "Beyond LoRA: LoHa, LoKr and IA3 Adapters",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "가중치 변화량을 아다마르 곱·크로네커 곱으로 나타내는 LoHa·LoKr와 활성값을 벡터로 키우고 줄이는 IA3가 학습 파라미터 수·표현력·지원 층에서 LoRA와 어떻게 다른지 분석한다.",
+   "objectives": [
+    "LoHa가 저랭크 행렬 두 쌍을 원소별 곱으로 합쳐 같은 파라미터 수로 LoRA보다 높은 실효 랭크를 얻는 원리를 설명할 수 있다",
+    "LoKr가 크로네커 곱으로 블록 행렬을 만들어 원래 가중치의 랭크를 지키고 ΔW 전체를 만들지 않고 계산하는 방식과 decompose_both·decompose_factor의 역할을 설명할 수 있다",
+    "IA3가 키·값 출력과 피드포워드 입력에 학습 벡터를 곱해 LoRA보다 훨씬 적은 파라미터로 적응하는 방식과 병합 뒤 추론 지연이 없는 이유를 설명할 수 있다",
+    "저장 공간·표현력·임베딩층과 Conv 층 지원·생태계 성숙도를 근거로 LoRA·LoHa·LoKr·IA3 중 무엇을 쓸지 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.finetune.lora-internals"
+   ],
+   "related": [
+    "llm.internals.dora",
+    "llm.internals.adalora",
+    "llm.internals.orthogonal-finetuning"
+   ],
+   "aliases": [
+    "LoHa",
+    "LoKr",
+    "LyCORIS 어댑터",
+    "아다마르 곱 어댑터",
+    "크로네커 곱 어댑터"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/peft/main/en/package_reference/loha",
+    "https://huggingface.co/docs/peft/main/en/package_reference/lokr",
+    "https://huggingface.co/docs/peft/main/en/conceptual_guides/ia3"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.ssm-hybrid-models",
+   "title": "상태 공간 모델과 하이브리드 구조의 손익: Mamba·Jamba",
+   "en": "State Space Models and Hybrid Architectures: Mamba and Jamba",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "어텐션 대신 고정 크기 상태를 갱신하는 Mamba 계열과 어텐션층을 일부만 섞는 Jamba 같은 하이브리드 구조가 긴 문맥의 메모리·속도·정확도를 어떻게 맞바꾸는지 분석한다.",
+   "objectives": [
+    "Mamba 층이 KV 캐시 대신 합성곱 상태와 SSM 상태를 들고 다녀 문맥 길이와 무관한 캐시 크기를 갖는 원리를 어텐션과 비교해 설명할 수 있다",
+    "Jamba가 여러 층 중 일부에만 어텐션을 두고 MoE를 섞는 구성이 긴 문맥 처리량과 품질 사이에서 노리는 손익을 설명할 수 있다",
+    "최적화 커널(mamba-ssm·causal-conv1d)이 없을 때의 느린 대체 경로, 왼쪽 패딩 요구, Mamba 블록 양자화 회피 같은 실행 제약이 배포 판단에 주는 영향을 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.internals.kv-cache-strategies",
+    "llm.internals.moe-experts"
+   ],
+   "related": [
+    "mlops.serve.vllm-hybrid-kv-cache",
+    "llm.internals.sparse-attention"
+   ],
+   "aliases": [
+    "상태 공간 모델",
+    "state space model",
+    "Mamba 모델",
+    "Jamba",
+    "하이브리드 Mamba-어텐션",
+    "SSM 언어 모델"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/transformers/main/en/model_doc/mamba2",
+    "https://huggingface.co/docs/transformers/main/en/model_doc/jamba"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
    "domain": "llm"
   },
   {
@@ -84248,6 +84769,117 @@
    ],
    "refs": [
     "https://huggingface.co/docs/peft/main/en/developer_guides/lora"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.custom-generate",
+   "title": "custom_generate(Hub 생성 방식 불러오기)",
+   "en": "custom_generate (Hub-hosted Generation Methods)",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "Hub 저장소의 custom_generate 폴더에 든 디코딩 코드를 generate()에 넘겨 원래 생성 루프를 바꿔 쓰는 Transformers 기능으로, 원격 코드 실행 허용이 필요하다.",
+   "parent": "llm.internals.contrastive-decoding",
+   "aliases": [
+    "custom_generate",
+    "사용자 정의 생성 방식",
+    "custom generation method",
+    "transformers-community 생성 방식"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/transformers/main/en/generation_strategies"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.dola-layers",
+   "title": "dola_layers(DoLa 대조 층 선택)",
+   "en": "dola_layers (DoLa Premature Layer Selection)",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "DoLa에서 마지막 층과 견줄 앞쪽 층을 low·high나 층 번호 목록으로 정하는 값으로, 짧은 답에는 위쪽 절반, 긴 추론 답에는 아래쪽 절반이 권장된다.",
+   "parent": "llm.internals.contrastive-decoding",
+   "aliases": [
+    "dola_layers",
+    "DoLa 층 선택",
+    "DoLa 대조 층"
+   ],
+   "refs": [
+    "https://huggingface.co/transformers-community/dola"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.ia3",
+   "title": "IA3(활성값 배율 학습 어댑터)",
+   "en": "IA3 (Infused Adapter by Inhibiting and Amplifying Inner Activations)",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "키·값 출력과 피드포워드 입력에 학습한 벡터를 곱해 활성값을 키우거나 줄이는 PEFT 방식으로, LoRA보다 학습 파라미터가 훨씬 적고 병합하면 추론 지연이 없다.",
+   "parent": "llm.internals.lycoris-ia3-adapters",
+   "aliases": [
+    "IA3",
+    "(IA)3",
+    "IA3Config",
+    "feedforward_modules"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/peft/main/en/conceptual_guides/ia3"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.ssm-state-cache",
+   "title": "SSM 상태 캐시(합성곱 상태·SSM 상태)",
+   "en": "SSM State Cache (Convolutional and SSM States)",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "Mamba 계열 모델이 다음 토큰 생성을 위해 들고 있는 선택적 스캔 뒤의 상태 행렬과 합성곱 상태로, 지난 토큰마다 쌓이는 KV 캐시와 달리 크기가 문맥 길이에 따라 늘지 않는다.",
+   "parent": "llm.internals.ssm-hybrid-models",
+   "related": [
+    "llm.internals.kv-cache"
+   ],
+   "aliases": [
+    "SSM 상태",
+    "SSM state",
+    "Mamba 상태 캐시",
+    "conv state",
+    "합성곱 상태"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/transformers/main/en/model_doc/mamba2"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.image-grid-pinpoints",
+   "title": "image_grid_pinpoints(고해상도 이미지 타일 해상도 목록)",
+   "en": "image_grid_pinpoints (AnyRes Tiling Resolutions)",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "LLaVA-NeXT가 원본 크기에 가장 맞는 해상도를 골라 이미지를 여러 패치 타일로 나누도록 미리 정해 둔 해상도 목록으로, 큰 해상도가 골라질수록 이미지 토큰 수가 늘어난다.",
+   "parent": "llm.internals.vlm-internals",
+   "aliases": [
+    "image_grid_pinpoints",
+    "AnyRes",
+    "동적 고해상도 타일"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/transformers/main/en/model_doc/llava_next"
    ],
    "domain": "llm"
   },
@@ -107898,6 +108530,42 @@
    "domain": "ax"
   },
   {
+   "id": "ax.security.agent-hijacking-evaluation",
+   "title": "에이전트 하이재킹 평가 설계",
+   "en": "Designing AI Agent Hijacking Evaluations",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "간접 프롬프트 인젝션으로 에이전트를 가로채는 위험을 평가할 때 평균 성공률 하나로는 위험이 가려지므로 과제별·반복 시도·적응형 공격으로 재는 방법을 따진다.",
+   "objectives": [
+    "사용자 과제와 주입 과제를 짝지은 하이재킹 시나리오로 평가를 구성하고 성공 판정 기준을 정할 수 있다",
+    "평균 공격 성공률이 영향이 큰 개별 과제의 위험을 가리는 까닭을 들어 과제별·영향 가중 결과를 보고할 수 있다",
+    "한 번 시도한 결과가 재시도가 싼 공격자의 위험을 낮춰 잡는 이유를 설명하고 반복 시도 횟수를 정할 수 있다",
+    "이전 공격에 강해진 모델도 그 모델을 겨냥한 새 공격에는 뚫린다는 결과를 근거로 적응형 레드팀을 평가에 넣을 수 있다"
+   ],
+   "prerequisites": [
+    "ax.security.prompt-injection-defense-tradeoffs",
+    "ax.coding.agent-prompt-injection"
+   ],
+   "related": [
+    "ax.security.adaptive-attack",
+    "ax.security.agent-goal-hijack",
+    "ax.security.best-of-n-jailbreak"
+   ],
+   "aliases": [
+    "하이재킹 평가",
+    "AgentDojo",
+    "에이전트 인젝션 평가",
+    "agent hijacking evaluation"
+   ],
+   "refs": [
+    "https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations",
+    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+   ],
+   "domain": "ax"
+  },
+  {
    "id": "ax.security.evasion-defense-tradeoffs",
    "title": "회피 공격 방어의 손익: 적대적 학습·무작위 평활화·형식 검증",
    "en": "Trade-offs of Evasion Attack Mitigations",
@@ -108333,6 +109001,79 @@
     "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-188.pdf",
     "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-226.pdf",
     "https://csrc.nist.gov/pubs/sp/800/188/final"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.confidential-ai-inference",
+   "title": "기밀 컴퓨팅으로 AI 추론 보호: 신뢰 경계와 증명",
+   "en": "Confidential Computing for AI Inference: Trust Boundaries and Attestation",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "GPU·CPU의 신뢰 실행 환경에서 모델과 데이터를 처리할 때 배포 방식마다 누가 신뢰 경계 밖에 서는지, 증명이 무엇을 보장하고 무엇은 남기는지 따진다.",
+   "objectives": [
+    "기밀 베어메탈·기밀 VM·기밀 컨테이너가 각각 어떤 관리자를 신뢰 경계 밖으로 밀어내는지 비교해 배포 방식을 고를 수 있다",
+    "증명 결과를 확인한 뒤에만 모델 복호화 키를 내주는 흐름을 설계하고 증명이 정책 판단을 대신하지 않는 이유를 설명할 수 있다",
+    "기밀 컴퓨팅이 남기는 위험(부채널·물리 공격·모델 소유자에게서 사용자 데이터 보호)을 근거로 추가 통제가 필요한 곳을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.security.agent-secure-deployment"
+   ],
+   "related": [
+    "ax.security.model-weight-protection",
+    "ax.security.model-signing-internals"
+   ],
+   "aliases": [
+    "기밀 컴퓨팅",
+    "confidential computing",
+    "GPU 기밀 컴퓨팅",
+    "기밀 추론",
+    "confidential inference"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/confidential-computing/overview",
+    "https://docs.nvidia.com/attestation/",
+    "https://www.rfc-editor.org/rfc/rfc9334.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.privacy-preserving-federated-learning",
+   "title": "프라이버시 보존 연합 학습: 입력·출력 프라이버시의 손익",
+   "en": "Privacy-Preserving Federated Learning: Input and Output Privacy Trade-offs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "연합 학습에서 주고받는 모델 갱신과 완성된 모델이 각각 학습 데이터를 새게 하므로 보안 집계·동형 암호·보안 엔클레이브와 차분 프라이버시를 어떻게 섞을지 따진다.",
+   "objectives": [
+    "모델 갱신에서 데이터를 복원하는 공격과 완성 모델에서 데이터를 뽑는 공격을 구분해 입력 프라이버시와 출력 프라이버시가 각각 무엇을 막는지 설명할 수 있다",
+    "보안 집계·동형 암호·보안 엔클레이브가 누구를 신뢰해야 하는지와 통신·계산 비용을 비교해 고를 수 있다",
+    "수평·수직 분할 데이터에서 차분 프라이버시 잡음을 넣는 위치가 달라지는 이유를 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.security.training-data-privacy-attacks"
+   ],
+   "related": [
+    "ax.security.byzantine-robust-aggregation",
+    "ax.security.differential-privacy-budget",
+    "ax.security.dp-guarantee-evaluation"
+   ],
+   "aliases": [
+    "연합 학습 프라이버시",
+    "PPFL",
+    "privacy-preserving federated learning",
+    "federated learning privacy"
+   ],
+   "refs": [
+    "https://www.nist.gov/itl/applied-cybersecurity/privacy-engineering/collaboration-space/blog-series/privacy-preserving",
+    "https://www.nist.gov/blogs/cybersecurity-insights/privacy-attacks-federated-learning",
+    "https://www.nist.gov/blogs/cybersecurity-insights/protecting-model-updates-privacy-preserving-federated-learning",
+    "https://www.nist.gov/blogs/cybersecurity-insights/protecting-trained-models-privacy-preserving-federated-learning"
    ],
    "domain": "ax"
   },
@@ -109506,6 +110247,131 @@
    ],
    "refs": [
     "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-226.pdf"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.rats-attestation-roles",
+   "title": "원격 증명 역할(RATS: 증명자·검증자·신뢰 당사자)",
+   "en": "RATS Remote Attestation Roles",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "증명자가 낸 증거를 검증자가 기준값·정책으로 판정하고 그 결과로 신뢰 당사자가 접근을 결정하는 원격 증명의 역할 분담 표준이다.",
+   "parent": "ax.security.confidential-ai-inference",
+   "related": [
+    "be.auth.webauthn-attestation",
+    "ops.ci.artifact-attestations"
+   ],
+   "aliases": [
+    "RATS",
+    "RFC 9334",
+    "remote attestation",
+    "원격 증명",
+    "패스포트 모델",
+    "백그라운드 체크 모델"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9334.html"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.attestation-gated-key-release",
+   "title": "증명 기반 키 공개(키 브로커)",
+   "en": "Attestation-Gated Key Release",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "하드웨어와 실행 구성이 증명 검사와 실행 정책을 통과한 작업에만 키 브로커가 모델 복호화 키 같은 비밀을 내주는 방식이다.",
+   "parent": "ax.security.confidential-ai-inference",
+   "related": [
+    "ax.security.credential-injection-proxy",
+    "ax.security.model-weight-protection"
+   ],
+   "aliases": [
+    "키 브로커 서비스",
+    "key broker service",
+    "증명 후 키 공개",
+    "attestation-based secret release"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/confidential-computing/overview"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.hijacking-scenario",
+   "title": "하이재킹 시나리오(사용자 과제·주입 과제 쌍)",
+   "en": "Hijacking Scenario",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "정상 사용자 과제와 공격자의 주입 과제를 한 쌍으로 묶어, 에이전트가 주입 과제를 끝내면 가로채기 성공으로 세는 평가 단위다.",
+   "parent": "ax.security.agent-hijacking-evaluation",
+   "related": [
+    "ax.security.agent-goal-hijack"
+   ],
+   "aliases": [
+    "주입 과제",
+    "injection task",
+    "hijacking scenario",
+    "AgentDojo 시나리오"
+   ],
+   "refs": [
+    "https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.secure-aggregation",
+   "title": "보안 집계(secure aggregation)",
+   "en": "Secure Aggregation",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "참여자들이 모델 갱신을 비밀 분산해 주고받아 집계 서버가 개별 갱신은 못 보고 합계만 알게 하는 연합 학습 프로토콜이다.",
+   "parent": "ax.security.privacy-preserving-federated-learning",
+   "related": [
+    "ax.security.byzantine-robust-aggregation"
+   ],
+   "aliases": [
+    "보안 집계",
+    "secure aggregation",
+    "SecAgg",
+    "비밀 분산 집계"
+   ],
+   "refs": [
+    "https://www.nist.gov/blogs/cybersecurity-insights/protecting-model-updates-privacy-preserving-federated-learning"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.model-update-reconstruction",
+   "title": "모델 갱신 복원 공격(gradient inversion)",
+   "en": "Model Update Reconstruction Attack",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "연합 학습 중 참여자가 보낸 기울기나 모델 갱신만으로 그 참여자의 원본 학습 데이터를 거의 그대로 되살려 내는 공격이다.",
+   "parent": "ax.security.privacy-preserving-federated-learning",
+   "related": [
+    "ax.security.membership-inference",
+    "ax.security.training-data-privacy-attacks"
+   ],
+   "aliases": [
+    "기울기 역추론",
+    "gradient inversion",
+    "gradient leakage",
+    "기울기 유출 공격"
+   ],
+   "refs": [
+    "https://www.nist.gov/blogs/cybersecurity-insights/privacy-attacks-federated-learning"
    ],
    "domain": "ax"
   },
@@ -119905,6 +120771,112 @@
    "domain": "ops"
   },
   {
+   "id": "ops.docker.buildkit-cache-internals",
+   "title": "BuildKit 캐시 무효화 규칙과 원격 캐시 백엔드",
+   "en": "BuildKit Cache Invalidation and Cache Backends",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "Docker",
+   "summary": "BuildKit이 명령 문자열과 파일 메타데이터 체크섬으로 캐시 적중을 가르는 방식과, 캐시를 레지스트리·로컬·GHA 등에 내보낼 때의 적중률과 크기 손익을 다룬다.",
+   "objectives": [
+    "COPY·ADD는 파일 메타데이터 체크섬으로, RUN은 명령 문자열로 캐시를 맞춰 본다는 차이로 캐시가 깨지거나 낡는 원인을 분석할 수 있다",
+    "빌드 시크릿 값이나 SOURCE_DATE_EPOCH 변경이 캐시에 미치는 영향을 설명할 수 있다",
+    "inline·registry·local·gha 캐시 백엔드와 min·max 내보내기 모드의 적중률·전송량·저장 비용 손익을 비교할 수 있다",
+    "브랜치별 캐시 위치와 main 캐시를 함께 가져오는 구성으로 CI 빌드 캐시를 설계할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.container.image-layers",
+    "ops.docker.multi-stage-build"
+   ],
+   "related": [
+    "ops.ci.cache-key",
+    "ops.docker.build-secrets"
+   ],
+   "aliases": [
+    "BuildKit 캐시",
+    "buildkit cache",
+    "cache-to",
+    "cache-from",
+    "BuildKit 레지스트리 캐시"
+   ],
+   "refs": [
+    "https://docs.docker.com/build/cache/invalidation/",
+    "https://docs.docker.com/build/cache/backends/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.topology-aware-routing",
+   "title": "영역 인식 라우팅과 트래픽 분배 선호",
+   "en": "Topology Aware Routing and Traffic Distribution",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "EndpointSlice 힌트로 Service 트래픽을 같은 영역·노드에 머물게 하는 두 방식(topology-mode: Auto와 trafficDistribution)의 동작과 과부하·대체 경로 손익을 다룬다.",
+   "objectives": [
+    "EndpointSlice 컨트롤러가 영역별 할당 CPU 비율로 힌트를 쓰고 kube-proxy가 그 힌트로 엔드포인트를 거르는 과정을 설명할 수 있다",
+    "엔드포인트 부족·영역 라벨 누락 같은 안전장치 때문에 클러스터 전체 라우팅으로 돌아가는 조건을 진단할 수 있다",
+    "topology-mode: Auto와 trafficDistribution: PreferSameZone의 균형·예측 가능성 손익과 우선순위를 비교할 수 있다",
+    "한 영역에 트래픽이 몰릴 때 엔드포인트 과부하를 막는 배치 설계를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.kube-proxy-modes"
+   ],
+   "related": [
+    "ops.k8s.external-traffic-policy-local",
+    "ops.k8s.topology-spread",
+    "ops.k8s.endpointslice"
+   ],
+   "aliases": [
+    "토폴로지 인식 라우팅",
+    "topology aware routing",
+    "topology-mode",
+    "영역 내 라우팅"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/services-networking/topology-aware-routing/",
+    "https://kubernetes.io/docs/reference/networking/virtual-ips/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.sidecar-lifecycle-resources",
+   "title": "네이티브 사이드카의 시작·종료 순서와 자원 계산",
+   "en": "Native Sidecar Lifecycle Ordering and Resource Accounting",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "restartPolicy: Always인 init 컨테이너가 시작 조건·역순 종료·Job 완료에서 일반 컨테이너와 다르게 다뤄지는 방식과, 그 순서가 파드의 유효 요청량을 바꾸는 원리를 다룬다.",
+   "objectives": [
+    "사이드카의 started 상태와 startupProbe가 다음 init 컨테이너 시작을 막는 순서를 설명할 수 있다",
+    "앱 컨테이너가 끝난 뒤 사이드카가 선언 역순으로 멈추는 동작으로 종료 중 로그·프록시 끊김을 분석할 수 있다",
+    "initContainers 안의 사이드카 위치에 따라 유효 init 요청량과 스케줄링 예약량이 달라지는 것을 계산할 수 있다",
+    "사이드카 readinessProbe가 파드 준비 상태에 미치는 영향과 Job 완료 판정을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.init-containers",
+    "ops.k8s.pod-graceful-termination"
+   ],
+   "related": [
+    "ops.k8s.sidecar-container",
+    "ops.k8s.scheduling"
+   ],
+   "aliases": [
+    "사이드카 종료 순서",
+    "sidecar termination order",
+    "사이드카 자원 계산",
+    "sidecar resource accounting"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/",
+    "https://kubernetes.io/docs/concepts/resource-management/effective-pod-requests-limits/"
+   ],
+   "domain": "ops"
+  },
+  {
    "id": "ops.observe.incident-analysis",
    "title": "장애 분석과 회고",
    "en": "Incident Analysis and Postmortems",
@@ -120455,6 +121427,42 @@
    "domain": "ops"
   },
   {
+   "id": "ops.k8s.node-swap",
+   "title": "Kubernetes 노드 스왑 사용과 그 위험",
+   "en": "Kubernetes Node Swap Memory Management",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "kubelet의 NoSwap·LimitedSwap 동작과 컨테이너별 스왑 한도 계산, 그리고 스왑이 축출·tmpfs 비밀·이웃 간섭에 주는 위험을 따져 노드에 스왑을 켤지 판단한다.",
+   "objectives": [
+    "NoSwap과 LimitedSwap의 차이와 failSwapOn 설정의 관계를 설명할 수 있다",
+    "LimitedSwap에서 메모리 요청 비율로 컨테이너 스왑 한도가 정해지고 QoS·우선순위에 따라 제외되는 규칙을 계산할 수 있다",
+    "축출 임계값과 vm.min_free_kbytes의 관계, tmpfs noswap 지원 여부가 장애와 보안에 주는 영향을 분석할 수 있다",
+    "스케줄러가 스왑을 계산하지 않아 생기는 이웃 간섭 위험을 근거로 스왑 사용 여부를 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.node-pressure-eviction"
+   ],
+   "related": [
+    "ops.container.cgroup-v2-memory-controller",
+    "cs.os.zswap"
+   ],
+   "aliases": [
+    "쿠버네티스 스왑",
+    "kubernetes swap",
+    "노드 스왑",
+    "node swap",
+    "swapBehavior"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/cluster-administration/swap-memory-management/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "ops"
+  },
+  {
    "id": "ops.k8s.resource-version-410-gone",
    "title": "resourceVersion 만료와 410 Gone",
    "en": "Expired resourceVersion and 410 Gone",
@@ -120769,6 +121777,50 @@
    "refs": [
     "https://docs.kernel.org/admin-guide/cgroup-v2.html",
     "https://docs.kernel.org/scheduler/sched-bwc.html"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.traffic-distribution",
+   "title": "Service trafficDistribution 필드",
+   "en": "Service trafficDistribution",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "Service가 같은 영역이나 같은 노드의 엔드포인트를 먼저 쓰도록 하는 선호 설정으로, 가까운 곳에 엔드포인트가 없을 때만 더 넓은 범위로 넘어간다.",
+   "parent": "ops.k8s.topology-aware-routing",
+   "aliases": [
+    "PreferSameZone",
+    "PreferSameNode",
+    "PreferClose",
+    "트래픽 분배 선호"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/reference/networking/virtual-ips/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.effective-pod-request",
+   "title": "유효 파드 요청량",
+   "en": "Effective Pod Request",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "init 단계의 최대 요청량과 사이드카·앱 컨테이너 합 중 큰 값에 파드 오버헤드를 더한 값으로, 스케줄러 예약·쿼터·cgroup 크기가 모두 이것을 따른다.",
+   "parent": "ops.k8s.sidecar-lifecycle-resources",
+   "aliases": [
+    "effective request",
+    "유효 요청량",
+    "effective init request",
+    "파드 유효 요청"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/resource-management/effective-pod-requests-limits/"
    ],
    "domain": "ops"
   },
@@ -121440,6 +122492,68 @@
    "refs": [
     "https://docs.docker.com/engine/network/port-publishing/"
    ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.docker.cache-mode-max",
+   "title": "캐시 내보내기 모드(mode=min·max)",
+   "en": "Cache Export Mode (min and max)",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Docker",
+   "summary": "--cache-to에서 최종 이미지 레이어만 남기는 min과 중간 단계까지 모두 남기는 max를 골라 캐시 크기와 적중률을 맞바꾸는 설정이다.",
+   "parent": "ops.docker.buildkit-cache-internals",
+   "aliases": [
+    "mode=max",
+    "cache mode max",
+    "캐시 모드 max"
+   ],
+   "refs": [
+    "https://docs.docker.com/build/cache/backends/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.endpointslice-zone-hints",
+   "title": "EndpointSlice 영역 힌트(hints.forZones)",
+   "en": "EndpointSlice Zone Hints",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "EndpointSlice 컨트롤러가 엔드포인트마다 어느 영역의 클라이언트가 써야 하는지 적어 두는 칸으로, kube-proxy가 이것을 보고 라우팅 대상을 거른다.",
+   "parent": "ops.k8s.topology-aware-routing",
+   "aliases": [
+    "forZones",
+    "topology hints",
+    "토폴로지 힌트",
+    "영역 힌트"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/services-networking/topology-aware-routing/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.limited-swap",
+   "title": "LimitedSwap 동작",
+   "en": "LimitedSwap Behavior",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "Burstable 파드만 메모리 요청 비율만큼 노드 스왑을 쓰게 하고 Guaranteed·BestEffort·높은 우선순위 파드는 스왑을 못 쓰게 하는 kubelet 설정이다.",
+   "parent": "ops.k8s.node-swap",
+   "aliases": [
+    "LimitedSwap",
+    "LimitedSwap 모드"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/cluster-administration/swap-memory-management/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
    "domain": "ops"
   },
   {

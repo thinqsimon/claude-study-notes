@@ -10613,6 +10613,41 @@
     ]
   },
   {
+    "id": "ax.security.agent-hijacking-evaluation",
+    "title": "에이전트 하이재킹 평가 설계",
+    "en": "Designing AI Agent Hijacking Evaluations",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "간접 프롬프트 인젝션으로 에이전트를 가로채는 위험을 평가할 때 평균 성공률 하나로는 위험이 가려지므로 과제별·반복 시도·적응형 공격으로 재는 방법을 따진다.",
+    "objectives": [
+      "사용자 과제와 주입 과제를 짝지은 하이재킹 시나리오로 평가를 구성하고 성공 판정 기준을 정할 수 있다",
+      "평균 공격 성공률이 영향이 큰 개별 과제의 위험을 가리는 까닭을 들어 과제별·영향 가중 결과를 보고할 수 있다",
+      "한 번 시도한 결과가 재시도가 싼 공격자의 위험을 낮춰 잡는 이유를 설명하고 반복 시도 횟수를 정할 수 있다",
+      "이전 공격에 강해진 모델도 그 모델을 겨냥한 새 공격에는 뚫린다는 결과를 근거로 적응형 레드팀을 평가에 넣을 수 있다"
+    ],
+    "prerequisites": [
+      "ax.security.prompt-injection-defense-tradeoffs",
+      "ax.coding.agent-prompt-injection"
+    ],
+    "related": [
+      "ax.security.adaptive-attack",
+      "ax.security.agent-goal-hijack",
+      "ax.security.best-of-n-jailbreak"
+    ],
+    "aliases": [
+      "하이재킹 평가",
+      "AgentDojo",
+      "에이전트 인젝션 평가",
+      "agent hijacking evaluation"
+    ],
+    "refs": [
+      "https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations",
+      "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    ]
+  },
+  {
     "id": "ax.security.evasion-defense-tradeoffs",
     "title": "회피 공격 방어의 손익: 적대적 학습·무작위 평활화·형식 검증",
     "en": "Trade-offs of Evasion Attack Mitigations",
@@ -11037,6 +11072,77 @@
       "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-188.pdf",
       "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-226.pdf",
       "https://csrc.nist.gov/pubs/sp/800/188/final"
+    ]
+  },
+  {
+    "id": "ax.security.confidential-ai-inference",
+    "title": "기밀 컴퓨팅으로 AI 추론 보호: 신뢰 경계와 증명",
+    "en": "Confidential Computing for AI Inference: Trust Boundaries and Attestation",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "GPU·CPU의 신뢰 실행 환경에서 모델과 데이터를 처리할 때 배포 방식마다 누가 신뢰 경계 밖에 서는지, 증명이 무엇을 보장하고 무엇은 남기는지 따진다.",
+    "objectives": [
+      "기밀 베어메탈·기밀 VM·기밀 컨테이너가 각각 어떤 관리자를 신뢰 경계 밖으로 밀어내는지 비교해 배포 방식을 고를 수 있다",
+      "증명 결과를 확인한 뒤에만 모델 복호화 키를 내주는 흐름을 설계하고 증명이 정책 판단을 대신하지 않는 이유를 설명할 수 있다",
+      "기밀 컴퓨팅이 남기는 위험(부채널·물리 공격·모델 소유자에게서 사용자 데이터 보호)을 근거로 추가 통제가 필요한 곳을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.security.agent-secure-deployment"
+    ],
+    "related": [
+      "ax.security.model-weight-protection",
+      "ax.security.model-signing-internals"
+    ],
+    "aliases": [
+      "기밀 컴퓨팅",
+      "confidential computing",
+      "GPU 기밀 컴퓨팅",
+      "기밀 추론",
+      "confidential inference"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/confidential-computing/overview",
+      "https://docs.nvidia.com/attestation/",
+      "https://www.rfc-editor.org/rfc/rfc9334.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.security.privacy-preserving-federated-learning",
+    "title": "프라이버시 보존 연합 학습: 입력·출력 프라이버시의 손익",
+    "en": "Privacy-Preserving Federated Learning: Input and Output Privacy Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "연합 학습에서 주고받는 모델 갱신과 완성된 모델이 각각 학습 데이터를 새게 하므로 보안 집계·동형 암호·보안 엔클레이브와 차분 프라이버시를 어떻게 섞을지 따진다.",
+    "objectives": [
+      "모델 갱신에서 데이터를 복원하는 공격과 완성 모델에서 데이터를 뽑는 공격을 구분해 입력 프라이버시와 출력 프라이버시가 각각 무엇을 막는지 설명할 수 있다",
+      "보안 집계·동형 암호·보안 엔클레이브가 누구를 신뢰해야 하는지와 통신·계산 비용을 비교해 고를 수 있다",
+      "수평·수직 분할 데이터에서 차분 프라이버시 잡음을 넣는 위치가 달라지는 이유를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.security.training-data-privacy-attacks"
+    ],
+    "related": [
+      "ax.security.byzantine-robust-aggregation",
+      "ax.security.differential-privacy-budget",
+      "ax.security.dp-guarantee-evaluation"
+    ],
+    "aliases": [
+      "연합 학습 프라이버시",
+      "PPFL",
+      "privacy-preserving federated learning",
+      "federated learning privacy"
+    ],
+    "refs": [
+      "https://www.nist.gov/itl/applied-cybersecurity/privacy-engineering/collaboration-space/blog-series/privacy-preserving",
+      "https://www.nist.gov/blogs/cybersecurity-insights/privacy-attacks-federated-learning",
+      "https://www.nist.gov/blogs/cybersecurity-insights/protecting-model-updates-privacy-preserving-federated-learning",
+      "https://www.nist.gov/blogs/cybersecurity-insights/protecting-trained-models-privacy-preserving-federated-learning"
     ]
   },
   {
@@ -12156,6 +12262,126 @@
     ],
     "refs": [
       "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-226.pdf"
+    ]
+  },
+  {
+    "id": "ax.security.rats-attestation-roles",
+    "title": "원격 증명 역할(RATS: 증명자·검증자·신뢰 당사자)",
+    "en": "RATS Remote Attestation Roles",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "증명자가 낸 증거를 검증자가 기준값·정책으로 판정하고 그 결과로 신뢰 당사자가 접근을 결정하는 원격 증명의 역할 분담 표준이다.",
+    "parent": "ax.security.confidential-ai-inference",
+    "related": [
+      "be.auth.webauthn-attestation",
+      "ops.ci.artifact-attestations"
+    ],
+    "aliases": [
+      "RATS",
+      "RFC 9334",
+      "remote attestation",
+      "원격 증명",
+      "패스포트 모델",
+      "백그라운드 체크 모델"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc9334.html"
+    ]
+  },
+  {
+    "id": "ax.security.attestation-gated-key-release",
+    "title": "증명 기반 키 공개(키 브로커)",
+    "en": "Attestation-Gated Key Release",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "하드웨어와 실행 구성이 증명 검사와 실행 정책을 통과한 작업에만 키 브로커가 모델 복호화 키 같은 비밀을 내주는 방식이다.",
+    "parent": "ax.security.confidential-ai-inference",
+    "related": [
+      "ax.security.credential-injection-proxy",
+      "ax.security.model-weight-protection"
+    ],
+    "aliases": [
+      "키 브로커 서비스",
+      "key broker service",
+      "증명 후 키 공개",
+      "attestation-based secret release"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/confidential-computing/overview"
+    ]
+  },
+  {
+    "id": "ax.security.hijacking-scenario",
+    "title": "하이재킹 시나리오(사용자 과제·주입 과제 쌍)",
+    "en": "Hijacking Scenario",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "정상 사용자 과제와 공격자의 주입 과제를 한 쌍으로 묶어, 에이전트가 주입 과제를 끝내면 가로채기 성공으로 세는 평가 단위다.",
+    "parent": "ax.security.agent-hijacking-evaluation",
+    "related": [
+      "ax.security.agent-goal-hijack"
+    ],
+    "aliases": [
+      "주입 과제",
+      "injection task",
+      "hijacking scenario",
+      "AgentDojo 시나리오"
+    ],
+    "refs": [
+      "https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations"
+    ]
+  },
+  {
+    "id": "ax.security.secure-aggregation",
+    "title": "보안 집계(secure aggregation)",
+    "en": "Secure Aggregation",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "참여자들이 모델 갱신을 비밀 분산해 주고받아 집계 서버가 개별 갱신은 못 보고 합계만 알게 하는 연합 학습 프로토콜이다.",
+    "parent": "ax.security.privacy-preserving-federated-learning",
+    "related": [
+      "ax.security.byzantine-robust-aggregation"
+    ],
+    "aliases": [
+      "보안 집계",
+      "secure aggregation",
+      "SecAgg",
+      "비밀 분산 집계"
+    ],
+    "refs": [
+      "https://www.nist.gov/blogs/cybersecurity-insights/protecting-model-updates-privacy-preserving-federated-learning"
+    ]
+  },
+  {
+    "id": "ax.security.model-update-reconstruction",
+    "title": "모델 갱신 복원 공격(gradient inversion)",
+    "en": "Model Update Reconstruction Attack",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "연합 학습 중 참여자가 보낸 기울기나 모델 갱신만으로 그 참여자의 원본 학습 데이터를 거의 그대로 되살려 내는 공격이다.",
+    "parent": "ax.security.privacy-preserving-federated-learning",
+    "related": [
+      "ax.security.membership-inference",
+      "ax.security.training-data-privacy-attacks"
+    ],
+    "aliases": [
+      "기울기 역추론",
+      "gradient inversion",
+      "gradient leakage",
+      "기울기 유출 공격"
+    ],
+    "refs": [
+      "https://www.nist.gov/blogs/cybersecurity-insights/privacy-attacks-federated-learning"
     ]
   }
 ]
