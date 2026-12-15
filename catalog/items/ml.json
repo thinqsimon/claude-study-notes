@@ -10482,6 +10482,39 @@
     ]
   },
   {
+    "id": "ml.unsupervised.kde-internals",
+    "title": "커널 밀도 추정 내부: 트리 근사와 대역폭의 손익",
+    "en": "Kernel Density Estimation Internals: Tree Approximation and Bandwidth",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "점마다 놓은 커널을 합하는 밀도 추정이 KD·볼 트리와 허용 오차로 계산을 줄이는 방식과, 대역폭·커널 선택이 편향·분산과 속도에 주는 손익을 다룬다.",
+    "objectives": [
+      "KernelDensity가 KD 트리·볼 트리 순회와 atol·rtol 허용 오차로 정확도를 속도와 바꾸는 원리를 설명할 수 있다",
+      "대역폭 크기에 따른 편향·분산 변화와 다봉 분포가 과하게 평활되는 원인을 분석할 수 있다",
+      "커널 종류와 거리 척도가 정규화·표본 생성 가능 여부·고차원 성능에 주는 제약을 근거로 설정을 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.nearest-neighbor-algorithms"
+    ],
+    "related": [
+      "ml.unsupervised.gaussian-mixture-internals"
+    ],
+    "aliases": [
+      "커널 밀도 추정",
+      "kernel density estimation",
+      "KernelDensity",
+      "sklearn KernelDensity",
+      "KDE 밀도 추정"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/density.html",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KernelDensity.html",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gaussian_kde.html"
+    ]
+  },
+  {
     "id": "ml.nn.activation-checkpointing",
     "title": "활성화 체크포인팅(torch.utils.checkpoint)",
     "en": "Activation Checkpointing",
@@ -11540,6 +11573,27 @@
     ],
     "refs": [
       "https://scikit-learn.org/stable/modules/manifold.html"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.kde-bandwidth-rules",
+    "title": "Scott·Silverman 대역폭 규칙",
+    "en": "Scott's and Silverman's Bandwidth Rules",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "표본 수와 차원 수만으로 커널 밀도 추정의 대역폭 배율을 정하는 경험 규칙으로, 단봉 분포에 맞춰져 있어 다봉 분포는 지나치게 매끄럽게 만들 수 있다.",
+    "parent": "ml.unsupervised.kde-internals",
+    "aliases": [
+      "Scott 대역폭 규칙",
+      "Silverman 대역폭 규칙",
+      "Silverman's rule of thumb",
+      "bw_method",
+      "bandwidth='scott'"
+    ],
+    "refs": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gaussian_kde.html"
     ]
   }
 ]
