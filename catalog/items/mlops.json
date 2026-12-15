@@ -5322,6 +5322,76 @@
     ]
   },
   {
+    "id": "mlops.serve.ray-serve-first-deployment",
+    "title": "Ray Serve로 모델 배포 만들기: 배포와 애플리케이션",
+    "en": "Building a Ray Serve Deployment and Application",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "파이썬 클래스에 @serve.deployment를 붙여 배포로 만들고 bind로 묶은 애플리케이션을 serve run으로 띄워 HTTP 요청을 받는다.",
+    "objectives": [
+      "모델을 불러오는 클래스를 @serve.deployment로 감싸고 bind와 serve run으로 로컬 HTTP 서비스를 띄울 수 있다",
+      "num_replicas와 ray_actor_options로 복제본 수와 복제본마다 쓸 CPU·GPU를 정할 수 있다",
+      "한 배포의 핸들을 다른 배포 생성자에 넘겨 전처리·추론 단계를 나눈 애플리케이션을 만들 수 있다",
+      "같은 설정을 데코레이터·.options()·설정 파일에 함께 두었을 때 어느 값이 이기는지 구분할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.ray-core-basics"
+    ],
+    "related": [
+      "mlops.serve.local-model-serving",
+      "mlops.serve.bentoml-first-service"
+    ],
+    "aliases": [
+      "Ray Serve",
+      "serve.deployment",
+      "Ray Serve 배포",
+      "serve run",
+      "Ray Serve deployment"
+    ],
+    "refs": [
+      "https://docs.ray.io/en/latest/serve/getting_started.html",
+      "https://docs.ray.io/en/latest/serve/configure-serve-deployment.html",
+      "https://docs.ray.io/en/latest/serve/model_composition.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.kserve-first-inference-service",
+    "title": "KServe InferenceService로 첫 모델 배포하기",
+    "en": "Deploying a First KServe InferenceService",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "쿠버네티스에 InferenceService YAML 하나를 적용해 저장소의 모델을 예측 서버로 띄우고 READY를 확인한 뒤 요청을 보내 본다.",
+    "objectives": [
+      "modelFormat과 storageUri를 채운 InferenceService YAML을 작성해 kubectl로 적용할 수 있다",
+      "kubectl get inferenceservices로 READY가 True인지와 URL을 확인할 수 있다",
+      "인그레스 주소와 Host 헤더를 맞춰 /v1/models/이름:predict로 예측 요청을 보낼 수 있다",
+      "자원 requests·limits를 정해 예측 서버가 쓸 CPU·메모리를 제한할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.local-model-serving"
+    ],
+    "related": [
+      "mlops.serve.kserve-canary-rollout",
+      "mlops.serve.kserve-modelcar"
+    ],
+    "aliases": [
+      "KServe",
+      "InferenceService",
+      "KServe 배포",
+      "KServe isvc",
+      "kserve inference service"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/getting-started/predictive-first-isvc"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
     "id": "mlops.track.experiment-tracking",
     "title": "실험 추적: 파라미터·지표·모델 기록하기",
     "en": "Experiment Tracking with MLflow",
@@ -5487,6 +5557,40 @@
     ],
     "refs": [
       "https://docs.ray.io/en/latest/data/batch-inference.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.triton-model-repository",
+    "title": "Triton 모델 저장소 만들기: 폴더 구조와 config.pbtxt",
+    "en": "Setting Up a Triton Model Repository",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "Triton Inference Server가 읽는 모델 저장소를 모델 폴더·숫자 버전 폴더·config.pbtxt 규칙에 맞춰 만들고 서버에 올린다.",
+    "objectives": [
+      "모델 이름 폴더 아래 숫자 버전 폴더와 백엔드별 파일 이름(model.onnx·model.pt·model.py 등)을 맞춰 저장소를 만들 수 있다",
+      "config.pbtxt에 backend·max_batch_size·입력·출력 텐서를 적고 자동 생성 설정과의 차이를 구분할 수 있다",
+      "0으로 시작하거나 숫자가 아닌 버전 폴더가 무시되는 실수를 찾아 고칠 수 있다",
+      "--model-repository로 로컬 폴더나 클라우드 저장소 경로를 지정해 서버를 띄울 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.local-model-serving"
+    ],
+    "related": [
+      "mlops.serve.triton-batcher-design",
+      "mlops.serve.triton-ensemble-vs-bls"
+    ],
+    "aliases": [
+      "Triton 모델 저장소",
+      "Triton model repository",
+      "config.pbtxt",
+      "Triton Inference Server",
+      "트리톤 서버"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_repository.html",
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html"
     ]
   },
   {
@@ -6057,6 +6161,52 @@
     ],
     "refs": [
       "https://docs.ray.io/en/latest/ray-core/scheduling/resources.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.ray-deployment-handle",
+    "title": "DeploymentHandle과 DeploymentResponse",
+    "en": "DeploymentHandle and DeploymentResponse",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "Ray Serve에서 한 배포가 다른 배포를 부르는 손잡이로, .remote() 호출은 결과 대신 await로 풀어 쓰는 응답 객체를 바로 돌려준다.",
+    "parent": "mlops.serve.ray-serve-first-deployment",
+    "related": [
+      "mlops.serve.ray-object-ref"
+    ],
+    "aliases": [
+      "DeploymentHandle",
+      "디플로이먼트 핸들",
+      "DeploymentResponse",
+      "Ray Serve 핸들"
+    ],
+    "refs": [
+      "https://docs.ray.io/en/latest/serve/model_composition.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.kserve-storage-uri",
+    "title": "storageUri와 modelFormat(KServe)",
+    "en": "KServe storageUri and modelFormat",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "InferenceService의 predictor에 모델 파일이 있는 저장소 주소와 sklearn 같은 모델 형식을 적어, KServe가 알맞은 서버로 모델을 띄우게 하는 두 칸이다.",
+    "parent": "mlops.serve.kserve-first-inference-service",
+    "related": [
+      "mlops.serve.kserve-storage-initializer"
+    ],
+    "aliases": [
+      "storageUri",
+      "modelFormat",
+      "KServe 모델 경로",
+      "KServe 모델 형식"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/getting-started/predictive-first-isvc"
     ]
   },
   {
@@ -6951,6 +7101,85 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-11"
+  },
+  {
+    "id": "mlops.serve.ray-serve-user-config",
+    "title": "user_config(재시작 없이 바꾸는 배포 설정)",
+    "en": "Ray Serve user_config",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "Ray Serve 배포의 reconfigure 메서드로 전달되는 JSON 설정값으로, 복제본을 다시 띄우지 않고 임계값 같은 값을 바꿀 때 쓴다.",
+    "parent": "mlops.serve.ray-serve-first-deployment",
+    "aliases": [
+      "user_config",
+      "Ray Serve reconfigure",
+      "Ray Serve user_config"
+    ],
+    "refs": [
+      "https://docs.ray.io/en/latest/serve/configure-serve-deployment.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.kserve-v1-predict-protocol",
+    "title": "KServe V1 추론 프로토콜(/v1/models/이름:predict)",
+    "en": "KServe V1 Inference Protocol",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "KServe 예측 서버에 instances 배열을 담은 JSON을 /v1/models/모델이름:predict로 보내고 predictions 배열로 답을 받는 요청 형식이다.",
+    "parent": "mlops.serve.kserve-first-inference-service",
+    "related": [
+      "mlops.serve.invocations-endpoint"
+    ],
+    "aliases": [
+      "KServe V1 protocol",
+      "KServe 예측 요청"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/getting-started/predictive-first-isvc"
+    ]
+  },
+  {
+    "id": "mlops.serve.triton-version-policy",
+    "title": "version_policy(Triton 모델 버전 정책)",
+    "en": "Triton Model Version Policy",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "Triton 모델 설정에서 저장소의 여러 버전 폴더 가운데 어느 버전을 서비스할지 전부·최신 n개·지정 버전 중 하나로 정하는 칸이다.",
+    "parent": "mlops.serve.triton-model-repository",
+    "aliases": [
+      "version_policy",
+      "Triton 버전 정책",
+      "Triton model versions"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.triton-instance-group",
+    "title": "instance_group(Triton 모델 실행 인스턴스 수와 장치)",
+    "en": "Triton Instance Group",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "Triton 모델 설정에서 모델을 몇 벌 띄워 어느 GPU나 CPU에서 동시에 실행할지 count와 kind로 정하는 칸이다.",
+    "parent": "mlops.serve.triton-model-repository",
+    "aliases": [
+      "instance_group",
+      "Triton 인스턴스 그룹",
+      "KIND_GPU",
+      "KIND_CPU"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html"
+    ]
   },
   {
     "id": "mlops.eval.llm-regression",

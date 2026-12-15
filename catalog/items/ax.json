@@ -5786,6 +5786,136 @@
     ]
   },
   {
+    "id": "ax.coding.settings-scopes",
+    "title": "Claude Code 설정 범위 고르기: 사용자·프로젝트·개인",
+    "en": "Claude Code Settings Scopes and Precedence",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "같은 설정을 나만 쓸지 팀과 나눌지에 따라 넣을 파일을 고르고, 여러 파일이 겹칠 때 어느 값이 이기는지 안다.",
+    "objectives": [
+      "설정 하나를 사용자·공용 프로젝트·개인 프로젝트 파일 중 어디에 둘지 골라 넣을 수 있다",
+      "같은 키가 여러 파일에 있을 때 관리형·명령줄·개인·공용·사용자 순서로 이기는 값을 찾을 수 있다",
+      "/status로 실제로 읽힌 설정 파일을 확인하고 적용되지 않은 값의 원인을 좁힐 수 있다"
+    ],
+    "prerequisites": [
+      "ax.coding.permission-rules"
+    ],
+    "related": [
+      "ax.coding.settings-file",
+      "ax.coding.managed-settings",
+      "ax.coding.permission-rule-debugging"
+    ],
+    "aliases": [
+      "Claude Code 설정 우선순위",
+      "Claude Code settings precedence",
+      "Claude Code 설정 범위"
+    ],
+    "refs": [
+      "https://code.claude.com/docs/en/settings"
+    ]
+  },
+  {
+    "id": "ax.coding.copilot-instruction-types",
+    "title": "Copilot 지시 파일 고르기: 저장소 전체·경로별·AGENTS.md",
+    "en": "Choosing Copilot Repository Instruction Files",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "저장소 전체 지시, 파일 경로별 지시, 에이전트용 AGENTS.md의 쓰임을 가려 규칙을 알맞은 파일에 나눠 적는다.",
+    "objectives": [
+      "저장소 전체에 걸 규칙과 특정 파일 종류에만 걸 규칙을 나눠 알맞은 지시 파일에 적을 수 있다",
+      "applyTo 패턴으로 경로별 지시 파일이 어느 파일에 적용될지 정할 수 있다",
+      "개인·저장소·조직 지시가 함께 들어갈 때 서로 부딪히지 않게 정리할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.coding.copilot-prompting"
+    ],
+    "related": [
+      "ax.coding.copilot-instructions",
+      "ax.coding.claude-md",
+      "ax.coding.codex-agents-md"
+    ],
+    "aliases": [
+      "Copilot 지시 파일 종류",
+      "Copilot instruction files"
+    ],
+    "refs": [
+      "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.coding.codex-exec",
+    "title": "스크립트와 CI에서 Codex 돌리기: codex exec",
+    "en": "Running Codex Non-interactively with codex exec",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "codex exec로 화면 없이 Codex에 일을 시키고 최종 답만 받아 다음 단계에 넘기며, 기본 읽기 전용 샌드박스를 필요한 만큼만 넓힌다.",
+    "objectives": [
+      "codex exec로 작업을 실행하고 최종 답을 파일이나 파이프로 넘길 수 있다",
+      "작업에 맞게 --sandbox 값을 골라 파일 수정 범위를 정할 수 있다",
+      "--json이나 --output-schema로 다음 단계가 읽기 쉬운 결과를 받을 수 있다",
+      "CI에서 API 키를 한 번의 실행에만 넘겨 저장소 코드가 읽지 못하게 할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.coding.codex-cli-quickstart"
+    ],
+    "related": [
+      "ax.coding.headless-mode",
+      "ax.coding.codex-permission-modes"
+    ],
+    "aliases": [
+      "codex exec",
+      "Codex 비대화 모드",
+      "Codex non-interactive",
+      "Codex CI 실행"
+    ],
+    "refs": [
+      "https://learn.chatgpt.com/docs/non-interactive-mode"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.coding.codex-agents-md",
+    "title": "AGENTS.md로 Codex에 작업 규칙 알려주기",
+    "en": "AGENTS.md Instructions for Codex",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "전역 폴더와 저장소 뿌리부터 현재 폴더까지의 AGENTS.md가 이어 붙는 순서를 알고, 하위 폴더 규칙으로 위쪽 규칙을 덮어쓴다.",
+    "objectives": [
+      "전역·저장소·하위 폴더 중 어디에 AGENTS.md를 둘지 골라 규칙을 적을 수 있다",
+      "가까운 폴더의 지시가 나중에 붙어 앞의 지시를 이긴다는 순서로 결과를 예상할 수 있다",
+      "합친 크기 한도에 걸려 지시가 잘리는 실수를 알아채고 파일을 나눌 수 있다",
+      "Codex에게 현재 지시를 요약하게 해 어떤 파일이 읽혔는지 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.coding.codex-cli-quickstart"
+    ],
+    "related": [
+      "ax.coding.claude-md",
+      "ax.coding.copilot-instruction-types"
+    ],
+    "aliases": [
+      "Codex 지시 파일",
+      "Codex AGENTS.md",
+      "AGENTS.md 탐색 순서"
+    ],
+    "refs": [
+      "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
     "id": "ax.coding.scheduled-tasks",
     "title": "에이전트 작업 예약하기: /loop와 클라우드 예약 작업",
     "en": "Scheduling Agent Work with /loop and Cloud Scheduled Tasks",
@@ -6714,6 +6844,32 @@
     "checked_at": "2026-12-14"
   },
   {
+    "id": "ax.coding.codex-config-toml",
+    "title": "Codex 설정 파일(config.toml)과 프로필",
+    "en": "Codex config.toml and Profiles",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "Codex의 모델·승인 정책·샌드박스 기본값을 담는 TOML 파일로, 명령줄 값이 가장 우선하고 신뢰한 프로젝트의 .codex/config.toml이 사용자 파일보다 앞선다.",
+    "related": [
+      "ax.coding.settings-scopes",
+      "ax.coding.codex-permission-modes"
+    ],
+    "aliases": [
+      "Codex 설정",
+      "Codex 프로필",
+      "codex --profile",
+      "Codex config.toml",
+      "~/.codex/config.toml"
+    ],
+    "refs": [
+      "https://learn.chatgpt.com/docs/config-file/config-basic"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
     "id": "ax.governance.gpai-model",
     "title": "범용 AI 모델(GPAI)",
     "en": "General-Purpose AI Model",
@@ -7354,6 +7510,114 @@
     "refs": [
       "https://airc.nist.gov/airmf-resources/playbook/govern/"
     ]
+  },
+  {
+    "id": "ax.coding.settings-list-merge",
+    "title": "설정 목록 합치기(권한 규칙 병합)",
+    "en": "Settings List Merging",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "permissions.allow 같은 목록 설정은 여러 파일의 값을 하나로 합치므로, 낮은 범위의 파일도 항목을 더할 수는 있지만 지울 수는 없다.",
+    "parent": "ax.coding.settings-scopes",
+    "aliases": [
+      "권한 목록 병합",
+      "Claude Code 설정 병합",
+      "permissions.allow 병합"
+    ],
+    "refs": [
+      "https://code.claude.com/docs/en/settings"
+    ]
+  },
+  {
+    "id": "ax.coding.copilot-path-instructions",
+    "title": "Copilot 경로별 지시 파일(.instructions.md)",
+    "en": "Copilot Path-specific Instructions",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": ".github/instructions 폴더의 .instructions.md 파일 머리말에 applyTo 패턴을 적어, 맞는 파일을 다룰 때만 그 규칙이 저장소 전체 지시와 함께 들어가게 한다.",
+    "parent": "ax.coding.copilot-instruction-types",
+    "aliases": [
+      "Copilot applyTo",
+      "경로별 지시 파일",
+      "path-specific instructions"
+    ],
+    "refs": [
+      "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.coding.codex-output-schema",
+    "title": "Codex 결과 형식 고정(--output-schema)",
+    "en": "Codex Output Schema",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "codex exec에 JSON Schema 파일을 넘겨 마지막 답이 정해진 필드를 갖춘 JSON으로 나오게 해, 다음 단계 스크립트가 안정적으로 읽게 한다.",
+    "parent": "ax.coding.codex-exec",
+    "related": [
+      "ax.coding.headless-json-output"
+    ],
+    "aliases": [
+      "output-schema",
+      "Codex JSON 스키마 출력",
+      "Codex 구조화 출력"
+    ],
+    "refs": [
+      "https://learn.chatgpt.com/docs/non-interactive-mode"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.coding.codex-exec-json-events",
+    "title": "codex exec JSON 이벤트 스트림(--json)",
+    "en": "codex exec JSON Lines Event Stream",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "codex exec에 --json을 붙이면 표준 출력이 스레드 시작·턴 완료·실패 같은 이벤트를 한 줄에 하나씩 담은 JSON Lines가 되어, 스크립트가 진행 상황을 읽을 수 있다.",
+    "parent": "ax.coding.codex-exec",
+    "related": [
+      "ax.coding.headless-json-output"
+    ],
+    "aliases": [
+      "codex exec --json",
+      "Codex JSONL 이벤트",
+      "Codex 이벤트 스트림"
+    ],
+    "refs": [
+      "https://learn.chatgpt.com/docs/non-interactive-mode"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.coding.agents-override-md",
+    "title": "AGENTS.override.md(지시 덮어쓰기 파일)",
+    "en": "AGENTS.override.md",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "같은 폴더에 있으면 AGENTS.md 대신 읽히는 Codex 지시 파일로, 공용 지시를 지우지 않고 잠시 다른 규칙을 쓰고 싶을 때 둔다.",
+    "parent": "ax.coding.codex-agents-md",
+    "aliases": [
+      "AGENTS.override",
+      "지시 덮어쓰기 파일"
+    ],
+    "refs": [
+      "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "ax.security.model-output-handling",
