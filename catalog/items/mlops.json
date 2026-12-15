@@ -7694,6 +7694,77 @@
     "checked_at": "2026-11-13"
   },
   {
+    "id": "mlops.track.mlflow-server-security",
+    "title": "MLflow 추적 서버 보안 설계: 인증·권한과 네트워크 보호",
+    "en": "Securing the MLflow Tracking Server: Authentication, Permissions, and Network Protection",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "여럿이 함께 쓰는 MLflow 추적 서버에 basic-auth 인증과 리소스별 권한을 걸고, 허용 호스트·CORS 설정으로 외부 공격을 막는 운영 설계다.",
+    "objectives": [
+      "mlflow server --app-name basic-auth로 인증을 켜고 관리자 비밀번호·서버 비밀 키·인증 DB를 운영에 맞게 정할 수 있다",
+      "실험·등록 모델·프롬프트가 각각 따로 권한을 갖는다는 점을 근거로 팀별 READ·EDIT·MANAGE 배분을 설계할 수 있다",
+      "--allowed-hosts와 --cors-allowed-origins 기본값이 개발용인 이유를 말하고 운영 주소에 맞게 좁힐 수 있다",
+      "요청이 403이나 호스트 거부로 막힐 때 권한 설정과 보안 미들웨어 중 어디가 원인인지 가려낼 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.track.experiment-tracking",
+      "mlops.track.mlflow-artifact-proxy"
+    ],
+    "related": [
+      "mlops.serve.vllm-server-hardening",
+      "mlops.track.mlflow-artifact-proxy"
+    ],
+    "aliases": [
+      "MLflow 인증",
+      "MLflow authentication",
+      "MLflow basic auth",
+      "MLflow 서버 보안",
+      "MLflow 권한 설정"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/self-hosting/security/basic-http-auth/",
+      "https://mlflow.org/docs/latest/self-hosting/security/network/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "mlops.track.mlflow-backend-store-ops",
+    "title": "MLflow 백엔드 저장소 고르기와 스키마 업그레이드",
+    "en": "Choosing and Upgrading the MLflow Backend Store",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "MLflow 메타데이터를 담을 저장소로 파일 저장소 대신 SQL 데이터베이스를 고르고, 버전을 올릴 때 스키마 마이그레이션과 삭제 데이터 정리를 안전하게 하는 운영법이다.",
+    "objectives": [
+      "파일 저장소와 SQLite·PostgreSQL 같은 데이터베이스 저장소를 성능·모델 레지스트리 지원·여러 서버 운영 기준으로 비교해 고를 수 있다",
+      "MLflow를 올린 뒤 서버가 시작되지 않을 때 스키마가 낡은 것이 원인인지 판단하고 백업 후 mlflow db upgrade로 맞출 수 있다",
+      "삭제한 런이 저장 공간을 계속 차지하는 이유를 설명하고 mlflow gc로 영구 삭제하는 시점을 정할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.track.experiment-tracking",
+      "mlops.track.mlflow-artifact-proxy"
+    ],
+    "related": [
+      "mlops.track.mlflow-artifact-proxy"
+    ],
+    "aliases": [
+      "MLflow 백엔드 저장소",
+      "MLflow backend store",
+      "--backend-store-uri",
+      "MLflow 데이터베이스",
+      "MLflow 파일 저장소"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/self-hosting/architecture/backend-store/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
     "id": "mlops.serve.kserve-canary-rollout",
     "title": "KServe로 모델 카나리 출시하고 되돌리기",
     "en": "Canary Rollout and Rollback with KServe",
@@ -8044,6 +8115,42 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-12"
+  },
+  {
+    "id": "mlops.track.mlflow-webhooks",
+    "title": "MLflow 웹훅으로 레지스트리 변경 받기: 서명 검증과 재시도",
+    "en": "MLflow Webhooks: Signature Verification and Retries",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "모델 버전 등록·별칭 이동·프롬프트 변경 같은 MLflow 이벤트를 웹훅으로 CI나 배포 시스템에 알리고, 서명 검증과 재시도를 고려해 받는 쪽을 설계한다.",
+    "objectives": [
+      "모델 버전 생성이나 별칭 변경 이벤트를 웹훅으로 받아 평가·배포 작업을 시작하는 흐름을 설계할 수 있다",
+      "X-MLflow-Signature 헤더의 HMAC 서명과 타임스탬프로 위조·재전송 요청을 걸러 내는 수신 코드를 만들 수 있다",
+      "어떤 응답 코드가 재시도되는지 알고 같은 이벤트가 여러 번 와도 안전하게 처리하도록 받는 쪽을 만들 수 있다",
+      "내부 주소로 보내는 웹훅이 막히는 이유를 SSRF 방어 기본값으로 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.track.model-promotion",
+      "be.integrate.webhook"
+    ],
+    "related": [
+      "be.integrate.webhook",
+      "mlops.prompt.registry"
+    ],
+    "aliases": [
+      "MLflow 웹훅",
+      "MLflow webhook",
+      "create_webhook",
+      "모델 레지스트리 웹훅",
+      "model registry webhook"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/self-hosting/webhooks/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "mlops.eval.llm-judge",
@@ -8448,6 +8555,72 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-12"
+  },
+  {
+    "id": "mlops.track.mlflow-permission-levels",
+    "title": "MLflow 권한 단계(READ·USE·EDIT·MANAGE)",
+    "en": "MLflow Permission Levels",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "MLflow basic-auth에서 사용자가 실험·등록 모델·프롬프트에 할 수 있는 일을 읽기부터 삭제·관리까지 네 단계와 무권한으로 나눈 값이다.",
+    "parent": "mlops.track.mlflow-server-security",
+    "aliases": [
+      "MLflow permission",
+      "MLflow 권한 단계",
+      "default_permission",
+      "NO_PERMISSIONS"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/self-hosting/security/basic-http-auth/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "mlops.track.mlflow-allowed-hosts",
+    "title": "MLflow 허용 호스트(--allowed-hosts)",
+    "en": "MLflow Allowed Hosts",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "MLflow 서버가 요청의 Host 헤더를 확인해 정해 둔 주소로 온 요청만 받게 하는 설정으로, DNS 리바인딩 공격을 막는다.",
+    "parent": "mlops.track.mlflow-server-security",
+    "aliases": [
+      "MLFLOW_SERVER_ALLOWED_HOSTS",
+      "MLflow DNS 리바인딩 방어",
+      "MLflow 호스트 헤더 검사",
+      "MLflow allowed hosts"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/self-hosting/security/network/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "mlops.track.mlflow-db-upgrade",
+    "title": "MLflow 스키마 마이그레이션(mlflow db upgrade)",
+    "en": "MLflow Database Schema Migration",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "MLflow 버전을 올린 뒤 백엔드 데이터베이스의 표 구조를 새 버전에 맞추는 명령으로, 하지 않으면 서버가 시작되지 않는다.",
+    "parent": "mlops.track.mlflow-backend-store-ops",
+    "aliases": [
+      "mlflow db upgrade",
+      "MLflow DB 마이그레이션",
+      "MLflow schema migration",
+      "MLflow 스키마 업그레이드"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/self-hosting/architecture/backend-store/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "mlops.prompt.alias",
@@ -9403,6 +9576,47 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-13"
+  },
+  {
+    "id": "mlops.track.mlflow-gc",
+    "title": "MLflow 영구 삭제(mlflow gc)",
+    "en": "MLflow Garbage Collection",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "삭제 표시만 된 런의 메타데이터와 아티팩트를 저장소에서 실제로 지워 공간을 되찾는 명령이다.",
+    "parent": "mlops.track.mlflow-backend-store-ops",
+    "aliases": [
+      "mlflow gc",
+      "MLflow 런 영구 삭제",
+      "MLflow garbage collection",
+      "삭제된 런 정리"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/self-hosting/architecture/backend-store/"
+    ]
+  },
+  {
+    "id": "mlops.track.mlflow-webhook-signature",
+    "title": "MLflow 웹훅 서명(X-MLflow-Signature)",
+    "en": "MLflow Webhook Signature",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "MLflow가 웹훅 요청마다 비밀값으로 만든 HMAC-SHA256 서명을 헤더에 실어, 받는 쪽이 보낸 이와 내용이 진짜인지 확인하게 하는 값이다.",
+    "parent": "mlops.track.mlflow-webhooks",
+    "aliases": [
+      "X-MLflow-Signature",
+      "MLflow 웹훅 HMAC",
+      "MLflow webhook secret"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/self-hosting/webhooks/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "mlops.serve.vllm-v1-process-architecture",

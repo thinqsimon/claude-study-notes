@@ -8239,6 +8239,78 @@
     "checked_at": "2026-11-12"
   },
   {
+    "id": "rag.agent.interrupt-rules-design",
+    "title": "LangGraph 인터럽트 규칙과 재개 오류 찾기",
+    "en": "LangGraph Interrupt Rules and Resume Debugging",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "사람 승인을 기다리는 인터럽트가 재개 때 엉뚱한 값을 받거나 멈추지 않는 원인을 호출 순서·예외 처리·재개 입력 규칙으로 가려내는 설계다.",
+    "objectives": [
+      "interrupt()를 넓은 try/except로 감싸면 멈춤이 사라지는 까닭을 설명하고 잡을 예외를 좁혀 고칠 수 있다",
+      "재개 값이 호출 위치 순서로 짝지어진다는 점에서 조건부로 건너뛰거나 순서가 바뀐 인터럽트가 잘못된 값을 받은 원인을 찾을 수 있다",
+      "병렬로 걸린 여러 인터럽트를 인터럽트 id별 값으로 한 번에 재개하고 같은 스레드 id를 써야 하는 이유를 말할 수 있다",
+      "검증 반복을 노드 안 무한 루프 대신 조건부 엣지로 다시 보내는 구조와 JSON으로 직렬화되는 값만 넘기는 규칙을 골라 적용할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.checkpoint-persistence",
+      "rag.agent.graph-api"
+    ],
+    "related": [
+      "rag.agent.fault-tolerance-design",
+      "rag.agent.hitl-middleware",
+      "rag.agent.interrupt"
+    ],
+    "aliases": [
+      "LangGraph 인터럽트 규칙",
+      "rules of interrupts",
+      "LangGraph 인터럽트 재개 오류"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langgraph/interrupts"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "rag.agent.mcp-deprecated-migration",
+    "title": "MCP 폐기 예정 기능 이전 설계: 샘플링·루트·로깅",
+    "en": "Migrating Off Deprecated MCP Features: Sampling, Roots, Logging",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "2026-07-28 판에서 폐기 예정이 된 MCP 샘플링·루트·로깅을 쓰는 서버와 클라이언트를 직접 LLM 호출·도구 인자·stderr와 OpenTelemetry로 옮기는 설계다.",
+    "objectives": [
+      "MCP 기능의 Active·Deprecated·Removed 상태와 최소 12개월 유예 규칙을 보고 이전을 언제까지 끝내야 하는지 정할 수 있다",
+      "샘플링으로 클라이언트 모델을 빌려 쓰던 서버를 LLM 제공자 API 직접 호출로 바꿀 때 키 관리와 사람 승인 책임이 어디로 옮겨 가는지 설명할 수 있다",
+      "루트로 받던 작업 폴더를 도구 인자·리소스 URI·서버 설정 가운데 무엇으로 넘길지 고르고 경로 검증을 서버에 둘 수 있다",
+      "MCP 로깅 알림 대신 stdio에서는 stderr, 관측에는 OpenTelemetry를 쓰도록 바꿀 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.mcp-connect"
+    ],
+    "related": [
+      "rag.agent.mcp-version-compat",
+      "rag.agent.mcp-mrtr-design"
+    ],
+    "aliases": [
+      "MCP 폐기 기능",
+      "MCP deprecated features",
+      "MCP 폐기 예정 기능 이전",
+      "SEP-2577"
+    ],
+    "refs": [
+      "https://modelcontextprotocol.io/specification/2026-07-28/deprecated",
+      "https://modelcontextprotocol.io/community/feature-lifecycle",
+      "https://modelcontextprotocol.io/specification/2026-07-28/client/sampling",
+      "https://modelcontextprotocol.io/specification/2026-07-28/client/roots"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
     "id": "rag.agent.agent-server-cron-webhook",
     "title": "Agent Server 예약 실행과 웹훅 설계: 스레드·정리·완료 알림",
     "en": "Designing Agent Server Cron Jobs and Webhooks",
@@ -8376,6 +8448,42 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-12"
+  },
+  {
+    "id": "rag.agent.headless-tools-design",
+    "title": "헤드리스 도구 설계: 브라우저에서 도구 실행하기",
+    "en": "Designing Headless Tools for Client-Side Execution",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "서버 에이전트가 고른 도구를 인터럽트로 넘겨 사용자 브라우저에서 실행하고 결과로 재개할지, 서버에서 실행할지를 데이터 위치와 기기 API로 정하는 설계다.",
+    "objectives": [
+      "IndexedDB·위치 정보·클립보드처럼 브라우저에만 있는 데이터나 API가 필요한지를 보고 도구를 서버와 클라이언트 중 어디서 실행할지 고를 수 있다",
+      "서버 도구가 interrupt()로 호출 정보를 넘기고 프런트엔드가 같은 이름의 구현을 실행해 재개하는 흐름에서 이름·인자 스키마가 어긋난 원인을 찾을 수 있다",
+      "임의 코드 실행 도구 하나 대신 좁고 타입이 정해진 도구 여러 개와 사람 승인을 두는 이유를 보안 면에서 말할 수 있다",
+      "DOM 노드나 파일 핸들처럼 직렬화되지 않는 값을 돌려줘 재개가 깨지는 문제를 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.frontend-stream-rejoin",
+      "rag.agent.checkpoint-persistence"
+    ],
+    "related": [
+      "rag.basics.client-server-tools",
+      "rag.agent.interrupt-rules-design"
+    ],
+    "aliases": [
+      "LangChain 헤드리스 도구",
+      "LangChain headless tools",
+      "프런트엔드 실행 도구",
+      "브라우저 실행 도구",
+      "client-side tool execution"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/frontend/headless-tools"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "rag.retrieval.reranking",
@@ -8747,6 +8855,26 @@
     ],
     "refs": [
       "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval"
+    ]
+  },
+  {
+    "id": "rag.agent.interrupt-resume-matching",
+    "title": "인터럽트 재개 값의 위치 짝짓기",
+    "en": "Positional Matching of Interrupt Resume Values",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "한 노드의 여러 interrupt() 호출이 재개 값을 호출 순서대로 받기 때문에 실행마다 호출 순서가 같아야 한다는 규칙이다.",
+    "parent": "rag.agent.interrupt-rules-design",
+    "aliases": [
+      "LangGraph 인터럽트 순서",
+      "LangGraph interrupt order",
+      "재개 값 순서 짝짓기",
+      "resume value matching"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langgraph/interrupts"
     ]
   },
   {
@@ -9567,6 +9695,93 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-12"
+  },
+  {
+    "id": "rag.agent.multi-interrupt-resume",
+    "title": "여러 인터럽트 한 번에 재개하기",
+    "en": "Resuming Multiple Pending Interrupts",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "병렬 분기에서 동시에 걸린 인터럽트들을 인터럽트 id와 재개 값을 짝지은 맵 하나로 같은 스레드에서 함께 이어 가는 방법이다.",
+    "parent": "rag.agent.interrupt-rules-design",
+    "aliases": [
+      "다중 인터럽트 재개",
+      "LangGraph multiple interrupts",
+      "인터럽트 id 재개",
+      "interrupt id resume map"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langgraph/interrupts"
+    ]
+  },
+  {
+    "id": "rag.agent.mcp-sampling",
+    "title": "MCP 샘플링(sampling/createMessage)",
+    "en": "MCP Sampling",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "MCP 서버가 클라이언트에게 LLM 생성을 대신 맡기는 기능으로, 2026-07-28 판부터 폐기 예정이라 새 구현에는 쓰지 않는다.",
+    "parent": "rag.agent.mcp-deprecated-migration",
+    "aliases": [
+      "MCP 샘플링",
+      "MCP sampling",
+      "sampling/createMessage",
+      "modelPreferences"
+    ],
+    "refs": [
+      "https://modelcontextprotocol.io/specification/2026-07-28/client/sampling"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "rag.agent.mcp-roots",
+    "title": "MCP 루트(roots/list)",
+    "en": "MCP Roots",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "클라이언트가 서버에 관련 작업 폴더를 file URI 목록으로 알려 주는 기능으로, 접근 통제가 아닌 안내이며 2026-07-28 판부터 폐기 예정이다.",
+    "parent": "rag.agent.mcp-deprecated-migration",
+    "aliases": [
+      "MCP 루트",
+      "MCP roots",
+      "roots/list",
+      "MCP 작업 폴더 목록"
+    ],
+    "refs": [
+      "https://modelcontextprotocol.io/specification/2026-07-28/client/roots"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "rag.agent.mcp-feature-lifecycle",
+    "title": "MCP 기능 수명 주기(Active·Deprecated·Removed)",
+    "en": "MCP Feature Lifecycle",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "MCP 명세의 기능이 쓰임·폐기 예정·제거 세 상태를 거치며, 폐기 예정 뒤 보통 최소 12개월(보안 위험이 있으면 90일)이 지나야 제거될 수 있다는 규칙이다.",
+    "parent": "rag.agent.mcp-deprecated-migration",
+    "aliases": [
+      "MCP 기능 수명 주기",
+      "MCP feature lifecycle",
+      "MCP 폐기 정책",
+      "MCP deprecation policy",
+      "SEP-2596"
+    ],
+    "refs": [
+      "https://modelcontextprotocol.io/community/feature-lifecycle"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "rag.vector-index.internals",

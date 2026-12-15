@@ -7422,6 +7422,70 @@
     ]
   },
   {
+    "id": "dev.basics.dependency-conflict",
+    "title": "의존성 충돌 원인 찾기: pip 해석 오류와 제약",
+    "en": "Resolving Dependency Conflicts",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "개발 환경",
+    "summary": "두 패키지가 같은 의존성의 서로 다른 버전을 요구해 설치가 실패하거나 오래 걸릴 때 충돌한 요구를 찾아 푸는 방법이다.",
+    "objectives": [
+      "ResolutionImpossible 메시지에서 충돌하는 요구 조건을 짚어 낼 수 있다",
+      "같은 패키지를 반복해 내려받는 백트래킹이 왜 생기는지 설명하고 줄일 수 있다",
+      "직접 의존성 고정을 풀지, 제약 파일로 간접 의존성을 묶을지, 패키지를 바꿀지 고를 수 있다",
+      "pip check로 이미 깨진 설치 상태를 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "be.python.venv-packages"
+    ],
+    "related": [
+      "be.security.supply-chain",
+      "dev.basics.uv-workspace"
+    ],
+    "aliases": [
+      "pip 의존성 충돌",
+      "pip dependency conflict",
+      "ResolutionImpossible",
+      "pip 백트래킹",
+      "pip dependency resolution"
+    ],
+    "refs": [
+      "https://pip.pypa.io/en/stable/topics/dependency-resolution/",
+      "https://pip.pypa.io/en/stable/user_guide/"
+    ]
+  },
+  {
+    "id": "dev.basics.externally-managed-env",
+    "title": "pip 설치 거부: 외부 관리 환경(PEP 668)",
+    "en": "Externally Managed Environments",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "개발 환경",
+    "summary": "운영체제가 관리하는 파이썬에 pip로 설치하려 하면 표시 파일 때문에 거부되는 이유와, 가상 환경·pipx·배포판 패키지 중 대안을 고르는 법이다.",
+    "objectives": [
+      "externally-managed-environment 오류가 나는 두 조건을 설명할 수 있다",
+      "라이브러리는 가상 환경, 명령줄 도구는 pipx, 시스템 구성 요소는 배포판 패키지로 나눠 설치 위치를 고를 수 있다",
+      "--break-system-packages로 우회하면 무엇이 깨질 수 있는지 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "be.python.venv-packages"
+    ],
+    "related": [
+      "dev.basics.venv-internals"
+    ],
+    "aliases": [
+      "externally-managed-environment",
+      "외부 관리 환경",
+      "PEP 668",
+      "EXTERNALLY-MANAGED"
+    ],
+    "refs": [
+      "https://packaging.python.org/en/latest/specifications/externally-managed-environments/"
+    ]
+  },
+  {
     "id": "dev.git.large-repo-clone",
     "title": "큰 저장소 가볍게 받기: 얕은·부분 클론과 sparse-checkout",
     "en": "Shallow Clone, Partial Clone, and Sparse Checkout for Large Repositories",
@@ -7643,6 +7707,69 @@
     ],
     "refs": [
       "https://git-scm.com/book/en/v2/Git-Tools-Advanced-Merging"
+    ]
+  },
+  {
+    "id": "dev.git.stacked-branches-rebase",
+    "title": "쌓인 브랜치 함께 옮기기: --onto와 --update-refs",
+    "en": "Rebasing Stacked Branches",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "Git",
+    "summary": "다른 토픽 브랜치 위에 쌓은 브랜치를 기준만 바꿔 옮기거나, 한 번의 리베이스로 쌓인 브랜치들을 함께 갱신하는 방법이다.",
+    "objectives": [
+      "앞 브랜치가 병합된 뒤 뒤 브랜치에 남은 중복 커밋의 원인을 설명할 수 있다",
+      "rebase --onto로 필요한 커밋 범위만 새 기준 위로 옮길 수 있다",
+      "--update-refs로 쌓인 브랜치를 한 번에 갱신할지 브랜치마다 따로 옮길지 고를 수 있다"
+    ],
+    "prerequisites": [
+      "dev.git.rebase"
+    ],
+    "related": [
+      "dev.git.interactive-rebase",
+      "dev.git.range-diff"
+    ],
+    "aliases": [
+      "스택 브랜치",
+      "stacked branches",
+      "stacked PR",
+      "update-refs",
+      "rebase.updateRefs"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/git-rebase",
+      "https://git-scm.com/book/en/v2/Git-Branching-Rebasing"
+    ]
+  },
+  {
+    "id": "dev.basics.pip-hash-checking",
+    "title": "해시 확인 설치로 패키지 바꿔치기 막기",
+    "en": "Hash-Checking Mode for Secure Installs",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "개발 환경",
+    "summary": "요구 사항 파일에 패키지 파일의 해시를 적어 두고 설치할 때 대조해, 내려받은 파일이 바뀌었으면 설치를 멈추게 하는 방법이다.",
+    "objectives": [
+      "해시 확인 모드가 막는 위험과 막지 못하는 위험을 구분할 수 있다",
+      "모든 요구를 == 로 고정하고 해시를 붙여야 하는 이유를 설명할 수 있다",
+      "배포 스크립트에 --require-hashes와 --only-binary를 함께 걸지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "be.python.venv-packages"
+    ],
+    "related": [
+      "be.security.supply-chain"
+    ],
+    "aliases": [
+      "해시 확인 모드",
+      "hash-checking mode",
+      "pip --hash",
+      "pip secure installs"
+    ],
+    "refs": [
+      "https://pip.pypa.io/en/stable/topics/secure-installs/"
     ]
   },
   {
@@ -8772,6 +8899,119 @@
     ],
     "refs": [
       "https://git-scm.com/book/en/v2/Git-Internals-The-Refspec"
+    ]
+  },
+  {
+    "id": "dev.git.rebase-onto",
+    "title": "git rebase --onto",
+    "en": "git rebase --onto",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Git",
+    "summary": "옛 기준 이후의 커밋만 골라 새 기준 위에 다시 쌓는 리베이스 옵션으로, 브랜치를 다른 브랜치에서 떼어 옮길 때 쓴다.",
+    "parent": "dev.git.stacked-branches-rebase",
+    "aliases": [
+      "rebase --onto",
+      "리베이스 onto",
+      "브랜치 이식"
+    ],
+    "refs": [
+      "https://git-scm.com/book/en/v2/Git-Branching-Rebasing"
+    ]
+  },
+  {
+    "id": "dev.basics.constraints-file",
+    "title": "제약 파일(constraints file)",
+    "en": "Constraints File",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "개발 환경",
+    "summary": "설치할 패키지를 늘리지 않고 설치될 수 있는 버전만 묶어 두는 파일로, pip의 -c 옵션으로 넘긴다.",
+    "parent": "dev.basics.dependency-conflict",
+    "aliases": [
+      "제약 파일",
+      "constraints.txt",
+      "pip -c",
+      "--constraint"
+    ],
+    "refs": [
+      "https://pip.pypa.io/en/stable/user_guide/"
+    ]
+  },
+  {
+    "id": "dev.basics.pip-check",
+    "title": "pip check",
+    "en": "pip check",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "개발 환경",
+    "summary": "설치된 패키지들의 의존성 요구가 서로 맞는지 살펴 깨진 요구가 있으면 알리고 종료 코드 1로 끝나는 pip 명령이다.",
+    "parent": "dev.basics.dependency-conflict",
+    "aliases": [
+      "pip check",
+      "깨진 의존성 확인",
+      "broken requirements"
+    ],
+    "refs": [
+      "https://pip.pypa.io/en/stable/cli/pip_check/"
+    ]
+  },
+  {
+    "id": "dev.basics.break-system-packages",
+    "title": "--break-system-packages",
+    "en": "--break-system-packages",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "개발 환경",
+    "summary": "외부 관리 환경 검사를 무시하고 시스템 파이썬에 패키지를 설치하게 하는 pip 옵션으로, 운영체제 도구가 쓰는 패키지를 덮어쓸 위험이 있다.",
+    "parent": "dev.basics.externally-managed-env",
+    "aliases": [
+      "break-system-packages",
+      "PIP_BREAK_SYSTEM_PACKAGES",
+      "시스템 패키지 깨기 옵션"
+    ],
+    "refs": [
+      "https://packaging.python.org/en/latest/specifications/externally-managed-environments/"
+    ]
+  },
+  {
+    "id": "dev.basics.pipx",
+    "title": "pipx",
+    "en": "pipx",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "개발 환경",
+    "summary": "파이썬으로 만든 명령줄 도구를 앱마다 따로 만든 가상 환경에 설치하고 실행 파일만 PATH에 내놓는 설치 도구다.",
+    "parent": "dev.basics.externally-managed-env",
+    "aliases": [
+      "pipx install",
+      "파이썬 CLI 도구 설치"
+    ],
+    "refs": [
+      "https://packaging.python.org/en/latest/guides/installing-stand-alone-command-line-tools/"
+    ]
+  },
+  {
+    "id": "dev.basics.require-hashes",
+    "title": "pip --require-hashes",
+    "en": "pip --require-hashes",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "개발 환경",
+    "summary": "요구 사항 파일에 해시가 없어도 해시 확인 모드를 강제로 켜서, 해시가 빠진 요구가 있으면 설치를 거부하게 하는 pip 옵션이다.",
+    "parent": "dev.basics.pip-hash-checking",
+    "aliases": [
+      "require-hashes",
+      "해시 강제 설치"
+    ],
+    "refs": [
+      "https://pip.pypa.io/en/stable/topics/secure-installs/"
     ]
   },
   {

@@ -7697,6 +7697,115 @@
     ]
   },
   {
+    "id": "ml.nn.normalization-layer-choice",
+    "title": "정규화 층 고르기: 배치 정규화와 층 정규화",
+    "en": "Choosing Normalization Layers: BatchNorm vs LayerNorm",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "배치 전체로 통계를 내는 배치 정규화와 샘플 하나 안에서 통계를 내는 층 정규화의 차이를 알고, 배치 크기·학습 모드·여러 GPU 상황에 맞게 고른다.",
+    "objectives": [
+      "배치 정규화와 층 정규화가 평균·분산을 어느 축으로 계산하는지 비교해 설명할 수 있다",
+      "학습 모드와 평가 모드에서 배치 정규화의 동작이 달라 생기는 예측 차이의 원인을 찾을 수 있다",
+      "배치 크기가 작거나 여러 GPU로 학습할 때 배치 정규화 대신 층 정규화나 통계 동기화를 고르는 근거를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.module-model-definition",
+      "ml.nn.hidden-layers-activation"
+    ],
+    "related": [
+      "ml.nn.eval-train-mode",
+      "ml.nn.distributed-data-parallel"
+    ],
+    "aliases": [
+      "배치 정규화",
+      "batch normalization",
+      "BatchNorm",
+      "층 정규화",
+      "layer normalization",
+      "LayerNorm"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/generated/torch.nn.BatchNorm2d.html",
+      "https://docs.pytorch.org/docs/2.15/generated/torch.nn.LayerNorm.html",
+      "https://github.com/google-research/tuning_playbook"
+    ]
+  },
+  {
+    "id": "ml.nn.optimizer-choice",
+    "title": "옵티마이저 고르기: SGD 모멘텀·Adam과 가중치 감쇠",
+    "en": "Choosing an Optimizer: SGD with Momentum, Adam, and Weight Decay",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "문제 유형에서 널리 쓰는 옵티마이저로 시작해 튜닝 예산에 맞춰 손볼 하이퍼파라미터를 정하고, 가중치 감쇠와 파라미터 그룹을 알맞게 설정한다.",
+    "objectives": [
+      "SGD 모멘텀과 Adam 계열 중 무엇으로 시작할지 문제 유형과 튜닝 예산을 근거로 고를 수 있다",
+      "Adam의 학습률·β₁·β₂·ε 가운데 실험 횟수에 따라 어디까지 튜닝할지 정할 수 있다",
+      "Adam의 weight_decay와 AdamW의 분리된 가중치 감쇠가 다르게 동작하는 점을 들어 설정을 고를 수 있다",
+      "파라미터 그룹으로 층별 학습률을 주거나 편향에서 가중치 감쇠를 빼는 설정을 만들 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.training-loop",
+      "ml.training.deep-learning-tuning-strategy"
+    ],
+    "related": [
+      "ml.nn.optimizer",
+      "ml.training.learning-rate",
+      "ml.nn.lr-scheduler"
+    ],
+    "aliases": [
+      "옵티마이저 선택",
+      "optimizer choice",
+      "어떤 옵티마이저",
+      "Adam vs SGD"
+    ],
+    "refs": [
+      "https://github.com/google-research/tuning_playbook",
+      "https://docs.pytorch.org/docs/2.15/optim.html",
+      "https://docs.pytorch.org/docs/2.15/generated/torch.optim.AdamW.html",
+      "https://docs.pytorch.org/docs/2.15/generated/torch.optim.Adam.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.target-transform-regression",
+    "title": "치우친 타깃 회귀: 타깃 변환과 역변환",
+    "en": "Regression with Transformed Targets",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "가격처럼 한쪽으로 치우친 타깃을 로그·분위수 변환한 뒤 학습하고 예측은 원래 단위로 되돌려, 선형 모델의 적합을 높이는 설계다.",
+    "objectives": [
+      "잔차 그림의 휘어진 패턴을 보고 타깃 변환이 필요한지 판단할 수 있다",
+      "로그 변환과 분위수 변환 중 타깃 분포에 맞는 것을 골라 근거를 말할 수 있다",
+      "TransformedTargetRegressor로 변환과 역변환을 묶고, 역함수가 맞지 않아 예측 단위가 어긋나는 오류를 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.linear-regression",
+      "ml.supervised.sklearn-pipeline",
+      "ml.eval.regression-metrics"
+    ],
+    "related": [
+      "ml.data.log-scaling",
+      "ml.eval.scoring-function-choice"
+    ],
+    "aliases": [
+      "타깃 변환",
+      "target transformation",
+      "TransformedTargetRegressor",
+      "타깃 로그 변환",
+      "log target",
+      "목표값 변환"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/compose.html#transforming-target-in-regression",
+      "https://scikit-learn.org/stable/auto_examples/compose/plot_transformed_target.html"
+    ]
+  },
+  {
     "id": "ml.eval.partial-dependence-ice",
     "title": "부분 의존 그래프와 ICE로 모델 동작 점검",
     "en": "Partial Dependence and ICE Plots",
@@ -8495,6 +8604,78 @@
     ]
   },
   {
+    "id": "ml.nn.batchnorm-running-stats",
+    "title": "배치 정규화 이동 통계(running_mean·running_var)",
+    "en": "BatchNorm Running Statistics",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "배치 정규화 층이 학습 중 배치 평균·분산을 이동 평균으로 모아 두었다가 평가 모드에서 정규화에 쓰는 값이다.",
+    "parent": "ml.nn.normalization-layer-choice",
+    "related": [
+      "ml.nn.eval-train-mode"
+    ],
+    "aliases": [
+      "running_mean",
+      "running_var",
+      "track_running_stats",
+      "배치 정규화 이동 평균",
+      "BatchNorm 이동 통계"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/generated/torch.nn.BatchNorm2d.html"
+    ]
+  },
+  {
+    "id": "ml.nn.decoupled-weight-decay",
+    "title": "분리된 가중치 감쇠(AdamW 방식)",
+    "en": "Decoupled Weight Decay",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "가중치 감쇠를 기울기에 섞지 않고 매 단계 파라미터를 따로 조금씩 줄여, Adam의 적응형 크기 조정에 감쇠가 휘말리지 않게 하는 방식이다.",
+    "parent": "ml.nn.optimizer-choice",
+    "related": [
+      "ml.training.l2-regularization"
+    ],
+    "aliases": [
+      "decoupled weight decay",
+      "AdamW weight decay",
+      "가중치 감쇠 분리",
+      "weight_decay 분리"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/generated/torch.optim.AdamW.html"
+    ]
+  },
+  {
+    "id": "ml.nn.bce-with-logits",
+    "title": "BCEWithLogitsLoss(로짓을 받는 이진 손실)",
+    "en": "BCEWithLogitsLoss",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "시그모이드와 이진 교차 엔트로피를 한 연산으로 합쳐 수치 문제를 줄인 PyTorch 손실로, 모델의 날 출력(로짓)을 그대로 받고 pos_weight로 양성 비중을 조절한다.",
+    "related": [
+      "ml.nn.multi-label-classification",
+      "ml.supervised.log-loss",
+      "ml.data.imbalanced-datasets"
+    ],
+    "aliases": [
+      "BCEWithLogitsLoss",
+      "BCEWithLogits",
+      "pos_weight",
+      "로짓 이진 손실",
+      "sigmoid BCE 안정성"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/generated/torch.nn.BCEWithLogitsLoss.html"
+    ]
+  },
+  {
     "id": "ml.eval.roc-auc",
     "title": "ROC 곡선과 AUC",
     "en": "ROC Curve and AUC",
@@ -9063,6 +9244,54 @@
     ],
     "refs": [
       "https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.LabelSpreading.html"
+    ]
+  },
+  {
+    "id": "ml.nn.optimizer-param-groups",
+    "title": "옵티마이저 파라미터 그룹(층별 설정)",
+    "en": "Optimizer Parameter Groups",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "딥러닝",
+    "summary": "옵티마이저에 파라미터를 딕셔너리 목록으로 나눠 넘겨, 그룹마다 학습률이나 가중치 감쇠를 다르게 주는 설정이다.",
+    "parent": "ml.nn.optimizer-choice",
+    "related": [
+      "ml.nn.transfer-learning",
+      "ml.nn.freeze-parameters"
+    ],
+    "aliases": [
+      "param groups",
+      "param_groups",
+      "파라미터 그룹",
+      "per-parameter options",
+      "층별 학습률"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/optim.html"
+    ]
+  },
+  {
+    "id": "ml.nn.label-smoothing",
+    "title": "레이블 평활화(label_smoothing)",
+    "en": "Label Smoothing",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "딥러닝",
+    "summary": "정답 클래스에 확률 1을 몰아주지 않고 일부를 다른 클래스에 고르게 나눈 부드러운 목표로 학습해, 모델이 지나치게 확신하지 않게 하는 기법이다.",
+    "related": [
+      "ml.nn.multiclass-softmax",
+      "ml.training.regularization"
+    ],
+    "aliases": [
+      "label smoothing",
+      "label_smoothing",
+      "라벨 스무딩",
+      "레이블 스무딩"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/generated/torch.nn.CrossEntropyLoss.html"
     ]
   },
   {
