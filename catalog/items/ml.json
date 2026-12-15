@@ -3155,6 +3155,144 @@
     ]
   },
   {
+    "id": "ml.data.pandas-missing-data",
+    "title": "pandas로 빠진 값 찾고 지우고 채우기",
+    "en": "Finding, Dropping, and Filling Missing Data with pandas",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "표에서 NaN으로 비어 있는 칸을 isna로 찾아 세고, dropna로 그 행을 지우거나 fillna로 다른 값을 넣어 학습에 쓸 표를 만든다.",
+    "objectives": [
+      "isna와 sum을 이어 써서 열마다 빠진 값이 몇 개인지 셀 수 있다",
+      "dropna로 빠진 값이 있는 행이나 열을 지울 수 있다",
+      "fillna로 빈칸을 정한 값이나 열 평균으로 채울 수 있다",
+      "mean 같은 계산이 기본으로 빠진 값을 건너뛴다는 것을 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.data.pandas-dataframe-basics"
+    ],
+    "related": [
+      "ml.data.missing-values",
+      "ml.data.first-look"
+    ],
+    "aliases": [
+      "pandas 결측값",
+      "판다스 결측치",
+      "pandas missing data",
+      "pandas NaN 다루기",
+      "pandas 결측치 처리"
+    ],
+    "refs": [
+      "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+      "https://developers.google.com/machine-learning/crash-course/overfitting/data-characteristics"
+    ]
+  },
+  {
+    "id": "ml.nn.keras-first-classifier",
+    "title": "Keras로 첫 이미지 분류 모델 만들기",
+    "en": "First Image Classifier with Keras",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "TensorFlow 튜토리얼을 따라 옷 사진 데이터를 0~1로 맞추고, Keras로 층을 쌓아 compile·fit·evaluate·predict 순서로 첫 분류 모델을 돌려 본다.",
+    "objectives": [
+      "Fashion MNIST를 불러와 픽셀 값을 255로 나눠 0~1로 맞출 수 있다",
+      "Sequential에 Flatten과 Dense 층을 쌓아 모델을 정의할 수 있다",
+      "compile로 옵티마이저·손실·지표를 정하고 fit으로 학습시킬 수 있다",
+      "evaluate로 테스트 정확도를 보고 predict 결과에서 가장 큰 값의 클래스를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ml.basics.train-inference",
+      "ml.data.numpy-array-basics"
+    ],
+    "related": [
+      "ml.nn.first-neural-network",
+      "ml.nn.cnn-image-classifier"
+    ],
+    "aliases": [
+      "케라스",
+      "Keras 입문",
+      "tf.keras",
+      "텐서플로 입문",
+      "Keras 이미지 분류",
+      "TensorFlow 기본 분류 튜토리얼"
+    ],
+    "refs": [
+      "https://www.tensorflow.org/tutorials/keras/classification",
+      "https://keras.io/guides/sequential_model/"
+    ]
+  },
+  {
+    "id": "ml.basics.google-colab",
+    "title": "Google Colab으로 ML 실습 시작하기",
+    "en": "Getting Started with Google Colab for ML",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "설치 없이 브라우저에서 여는 Colab 노트북으로 코드를 실행하고, 필요할 때 GPU 런타임을 골라 ML 튜토리얼을 따라 해 본다.",
+    "objectives": [
+      "Colab에서 새 노트북을 만들고 셀을 실행할 수 있다",
+      "런타임 유형을 바꿔 GPU를 쓰고 필요 없으면 표준 런타임으로 되돌릴 수 있다",
+      "노트북은 Drive에 남지만 런타임의 파일과 변수는 유휴 시간이 지나면 사라진다는 것을 알고 대비할 수 있다",
+      "GitHub나 Drive에 있는 노트북을 Colab에서 열어 바로 실행할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.basics.train-inference"
+    ],
+    "related": [
+      "dev.basics.vscode-jupyter"
+    ],
+    "aliases": [
+      "구글 코랩",
+      "코랩",
+      "Colaboratory",
+      "Colab 노트북",
+      "Google Colaboratory"
+    ],
+    "refs": [
+      "https://research.google.com/colaboratory/faq.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ml.data.sklearn-synthetic-datasets",
+    "title": "scikit-learn으로 연습용 데이터 만들기",
+    "en": "Generating Practice Data with scikit-learn",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "make_blobs·make_moons·make_regression 같은 함수로 모양과 잡음을 정한 가짜 데이터를 만들어 모델과 그래프를 바로 연습한다.",
+    "objectives": [
+      "make_blobs로 군집 개수와 퍼짐을 정한 점 데이터를 만들 수 있다",
+      "make_moons·make_circles로 직선으로는 가를 수 없는 데이터를 만들 수 있다",
+      "make_regression으로 회귀 연습용 X와 y를 만들 수 있다",
+      "random_state와 noise를 바꿔 같은 데이터를 다시 만들거나 더 어렵게 만들 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.sklearn-toy-datasets"
+    ],
+    "related": [
+      "ml.supervised.sklearn-toy-datasets",
+      "ml.data.scatter-plot"
+    ],
+    "aliases": [
+      "sklearn 데이터 생성",
+      "sklearn 합성 데이터셋",
+      "sample generators",
+      "make_classification",
+      "make_regression",
+      "scikit-learn 생성 데이터"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/datasets/sample_generators.html"
+    ]
+  },
+  {
     "id": "ml.eval.accuracy",
     "title": "정확도",
     "en": "Accuracy",
@@ -4077,6 +4215,123 @@
     ]
   },
   {
+    "id": "ml.data.isna",
+    "title": "빠진 값 찾기(isna)",
+    "en": "isna",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "칸마다 값이 비었으면 True, 있으면 False를 돌려주는 pandas 메서드로, sum을 붙이면 열별 빈칸 개수가 나온다.",
+    "parent": "ml.data.pandas-missing-data",
+    "related": [
+      "ml.data.boolean-indexing"
+    ],
+    "aliases": [
+      "isnull",
+      "df.isna",
+      "pd.isna",
+      "결측 확인",
+      "isna().sum()"
+    ],
+    "refs": [
+      "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+    ]
+  },
+  {
+    "id": "ml.data.dropna",
+    "title": "빠진 값 있는 행 지우기(dropna)",
+    "en": "dropna",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "빈칸이 있는 행을, axis=1을 주면 열을 통째로 지운 새 표를 돌려주는 pandas 메서드다.",
+    "parent": "ml.data.pandas-missing-data",
+    "related": [
+      "ml.data.fillna",
+      "ml.data.drop-duplicates"
+    ],
+    "aliases": [
+      "df.dropna",
+      "결측 행 삭제",
+      "결측치 제거"
+    ],
+    "refs": [
+      "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+    ]
+  },
+  {
+    "id": "ml.data.fillna",
+    "title": "빠진 값 채우기(fillna)",
+    "en": "fillna",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "빈칸을 숫자 하나나 열마다 정한 값으로 채운 새 표를 돌려주는 pandas 메서드로, 앞 값으로 채울 때는 ffill을 쓴다.",
+    "parent": "ml.data.pandas-missing-data",
+    "related": [
+      "ml.data.dropna",
+      "ml.data.imputation"
+    ],
+    "aliases": [
+      "df.fillna",
+      "결측 채우기",
+      "결측치 대체",
+      "pandas fillna"
+    ],
+    "refs": [
+      "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+    ]
+  },
+  {
+    "id": "ml.data.numpy-broadcasting",
+    "title": "브로드캐스팅(NumPy 모양 맞추기 규칙)",
+    "en": "NumPy Broadcasting",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "모양이 다른 두 배열을 계산할 때 크기가 1이거나 없는 축을 늘려 맞춘 것처럼 다루는 NumPy의 규칙이다.",
+    "parent": "ml.data.numpy-array-basics",
+    "related": [
+      "ml.data.array-shape"
+    ],
+    "aliases": [
+      "NumPy 브로드캐스팅",
+      "넘파이 브로드캐스팅",
+      "broadcasting rules",
+      "operands could not be broadcast"
+    ],
+    "refs": [
+      "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+    ]
+  },
+  {
+    "id": "ml.nn.keras-sequential",
+    "title": "Sequential 모델(Keras)",
+    "en": "Keras Sequential Model",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "입력 하나와 출력 하나인 층을 순서대로 한 줄로 쌓아 모델을 만드는 Keras의 가장 단순한 방법이다.",
+    "parent": "ml.nn.keras-first-classifier",
+    "related": [
+      "ml.nn.module-model-definition"
+    ],
+    "aliases": [
+      "keras.Sequential",
+      "tf.keras.Sequential",
+      "케라스 Sequential",
+      "Keras 순차 모델"
+    ],
+    "refs": [
+      "https://keras.io/guides/sequential_model/"
+    ]
+  },
+  {
     "id": "ml.supervised.bunch",
     "title": "Bunch(사이킷런 결과 묶음)",
     "en": "Bunch",
@@ -4453,6 +4708,78 @@
       "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PolynomialFeatures.html",
       "https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html"
     ]
+  },
+  {
+    "id": "ml.data.make-blobs",
+    "title": "make_blobs(덩어리 모양 데이터 만들기)",
+    "en": "make_blobs",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "클래스마다 정규분포를 따르는 점 덩어리 하나씩을 만들어 주는 scikit-learn 함수로, 군집화와 분류 연습에 쓴다.",
+    "parent": "ml.data.sklearn-synthetic-datasets",
+    "related": [
+      "ml.unsupervised.kmeans-idea"
+    ],
+    "aliases": [
+      "datasets.make_blobs",
+      "sklearn make_blobs",
+      "군집 연습 데이터"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/datasets/sample_generators.html"
+    ]
+  },
+  {
+    "id": "ml.data.make-moons",
+    "title": "make_moons(반달 모양 데이터 만들기)",
+    "en": "make_moons",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "서로 맞물린 반달 두 개 모양의 2차원 이진 분류 데이터를 만드는 scikit-learn 함수로, 직선 경계의 한계를 보여 줄 때 쓴다.",
+    "parent": "ml.data.sklearn-synthetic-datasets",
+    "related": [
+      "ml.supervised.decision-boundary",
+      "ml.nn.nonlinear-relationship"
+    ],
+    "aliases": [
+      "datasets.make_moons",
+      "sklearn make_moons",
+      "반달 데이터",
+      "두 반달 데이터"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/datasets/sample_generators.html"
+    ]
+  },
+  {
+    "id": "ml.basics.colab-runtime-type",
+    "title": "Colab 런타임 유형(GPU·TPU 가속기)",
+    "en": "Colab Runtime Type",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "Colab 노트북이 실행될 가상 머신에 GPU나 TPU 가속기를 붙일지 고르는 설정으로, 무료 사용량에는 한도가 있다.",
+    "parent": "ml.basics.google-colab",
+    "related": [
+      "ml.nn.tensor-device"
+    ],
+    "aliases": [
+      "런타임 유형 변경",
+      "Change runtime type",
+      "Colab GPU",
+      "Colab TPU",
+      "코랩 GPU"
+    ],
+    "refs": [
+      "https://research.google.com/colaboratory/faq.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "ml.supervised.linear-regression",

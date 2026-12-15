@@ -3369,6 +3369,40 @@
     ]
   },
   {
+    "id": "llm.basics.hf-inference-playground",
+    "title": "Hugging Face 플레이그라운드에서 오픈 모델 비교해 보기",
+    "en": "Comparing Open Models in the Hugging Face Inference Playground",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "코드 없이 브라우저의 Hugging Face 플레이그라운드에서 여러 오픈 채팅 모델에 같은 프롬프트를 넣어 답을 비교하고, 마음에 드는 모델을 API로 부를 준비를 한다.",
+    "objectives": [
+      "Hugging Face 플레이그라운드에서 오픈 채팅 모델을 골라 프롬프트를 보내 볼 수 있다",
+      "같은 프롬프트에 대한 두 모델의 답을 나란히 놓고 비교할 수 있다",
+      "Inference Providers 권한이 있는 세분화 토큰을 만들어 같은 모델을 코드로 부를 준비를 할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.basics.chat-app-vs-api"
+    ],
+    "related": [
+      "llm.prompt.ai-studio-playground",
+      "llm.basics.inference-providers"
+    ],
+    "aliases": [
+      "HF 플레이그라운드",
+      "Inference Playground",
+      "huggingface playground",
+      "Hugging Face Playground",
+      "허깅페이스 플레이그라운드"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/inference-providers/index"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
     "id": "llm.basics.token",
     "title": "토큰",
     "en": "Token",
@@ -4129,6 +4163,27 @@
     ]
   },
   {
+    "id": "llm.prompt.role-prompting",
+    "title": "역할 프롬프팅(role prompting)",
+    "en": "Role Prompting",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "시스템 프롬프트에 '너는 파이썬 전문 코딩 도우미다'처럼 역할을 한 문장 주어 답의 관점과 말투를 그 쓰임에 맞추는 기법이다.",
+    "parent": "llm.prompt.system-message-components",
+    "aliases": [
+      "역할 지정 프롬프트",
+      "페르소나 프롬프트",
+      "persona prompting",
+      "give Claude a role",
+      "시스템 프롬프트 역할 지정"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ]
+  },
+  {
     "id": "llm.basics.encoder-decoder-model",
     "title": "인코더-디코더 모델(seq2seq)",
     "en": "Encoder-Decoder Model",
@@ -4801,6 +4856,112 @@
     "refs": [
       "https://huggingface.co/learn/llm-course/chapter10/4",
       "https://huggingface.co/learn/llm-course/chapter10/5"
+    ]
+  },
+  {
+    "id": "llm.internals.top-p",
+    "title": "top_p(누적 확률 샘플링)",
+    "en": "top_p (Nucleus Sampling)",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "다음 토큰 후보를 확률이 높은 순으로 더해 top_p 값에 닿을 때까지만 남기고 그 안에서 고르게 하는 생성 설정으로, 1이면 거르지 않는다.",
+    "parent": "llm.internals.generation-settings",
+    "related": [
+      "llm.internals.temperature",
+      "llm.internals.top-k"
+    ],
+    "aliases": [
+      "뉴클리어스 샘플링",
+      "nucleus sampling",
+      "top-p 샘플링",
+      "누적 확률 샘플링"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/transformers/main/en/main_classes/text_generation"
+    ]
+  },
+  {
+    "id": "llm.internals.top-k",
+    "title": "top_k(상위 k개 샘플링)",
+    "en": "top_k Sampling",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "다음 토큰 후보 중 확률이 가장 높은 k개만 남기고 그 안에서 고르게 하는 생성 설정으로, 값이 작을수록 답이 무난해진다.",
+    "parent": "llm.internals.generation-settings",
+    "related": [
+      "llm.internals.top-p"
+    ],
+    "aliases": [
+      "top-k 샘플링",
+      "top-k filtering",
+      "상위 k 샘플링"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/transformers/main/en/main_classes/text_generation"
+    ]
+  },
+  {
+    "id": "llm.internals.repetition-penalty",
+    "title": "repetition_penalty(반복 벌점)",
+    "en": "Repetition Penalty",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "이미 나온 토큰이 다시 뽑힐 확률을 깎아 같은 말 되풀이를 줄이는 생성 설정으로, 1.0이면 벌점이 없다.",
+    "parent": "llm.internals.generation-settings",
+    "aliases": [
+      "반복 페널티",
+      "반복 억제",
+      "repetition penalty"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/transformers/main/en/main_classes/text_generation"
+    ]
+  },
+  {
+    "id": "llm.security.responsible-ai-principles",
+    "title": "Microsoft 책임 있는 AI 6원칙",
+    "en": "Microsoft Responsible AI Principles",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 보안",
+    "summary": "공정성, 신뢰성과 안전, 개인정보와 보안, 포용성, 투명성, 책임성의 여섯 가지로 AI 앱을 만들 때 점검할 기준을 묶은 Microsoft의 원칙이다.",
+    "parent": "llm.basics.bias-limitations",
+    "aliases": [
+      "Microsoft Responsible AI principles",
+      "마이크로소프트 책임 있는 AI 원칙",
+      "Microsoft RAI 원칙"
+    ],
+    "refs": [
+      "https://github.com/microsoft/generative-ai-for-beginners/blob/main/07-building-chat-applications/README.md"
+    ]
+  },
+  {
+    "id": "llm.prompt.primary-content",
+    "title": "주요 콘텐츠(primary content) 프롬프트",
+    "en": "Primary Content Prompt",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "프롬프트",
+    "summary": "프롬프트를 '요약해 줘' 같은 지시와 그 지시가 다룰 본문으로 나눠 넣는 짜임으로, 본문이 바뀌어도 같은 지시를 다시 쓸 수 있다.",
+    "parent": "llm.prompt.first-good-prompt",
+    "related": [
+      "llm.prompt.prompt-cue"
+    ],
+    "aliases": [
+      "지시와 본문 나누기",
+      "primary content 프롬프트",
+      "주요 콘텐츠 프롬프트 패턴"
+    ],
+    "refs": [
+      "https://github.com/microsoft/generative-ai-for-beginners/blob/main/04-prompt-engineering-fundamentals/README.md"
     ]
   },
   {

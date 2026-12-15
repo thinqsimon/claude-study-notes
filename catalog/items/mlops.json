@@ -3206,6 +3206,140 @@
     ]
   },
   {
+    "id": "mlops.guardrail.nemo-guardrails-first-rail",
+    "title": "NeMo Guardrails로 첫 입력 레일 붙이기",
+    "en": "Getting Started with NeMo Guardrails",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "NeMo Guardrails를 설치하고 config 폴더에 모델과 입력 레일을 적어, 정한 주제를 벗어난 질문이 본 모델에 닿기 전에 거절되는 것을 확인하는 실습이다.",
+    "objectives": [
+      "가상 환경에 nemoguardrails를 설치하고 버전과 CLI 도움말로 설치를 확인할 수 있다",
+      "config.yml에 본 모델·안전 검사 모델과 입력 레일 흐름을 적은 설정 폴더를 따라 만들 수 있다",
+      "nemoguardrails chat이나 파이썬의 RailsConfig와 Guardrails 클래스로 설정을 불러 질문을 보내 볼 수 있다",
+      "주제 밖 질문이 거절되고 주제 안 질문은 그대로 답을 받는 것을 비교해 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.guardrail.llm-top10-overview"
+    ],
+    "related": [
+      "mlops.guardrail.guardrails-ai-first-guard",
+      "mlops.guardrail.input-output-guardrails"
+    ],
+    "aliases": [
+      "NeMo Guardrails",
+      "nemoguardrails",
+      "네모 가드레일",
+      "NeMo 가드레일"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/nemo/guardrails/latest/get-started/installation-guide",
+      "https://docs.nvidia.com/nemo/guardrails/latest/get-started/tutorials/nemoguard-topiccontrol-deployment",
+      "https://docs.nvidia.com/nemo/guardrails/latest/run-guardrailed-inference/using-python-apis/overview"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "mlops.observe.phoenix-tracing-quickstart",
+    "title": "Phoenix로 LLM 호출 추적 시작하기",
+    "en": "Getting Started with Arize Phoenix Tracing",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "오픈소스 Phoenix를 내 컴퓨터에 띄우고 register 한 줄로 OpenAI 호출을 자동 기록해, 프롬프트·답·토큰·지연 시간을 화면에서 확인하는 실습이다.",
+    "objectives": [
+      "pip이나 Docker로 Phoenix를 띄우고 6006번 포트의 화면에 들어갈 수 있다",
+      "phoenix.otel의 register에 프로젝트 이름과 auto_instrument를 넣어 OpenAI 호출을 자동 기록할 수 있다",
+      "Phoenix 화면에서 트레이스를 골라 프롬프트·답·토큰 수·지연 시간을 읽을 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.observe.trace-picture"
+    ],
+    "related": [
+      "mlops.observe.langfuse-tracing-quickstart",
+      "mlops.observe.weave-tracing-quickstart",
+      "mlops.observe.tracing-quickstart"
+    ],
+    "aliases": [
+      "Arize Phoenix",
+      "Phoenix 트레이싱",
+      "Phoenix tracing",
+      "arize-phoenix"
+    ],
+    "refs": [
+      "https://arize.com/docs/phoenix/get-started/get-started-tracing",
+      "https://arize.com/docs/phoenix/get-started"
+    ]
+  },
+  {
+    "id": "mlops.eval.deepeval-quickstart",
+    "title": "DeepEval로 LLM 답을 pytest처럼 시험하기",
+    "en": "Getting Started with DeepEval",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "DeepEval로 질문과 실제 답을 테스트 케이스에 담고 채점 지표와 통과 기준을 붙여, 단위 테스트를 돌리듯 LLM 답의 통과·실패를 확인하는 실습이다.",
+    "objectives": [
+      "deepeval을 설치하고 LLMTestCase에 input·actual_output·expected_output을 채울 수 있다",
+      "GEval 지표에 채점 기준과 threshold를 적어 테스트에 붙일 수 있다",
+      "assert_test를 쓴 테스트 파일을 deepeval test run으로 실행하고 통과·실패를 읽을 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.eval.grading-methods-picture"
+    ],
+    "related": [
+      "mlops.eval.promptfoo-quickstart",
+      "mlops.eval.first-eval",
+      "mlops.eval.inspect-quickstart"
+    ],
+    "aliases": [
+      "DeepEval",
+      "deepeval",
+      "딥이밸",
+      "DeepEval 시작하기"
+    ],
+    "refs": [
+      "https://deepeval.com/docs/getting-started"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.garak-first-scan",
+    "title": "garak으로 LLM 취약점 첫 스캔하기",
+    "en": "Your First garak Scan",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "명령줄 도구 garak으로 대상 모델과 프로브를 골라 스캔을 돌리고, 시도마다 나온 PASS·FAIL과 실패율, 남은 보고서 파일을 읽어 보는 실습이다.",
+    "objectives": [
+      "--list_probes로 쓸 수 있는 프로브를 살피고 하나를 고를 수 있다",
+      "--model_type·--model_name·--probes를 넣어 작은 모델에 첫 스캔을 돌릴 수 있다",
+      "결과 줄의 PASS·FAIL과 실패율을 읽고 보고서와 히트로그 파일을 찾을 수 있다",
+      "허락받은 시스템에만 스캔해야 하는 이유를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.guardrail.red-teaming-picture"
+    ],
+    "related": [
+      "mlops.guardrail.promptfoo-redteam",
+      "mlops.guardrail.black-box-red-teaming"
+    ],
+    "aliases": [
+      "garak",
+      "garak 스캐너",
+      "garak scan",
+      "NVIDIA garak"
+    ],
+    "refs": [
+      "https://docs.garak.ai/garak/llm-scanning-basics/your-first-scan",
+      "https://docs.garak.ai/garak/llm-scanning-basics/reading-the-results"
+    ]
+  },
+  {
     "id": "mlops.eval.eval-dataset",
     "title": "평가 세트(evaluation dataset)",
     "en": "Evaluation Dataset",
@@ -4511,6 +4645,183 @@
     ],
     "refs": [
       "https://github.com/guardrails-ai/guardrails"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.nemo-rail-types",
+    "title": "레일 종류(입력·검색·대화·실행·출력 레일)",
+    "en": "NeMo Guardrails Rail Types",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "NeMo Guardrails가 검사를 거는 자리를 사용자 입력, 검색된 문서, 대화 흐름, 도구 호출, 모델 답의 다섯 곳으로 나눈 구분이다.",
+    "parent": "mlops.guardrail.nemo-guardrails-first-rail",
+    "related": [
+      "mlops.guardrail.input-output-guardrails"
+    ],
+    "aliases": [
+      "input rails",
+      "output rails",
+      "dialog rails",
+      "입력 레일",
+      "출력 레일"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/nemo/guardrails/latest/about-nemo-guardrails-library/rail-types"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.nemoguardrails-chat-cli",
+    "title": "nemoguardrails chat 명령",
+    "en": "nemoguardrails chat CLI",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "--config로 설정 폴더를 가리키면 그 가드레일을 거친 대화를 터미널에서 바로 주고받아 보게 해 주는 NeMo Guardrails 명령이다.",
+    "parent": "mlops.guardrail.nemo-guardrails-first-rail",
+    "aliases": [
+      "nemoguardrails chat",
+      "nemoguardrails --config",
+      "가드레일 채팅 명령"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/nemo/guardrails/latest/get-started/tutorials/nemoguard-topiccontrol-deployment"
+    ]
+  },
+  {
+    "id": "mlops.observe.phoenix-register",
+    "title": "Phoenix register(auto_instrument)",
+    "en": "phoenix.otel register",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "프로젝트 이름과 보낼 주소를 정하고 auto_instrument를 켜면 설치된 LLM 라이브러리 호출을 Phoenix로 자동 기록하게 하는 설정 함수다.",
+    "parent": "mlops.observe.phoenix-tracing-quickstart",
+    "related": [
+      "mlops.observe.autolog",
+      "mlops.observe.weave-init"
+    ],
+    "aliases": [
+      "phoenix.otel register",
+      "auto_instrument",
+      "Phoenix 자동 계측"
+    ],
+    "refs": [
+      "https://arize.com/docs/phoenix/get-started/get-started-tracing"
+    ]
+  },
+  {
+    "id": "mlops.eval.deepeval-test-case",
+    "title": "DeepEval LLMTestCase",
+    "en": "DeepEval LLMTestCase",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "질문(input), 앱이 낸 답(actual_output), 기대한 답(expected_output)을 한데 담아 DeepEval 지표가 채점할 수 있게 만든 한 건의 시험 문제다.",
+    "parent": "mlops.eval.deepeval-quickstart",
+    "related": [
+      "mlops.eval.inspect-sample",
+      "mlops.eval.eval-dataset"
+    ],
+    "aliases": [
+      "LLMTestCase",
+      "actual_output",
+      "DeepEval 테스트 케이스"
+    ],
+    "refs": [
+      "https://deepeval.com/docs/getting-started"
+    ]
+  },
+  {
+    "id": "mlops.eval.g-eval",
+    "title": "G-Eval(기준을 글로 적는 LLM 채점 지표)",
+    "en": "G-Eval",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "채점 기준이나 채점 단계를 말로 적어 두면 LLM이 그에 따라 답에 0~1 점수를 매기고, threshold 이상이면 통과로 보는 DeepEval 지표다.",
+    "parent": "mlops.eval.deepeval-quickstart",
+    "related": [
+      "mlops.eval.make-judge",
+      "mlops.eval.guidelines-judge"
+    ],
+    "aliases": [
+      "GEval",
+      "G-Eval 지표",
+      "evaluation_steps"
+    ],
+    "refs": [
+      "https://deepeval.com/docs/metrics-llm-evals"
+    ]
+  },
+  {
+    "id": "mlops.eval.deepeval-test-run",
+    "title": "deepeval test run과 assert_test",
+    "en": "deepeval test run and assert_test",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "테스트 함수 안에서 assert_test로 테스트 케이스와 지표를 묶고, deepeval test run 명령으로 그 파일을 돌려 지표별 통과·실패를 보는 실행 방식이다.",
+    "parent": "mlops.eval.deepeval-quickstart",
+    "related": [
+      "mlops.eval.promptfoo-assert"
+    ],
+    "aliases": [
+      "deepeval test run",
+      "assert_test",
+      "DeepEval 테스트 실행"
+    ],
+    "refs": [
+      "https://deepeval.com/docs/getting-started"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.garak-probe-detector",
+    "title": "garak 프로브·탐지기·생성기",
+    "en": "garak Probes, Detectors and Generators",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "garak에서 공격 입력을 만드는 쪽을 프로브, 답이 실패인지 판정하는 쪽을 탐지기, 시험받는 모델을 생성기라 부르는 세 역할이다.",
+    "parent": "mlops.guardrail.garak-first-scan",
+    "related": [
+      "mlops.guardrail.redteam-plugins-strategies"
+    ],
+    "aliases": [
+      "garak probe",
+      "garak detector",
+      "garak generator",
+      "garak 프로브"
+    ],
+    "refs": [
+      "https://docs.garak.ai/garak/llm-scanning-basics/reading-the-results"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.garak-hitlog",
+    "title": "garak 보고서와 히트로그(report.jsonl·hitlog)",
+    "en": "garak Report and Hit Log",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "garak이 스캔하는 동안 모든 시도를 적어 가는 report.jsonl 파일과, 그중 실패한 시도만 모아 두어 문제 입력을 빨리 살피게 해 주는 hitlog 파일이다.",
+    "parent": "mlops.guardrail.garak-first-scan",
+    "aliases": [
+      "garak report",
+      "garak hitlog",
+      "report.jsonl",
+      "--report_prefix"
+    ],
+    "refs": [
+      "https://docs.garak.ai/garak/llm-scanning-basics/reading-the-results"
     ]
   },
   {
