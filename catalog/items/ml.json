@@ -5449,6 +5449,74 @@
     ]
   },
   {
+    "id": "ml.nn.rnn-sequence-classifier",
+    "title": "순환 신경망으로 시퀀스 분류하기",
+    "en": "Sequence Classification with a Recurrent Neural Network",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "글자나 시점처럼 순서가 있는 입력을 한 칸씩 읽으며 은닉 상태를 넘기는 nn.RNN으로 시퀀스 전체에 레이블 하나를 붙이는 방법이다.",
+    "objectives": [
+      "문자열을 글자별 원-핫 벡터로 바꿔 (길이, 배치, 특성) 모양의 텐서로 만들 수 있다",
+      "nn.RNN의 마지막 은닉 상태를 nn.Linear에 넘겨 클래스 점수를 내는 모델을 작성할 수 있다",
+      "batch_first 설정에 따라 입력과 출력 텐서의 축 순서가 바뀌는 것을 알고 모양 오류를 고칠 수 있다",
+      "nn.RNN을 nn.LSTM이나 nn.GRU로 바꿔 혼동 행렬로 결과를 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.module-model-definition",
+      "ml.nn.training-loop"
+    ],
+    "related": [
+      "ml.transformer.attention",
+      "ml.nn.cnn-image-classifier"
+    ],
+    "aliases": [
+      "순환 신경망",
+      "RNN",
+      "recurrent neural network",
+      "nn.RNN",
+      "글자 단위 RNN"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/tutorials/intermediate/char_rnn_classification_tutorial.html",
+      "https://docs.pytorch.org/docs/stable/generated/torch.nn.RNN.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.custom-transformer",
+    "title": "scikit-learn 사용자 정의 변환기 만들기",
+    "en": "Writing Custom Transformers in scikit-learn",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "내장 전처리기에 없는 변환을 FunctionTransformer로 감싸거나 BaseEstimator·TransformerMixin을 상속한 클래스로 만들어 파이프라인 안에 넣는 방법이다.",
+    "objectives": [
+      "학습할 것이 없는 변환은 FunctionTransformer로 감싸 파이프라인 단계로 쓸 수 있다",
+      "fit에서 값을 배워 두는 변환은 BaseEstimator와 TransformerMixin을 상속한 클래스로 작성할 수 있다",
+      "__init__에서 인자를 그대로 저장하지 않거나 fit이 self를 돌려주지 않아 GridSearchCV·clone이 깨지는 실수를 고칠 수 있다",
+      "lambda로 만든 변환기가 저장되지 않는 문제를 이름 있는 함수로 바꿔 해결할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.sklearn-pipeline"
+    ],
+    "related": [
+      "ml.supervised.column-transformer",
+      "ml.supervised.sklearn-model-persistence"
+    ],
+    "aliases": [
+      "사용자 정의 변환기",
+      "커스텀 변환기",
+      "sklearn 변환기 직접 만들기",
+      "sklearn custom transformer"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/preprocessing.html#custom-transformers",
+      "https://scikit-learn.org/stable/developers/develop.html"
+    ]
+  },
+  {
     "id": "ml.training.learning-rate",
     "title": "학습률",
     "en": "Learning Rate",
@@ -6497,6 +6565,74 @@
     ]
   },
   {
+    "id": "ml.nn.rnn-hidden-state",
+    "title": "은닉 상태(RNN hidden state)",
+    "en": "RNN Hidden State",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "순환 신경망이 시퀀스를 한 칸 읽을 때마다 지금 입력과 이전 값을 섞어 다시 계산해 다음 칸으로 넘기는 벡터로, 마지막 값이 시퀀스 전체의 요약이 된다.",
+    "parent": "ml.nn.rnn-sequence-classifier",
+    "aliases": [
+      "RNN 은닉 상태",
+      "순환 은닉 벡터",
+      "RNN h_n"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/stable/generated/torch.nn.RNN.html"
+    ]
+  },
+  {
+    "id": "ml.nn.lstm-gru",
+    "title": "LSTM과 GRU",
+    "en": "LSTM and GRU",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "기본 RNN 대신 쓰는 순환 층으로, LSTM은 은닉 상태 말고 셀 상태도 함께 돌려주므로 출력을 (output, (h_n, c_n))으로 받아야 한다.",
+    "parent": "ml.nn.rnn-sequence-classifier",
+    "related": [
+      "ml.training.vanishing-exploding-gradients"
+    ],
+    "aliases": [
+      "LSTM",
+      "GRU",
+      "nn.LSTM",
+      "nn.GRU",
+      "장단기 메모리",
+      "셀 상태"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html",
+      "https://docs.pytorch.org/tutorials/intermediate/char_rnn_classification_tutorial.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.function-transformer",
+    "title": "FunctionTransformer(함수를 변환기로 감싸기)",
+    "en": "FunctionTransformer",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "np.log1p 같은 함수 하나를 fit에서 아무것도 배우지 않는 scikit-learn 변환기로 감싸 파이프라인에 넣게 해 주는 클래스다.",
+    "parent": "ml.supervised.custom-transformer",
+    "related": [
+      "ml.data.log-scaling"
+    ],
+    "aliases": [
+      "FunctionTransformer",
+      "함수 변환기",
+      "inverse_func",
+      "feature_names_out='one-to-one'"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.FunctionTransformer.html"
+    ]
+  },
+  {
     "id": "ml.unsupervised.silhouette-score",
     "title": "실루엣 점수",
     "en": "Silhouette Score",
@@ -6879,6 +7015,30 @@
     "refs": [
       "https://scikit-learn.org/stable/modules/linear_model.html#elastic-net",
       "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.ElasticNet.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.base-estimator-mixin",
+    "title": "BaseEstimator와 TransformerMixin",
+    "en": "BaseEstimator and TransformerMixin",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "상속하면 get_params·set_params와 fit_transform을 자동으로 얻는 scikit-learn 기반 클래스로, 믹스인은 왼쪽에 BaseEstimator는 오른쪽에 둔다.",
+    "parent": "ml.supervised.custom-transformer",
+    "related": [
+      "ml.supervised.estimator"
+    ],
+    "aliases": [
+      "BaseEstimator",
+      "TransformerMixin",
+      "sklearn 믹스인",
+      "get_params",
+      "set_params"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/developers/develop.html"
     ]
   },
   {

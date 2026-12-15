@@ -5761,6 +5761,37 @@
     "checked_at": "2026-12-14"
   },
   {
+    "id": "rag.agent.llamaindex-workflows",
+    "title": "LlamaIndex 워크플로 만들기: 이벤트와 스텝",
+    "en": "LlamaIndex Workflows",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "각 스텝이 이벤트를 받아 일하고 새 이벤트를 돌려주면 그 이벤트를 받는 다음 스텝이 이어서 실행되는 LlamaIndex의 이벤트 기반 실행 흐름이다.",
+    "objectives": [
+      "Workflow를 상속하고 @step 메서드로 스텝을 정의할 수 있다",
+      "Event를 상속한 사용자 이벤트로 스텝 사이에 데이터를 넘길 수 있다",
+      "run()의 결과를 기다리거나 stream_events()로 진행 중 이벤트를 받을 수 있다"
+    ],
+    "prerequisites": [
+      "rag.retrieval.llamaindex-starter"
+    ],
+    "related": [
+      "rag.agent.graph-api",
+      "rag.agent.functional-api"
+    ],
+    "aliases": [
+      "LlamaIndex Workflow",
+      "라마인덱스 워크플로",
+      "llama-index-workflows",
+      "LlamaIndex @step"
+    ],
+    "refs": [
+      "https://developers.llamaindex.ai/python/llamaagents/workflows/"
+    ]
+  },
+  {
     "id": "rag.agent.node-config",
     "title": "LangGraph 노드 설정: 시간 제한·오류 처리·캐시",
     "en": "Configuring LangGraph Nodes: Timeouts, Error Handlers and Caching",
@@ -5830,6 +5861,70 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-14"
+  },
+  {
+    "id": "rag.agent.adk-graph-workflow",
+    "title": "Google ADK 그래프 워크플로 만들기: 노드·엣지·라우팅",
+    "en": "Google ADK Graph Workflows",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "ADK에서 에이전트·함수·도구를 노드로 두고 엣지로 순서를 정해, 정해진 코드 단계와 LLM 판단을 한 흐름으로 엮는 방법이다.",
+    "objectives": [
+      "Workflow에 노드와 엣지를 넣어 START부터 이어지는 순서를 정의할 수 있다",
+      "앞 노드의 반환값이 다음 노드의 입력으로 넘어가는 흐름을 이용해 단계를 연결할 수 있다",
+      "라우터 노드가 내보내는 경로 값으로 갈래를 나눠 실행할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.adk-quickstart"
+    ],
+    "related": [
+      "rag.agent.graph-api",
+      "rag.agent.workflow-patterns"
+    ],
+    "aliases": [
+      "ADK 그래프 워크플로",
+      "ADK Workflow",
+      "ADK graph workflow",
+      "ADK 워크플로"
+    ],
+    "refs": [
+      "https://adk.dev/graphs/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "rag.retrieval.haystack-custom-component",
+    "title": "Haystack 커스텀 컴포넌트 만들기",
+    "en": "Haystack Custom Components",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "@component를 붙인 클래스에 dict를 돌려주는 run 메서드를 두어, 기본 제공 컴포넌트에 없는 처리를 Haystack 파이프라인에 끼워 넣는 방법이다.",
+    "objectives": [
+      "@component와 run 메서드를 갖춘 클래스를 만들어 파이프라인에 넣을 수 있다",
+      "출력 이름과 타입을 선언해 run이 돌려주는 dict 키와 맞출 수 있다",
+      "무거운 모델 불러오기를 warm_up으로 옮겨 파이프라인 시작을 가볍게 할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.retrieval.haystack-first-rag"
+    ],
+    "related": [
+      "rag.retrieval.haystack-pipeline"
+    ],
+    "aliases": [
+      "Haystack 커스텀 컴포넌트",
+      "Haystack custom component",
+      "@component 데코레이터",
+      "헤이스택 컴포넌트 만들기"
+    ],
+    "refs": [
+      "https://docs.haystack.deepset.ai/docs/custom-components",
+      "https://docs.haystack.deepset.ai/docs/components"
+    ]
   },
   {
     "id": "rag.vector-db.chunk",
@@ -6740,6 +6835,49 @@
     "checked_at": "2026-12-14"
   },
   {
+    "id": "rag.agent.llamaindex-start-stop-event",
+    "title": "StartEvent와 StopEvent",
+    "en": "StartEvent and StopEvent",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "LlamaIndex 워크플로에서 run()에 넘긴 키워드 인자를 담아 첫 스텝을 깨우는 이벤트와, 돌려주면 실행을 끝내고 result를 run()의 결과로 내는 이벤트다.",
+    "parent": "rag.agent.llamaindex-workflows",
+    "aliases": [
+      "StartEvent",
+      "StopEvent",
+      "LlamaIndex StartEvent",
+      "LlamaIndex StopEvent"
+    ],
+    "refs": [
+      "https://developers.llamaindex.ai/python/llamaagents/workflows/customizing_entry_exit_points/"
+    ]
+  },
+  {
+    "id": "rag.agent.llamaindex-workflow-context",
+    "title": "LlamaIndex 워크플로 Context와 ctx.store",
+    "en": "LlamaIndex Workflow Context",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "한 번의 워크플로 실행 동안 스텝들이 값을 함께 읽고 쓰는 상태 저장소로, 같은 Context를 다시 넘기면 다음 실행에서도 상태가 이어진다.",
+    "parent": "rag.agent.llamaindex-workflows",
+    "related": [
+      "rag.agent.adk-session-state"
+    ],
+    "aliases": [
+      "ctx.store",
+      "edit_state",
+      "Context.from_dict",
+      "LlamaIndex Context"
+    ],
+    "refs": [
+      "https://developers.llamaindex.ai/python/llamaagents/workflows/managing_state/"
+    ]
+  },
+  {
     "id": "rag.retrieval.mmr",
     "title": "MMR(최대 한계 관련성)",
     "en": "Maximum Marginal Relevance",
@@ -7346,6 +7484,90 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-14"
+  },
+  {
+    "id": "rag.agent.adk-route-event",
+    "title": "ADK 라우터 노드와 경로 값(Event route)",
+    "en": "ADK Router Node and Routes",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "ADK 그래프 워크플로에서 노드가 내보낸 경로 값을 엣지의 대상 노드와 짝지어 다음에 갈 갈래를 고르는 장치로, 경로를 여럿 내면 맞는 갈래가 모두 실행된다.",
+    "parent": "rag.agent.adk-graph-workflow",
+    "related": [
+      "rag.agent.conditional-edge"
+    ],
+    "aliases": [
+      "ADK 라우터 노드",
+      "ADK route",
+      "Event(route=)",
+      "ADK 라우팅"
+    ],
+    "refs": [
+      "https://adk.dev/graphs/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "rag.agent.adk-workflow-agents",
+    "title": "ADK 워크플로 에이전트(Sequential·Parallel·Loop)",
+    "en": "ADK Workflow Agents",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "하위 에이전트를 LLM 판단 없이 차례로, 동시에, 또는 조건이 될 때까지 되풀이해 돌리는 ADK의 미리 만든 에이전트 세 가지로, 지금은 그래프 워크플로로 대체되는 중이다.",
+    "parent": "rag.agent.adk-graph-workflow",
+    "aliases": [
+      "SequentialAgent",
+      "ParallelAgent",
+      "LoopAgent",
+      "ADK 워크플로 에이전트"
+    ],
+    "refs": [
+      "https://adk.dev/agents/workflow-agents/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "rag.retrieval.haystack-output-types",
+    "title": "Haystack 출력 타입 선언(output_types)",
+    "en": "Haystack component.output_types",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "컴포넌트가 내보낼 출력의 이름과 타입을 클래스에 미리 적어 두는 데코레이터로, 이름이 run이 돌려주는 dict의 키와 같아야 파이프라인 연결이 맞는다.",
+    "parent": "rag.retrieval.haystack-custom-component",
+    "aliases": [
+      "output_types",
+      "set_output_types",
+      "Haystack 출력 소켓"
+    ],
+    "refs": [
+      "https://docs.haystack.deepset.ai/docs/custom-components"
+    ]
+  },
+  {
+    "id": "rag.retrieval.haystack-warm-up",
+    "title": "Haystack warm_up 메서드",
+    "en": "Haystack warm_up",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "LLM이나 임베딩 모델처럼 무거운 자원을 메모리에 올리는 컴포넌트 메서드로, 처음 실행할 때 자동으로 불리지만 직접 불러 시점을 정할 수도 있다.",
+    "parent": "rag.retrieval.haystack-custom-component",
+    "aliases": [
+      "Haystack 컴포넌트 warm_up",
+      "Haystack 모델 미리 불러오기"
+    ],
+    "refs": [
+      "https://docs.haystack.deepset.ai/docs/components"
+    ]
   },
   {
     "id": "rag.retrieval.quality",
