@@ -2845,6 +2845,71 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "db.sql.mysql-workbench-first-run",
+    "title": "MySQL Workbench로 접속하고 쿼리 실행하기",
+    "en": "Getting Started with MySQL Workbench",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "명령줄 대신 MySQL Workbench 화면에서 서버 접속을 등록하고 SQL 쿼리 탭에서 SQL을 실행해 결과 그리드로 자료를 보고 고치는 첫 실습이다.",
+    "objectives": [
+      "홈 화면의 [+]로 새 접속을 만들고 Test Connection으로 접속 정보를 확인할 수 있다",
+      "접속을 열어 SQL 쿼리 탭에서 SQL을 실행하고 결과 그리드로 행을 볼 수 있다",
+      "결과 그리드에서 행을 고치거나 더한 뒤 Apply로 만들어진 SQL을 확인하고 반영할 수 있다"
+    ],
+    "prerequisites": [
+      "db.sql.mysql-first-run"
+    ],
+    "related": [
+      "db.postgres.pgadmin-first-run"
+    ],
+    "aliases": [
+      "MySQL Workbench",
+      "MySQL 워크벤치",
+      "Workbench SQL 편집기",
+      "Workbench 접속 만들기"
+    ],
+    "refs": [
+      "https://dev.mysql.com/doc/workbench/en/wb-getting-started-tutorial-create-connection.html",
+      "https://dev.mysql.com/doc/workbench/en/wb-sql-editor.html",
+      "https://dev.mysql.com/doc/workbench/en/wb-develop-sql-editor-results.html"
+    ]
+  },
+  {
+    "id": "db.sql.dbeaver-first-run",
+    "title": "DBeaver로 여러 DB에 접속하고 SQL 실행하기",
+    "en": "Getting Started with DBeaver",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "DBeaver의 새 접속 마법사로 드라이버를 골라 PostgreSQL·MySQL·SQLite 같은 DB에 접속하고 SQL 편집기에서 쿼리를 실행해 보는 첫 실습이다.",
+    "objectives": [
+      "새 접속 마법사에서 DB 종류를 고르고 호스트·포트·DB 이름·사용자를 넣어 Test Connection으로 확인할 수 있다",
+      "접속을 골라 SQL 편집기를 열고 커서가 있는 문장과 스크립트 전체를 각각 실행할 수 있다",
+      "아래 결과 탭에서 조회 결과를 보고 접속 트리에서 표를 찾아볼 수 있다"
+    ],
+    "prerequisites": [
+      "db.basics.what-is-sql",
+      "db.basics.client-server"
+    ],
+    "related": [
+      "db.postgres.pgadmin-first-run"
+    ],
+    "aliases": [
+      "DBeaver",
+      "디비버",
+      "DBeaver Community",
+      "DBeaver 접속 만들기"
+    ],
+    "refs": [
+      "https://dbeaver.com/docs/dbeaver/Create-Connection/",
+      "https://dbeaver.com/docs/dbeaver/SQL-Editor/",
+      "https://dbeaver.com/docs/dbeaver/SQL-Execution/"
+    ]
+  },
+  {
     "id": "db.nosql.mongosh-first-run",
     "title": "MongoDB 셸 mongosh로 첫 문서 넣기",
     "en": "Getting Started with the MongoDB Shell (mongosh)",
@@ -3110,6 +3175,41 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-15"
+  },
+  {
+    "id": "db.sql.cloudflare-d1-first-db",
+    "title": "Cloudflare D1 시작하기: Worker에서 첫 표 조회하기",
+    "en": "Getting Started with Cloudflare D1",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "SQL",
+    "summary": "wrangler로 D1 데이터베이스를 만들고 SQL 파일로 표를 채운 뒤 Worker 코드에서 바인딩으로 조회해 JSON으로 돌려주는 첫 실습이다.",
+    "objectives": [
+      "wrangler d1 create로 DB를 만들고 설정 파일에 바인딩이 추가된 것을 확인할 수 있다",
+      "wrangler d1 execute에 --local과 --remote를 붙여 내 컴퓨터 DB와 배포된 DB에 각각 SQL 파일을 실행할 수 있다",
+      "Worker 코드에서 prepare와 bind로 자리표시자에 값을 넣어 조회하고 결과를 응답으로 돌려줄 수 있다"
+    ],
+    "prerequisites": [
+      "db.basics.what-is-sql",
+      "db.sql.select-first",
+      "fe.js.basics"
+    ],
+    "related": [
+      "db.sql.sqlite-cli",
+      "db.postgres.neon-first-project"
+    ],
+    "aliases": [
+      "Cloudflare D1",
+      "D1 데이터베이스",
+      "D1 database",
+      "wrangler d1",
+      "Workers D1"
+    ],
+    "refs": [
+      "https://developers.cloudflare.com/d1/get-started/",
+      "https://developers.cloudflare.com/d1/worker-api/"
+    ]
   },
   {
     "id": "db.internals.transaction",
@@ -3967,6 +4067,91 @@
     ]
   },
   {
+    "id": "db.sql.d1-local-remote",
+    "title": "wrangler d1 execute의 --local과 --remote",
+    "en": "wrangler d1 execute --local and --remote",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "같은 wrangler d1 execute 명령이라도 --local이면 내 컴퓨터의 개발용 D1에, --remote면 Cloudflare에 배포된 D1에 SQL을 실행한다.",
+    "parent": "db.sql.cloudflare-d1-first-db",
+    "aliases": [
+      "d1 execute",
+      "wrangler d1 execute",
+      "D1 로컬 DB",
+      "D1 원격 DB"
+    ],
+    "refs": [
+      "https://developers.cloudflare.com/d1/get-started/"
+    ]
+  },
+  {
+    "id": "db.sql.d1-binding",
+    "title": "D1 바인딩: Worker가 DB를 부르는 이름",
+    "en": "D1 Binding",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "wrangler 설정의 d1_databases에 적은 이름으로, Worker 코드는 연결 문자열 없이 env의 그 이름으로 D1 데이터베이스에 접근한다.",
+    "parent": "db.sql.cloudflare-d1-first-db",
+    "aliases": [
+      "d1_databases",
+      "D1 binding",
+      "D1 바인딩 설정",
+      "env.DB"
+    ],
+    "refs": [
+      "https://developers.cloudflare.com/d1/get-started/",
+      "https://developers.cloudflare.com/d1/worker-api/"
+    ]
+  },
+  {
+    "id": "db.sql.d1-prepare-bind",
+    "title": "D1 prepare와 bind: 자리표시자에 값 넣어 실행하기",
+    "en": "D1 prepare() and bind()",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "prepare로 ?가 든 SQL 문을 만들고 bind로 값을 따로 넘긴 뒤 run이나 first로 실행해, 사용자 입력을 SQL 글에 직접 이어 붙이지 않는 D1의 쿼리 방식이다.",
+    "parent": "db.sql.cloudflare-d1-first-db",
+    "related": [
+      "db.internals.prepared-statements"
+    ],
+    "aliases": [
+      "D1 prepared statement",
+      "env.DB.prepare",
+      "D1 bind",
+      "D1 run"
+    ],
+    "refs": [
+      "https://developers.cloudflare.com/d1/worker-api/",
+      "https://developers.cloudflare.com/d1/worker-api/prepared-statements/"
+    ]
+  },
+  {
+    "id": "db.sql.dbeaver-execute-statement-script",
+    "title": "DBeaver 실행 단축키: Ctrl+Enter와 Alt+X",
+    "en": "DBeaver Execute Statement vs Execute Script",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "Ctrl+Enter는 커서가 있는 문장이나 고른 부분 하나만, Alt+X는 편집기의 문장 전체를 차례로 실행하며 문장 경계는 세미콜론이나 빈 줄로 나뉜다.",
+    "parent": "db.sql.dbeaver-first-run",
+    "aliases": [
+      "DBeaver Ctrl+Enter",
+      "DBeaver Alt+X",
+      "DBeaver 스크립트 실행",
+      "Execute SQL Script"
+    ],
+    "refs": [
+      "https://dbeaver.com/docs/dbeaver/SQL-Execution/"
+    ]
+  },
+  {
     "id": "db.sql.sqlite-dot-commands",
     "title": "SQLite 점 명령: .tables·.schema·.mode",
     "en": "SQLite Dot-Commands",
@@ -4512,6 +4697,46 @@
     ],
     "refs": [
       "https://neon.com/docs/connect/connect-from-any-app"
+    ]
+  },
+  {
+    "id": "db.sql.workbench-result-grid-apply",
+    "title": "Workbench 결과 그리드와 Apply",
+    "en": "MySQL Workbench Result Grid and Apply",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "SQL",
+    "summary": "쿼리 결과 표에서 칸을 고치거나 행을 더하고 지운 뒤 Apply를 누르면 Workbench가 그에 맞는 INSERT·UPDATE·DELETE를 만들어 보여 주고 실행한다.",
+    "parent": "db.sql.mysql-workbench-first-run",
+    "aliases": [
+      "Workbench Result Grid",
+      "Workbench 결과 그리드",
+      "Workbench Apply",
+      "Workbench 행 편집"
+    ],
+    "refs": [
+      "https://dev.mysql.com/doc/workbench/en/wb-develop-sql-editor-results.html"
+    ]
+  },
+  {
+    "id": "db.sql.workbench-password-vault",
+    "title": "Workbench 비밀번호 보관함",
+    "en": "MySQL Workbench Password Storage Vault",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "SQL",
+    "summary": "Workbench가 접속 비밀번호를 macOS 키체인, Windows 사용자 암호화 파일, Linux libsecret에 저장해 접속할 때마다 묻지 않게 하는 기능이다.",
+    "parent": "db.sql.mysql-workbench-first-run",
+    "aliases": [
+      "Workbench 비밀번호 저장",
+      "Workbench Store in Keychain",
+      "Workbench Store in Vault",
+      "Password Storage Vault"
+    ],
+    "refs": [
+      "https://dev.mysql.com/doc/workbench/en/wb-mysql-connections-vault.html"
     ]
   },
   {

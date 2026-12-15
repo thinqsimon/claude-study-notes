@@ -2963,6 +2963,74 @@
     ]
   },
   {
+    "id": "dev.test.playwright-first",
+    "title": "Playwright로 첫 E2E 테스트 쓰기",
+    "en": "Writing Your First Playwright Test",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "테스트",
+    "summary": "Playwright를 설치하고 브라우저로 페이지를 열어 버튼을 누르고 화면을 확인하는 테스트를 따라 써서 돌려 본다.",
+    "objectives": [
+      "npm init playwright로 Playwright를 설치하고 예제 테스트를 npx playwright test로 돌릴 수 있다",
+      "page.goto와 getByRole 로케이터로 페이지를 열고 요소를 눌러 보는 테스트를 쓸 수 있다",
+      "expect와 toBeVisible·toHaveURL 같은 단언으로 화면 결과를 확인할 수 있다",
+      "npx playwright show-report로 테스트 결과 보고서를 열어 볼 수 있다"
+    ],
+    "prerequisites": [
+      "dev.test.why-test",
+      "dev.terminal.basic-commands",
+      "dev.basics.package-manager-idea"
+    ],
+    "related": [
+      "dev.test.vitest-first",
+      "dev.test.e2e"
+    ],
+    "aliases": [
+      "Playwright",
+      "플레이라이트",
+      "npx playwright test",
+      "Playwright 테스트",
+      "Playwright E2E 테스트"
+    ],
+    "refs": [
+      "https://playwright.dev/docs/intro",
+      "https://playwright.dev/docs/writing-tests"
+    ]
+  },
+  {
+    "id": "dev.debug.vscode-node",
+    "title": "VS Code로 Node.js 코드 디버깅 시작하기",
+    "en": "Debugging Node.js in VS Code",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "디버깅",
+    "summary": "VS Code에서 자바스크립트 파일에 중단점을 찍고 Node.js로 실행해 멈춘 곳의 값을 살피는 첫 디버깅이다.",
+    "objectives": [
+      "JavaScript Debug Terminal에서 node나 npm 명령을 실행해 디버거를 붙일 수 있다",
+      "중단점과 조건부 중단점을 찍고 멈춘 시점의 변수를 확인할 수 있다",
+      "로그 지점으로 코드를 고치지 않고 값을 디버그 콘솔에 찍어 볼 수 있다"
+    ],
+    "prerequisites": [
+      "dev.basics.code-editor",
+      "fe.js.basics"
+    ],
+    "related": [
+      "dev.debug.vscode-python",
+      "fe.js.troubleshooting"
+    ],
+    "aliases": [
+      "Node.js 디버깅",
+      "VS Code Node 디버거",
+      "VS Code Node.js 디버깅",
+      "VS Code JavaScript 디버깅"
+    ],
+    "refs": [
+      "https://code.visualstudio.com/docs/nodejs/nodejs-debugging"
+    ]
+  },
+  {
     "id": "dev.basics.vscode-snippets",
     "title": "VS Code 코드 조각(snippet) 쓰기",
     "en": "Snippets in VS Code",
@@ -3023,6 +3091,40 @@
     ],
     "refs": [
       "https://code.visualstudio.com/docs/configure/settings-sync"
+    ]
+  },
+  {
+    "id": "dev.basics.vscode-remote-ssh",
+    "title": "VS Code Remote-SSH로 원격 컴퓨터에서 개발하기",
+    "en": "Remote Development over SSH in VS Code",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "개발 환경",
+    "summary": "내 컴퓨터의 VS Code 창으로 SSH 서버의 폴더를 열어 그 서버에서 코드를 고치고 실행한다.",
+    "objectives": [
+      "Remote-SSH 확장을 설치하고 Connect to Host 명령으로 user@hostname에 접속할 수 있다",
+      "원격 탐색기에 호스트를 저장해 두고 원격 폴더를 다시 열 수 있다",
+      "포트 보기에서 원격 서버의 포트를 내 컴퓨터로 전달해 브라우저로 열 수 있다"
+    ],
+    "prerequisites": [
+      "dev.basics.code-editor",
+      "dev.basics.vscode-extensions",
+      "ops.linux.ssh-idea"
+    ],
+    "related": [
+      "dev.basics.vscode-wsl",
+      "ops.linux.ssh-key-login",
+      "dev.basics.github-codespaces"
+    ],
+    "aliases": [
+      "Remote-SSH",
+      "VS Code Remote-SSH",
+      "VS Code 원격 SSH",
+      "Remote-SSH: Connect to Host"
+    ],
+    "refs": [
+      "https://code.visualstudio.com/docs/remote/ssh"
     ]
   },
   {
@@ -3703,6 +3805,46 @@
     ]
   },
   {
+    "id": "dev.test.playwright-codegen",
+    "title": "Playwright codegen(테스트 생성기)",
+    "en": "Playwright Codegen",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "테스트",
+    "summary": "브라우저에서 직접 누르고 입력한 동작을 기록해 Playwright 테스트 코드로 바꿔 주는 도구다.",
+    "parent": "dev.test.playwright-first",
+    "aliases": [
+      "playwright codegen",
+      "npx playwright codegen",
+      "Playwright 테스트 생성기",
+      "Playwright test generator"
+    ],
+    "refs": [
+      "https://playwright.dev/docs/codegen-intro"
+    ]
+  },
+  {
+    "id": "dev.test.playwright-locator",
+    "title": "Playwright 로케이터(getByRole)",
+    "en": "Playwright Locators",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "테스트",
+    "summary": "역할·글자·테스트 ID로 페이지의 요소를 가리키고 그 요소가 준비될 때까지 기다렸다 동작하게 하는 Playwright의 요소 찾기 방법이다.",
+    "parent": "dev.test.playwright-first",
+    "aliases": [
+      "Playwright locator",
+      "Playwright 로케이터",
+      "page.getByRole",
+      "page.getByTestId"
+    ],
+    "refs": [
+      "https://playwright.dev/docs/locators"
+    ]
+  },
+  {
     "id": "dev.debug.launch-json",
     "title": "launch.json 디버그 구성",
     "en": "launch.json Debug Configuration",
@@ -4341,6 +4483,107 @@
     ],
     "refs": [
       "https://code.visualstudio.com/docs/languages/markdown"
+    ]
+  },
+  {
+    "id": "dev.test.playwright-ui-mode",
+    "title": "Playwright UI 모드",
+    "en": "Playwright UI Mode",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "테스트",
+    "summary": "npx playwright test --ui로 여는 창에서 테스트를 골라 돌리고 동작마다 화면을 되짚어 보는 기능이다.",
+    "parent": "dev.test.playwright-first",
+    "aliases": [
+      "playwright --ui",
+      "npx playwright test --ui",
+      "Playwright UI Mode",
+      "Playwright 타임 트래블"
+    ],
+    "refs": [
+      "https://playwright.dev/docs/test-ui-mode"
+    ]
+  },
+  {
+    "id": "dev.debug.js-debug-terminal",
+    "title": "JavaScript 디버그 터미널",
+    "en": "JavaScript Debug Terminal",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "디버깅",
+    "summary": "그 안에서 실행한 Node.js 프로그램에 VS Code 디버거가 저절로 붙는 특별한 통합 터미널이다.",
+    "parent": "dev.debug.vscode-node",
+    "aliases": [
+      "JavaScript Debug Terminal",
+      "자바스크립트 디버그 터미널",
+      "JS 디버그 터미널",
+      "Debug: Create JavaScript Debug Terminal"
+    ],
+    "refs": [
+      "https://code.visualstudio.com/docs/nodejs/nodejs-debugging"
+    ]
+  },
+  {
+    "id": "dev.debug.logpoint",
+    "title": "로그 지점(logpoint)",
+    "en": "Logpoint",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "디버깅",
+    "summary": "프로그램을 멈추지 않고 그 줄을 지날 때 정한 메시지와 값을 디버그 콘솔에 찍는 중단점의 한 종류다.",
+    "parent": "dev.debug.vscode-node",
+    "aliases": [
+      "logpoint",
+      "로그포인트",
+      "Add Logpoint"
+    ],
+    "refs": [
+      "https://code.visualstudio.com/docs/debugtest/debugging"
+    ]
+  },
+  {
+    "id": "dev.git.vscode-timeline",
+    "title": "VS Code 타임라인 보기",
+    "en": "VS Code Timeline View",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "Git",
+    "summary": "탐색기 아래에서 지금 연 파일의 Git 커밋과 저장 기록을 시간 순으로 보여 주고 고른 두 판을 비교하게 하는 보기다.",
+    "parent": "dev.git.vscode-source-control",
+    "aliases": [
+      "VS Code Timeline view",
+      "VS Code 타임라인",
+      "VS Code 로컬 기록",
+      "Explorer Timeline"
+    ],
+    "refs": [
+      "https://code.visualstudio.com/docs/sourcecontrol/history"
+    ]
+  },
+  {
+    "id": "dev.git.gitk-git-gui",
+    "title": "gitk와 git gui",
+    "en": "gitk and git-gui",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "Git",
+    "summary": "Git에 함께 들어 있는 창 도구로, gitk는 커밋 기록을 그래프로 보여 주고 git gui는 파일을 골라 커밋을 만든다.",
+    "related": [
+      "dev.git.github-desktop"
+    ],
+    "aliases": [
+      "gitk",
+      "git gui",
+      "git-gui",
+      "Git 기록 그래프 창"
+    ],
+    "refs": [
+      "https://git-scm.com/book/en/v2/Appendix-A:-Git-in-Other-Environments-Graphical-Interfaces"
     ]
   },
   {

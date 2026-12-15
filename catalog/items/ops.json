@@ -2956,6 +2956,101 @@
     ]
   },
   {
+    "id": "ops.k8s.secret-intro",
+    "title": "Secret으로 비밀번호 넘겨 보기",
+    "en": "Passing Credentials with a Kubernetes Secret",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "비밀번호 같은 값을 Secret에 따로 담아 만들고, 파드가 읽기 전용 파일이나 환경 변수로 받게 해 본다.",
+    "objectives": [
+      "kubectl create secret generic으로 사용자 이름과 비밀번호를 담은 Secret을 만들 수 있다",
+      "예제 파드 매니페스트에 Secret 볼륨을 붙여 키마다 파일로 받은 값을 확인할 수 있다",
+      "secretKeyRef나 envFrom의 secretRef로 Secret 값을 환경 변수로 받을 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.configmap-intro"
+    ],
+    "related": [
+      "ops.k8s.secrets-security",
+      "ops.ci.environment-secrets"
+    ],
+    "aliases": [
+      "k8s Secret 만들기",
+      "쿠버네티스 Secret 만들기",
+      "Secret 볼륨 마운트",
+      "k8s 시크릿 입문"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/",
+      "https://kubernetes.io/docs/concepts/configuration/secret/"
+    ]
+  },
+  {
+    "id": "ops.ci.python-test-workflow",
+    "title": "GitHub Actions로 Python 테스트 자동 실행하기",
+    "en": "Building and Testing Python with GitHub Actions",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "CI/CD",
+    "summary": "Python 워크플로 템플릿을 가져와 푸시할 때마다 정한 버전의 Python으로 의존성을 설치하고 pytest를 돌리게 만든다.",
+    "objectives": [
+      "Actions 탭에서 Python application 템플릿을 골라 저장소에 워크플로를 추가할 수 있다",
+      "actions/setup-python의 python-version으로 쓸 Python 버전을 정할 수 있다",
+      "pip install -r requirements.txt와 pytest 스텝을 넣어 푸시마다 테스트가 돌게 할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.ci.actions-quickstart",
+      "be.test.pytest-first"
+    ],
+    "related": [
+      "ops.ci.nodejs-test-workflow"
+    ],
+    "aliases": [
+      "Python CI",
+      "파이썬 CI 워크플로",
+      "pytest 자동 실행",
+      "Actions Python 테스트"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/tutorials/build-and-test-code/python"
+    ]
+  },
+  {
+    "id": "ops.ci.pages-actions-deploy",
+    "title": "GitHub Actions로 GitHub Pages에 사이트 배포하기",
+    "en": "Deploying to GitHub Pages with a Custom Workflow",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "CI/CD",
+    "summary": "Pages 게시 소스를 GitHub Actions로 바꾸고, 사이트를 빌드해 올린 뒤 배포 잡이 github-pages 환경에 내보내는 워크플로를 만든다.",
+    "objectives": [
+      "저장소 Pages 설정에서 게시 소스를 GitHub Actions로 바꿀 수 있다",
+      "configure-pages·upload-pages-artifact·deploy-pages 스텝을 넣은 워크플로를 따라 만들 수 있다",
+      "배포 잡에 pages: write와 id-token: write 권한, github-pages 환경을 적고 배포된 주소를 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.ci.actions-quickstart",
+      "dev.git.github-pages"
+    ],
+    "related": [
+      "dev.git.pages-publishing-source",
+      "ops.deploy.first-deploy"
+    ],
+    "aliases": [
+      "Pages 배포 워크플로",
+      "GitHub Pages Actions 배포",
+      "Pages 커스텀 워크플로",
+      "github-pages 환경"
+    ],
+    "refs": [
+      "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
+    ]
+  },
+  {
     "id": "ops.k8s.minikube-first-cluster",
     "title": "minikube로 내 컴퓨터에 첫 클러스터 띄우기",
     "en": "Your First Local Cluster with minikube",
@@ -3934,6 +4029,75 @@
     ]
   },
   {
+    "id": "ops.k8s.create-secret-generic",
+    "title": "kubectl create secret generic",
+    "en": "kubectl create secret generic",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "--from-literal이나 --from-file로 키와 값을 넘기면 base64 변환을 손으로 하지 않고 Opaque 형식의 Secret을 바로 만드는 명령이다.",
+    "parent": "ops.k8s.secret-intro",
+    "related": [
+      "ops.k8s.create-configmap"
+    ],
+    "aliases": [
+      "create secret generic",
+      "kubectl create secret",
+      "--from-literal 시크릿",
+      "시크릿 생성 명령"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/"
+    ]
+  },
+  {
+    "id": "ops.k8s.secret-data-base64",
+    "title": "Secret의 data와 stringData(base64 값)",
+    "en": "Secret data and stringData Fields",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "Secret 매니페스트의 data에는 base64로 바꾼 값을, stringData에는 평문을 적으며, base64는 누구나 되돌릴 수 있는 인코딩일 뿐 암호화가 아니다.",
+    "parent": "ops.k8s.secret-intro",
+    "related": [
+      "ops.k8s.secrets-security"
+    ],
+    "aliases": [
+      "stringData",
+      "Secret base64",
+      "시크릿 base64 인코딩",
+      "Secret data 필드"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/configuration/secret/"
+    ]
+  },
+  {
+    "id": "ops.ci.setup-python",
+    "title": "actions/setup-python으로 Python 버전 정하기",
+    "en": "actions/setup-python",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "CI/CD",
+    "summary": "러너에 원하는 Python 버전을 준비해 PATH에 올려 주는 공식 액션으로, python-version 입력으로 '3.12'나 '3.x'처럼 버전을 고른다.",
+    "parent": "ops.ci.python-test-workflow",
+    "related": [
+      "ops.ci.setup-node"
+    ],
+    "aliases": [
+      "setup-python",
+      "python-version 입력",
+      "Actions 파이썬 버전"
+    ],
+    "refs": [
+      "https://github.com/actions/setup-python",
+      "https://docs.github.com/en/actions/tutorials/build-and-test-code/python"
+    ]
+  },
+  {
     "id": "ops.k8s.kubeconfig-context",
     "title": "kubeconfig와 kubectl 컨텍스트",
     "en": "kubeconfig and kubectl Contexts",
@@ -4521,6 +4685,75 @@
     ],
     "refs": [
       "https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge"
+    ]
+  },
+  {
+    "id": "ops.k8s.secret-key-ref",
+    "title": "secretKeyRef와 secretRef로 Secret 값 받기",
+    "en": "secretKeyRef and envFrom secretRef",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "env의 valueFrom.secretKeyRef는 Secret의 키 하나를, envFrom의 secretRef는 모든 키를 컨테이너 환경 변수로 넣으며, 값은 컨테이너가 다시 시작해야 바뀐다.",
+    "parent": "ops.k8s.secret-intro",
+    "related": [
+      "ops.k8s.configmap-envfrom"
+    ],
+    "aliases": [
+      "secretKeyRef",
+      "envFrom secretRef",
+      "k8s Secret 환경 변수"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/"
+    ]
+  },
+  {
+    "id": "ops.ci.setup-python-pip-cache",
+    "title": "setup-python의 pip 캐시(cache: 'pip')",
+    "en": "Caching pip Dependencies with setup-python",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "CI/CD",
+    "summary": "setup-python 스텝에 cache: 'pip'를 넣으면 requirements.txt의 해시를 키로 pip 내려받기를 저장해 다음 실행의 설치 시간을 줄인다.",
+    "parent": "ops.ci.python-test-workflow",
+    "related": [
+      "ops.ci.cache-key"
+    ],
+    "aliases": [
+      "cache: pip",
+      "setup-python 캐시",
+      "setup-python pip 캐시",
+      "Actions pip 캐시"
+    ],
+    "refs": [
+      "https://github.com/actions/setup-python",
+      "https://docs.github.com/en/actions/tutorials/build-and-test-code/python"
+    ]
+  },
+  {
+    "id": "ops.ci.pages-artifact-actions",
+    "title": "upload-pages-artifact와 deploy-pages 액션",
+    "en": "upload-pages-artifact and deploy-pages Actions",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "CI/CD",
+    "summary": "upload-pages-artifact는 빌드한 사이트 폴더를 Pages용 묶음으로 올리고, deploy-pages는 그 묶음을 배포 잡에서 실제 Pages 사이트로 내보내는 공식 액션 짝이다.",
+    "parent": "ops.ci.pages-actions-deploy",
+    "related": [
+      "ops.ci.workflow-artifact"
+    ],
+    "aliases": [
+      "upload-pages-artifact",
+      "deploy-pages",
+      "actions/deploy-pages",
+      "Pages 아티팩트"
+    ],
+    "refs": [
+      "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
     ]
   },
   {

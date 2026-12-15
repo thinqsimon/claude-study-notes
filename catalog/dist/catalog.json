@@ -1,5 +1,5 @@
 {
- "version": "0.109.0",
+ "version": "0.110.0",
  "domains": [
   {
    "prefix": "dev",
@@ -3341,6 +3341,76 @@
    "domain": "dev"
   },
   {
+   "id": "dev.test.playwright-first",
+   "title": "Playwright로 첫 E2E 테스트 쓰기",
+   "en": "Writing Your First Playwright Test",
+   "kind": "topic",
+   "level": 2,
+   "importance": 2,
+   "group": "테스트",
+   "summary": "Playwright를 설치하고 브라우저로 페이지를 열어 버튼을 누르고 화면을 확인하는 테스트를 따라 써서 돌려 본다.",
+   "objectives": [
+    "npm init playwright로 Playwright를 설치하고 예제 테스트를 npx playwright test로 돌릴 수 있다",
+    "page.goto와 getByRole 로케이터로 페이지를 열고 요소를 눌러 보는 테스트를 쓸 수 있다",
+    "expect와 toBeVisible·toHaveURL 같은 단언으로 화면 결과를 확인할 수 있다",
+    "npx playwright show-report로 테스트 결과 보고서를 열어 볼 수 있다"
+   ],
+   "prerequisites": [
+    "dev.test.why-test",
+    "dev.terminal.basic-commands",
+    "dev.basics.package-manager-idea"
+   ],
+   "related": [
+    "dev.test.vitest-first",
+    "dev.test.e2e"
+   ],
+   "aliases": [
+    "Playwright",
+    "플레이라이트",
+    "npx playwright test",
+    "Playwright 테스트",
+    "Playwright E2E 테스트"
+   ],
+   "refs": [
+    "https://playwright.dev/docs/intro",
+    "https://playwright.dev/docs/writing-tests"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.debug.vscode-node",
+   "title": "VS Code로 Node.js 코드 디버깅 시작하기",
+   "en": "Debugging Node.js in VS Code",
+   "kind": "topic",
+   "level": 2,
+   "importance": 2,
+   "group": "디버깅",
+   "summary": "VS Code에서 자바스크립트 파일에 중단점을 찍고 Node.js로 실행해 멈춘 곳의 값을 살피는 첫 디버깅이다.",
+   "objectives": [
+    "JavaScript Debug Terminal에서 node나 npm 명령을 실행해 디버거를 붙일 수 있다",
+    "중단점과 조건부 중단점을 찍고 멈춘 시점의 변수를 확인할 수 있다",
+    "로그 지점으로 코드를 고치지 않고 값을 디버그 콘솔에 찍어 볼 수 있다"
+   ],
+   "prerequisites": [
+    "dev.basics.code-editor",
+    "fe.js.basics"
+   ],
+   "related": [
+    "dev.debug.vscode-python",
+    "fe.js.troubleshooting"
+   ],
+   "aliases": [
+    "Node.js 디버깅",
+    "VS Code Node 디버거",
+    "VS Code Node.js 디버깅",
+    "VS Code JavaScript 디버깅"
+   ],
+   "refs": [
+    "https://code.visualstudio.com/docs/nodejs/nodejs-debugging"
+   ],
+   "domain": "dev"
+  },
+  {
    "id": "dev.basics.vscode-snippets",
    "title": "VS Code 코드 조각(snippet) 쓰기",
    "en": "Snippets in VS Code",
@@ -3402,6 +3472,41 @@
    ],
    "refs": [
     "https://code.visualstudio.com/docs/configure/settings-sync"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.vscode-remote-ssh",
+   "title": "VS Code Remote-SSH로 원격 컴퓨터에서 개발하기",
+   "en": "Remote Development over SSH in VS Code",
+   "kind": "topic",
+   "level": 2,
+   "importance": 3,
+   "group": "개발 환경",
+   "summary": "내 컴퓨터의 VS Code 창으로 SSH 서버의 폴더를 열어 그 서버에서 코드를 고치고 실행한다.",
+   "objectives": [
+    "Remote-SSH 확장을 설치하고 Connect to Host 명령으로 user@hostname에 접속할 수 있다",
+    "원격 탐색기에 호스트를 저장해 두고 원격 폴더를 다시 열 수 있다",
+    "포트 보기에서 원격 서버의 포트를 내 컴퓨터로 전달해 브라우저로 열 수 있다"
+   ],
+   "prerequisites": [
+    "dev.basics.code-editor",
+    "dev.basics.vscode-extensions",
+    "ops.linux.ssh-idea"
+   ],
+   "related": [
+    "dev.basics.vscode-wsl",
+    "ops.linux.ssh-key-login",
+    "dev.basics.github-codespaces"
+   ],
+   "aliases": [
+    "Remote-SSH",
+    "VS Code Remote-SSH",
+    "VS Code 원격 SSH",
+    "Remote-SSH: Connect to Host"
+   ],
+   "refs": [
+    "https://code.visualstudio.com/docs/remote/ssh"
    ],
    "domain": "dev"
   },
@@ -4116,6 +4221,48 @@
    "domain": "dev"
   },
   {
+   "id": "dev.test.playwright-codegen",
+   "title": "Playwright codegen(테스트 생성기)",
+   "en": "Playwright Codegen",
+   "kind": "term",
+   "level": 2,
+   "importance": 2,
+   "group": "테스트",
+   "summary": "브라우저에서 직접 누르고 입력한 동작을 기록해 Playwright 테스트 코드로 바꿔 주는 도구다.",
+   "parent": "dev.test.playwright-first",
+   "aliases": [
+    "playwright codegen",
+    "npx playwright codegen",
+    "Playwright 테스트 생성기",
+    "Playwright test generator"
+   ],
+   "refs": [
+    "https://playwright.dev/docs/codegen-intro"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.test.playwright-locator",
+   "title": "Playwright 로케이터(getByRole)",
+   "en": "Playwright Locators",
+   "kind": "term",
+   "level": 2,
+   "importance": 2,
+   "group": "테스트",
+   "summary": "역할·글자·테스트 ID로 페이지의 요소를 가리키고 그 요소가 준비될 때까지 기다렸다 동작하게 하는 Playwright의 요소 찾기 방법이다.",
+   "parent": "dev.test.playwright-first",
+   "aliases": [
+    "Playwright locator",
+    "Playwright 로케이터",
+    "page.getByRole",
+    "page.getByTestId"
+   ],
+   "refs": [
+    "https://playwright.dev/docs/locators"
+   ],
+   "domain": "dev"
+  },
+  {
    "id": "dev.debug.launch-json",
    "title": "launch.json 디버그 구성",
    "en": "launch.json Debug Configuration",
@@ -4784,6 +4931,112 @@
    ],
    "refs": [
     "https://code.visualstudio.com/docs/languages/markdown"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.test.playwright-ui-mode",
+   "title": "Playwright UI 모드",
+   "en": "Playwright UI Mode",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "테스트",
+   "summary": "npx playwright test --ui로 여는 창에서 테스트를 골라 돌리고 동작마다 화면을 되짚어 보는 기능이다.",
+   "parent": "dev.test.playwright-first",
+   "aliases": [
+    "playwright --ui",
+    "npx playwright test --ui",
+    "Playwright UI Mode",
+    "Playwright 타임 트래블"
+   ],
+   "refs": [
+    "https://playwright.dev/docs/test-ui-mode"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.debug.js-debug-terminal",
+   "title": "JavaScript 디버그 터미널",
+   "en": "JavaScript Debug Terminal",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "디버깅",
+   "summary": "그 안에서 실행한 Node.js 프로그램에 VS Code 디버거가 저절로 붙는 특별한 통합 터미널이다.",
+   "parent": "dev.debug.vscode-node",
+   "aliases": [
+    "JavaScript Debug Terminal",
+    "자바스크립트 디버그 터미널",
+    "JS 디버그 터미널",
+    "Debug: Create JavaScript Debug Terminal"
+   ],
+   "refs": [
+    "https://code.visualstudio.com/docs/nodejs/nodejs-debugging"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.debug.logpoint",
+   "title": "로그 지점(logpoint)",
+   "en": "Logpoint",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "디버깅",
+   "summary": "프로그램을 멈추지 않고 그 줄을 지날 때 정한 메시지와 값을 디버그 콘솔에 찍는 중단점의 한 종류다.",
+   "parent": "dev.debug.vscode-node",
+   "aliases": [
+    "logpoint",
+    "로그포인트",
+    "Add Logpoint"
+   ],
+   "refs": [
+    "https://code.visualstudio.com/docs/debugtest/debugging"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.vscode-timeline",
+   "title": "VS Code 타임라인 보기",
+   "en": "VS Code Timeline View",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "Git",
+   "summary": "탐색기 아래에서 지금 연 파일의 Git 커밋과 저장 기록을 시간 순으로 보여 주고 고른 두 판을 비교하게 하는 보기다.",
+   "parent": "dev.git.vscode-source-control",
+   "aliases": [
+    "VS Code Timeline view",
+    "VS Code 타임라인",
+    "VS Code 로컬 기록",
+    "Explorer Timeline"
+   ],
+   "refs": [
+    "https://code.visualstudio.com/docs/sourcecontrol/history"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.gitk-git-gui",
+   "title": "gitk와 git gui",
+   "en": "gitk and git-gui",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "Git",
+   "summary": "Git에 함께 들어 있는 창 도구로, gitk는 커밋 기록을 그래프로 보여 주고 git gui는 파일을 골라 커밋을 만든다.",
+   "related": [
+    "dev.git.github-desktop"
+   ],
+   "aliases": [
+    "gitk",
+    "git gui",
+    "git-gui",
+    "Git 기록 그래프 창"
+   ],
+   "refs": [
+    "https://git-scm.com/book/en/v2/Appendix-A:-Git-in-Other-Environments-Graphical-Interfaces"
    ],
    "domain": "dev"
   },
@@ -27854,6 +28107,38 @@
    "domain": "plan"
   },
   {
+   "id": "plan.figma.figjam-templates",
+   "title": "FigJam 템플릿으로 회의·브레인스토밍 보드 시작하기",
+   "en": "Starting a Board with FigJam Templates",
+   "kind": "topic",
+   "level": 2,
+   "importance": 2,
+   "group": "Figma와 디자인 시스템",
+   "summary": "회의 안건·회고·사용자 여정 지도·우선순위 매트릭스 같은 틀을 템플릿 목록에서 골라 보드에 넣고 내용을 채워 쓰는 방법이다.",
+   "objectives": [
+    "새 보드를 만들 때나 열린 보드의 오른쪽 사이드바에서 템플릿을 찾아 넣을 수 있다",
+    "회의·브레인스토밍·다이어그램 템플릿 가운데 할 일에 맞는 것을 고를 수 있다",
+    "커뮤니티에 올라온 FigJam 템플릿을 복제해 자기 보드로 쓸 수 있다"
+   ],
+   "prerequisites": [
+    "plan.figma.figjam-board"
+   ],
+   "related": [
+    "plan.figma.ui-kits"
+   ],
+   "aliases": [
+    "FigJam templates",
+    "피그잼 템플릿",
+    "FigJam 템플릿 피커",
+    "FigJam template picker"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/1500004414082-Find-and-use-FigJam-templates",
+    "https://help.figma.com/hc/en-us/articles/13590681087127-Create-custom-templates-in-FigJam"
+   ],
+   "domain": "plan"
+  },
+  {
    "id": "plan.figma.slides-deck",
    "title": "Figma Slides로 발표 자료 만들기",
    "en": "Making a Slide Deck in Figma Slides",
@@ -27881,6 +28166,42 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-11",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.motion-first-animation",
+   "title": "Figma Motion으로 첫 애니메이션 만들기",
+   "en": "Creating Your First Animation with Figma Motion",
+   "kind": "topic",
+   "level": 2,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "디자인 파일 안에서 타임라인을 열고 프리셋이나 키프레임으로 레이어를 움직여 화면 요소에 간단한 동작을 붙이는 사용법이다.",
+   "objectives": [
+    "툴바에서 Motion을 켜고 아래쪽 타임라인에서 애니메이션을 재생해 볼 수 있다",
+    "프리셋 애니메이션을 레이어에 붙이고 시작 시점과 길이를 바꿀 수 있다",
+    "시작과 끝 키프레임을 찍어 위치나 투명도가 바뀌는 동작을 만들 수 있다",
+    "이징 메뉴에서 ease in·ease out을 골라 움직임의 빠르기 변화를 바꿀 수 있다"
+   ],
+   "prerequisites": [
+    "plan.figma.frames-and-components"
+   ],
+   "related": [
+    "plan.figma.prototype-interactions"
+   ],
+   "aliases": [
+    "Figma Motion",
+    "피그마 모션",
+    "피그마 애니메이션 타임라인",
+    "Figma Motion timeline"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/41274629073303-Explore-Figma-Motion",
+    "https://help.figma.com/hc/en-us/articles/41405906446999-Use-the-Figma-Motion-timeline",
+    "https://help.figma.com/hc/en-us/articles/41307886266135-Quickly-add-motion-with-preset-animation-styles"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
    "domain": "plan"
   },
   {
@@ -29319,6 +29640,140 @@
    ],
    "refs": [
     "https://help.figma.com/hc/en-us/articles/4409078832791-Copy-and-paste-objects"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.motion-keyframe",
+   "title": "Figma Motion 키프레임",
+   "en": "Figma Motion Keyframe",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "타임라인의 한 시점에 레이어 속성 값을 못 박아 두는 표시로, 두 개 이상을 찍으면 그 사이 움직임을 Figma가 채운다.",
+   "parent": "plan.figma.motion-first-animation",
+   "related": [
+    "fe.css.keyframes"
+   ],
+   "aliases": [
+    "Figma 키프레임",
+    "피그마 키프레임",
+    "Figma auto-keyframe",
+    "Figma Motion 자동 키프레임"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/41307938657559-Add-select-and-delete-keyframes"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.motion-easing",
+   "title": "Figma Motion 이징",
+   "en": "Easing in Figma Motion",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "애니메이션이 처음과 끝에서 빨라지거나 느려지는 모양을 linear·ease in·ease out·스프링 같은 곡선으로 고르는 설정이다.",
+   "parent": "plan.figma.motion-first-animation",
+   "aliases": [
+    "피그마 이징",
+    "Figma easing",
+    "Figma 스프링 이징",
+    "Figma Custom bezier"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/41414048690839-Adjust-an-animation-s-easing"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.motion-preset-animation",
+   "title": "Figma Motion 프리셋 애니메이션",
+   "en": "Figma Motion Preset Animation",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "키프레임을 직접 찍지 않고 오른쪽 사이드바 Animations에서 골라 붙이는 미리 만든 동작과, 여러 동작을 묶은 합성 스타일이다.",
+   "parent": "plan.figma.motion-first-animation",
+   "aliases": [
+    "Figma Motion 프리셋",
+    "Figma 프리셋 애니메이션",
+    "Figma animation styles",
+    "Figma Motion 합성 스타일"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/41307886266135-Quickly-add-motion-with-preset-animation-styles"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.figjam-custom-template",
+   "title": "FigJam 사용자 지정 템플릿",
+   "en": "FigJam Custom Template",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "팀이 자주 쓰는 FigJam 보드를 Share 메뉴에서 템플릿으로 게시해 같은 팀·조직 사람이 템플릿 목록에서 꺼내 쓰게 하는 기능이다.",
+   "parent": "plan.figma.figjam-templates",
+   "aliases": [
+    "FigJam custom templates",
+    "FigJam 템플릿 게시",
+    "FigJam Publish template",
+    "팀 템플릿 FigJam"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/13590681087127-Create-custom-templates-in-FigJam"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.figjam-mindmap",
+   "title": "FigJam 마인드맵",
+   "en": "FigJam Mind Map",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "FigJam 도형 메뉴에서 꺼내 한 생각에서 자식·형제 가지를 단축키로 뻗어 가며 아이디어를 나무 모양으로 펼치는 도구다.",
+   "parent": "plan.figma.figjam-board",
+   "aliases": [
+    "FigJam mindmap",
+    "피그잼 마인드맵",
+    "마인드맵 FigJam",
+    "mind map FigJam"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/18917944627095-Create-mindmaps-in-FigJam"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.figjam-timer",
+   "title": "FigJam 타이머",
+   "en": "FigJam Timer",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "FigJam 파일 안의 모든 사람에게 같은 카운트다운과 배경 음악을 보여 줘 함께하는 작업 시간을 맞추는 회의 도구다.",
+   "parent": "plan.figma.figjam-board",
+   "aliases": [
+    "FigJam timer",
+    "피그잼 타이머",
+    "FigJam 회의 타이머"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/4402269549591-Stay-on-track-with-the-timer-in-FigJam"
    ],
    "domain": "plan"
   },
@@ -52001,6 +52456,73 @@
    "domain": "db"
   },
   {
+   "id": "db.sql.mysql-workbench-first-run",
+   "title": "MySQL Workbench로 접속하고 쿼리 실행하기",
+   "en": "Getting Started with MySQL Workbench",
+   "kind": "topic",
+   "level": 2,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "명령줄 대신 MySQL Workbench 화면에서 서버 접속을 등록하고 SQL 쿼리 탭에서 SQL을 실행해 결과 그리드로 자료를 보고 고치는 첫 실습이다.",
+   "objectives": [
+    "홈 화면의 [+]로 새 접속을 만들고 Test Connection으로 접속 정보를 확인할 수 있다",
+    "접속을 열어 SQL 쿼리 탭에서 SQL을 실행하고 결과 그리드로 행을 볼 수 있다",
+    "결과 그리드에서 행을 고치거나 더한 뒤 Apply로 만들어진 SQL을 확인하고 반영할 수 있다"
+   ],
+   "prerequisites": [
+    "db.sql.mysql-first-run"
+   ],
+   "related": [
+    "db.postgres.pgadmin-first-run"
+   ],
+   "aliases": [
+    "MySQL Workbench",
+    "MySQL 워크벤치",
+    "Workbench SQL 편집기",
+    "Workbench 접속 만들기"
+   ],
+   "refs": [
+    "https://dev.mysql.com/doc/workbench/en/wb-getting-started-tutorial-create-connection.html",
+    "https://dev.mysql.com/doc/workbench/en/wb-sql-editor.html",
+    "https://dev.mysql.com/doc/workbench/en/wb-develop-sql-editor-results.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.dbeaver-first-run",
+   "title": "DBeaver로 여러 DB에 접속하고 SQL 실행하기",
+   "en": "Getting Started with DBeaver",
+   "kind": "topic",
+   "level": 2,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "DBeaver의 새 접속 마법사로 드라이버를 골라 PostgreSQL·MySQL·SQLite 같은 DB에 접속하고 SQL 편집기에서 쿼리를 실행해 보는 첫 실습이다.",
+   "objectives": [
+    "새 접속 마법사에서 DB 종류를 고르고 호스트·포트·DB 이름·사용자를 넣어 Test Connection으로 확인할 수 있다",
+    "접속을 골라 SQL 편집기를 열고 커서가 있는 문장과 스크립트 전체를 각각 실행할 수 있다",
+    "아래 결과 탭에서 조회 결과를 보고 접속 트리에서 표를 찾아볼 수 있다"
+   ],
+   "prerequisites": [
+    "db.basics.what-is-sql",
+    "db.basics.client-server"
+   ],
+   "related": [
+    "db.postgres.pgadmin-first-run"
+   ],
+   "aliases": [
+    "DBeaver",
+    "디비버",
+    "DBeaver Community",
+    "DBeaver 접속 만들기"
+   ],
+   "refs": [
+    "https://dbeaver.com/docs/dbeaver/Create-Connection/",
+    "https://dbeaver.com/docs/dbeaver/SQL-Editor/",
+    "https://dbeaver.com/docs/dbeaver/SQL-Execution/"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.nosql.mongosh-first-run",
    "title": "MongoDB 셸 mongosh로 첫 문서 넣기",
    "en": "Getting Started with the MongoDB Shell (mongosh)",
@@ -52273,6 +52795,42 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-15",
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.cloudflare-d1-first-db",
+   "title": "Cloudflare D1 시작하기: Worker에서 첫 표 조회하기",
+   "en": "Getting Started with Cloudflare D1",
+   "kind": "topic",
+   "level": 2,
+   "importance": 3,
+   "group": "SQL",
+   "summary": "wrangler로 D1 데이터베이스를 만들고 SQL 파일로 표를 채운 뒤 Worker 코드에서 바인딩으로 조회해 JSON으로 돌려주는 첫 실습이다.",
+   "objectives": [
+    "wrangler d1 create로 DB를 만들고 설정 파일에 바인딩이 추가된 것을 확인할 수 있다",
+    "wrangler d1 execute에 --local과 --remote를 붙여 내 컴퓨터 DB와 배포된 DB에 각각 SQL 파일을 실행할 수 있다",
+    "Worker 코드에서 prepare와 bind로 자리표시자에 값을 넣어 조회하고 결과를 응답으로 돌려줄 수 있다"
+   ],
+   "prerequisites": [
+    "db.basics.what-is-sql",
+    "db.sql.select-first",
+    "fe.js.basics"
+   ],
+   "related": [
+    "db.sql.sqlite-cli",
+    "db.postgres.neon-first-project"
+   ],
+   "aliases": [
+    "Cloudflare D1",
+    "D1 데이터베이스",
+    "D1 database",
+    "wrangler d1",
+    "Workers D1"
+   ],
+   "refs": [
+    "https://developers.cloudflare.com/d1/get-started/",
+    "https://developers.cloudflare.com/d1/worker-api/"
+   ],
    "domain": "db"
   },
   {
@@ -53170,6 +53728,95 @@
    "domain": "db"
   },
   {
+   "id": "db.sql.d1-local-remote",
+   "title": "wrangler d1 execute의 --local과 --remote",
+   "en": "wrangler d1 execute --local and --remote",
+   "kind": "term",
+   "level": 2,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "같은 wrangler d1 execute 명령이라도 --local이면 내 컴퓨터의 개발용 D1에, --remote면 Cloudflare에 배포된 D1에 SQL을 실행한다.",
+   "parent": "db.sql.cloudflare-d1-first-db",
+   "aliases": [
+    "d1 execute",
+    "wrangler d1 execute",
+    "D1 로컬 DB",
+    "D1 원격 DB"
+   ],
+   "refs": [
+    "https://developers.cloudflare.com/d1/get-started/"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.d1-binding",
+   "title": "D1 바인딩: Worker가 DB를 부르는 이름",
+   "en": "D1 Binding",
+   "kind": "term",
+   "level": 2,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "wrangler 설정의 d1_databases에 적은 이름으로, Worker 코드는 연결 문자열 없이 env의 그 이름으로 D1 데이터베이스에 접근한다.",
+   "parent": "db.sql.cloudflare-d1-first-db",
+   "aliases": [
+    "d1_databases",
+    "D1 binding",
+    "D1 바인딩 설정",
+    "env.DB"
+   ],
+   "refs": [
+    "https://developers.cloudflare.com/d1/get-started/",
+    "https://developers.cloudflare.com/d1/worker-api/"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.d1-prepare-bind",
+   "title": "D1 prepare와 bind: 자리표시자에 값 넣어 실행하기",
+   "en": "D1 prepare() and bind()",
+   "kind": "term",
+   "level": 2,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "prepare로 ?가 든 SQL 문을 만들고 bind로 값을 따로 넘긴 뒤 run이나 first로 실행해, 사용자 입력을 SQL 글에 직접 이어 붙이지 않는 D1의 쿼리 방식이다.",
+   "parent": "db.sql.cloudflare-d1-first-db",
+   "related": [
+    "db.internals.prepared-statements"
+   ],
+   "aliases": [
+    "D1 prepared statement",
+    "env.DB.prepare",
+    "D1 bind",
+    "D1 run"
+   ],
+   "refs": [
+    "https://developers.cloudflare.com/d1/worker-api/",
+    "https://developers.cloudflare.com/d1/worker-api/prepared-statements/"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.dbeaver-execute-statement-script",
+   "title": "DBeaver 실행 단축키: Ctrl+Enter와 Alt+X",
+   "en": "DBeaver Execute Statement vs Execute Script",
+   "kind": "term",
+   "level": 2,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "Ctrl+Enter는 커서가 있는 문장이나 고른 부분 하나만, Alt+X는 편집기의 문장 전체를 차례로 실행하며 문장 경계는 세미콜론이나 빈 줄로 나뉜다.",
+   "parent": "db.sql.dbeaver-first-run",
+   "aliases": [
+    "DBeaver Ctrl+Enter",
+    "DBeaver Alt+X",
+    "DBeaver 스크립트 실행",
+    "Execute SQL Script"
+   ],
+   "refs": [
+    "https://dbeaver.com/docs/dbeaver/SQL-Execution/"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.sql.sqlite-dot-commands",
    "title": "SQLite 점 명령: .tables·.schema·.mode",
    "en": "SQLite Dot-Commands",
@@ -53739,6 +54386,48 @@
    ],
    "refs": [
     "https://neon.com/docs/connect/connect-from-any-app"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.workbench-result-grid-apply",
+   "title": "Workbench 결과 그리드와 Apply",
+   "en": "MySQL Workbench Result Grid and Apply",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "SQL",
+   "summary": "쿼리 결과 표에서 칸을 고치거나 행을 더하고 지운 뒤 Apply를 누르면 Workbench가 그에 맞는 INSERT·UPDATE·DELETE를 만들어 보여 주고 실행한다.",
+   "parent": "db.sql.mysql-workbench-first-run",
+   "aliases": [
+    "Workbench Result Grid",
+    "Workbench 결과 그리드",
+    "Workbench Apply",
+    "Workbench 행 편집"
+   ],
+   "refs": [
+    "https://dev.mysql.com/doc/workbench/en/wb-develop-sql-editor-results.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.workbench-password-vault",
+   "title": "Workbench 비밀번호 보관함",
+   "en": "MySQL Workbench Password Storage Vault",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "SQL",
+   "summary": "Workbench가 접속 비밀번호를 macOS 키체인, Windows 사용자 암호화 파일, Linux libsecret에 저장해 접속할 때마다 묻지 않게 하는 기능이다.",
+   "parent": "db.sql.mysql-workbench-first-run",
+   "aliases": [
+    "Workbench 비밀번호 저장",
+    "Workbench Store in Keychain",
+    "Workbench Store in Vault",
+    "Password Storage Vault"
+   ],
+   "refs": [
+    "https://dev.mysql.com/doc/workbench/en/wb-mysql-connections-vault.html"
    ],
    "domain": "db"
   },
@@ -103241,6 +103930,41 @@
    "domain": "ax"
   },
   {
+   "id": "ax.coding.claude-code-chrome",
+   "title": "Claude Code로 Chrome 열어 웹 앱 확인하기",
+   "en": "Using Claude Code with Chrome",
+   "kind": "topic",
+   "level": 2,
+   "importance": 2,
+   "group": "AI 네이티브 개발",
+   "summary": "Claude in Chrome 확장을 Claude Code에 이어, 고친 웹 앱을 에이전트가 브라우저에서 직접 열고 눌러 보며 콘솔 오류까지 읽게 하는 첫 사용법이다.",
+   "objectives": [
+    "확장을 설치하고 claude --chrome으로 브라우저와 연결된 세션을 열 수 있다",
+    "localhost에 띄운 앱의 폼을 시험해 보라고 맡기고 결과 보고를 읽을 수 있다",
+    "페이지를 열 때 콘솔에 나오는 오류를 찾아 고치게 할 수 있다",
+    "브라우저 동작 전 사이트 허가 질문에 답하고 로그인·CAPTCHA는 직접 처리할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.coding.claude-code-quickstart"
+   ],
+   "related": [
+    "ax.basics.browser-agent-safety",
+    "ax.coding.desktop-preview-pane"
+   ],
+   "aliases": [
+    "Claude Code Chrome 연동",
+    "Claude Code 브라우저 자동화",
+    "claude --chrome",
+    "Claude Code Chrome integration"
+   ],
+   "refs": [
+    "https://code.claude.com/docs/en/chrome"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "ax"
+  },
+  {
    "id": "ax.coding.agent-write-docs",
    "title": "에이전트에게 코드 문서 주석 채우게 하기",
    "en": "Generating Code Documentation with an Agent",
@@ -103337,6 +104061,79 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-11",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.gemini-cli-quickstart",
+   "title": "Gemini CLI 설치하고 첫 작업 맡기기",
+   "en": "Gemini CLI Quickstart",
+   "kind": "topic",
+   "level": 2,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "Gemini CLI를 npm으로 설치해 Google 계정으로 로그인하고 작은 작업을 맡겨 보는 첫 사용법으로, 무료·Google One 사용자는 2026년 6월부터 Antigravity CLI로 옮겨졌다.",
+   "objectives": [
+    "npm으로 Gemini CLI를 설치하고 gemini 명령으로 첫 세션을 열 수 있다",
+    "Google 계정 로그인을 마치고 테스트 작성 같은 작은 작업을 맡길 수 있다",
+    "파일을 쓰기 전에 나오는 승인 질문에서 한 번만 허용할지 고를 수 있다",
+    "@로 파일을 넣고 !로 셸 명령을 실행해 대화에 맥락을 줄 수 있다"
+   ],
+   "prerequisites": [
+    "ax.basics.ai-coding-tools"
+   ],
+   "related": [
+    "ax.coding.claude-code-quickstart",
+    "ax.coding.codex-cli-quickstart"
+   ],
+   "aliases": [
+    "Gemini CLI",
+    "gemini 명령",
+    "Gemini CLI 설치",
+    "Google Gemini CLI",
+    "Gemini CLI 시작하기"
+   ],
+   "refs": [
+    "https://geminicli.com/docs/get-started/",
+    "https://geminicli.com/docs/reference/commands/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.codex-ide-extension",
+   "title": "에디터에서 Codex 확장 쓰기",
+   "en": "Codex IDE Extension",
+   "kind": "topic",
+   "level": 2,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "VS Code·Cursor 같은 에디터에 Codex 확장을 깔고 로그인해, 열린 파일과 선택한 코드를 맥락으로 주며 작업을 맡기고 바뀐 줄을 골라 받는 첫 사용법이다.",
+   "objectives": [
+    "에디터에 Codex 확장을 설치하고 로그인해 사이드바를 열 수 있다",
+    "열린 파일이나 선택한 코드를 맥락으로 넣어 작업을 맡길 수 있다",
+    "코드 옆에 보이는 변경을 읽고 원하는 수정만 남길 수 있다",
+    "작업 전후에 Git 커밋을 남겨 되돌릴 길을 만들어 둘 수 있다"
+   ],
+   "prerequisites": [
+    "ax.coding.codex-cli-quickstart"
+   ],
+   "related": [
+    "ax.coding.vscode-extension",
+    "ax.coding.ide-diff-review"
+   ],
+   "aliases": [
+    "Codex IDE 확장",
+    "Codex VS Code 확장",
+    "Codex extension",
+    "Codex 사이드바",
+    "Codex: Open Codex Sidebar"
+   ],
+   "refs": [
+    "https://learn.chatgpt.com/docs/codex/ide"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
    "domain": "ax"
   },
   {
@@ -104073,6 +104870,27 @@
    ],
    "refs": [
     "https://airc.nist.gov/airmf-resources/airmf/1-sec-risk/"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.chrome-command",
+   "title": "/chrome으로 브라우저 연결 관리하기",
+   "en": "/chrome Command",
+   "kind": "term",
+   "level": 2,
+   "importance": 2,
+   "group": "AI 네이티브 개발",
+   "summary": "Claude Code에서 브라우저 연결 상태를 보고, 끊긴 확장을 다시 잇거나 매번 자동 연결할지를 정하는 명령이다.",
+   "parent": "ax.coding.claude-code-chrome",
+   "aliases": [
+    "/chrome 명령",
+    "/chrome command",
+    "Chrome 기본 연결",
+    "Claude Code Chrome 재연결"
+   ],
+   "refs": [
+    "https://code.claude.com/docs/en/chrome"
    ],
    "domain": "ax"
   },
@@ -104923,6 +105741,130 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-15",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.gemini-md",
+   "title": "GEMINI.md(Gemini CLI 지시 파일)",
+   "en": "GEMINI.md Context File",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "Gemini CLI가 모든 프롬프트에 함께 보내는 지시 파일로, 전역·프로젝트·하위 폴더 순으로 찾아 합치고 /memory show로 내용을 확인한다.",
+   "parent": "ax.coding.gemini-cli-quickstart",
+   "related": [
+    "ax.coding.claude-md",
+    "ax.coding.codex-agents-md"
+   ],
+   "aliases": [
+    "GEMINI.md 파일",
+    "Gemini CLI 컨텍스트 파일",
+    "Gemini CLI /memory",
+    "~/.gemini/GEMINI.md"
+   ],
+   "refs": [
+    "https://geminicli.com/docs/cli/gemini-md/"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.gemini-trusted-folders",
+   "title": "Gemini CLI 신뢰 폴더(trusted folders)",
+   "en": "Gemini CLI Trusted Folders",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "기본으로 꺼져 있는 설정으로, 켜면 믿지 않은 폴더에서 Gemini CLI가 프로젝트 설정·.env·MCP 서버를 불러오지 않고 도구마다 승인을 묻는 안전 모드로 돈다.",
+   "parent": "ax.coding.gemini-cli-quickstart",
+   "related": [
+    "ax.coding.workspace-trust"
+   ],
+   "aliases": [
+    "Gemini 신뢰 폴더",
+    "Gemini CLI folder trust",
+    "Gemini CLI 안전 모드",
+    "trustedFolders.json"
+   ],
+   "refs": [
+    "https://geminicli.com/docs/cli/trusted-folders/"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.gemini-stats-command",
+   "title": "/stats로 Gemini CLI 사용량 보기",
+   "en": "Gemini CLI /stats Command",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "Gemini CLI 세션에서 쓴 토큰과 남은 할당량, 도구 사용 횟수를 보여 주는 명령으로, 비용과 한도를 확인할 때 쓴다.",
+   "parent": "ax.coding.gemini-cli-quickstart",
+   "related": [
+    "ax.coding.agent-token-usage"
+   ],
+   "aliases": [
+    "Gemini CLI /stats",
+    "/stats model",
+    "Gemini 할당량 확인",
+    "Gemini CLI 토큰 사용량"
+   ],
+   "refs": [
+    "https://geminicli.com/docs/reference/commands/",
+    "https://geminicli.com/docs/get-started/"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.codex-cloud-delegation",
+   "title": "Codex 작업을 클라우드로 넘기기",
+   "en": "Delegating Codex Tasks to the Cloud",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "에디터의 Codex 대화에서 오래 걸리는 작업을 Codex 웹 환경으로 넘겨 돌리고, 끝난 뒤 같은 대화로 돌아와 결과를 검토하는 방식이다.",
+   "parent": "ax.coding.codex-ide-extension",
+   "related": [
+    "ax.coding.copilot-cloud-agent",
+    "ax.coding.cloud-sessions"
+   ],
+   "aliases": [
+    "Codex cloud delegation",
+    "Codex 클라우드 위임",
+    "Codex 웹으로 넘기기",
+    "Codex 클라우드 작업"
+   ],
+   "refs": [
+    "https://learn.chatgpt.com/docs/codex/ide"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.rmf-profile",
+   "title": "AI RMF 프로필(profile)",
+   "en": "AI RMF Profiles",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "NIST AI RMF의 기능과 항목을 채용 같은 특정 쓰임새나 시점에 맞춰 골라 정리한 것으로, 지금 상태와 목표 상태를 견줘 빈틈을 찾는 데 쓴다.",
+   "related": [
+    "ax.governance.genai-profile",
+    "ax.governance.rmf-core-functions"
+   ],
+   "aliases": [
+    "AI RMF 프로필",
+    "AI RMF Profile",
+    "AI RMF 현재·목표 프로필",
+    "AI RMF 쓰임새별 프로필"
+   ],
+   "refs": [
+    "https://airc.nist.gov/airmf-resources/airmf/6-sec-profile/",
+    "https://www.nist.gov/itl/ai-risk-management-framework"
+   ],
    "domain": "ax"
   },
   {
@@ -116197,6 +117139,104 @@
    "domain": "ops"
   },
   {
+   "id": "ops.k8s.secret-intro",
+   "title": "Secret으로 비밀번호 넘겨 보기",
+   "en": "Passing Credentials with a Kubernetes Secret",
+   "kind": "topic",
+   "level": 2,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "비밀번호 같은 값을 Secret에 따로 담아 만들고, 파드가 읽기 전용 파일이나 환경 변수로 받게 해 본다.",
+   "objectives": [
+    "kubectl create secret generic으로 사용자 이름과 비밀번호를 담은 Secret을 만들 수 있다",
+    "예제 파드 매니페스트에 Secret 볼륨을 붙여 키마다 파일로 받은 값을 확인할 수 있다",
+    "secretKeyRef나 envFrom의 secretRef로 Secret 값을 환경 변수로 받을 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.configmap-intro"
+   ],
+   "related": [
+    "ops.k8s.secrets-security",
+    "ops.ci.environment-secrets"
+   ],
+   "aliases": [
+    "k8s Secret 만들기",
+    "쿠버네티스 Secret 만들기",
+    "Secret 볼륨 마운트",
+    "k8s 시크릿 입문"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/",
+    "https://kubernetes.io/docs/concepts/configuration/secret/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.ci.python-test-workflow",
+   "title": "GitHub Actions로 Python 테스트 자동 실행하기",
+   "en": "Building and Testing Python with GitHub Actions",
+   "kind": "topic",
+   "level": 2,
+   "importance": 2,
+   "group": "CI/CD",
+   "summary": "Python 워크플로 템플릿을 가져와 푸시할 때마다 정한 버전의 Python으로 의존성을 설치하고 pytest를 돌리게 만든다.",
+   "objectives": [
+    "Actions 탭에서 Python application 템플릿을 골라 저장소에 워크플로를 추가할 수 있다",
+    "actions/setup-python의 python-version으로 쓸 Python 버전을 정할 수 있다",
+    "pip install -r requirements.txt와 pytest 스텝을 넣어 푸시마다 테스트가 돌게 할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.ci.actions-quickstart",
+    "be.test.pytest-first"
+   ],
+   "related": [
+    "ops.ci.nodejs-test-workflow"
+   ],
+   "aliases": [
+    "Python CI",
+    "파이썬 CI 워크플로",
+    "pytest 자동 실행",
+    "Actions Python 테스트"
+   ],
+   "refs": [
+    "https://docs.github.com/en/actions/tutorials/build-and-test-code/python"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.ci.pages-actions-deploy",
+   "title": "GitHub Actions로 GitHub Pages에 사이트 배포하기",
+   "en": "Deploying to GitHub Pages with a Custom Workflow",
+   "kind": "topic",
+   "level": 2,
+   "importance": 2,
+   "group": "CI/CD",
+   "summary": "Pages 게시 소스를 GitHub Actions로 바꾸고, 사이트를 빌드해 올린 뒤 배포 잡이 github-pages 환경에 내보내는 워크플로를 만든다.",
+   "objectives": [
+    "저장소 Pages 설정에서 게시 소스를 GitHub Actions로 바꿀 수 있다",
+    "configure-pages·upload-pages-artifact·deploy-pages 스텝을 넣은 워크플로를 따라 만들 수 있다",
+    "배포 잡에 pages: write와 id-token: write 권한, github-pages 환경을 적고 배포된 주소를 확인할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.ci.actions-quickstart",
+    "dev.git.github-pages"
+   ],
+   "related": [
+    "dev.git.pages-publishing-source",
+    "ops.deploy.first-deploy"
+   ],
+   "aliases": [
+    "Pages 배포 워크플로",
+    "GitHub Pages Actions 배포",
+    "Pages 커스텀 워크플로",
+    "github-pages 환경"
+   ],
+   "refs": [
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
+   ],
+   "domain": "ops"
+  },
+  {
    "id": "ops.k8s.minikube-first-cluster",
    "title": "minikube로 내 컴퓨터에 첫 클러스터 띄우기",
    "en": "Your First Local Cluster with minikube",
@@ -117218,6 +118258,78 @@
    "domain": "ops"
   },
   {
+   "id": "ops.k8s.create-secret-generic",
+   "title": "kubectl create secret generic",
+   "en": "kubectl create secret generic",
+   "kind": "term",
+   "level": 2,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "--from-literal이나 --from-file로 키와 값을 넘기면 base64 변환을 손으로 하지 않고 Opaque 형식의 Secret을 바로 만드는 명령이다.",
+   "parent": "ops.k8s.secret-intro",
+   "related": [
+    "ops.k8s.create-configmap"
+   ],
+   "aliases": [
+    "create secret generic",
+    "kubectl create secret",
+    "--from-literal 시크릿",
+    "시크릿 생성 명령"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.secret-data-base64",
+   "title": "Secret의 data와 stringData(base64 값)",
+   "en": "Secret data and stringData Fields",
+   "kind": "term",
+   "level": 2,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "Secret 매니페스트의 data에는 base64로 바꾼 값을, stringData에는 평문을 적으며, base64는 누구나 되돌릴 수 있는 인코딩일 뿐 암호화가 아니다.",
+   "parent": "ops.k8s.secret-intro",
+   "related": [
+    "ops.k8s.secrets-security"
+   ],
+   "aliases": [
+    "stringData",
+    "Secret base64",
+    "시크릿 base64 인코딩",
+    "Secret data 필드"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/configuration/secret/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.ci.setup-python",
+   "title": "actions/setup-python으로 Python 버전 정하기",
+   "en": "actions/setup-python",
+   "kind": "term",
+   "level": 2,
+   "importance": 2,
+   "group": "CI/CD",
+   "summary": "러너에 원하는 Python 버전을 준비해 PATH에 올려 주는 공식 액션으로, python-version 입력으로 '3.12'나 '3.x'처럼 버전을 고른다.",
+   "parent": "ops.ci.python-test-workflow",
+   "related": [
+    "ops.ci.setup-node"
+   ],
+   "aliases": [
+    "setup-python",
+    "python-version 입력",
+    "Actions 파이썬 버전"
+   ],
+   "refs": [
+    "https://github.com/actions/setup-python",
+    "https://docs.github.com/en/actions/tutorials/build-and-test-code/python"
+   ],
+   "domain": "ops"
+  },
+  {
    "id": "ops.k8s.kubeconfig-context",
    "title": "kubeconfig와 kubectl 컨텍스트",
    "en": "kubeconfig and kubectl Contexts",
@@ -117832,6 +118944,78 @@
    ],
    "refs": [
     "https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.secret-key-ref",
+   "title": "secretKeyRef와 secretRef로 Secret 값 받기",
+   "en": "secretKeyRef and envFrom secretRef",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "env의 valueFrom.secretKeyRef는 Secret의 키 하나를, envFrom의 secretRef는 모든 키를 컨테이너 환경 변수로 넣으며, 값은 컨테이너가 다시 시작해야 바뀐다.",
+   "parent": "ops.k8s.secret-intro",
+   "related": [
+    "ops.k8s.configmap-envfrom"
+   ],
+   "aliases": [
+    "secretKeyRef",
+    "envFrom secretRef",
+    "k8s Secret 환경 변수"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.ci.setup-python-pip-cache",
+   "title": "setup-python의 pip 캐시(cache: 'pip')",
+   "en": "Caching pip Dependencies with setup-python",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "CI/CD",
+   "summary": "setup-python 스텝에 cache: 'pip'를 넣으면 requirements.txt의 해시를 키로 pip 내려받기를 저장해 다음 실행의 설치 시간을 줄인다.",
+   "parent": "ops.ci.python-test-workflow",
+   "related": [
+    "ops.ci.cache-key"
+   ],
+   "aliases": [
+    "cache: pip",
+    "setup-python 캐시",
+    "setup-python pip 캐시",
+    "Actions pip 캐시"
+   ],
+   "refs": [
+    "https://github.com/actions/setup-python",
+    "https://docs.github.com/en/actions/tutorials/build-and-test-code/python"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.ci.pages-artifact-actions",
+   "title": "upload-pages-artifact와 deploy-pages 액션",
+   "en": "upload-pages-artifact and deploy-pages Actions",
+   "kind": "term",
+   "level": 2,
+   "importance": 3,
+   "group": "CI/CD",
+   "summary": "upload-pages-artifact는 빌드한 사이트 폴더를 Pages용 묶음으로 올리고, deploy-pages는 그 묶음을 배포 잡에서 실제 Pages 사이트로 내보내는 공식 액션 짝이다.",
+   "parent": "ops.ci.pages-actions-deploy",
+   "related": [
+    "ops.ci.workflow-artifact"
+   ],
+   "aliases": [
+    "upload-pages-artifact",
+    "deploy-pages",
+    "actions/deploy-pages",
+    "Pages 아티팩트"
+   ],
+   "refs": [
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
    ],
    "domain": "ops"
   },
