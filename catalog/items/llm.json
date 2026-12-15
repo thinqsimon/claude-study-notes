@@ -5553,6 +5553,42 @@
     "checked_at": "2026-12-14"
   },
   {
+    "id": "llm.tools.sdk-tool-runner",
+    "title": "SDK 도구 러너로 도구 호출 반복 맡기기",
+    "en": "Automating the Tool Loop with the SDK Tool Runner",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "도구 호출",
+    "summary": "Claude SDK의 도구 러너에 함수 도구를 넘기면 도구 실행, 결과 전달, 대화 이력 쌓기를 반복해 주므로 직접 짜던 도구 호출 루프를 줄일 수 있다.",
+    "objectives": [
+      "함수에 타입 힌트와 docstring을 달아 도구로 만들고 도구 러너에 넘겨 최종 답을 받을 수 있다",
+      "러너를 반복문으로 돌며 중간 메시지를 확인하고 max_iterations로 반복 횟수를 제한할 수 있다",
+      "도구 안에서 난 오류가 모델에 전달되는 방식을 알고 ToolError로 실패 내용을 알릴 수 있다",
+      "사람 승인이나 조건부 실행이 필요할 때 러너 대신 직접 만든 루프를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "llm.tools.function-calling"
+    ],
+    "related": [
+      "llm.tools.function-calling",
+      "rag.agent.openai-agents-runner"
+    ],
+    "aliases": [
+      "tool runner",
+      "tool_runner",
+      "도구 러너",
+      "툴 러너",
+      "until_done"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner",
+      "https://github.com/anthropics/anthropic-sdk-python/blob/main/tools.md"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
     "id": "llm.api.image-generation-api",
     "title": "이미지 생성 API로 그림 만들고 고치기",
     "en": "Generating and Editing Images with an API",
@@ -6608,6 +6644,30 @@
     "refs": [
       "https://huggingface.co/learn/llm-course/chapter7/2"
     ]
+  },
+  {
+    "id": "llm.tools.beta-tool-decorator",
+    "title": "@beta_tool(함수로 도구 정의 만들기)",
+    "en": "@beta_tool Decorator",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "도구 호출",
+    "summary": "파이썬 함수의 인자 타입 힌트와 docstring을 읽어 Claude 도구의 이름·설명·입력 스키마를 자동으로 만들어 주는 SDK 데코레이터다.",
+    "parent": "llm.tools.sdk-tool-runner",
+    "related": [
+      "llm.tools.tool-schema"
+    ],
+    "aliases": [
+      "beta_tool",
+      "beta_async_tool",
+      "Anthropic SDK 도구 데코레이터"
+    ],
+    "refs": [
+      "https://github.com/anthropics/anthropic-sdk-python/blob/main/tools.md"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "llm.api.files-api",
