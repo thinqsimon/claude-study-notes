@@ -9209,6 +9209,25 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "fe.html.element-internals",
+    "title": "ElementInternals",
+    "en": "ElementInternals",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "HTML",
+    "summary": "사용자 정의 요소가 폼 값 제출·유효성 검사·기본 ARIA 의미·사용자 정의 상태를 내장 컨트롤처럼 갖게 해 주는 인터페이스다.",
+    "aliases": [
+      "attachInternals",
+      "폼 연결 사용자 정의 요소",
+      "form-associated custom element",
+      "formAssociated"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals"
+    ]
+  },
+  {
     "id": "fe.internals.render-pipeline",
     "title": "브라우저 렌더링 파이프라인",
     "en": "Browser Rendering Pipeline",
@@ -9867,6 +9886,71 @@
     ]
   },
   {
+    "id": "fe.internals.storage-quota-eviction",
+    "title": "브라우저 저장소 할당량과 축출 기준",
+    "en": "Browser Storage Quotas and Eviction Criteria",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "프론트엔드 내부",
+    "summary": "브라우저가 출처별 저장 한도를 정하고 공간이 모자랄 때 최근에 덜 쓴 출처의 데이터를 통째로 지우는 규칙이다.",
+    "objectives": [
+      "최선 노력 저장과 지속 저장이 축출될 때 어떻게 다른지 설명할 수 있다",
+      "출처 단위 LRU 축출과 전부 아니면 전무 삭제가 오프라인 앱 설계에 주는 손익을 판단할 수 있다",
+      "브라우저별 할당량 차이와 QuotaExceededError를 근거로 저장 실패 장애를 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.basics.client-storage-idea"
+    ],
+    "related": [
+      "fe.internals.service-worker-caching"
+    ],
+    "aliases": [
+      "출처 단위 LRU 축출",
+      "최선 노력 저장소",
+      "best-effort storage",
+      "브라우저 저장소 축출 기준"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "fe.security.state-partitioning",
+    "title": "상태 분할: 최상위 사이트로 나눈 브라우저 저장소",
+    "en": "State Partitioning",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "프론트엔드 내부",
+    "summary": "삽입된 제3자 콘텐츠의 저장소와 캐시를 자기 출처와 최상위 사이트의 쌍으로 나눠 사이트 간 추적을 막는 브라우저 구조다.",
+    "objectives": [
+      "이중 키(출처와 최상위 사이트)로 저장소가 나뉘는 원리를 설명할 수 있다",
+      "정적·네트워크·동적 분할에 드는 API를 구분할 수 있다",
+      "iframe 안의 로그인·결제 위젯이 상태를 잃는 장애를 분할 구조로 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.security.browser-model"
+    ],
+    "related": [
+      "be.http.partitioned-cookie"
+    ],
+    "aliases": [
+      "상태 분할",
+      "state partitioning",
+      "저장소 분할",
+      "storage partitioning",
+      "이중 키 저장소"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
     "id": "fe.internals.web-vitals",
     "title": "Core Web Vitals 분석과 최적화",
     "en": "Core Web Vitals Optimization",
@@ -10360,6 +10444,67 @@
     ]
   },
   {
+    "id": "fe.html.custom-element-reactions",
+    "title": "사용자 정의 요소의 업그레이드와 반응 큐",
+    "en": "Custom Element Upgrades and Reactions",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "HTML",
+    "summary": "정의되기 전 요소가 나중에 클래스로 업그레이드되고 생명주기 콜백이 반응 큐에 쌓였다가 정해진 시점에 실행되는 HTML 표준의 동작이다.",
+    "objectives": [
+      "요소 상태가 undefined에서 custom이나 failed로 바뀌는 업그레이드 과정을 설명할 수 있다",
+      "콜백이 쌓이는 시점과 실행되는 시점의 차이로 connectedCallback 순서 문제를 분석할 수 있다",
+      "생성자에서 속성과 자식을 건드리면 안 되는 이유를 표준 근거로 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.internals.event-loop"
+    ],
+    "related": [
+      "fe.internals.event-dispatch"
+    ],
+    "aliases": [
+      "커스텀 엘리먼트 업그레이드",
+      "custom element upgrade",
+      "CEReactions"
+    ],
+    "refs": [
+      "https://html.spec.whatwg.org/multipage/custom-elements.html",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+    ]
+  },
+  {
+    "id": "fe.internals.indexeddb-transactions",
+    "title": "IndexedDB 트랜잭션 수명과 스케줄링",
+    "en": "IndexedDB Transaction Lifetime and Scheduling",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "프론트엔드 내부",
+    "summary": "IndexedDB 트랜잭션이 활성·비활성·커밋 중·완료 상태를 거쳐 자동 커밋되고 범위가 겹치면 순서대로 실행되는 표준의 동작이다.",
+    "objectives": [
+      "이벤트 루프로 돌아가면 트랜잭션이 비활성이 되고 자동 커밋되는 이유를 설명할 수 있다",
+      "await 사이에 트랜잭션이 끝나 TransactionInactiveError가 나는 장애를 분석할 수 있다",
+      "범위가 겹치는 읽기·쓰기 트랜잭션의 대기 규칙으로 동시성 손익을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.internals.event-loop"
+    ],
+    "related": [
+      "fe.internals.storage-quota-eviction"
+    ],
+    "aliases": [
+      "IndexedDB 트랜잭션",
+      "IDBTransaction",
+      "TransactionInactiveError",
+      "IndexedDB 자동 커밋"
+    ],
+    "refs": [
+      "https://w3c.github.io/IndexedDB/",
+      "https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction"
+    ]
+  },
+  {
     "id": "fe.internals.top-level-await",
     "title": "최상위 await",
     "en": "Top-level await",
@@ -10435,6 +10580,50 @@
     "refs": [
       "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html"
     ]
+  },
+  {
+    "id": "fe.internals.persistent-storage",
+    "title": "지속 저장소 요청(navigator.storage.persist)",
+    "en": "Persistent Storage Request",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "프론트엔드 내부",
+    "summary": "출처의 저장소를 저장 공간 압박에도 지우지 않게 해 달라고 브라우저에 요청하는 API로, 허락 여부는 브라우저가 정한다.",
+    "parent": "fe.internals.storage-quota-eviction",
+    "aliases": [
+      "storage.persist",
+      "navigator.storage.persist",
+      "StorageManager.persist"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persist"
+    ]
+  },
+  {
+    "id": "fe.security.storage-access-api",
+    "title": "Storage Access API",
+    "en": "Storage Access API",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "프론트엔드 내부",
+    "summary": "삽입된 제3자 iframe이 사용자 동작을 받아 분할되지 않은 쿠키와 상태에 접근을 요청하는 브라우저 API다.",
+    "parent": "fe.security.state-partitioning",
+    "related": [
+      "be.http.partitioned-cookie"
+    ],
+    "aliases": [
+      "저장소 접근 API",
+      "requestStorageAccess",
+      "hasStorageAccess",
+      "제3자 쿠키 접근 요청"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Storage_Access_API"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "fe.internals.css-containment",
@@ -11363,6 +11552,66 @@
     "refs": [
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise"
+    ]
+  },
+  {
+    "id": "fe.html.customized-built-in",
+    "title": "사용자 정의 내장 요소(is 속성)",
+    "en": "Customized Built-in Element",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "HTML",
+    "summary": "기존 HTML 요소를 확장해 is 속성으로 붙이는 사용자 정의 요소로, Safari가 지원하지 않아 쓰기 전에 손익을 따져야 한다.",
+    "parent": "fe.html.custom-element-reactions",
+    "aliases": [
+      "is 속성",
+      "customized built-in",
+      "내장 요소 확장"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/is"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "fe.internals.indexeddb-versionchange",
+    "title": "IndexedDB versionchange와 blocked 이벤트",
+    "en": "IndexedDB versionchange and blocked Events",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "프론트엔드 내부",
+    "summary": "스키마를 올리는 업그레이드 트랜잭션은 다른 연결이 모두 닫혀야 시작되며, 열린 탭이 버티면 요청 쪽에 blocked 이벤트가 온다.",
+    "parent": "fe.internals.indexeddb-transactions",
+    "aliases": [
+      "versionchange 트랜잭션",
+      "IndexedDB blocked",
+      "onversionchange"
+    ],
+    "refs": [
+      "https://w3c.github.io/IndexedDB/#upgrade-transaction-construct"
+    ]
+  },
+  {
+    "id": "fe.internals.indexeddb-durability",
+    "title": "IndexedDB 트랜잭션 내구성 힌트",
+    "en": "IndexedDB Transaction Durability Hint",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "프론트엔드 내부",
+    "summary": "트랜잭션 커밋을 디스크 기록 확인 뒤로 미룰지(strict) 운영체제에 넘긴 즉시로 볼지(relaxed) 정해 속도와 유실 위험을 맞바꾸는 옵션이다.",
+    "parent": "fe.internals.indexeddb-transactions",
+    "aliases": [
+      "durability 힌트",
+      "durability relaxed",
+      "durability strict",
+      "IDB durability"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/durability"
     ]
   }
 ]

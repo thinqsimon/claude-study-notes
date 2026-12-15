@@ -1,5 +1,5 @@
 {
- "version": "0.102.0",
+ "version": "0.103.0",
  "domains": [
   {
    "prefix": "dev",
@@ -9852,6 +9852,74 @@
    "domain": "dev"
   },
   {
+   "id": "dev.git.diffcore-internals",
+   "title": "diff의 내부: diffcore 단계와 이름 바꾸기 감지",
+   "en": "Diffcore Internals and Rename Detection",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "Git",
+   "summary": "Git이 파일 쌍 목록을 깨기·이름 바꾸기·pickaxe·정렬 단계로 차례로 가공하는 방식과 유사도 기준, 비교 비용의 손익을 다룬다.",
+   "objectives": [
+    "diffcore의 break·rename·merge-broken·pickaxe·order 단계가 출력에 주는 영향을 설명할 수 있다",
+    "유사도 기준(-M)과 이름 바꾸기 한도가 이름 바꾸기·복사 판정을 바꾸는 이유를 분석할 수 있다",
+    "--find-copies-harder 같은 옵션의 정확도와 비용을 저장소 크기에 맞춰 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.git.diff",
+    "dev.git.internals"
+   ],
+   "related": [
+    "dev.git.merge-strategies-internals"
+   ],
+   "aliases": [
+    "diffcore",
+    "이름 바꾸기 감지",
+    "rename detection",
+    "find-renames"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/gitdiffcore",
+    "https://git-scm.com/docs/git-diff"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.pylock-standard",
+   "title": "잠금 파일 표준 pylock.toml의 설계와 손익",
+   "en": "The pylock.toml Lock File Standard",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "개발 환경",
+   "summary": "설치할 파일과 해시를 환경 마커와 함께 모두 적어 두고 설치기는 해석 없이 고르기만 하게 한 파이썬 표준 잠금 파일의 설계와 손익을 다룬다.",
+   "objectives": [
+    "pylock.toml에서 설치기가 환경 마커와 출처 순서로 패키지 항목 하나를 고르는 과정을 설명할 수 있다",
+    "잠금 시점에 모든 환경을 풀어 두는 방식과 설치 시점에 해석하는 방식의 재현성·감사·파일 크기 손익을 비교할 수 있다",
+    "requirements.txt나 도구 전용 잠금 파일 대신 표준 잠금 파일을 쓸지 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.basics.pip-hash-checking",
+    "dev.basics.dependency-conflict"
+   ],
+   "related": [
+    "dev.basics.uv-workspace",
+    "dev.basics.constraints-file"
+   ],
+   "aliases": [
+    "pylock.toml",
+    "PEP 751",
+    "파이썬 잠금 파일 표준",
+    "Python lock file",
+    "lock-version"
+   ],
+   "refs": [
+    "https://packaging.python.org/en/latest/specifications/pylock-toml/",
+    "https://peps.python.org/pep-0751/"
+   ],
+   "domain": "dev"
+  },
+  {
    "id": "dev.robust.crash-consistency",
    "title": "크래시 일관성: 쓰기 순서와 커밋 지점",
    "en": "Crash Consistency: Write Ordering and the Commit Point",
@@ -10803,6 +10871,107 @@
    ],
    "refs": [
     "https://typing.python.org/en/latest/spec/narrowing.html"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.bundle-uri",
+   "title": "번들과 bundle URI: 클론 부하를 정적 파일로 넘기기",
+   "en": "Git Bundles and Bundle URIs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "미리 만든 번들 파일을 HTTP로 먼저 받아 객체를 채운 뒤 원격에서 나머지만 가져와 서버 부하와 클론 시간을 줄이는 설계와 그 손익을 다룬다.",
+   "objectives": [
+    "번들 파일의 참조 목록과 선행 커밋 조건을 근거로 증분 번들이 실패하는 원인을 분석할 수 있다",
+    "번들 목록의 all·any 모드와 creationToken 휴리스틱이 클론과 가져오기에서 어떻게 쓰이는지 설명할 수 있다",
+    "번들 URI가 실패해도 원격이 기준이 되는 이유와 중복 다운로드 비용을 따져 도입 여부를 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.git.transfer-protocols",
+    "dev.git.internals"
+   ],
+   "related": [
+    "dev.git.large-repo-clone",
+    "dev.git.partial-clone-internals"
+   ],
+   "aliases": [
+    "git bundle",
+    "bundle-uri",
+    "번들 URI",
+    "fetch.bundleURI",
+    "Git 번들"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/bundle-uri",
+    "https://git-scm.com/book/en/v2/Git-Tools-Bundling"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.signing-trust-models",
+   "title": "커밋 서명 형식과 신뢰 모델: OpenPGP·SSH·X.509",
+   "en": "Commit Signing Formats and Trust Models",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "Git 서명을 OpenPGP·X.509·SSH 키 중 무엇으로 만들고 누구의 키를 믿을지 정하는 방식에 따라 검증 결과와 운영 부담이 어떻게 달라지는지 다룬다.",
+   "objectives": [
+    "gpg.format별로 서명을 검증할 때 믿을 키를 어디서 찾는지 설명할 수 있다",
+    "허용 서명자 파일·폐기 목록·최소 신뢰 수준이 검증 실패를 만드는 원인을 분석할 수 있다",
+    "팀 전체 서명 강제와 서명 검증 병합의 운영 비용을 따져 서명 방식을 고를 수 있다"
+   ],
+   "prerequisites": [
+    "dev.git.internals"
+   ],
+   "related": [
+    "dev.git.signed-commit",
+    "dev.git.rulesets"
+   ],
+   "aliases": [
+    "gpg.format",
+    "SSH 커밋 서명",
+    "SSH commit signing"
+   ],
+   "refs": [
+    "https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work",
+    "https://git-scm.com/docs/git-config"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.worktree-internals",
+   "title": "worktree의 내부: 공용 디렉터리와 작업 트리별 파일",
+   "en": "Worktree Internals",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "연결된 작업 트리가 .git 파일과 worktrees 관리 폴더로 객체·참조·설정을 공유하면서 HEAD·인덱스 등은 따로 갖는 구조와 그 장애 사례를 다룬다.",
+   "objectives": [
+    "GIT_DIR과 GIT_COMMON_DIR이 갈라 맡는 파일을 근거로 어떤 참조가 작업 트리마다 따로인지 설명할 수 있다",
+    "폴더를 손으로 옮기거나 지운 뒤 생기는 끊긴 연결을 prune·lock·repair로 분석하고 복구할 수 있다",
+    "작업 트리별 설정 확장을 켤 때의 이점과 구버전 호환 손실을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.git.worktree",
+    "dev.git.internals"
+   ],
+   "related": [
+    "dev.git.ref-storage"
+   ],
+   "aliases": [
+    "GIT_COMMON_DIR",
+    "worktrees 폴더",
+    "worktree prune",
+    "worktree repair",
+    "작업 트리 내부"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/git-worktree",
+    "https://git-scm.com/docs/gitrepository-layout"
    ],
    "domain": "dev"
   },
@@ -11848,6 +12017,151 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-13",
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.diff-algorithm",
+   "title": "diff 알고리즘: myers·patience·histogram",
+   "en": "Diff Algorithms",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "같은 두 파일에서도 줄 맞춤을 다르게 골라 차이를 보여 주는 Git의 diff 계산 방식들로, 기본값인 myers 대신 histogram 등을 diff.algorithm으로 고를 수 있다.",
+   "parent": "dev.git.diffcore-internals",
+   "aliases": [
+    "diff-algorithm",
+    "patience diff",
+    "histogram diff",
+    "myers diff",
+    "diff 알고리즘"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/git-diff"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.rename-limit",
+   "title": "이름 바꾸기 감지 한도(diff.renameLimit)",
+   "en": "Rename Detection Limit",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "짝 없는 원본과 대상을 모두 맞대 보는 이름 바꾸기·복사 비교가 파일 수의 제곱으로 느려지므로, 후보가 한도를 넘으면 그 단계를 건너뛰게 하는 설정이다.",
+   "parent": "dev.git.diffcore-internals",
+   "aliases": [
+    "renameLimit",
+    "diff.renameLimit",
+    "merge.renameLimit",
+    "이름 바꾸기 한도"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/git-diff"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.bundle-creation-token",
+   "title": "번들 목록의 creationToken 휴리스틱",
+   "en": "Bundle List creationToken Heuristic",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "번들마다 커지는 정수를 붙여 클라이언트가 최신 번들부터 받다가 필요한 커밋을 다 얻으면 멈추고, 다음 가져오기 때 이미 받은 번들은 건너뛰게 하는 규칙이다.",
+   "parent": "dev.git.bundle-uri",
+   "aliases": [
+    "creationToken",
+    "bundle.heuristic"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/bundle-uri"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.allowed-signers",
+   "title": "SSH 허용 서명자 파일(allowedSignersFile)",
+   "en": "SSH Allowed Signers File",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "SSH 키로 만든 Git 서명을 검증할 때 믿을 주체와 공개 키를 줄마다 적어 둔 파일로, 없으면 SSH 서명을 검증할 수 없다.",
+   "parent": "dev.git.signing-trust-models",
+   "aliases": [
+    "allowed_signers",
+    "gpg.ssh.allowedSignersFile",
+    "허용 서명자",
+    "allowed signers"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/git-config"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.worktree-config",
+   "title": "작업 트리별 설정(extensions.worktreeConfig)",
+   "en": "Per-Worktree Configuration",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "켜면 작업 트리마다 config.worktree 파일을 따로 읽어 sparse-checkout 같은 설정을 나눌 수 있지만, 이 확장을 모르는 구버전 Git은 저장소를 열지 못한다.",
+   "parent": "dev.git.worktree-internals",
+   "aliases": [
+    "worktreeConfig",
+    "config.worktree",
+    "git config --worktree"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/git-worktree"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.sparse-index",
+   "title": "희소 인덱스(sparse index)",
+   "en": "Sparse Index",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "cone 모드 sparse-checkout 바깥 폴더를 트리 하나짜리 항목으로 접어 인덱스를 줄이는 형식으로, 이를 모르는 명령은 인덱스를 다시 펼쳐 느려진다.",
+   "parent": "dev.git.index-internals",
+   "aliases": [
+    "index.sparse",
+    "sparse-directory entry",
+    "희소 디렉터리 항목",
+    "ensure_full_index"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/sparse-index",
+    "https://git-scm.com/docs/git-config"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.fetch-negotiation",
+   "title": "가져오기 협상 알고리즘(fetch.negotiationAlgorithm)",
+   "en": "Fetch Negotiation Algorithm",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "가져오기 때 클라이언트가 이미 가진 커밋을 서버에 알리는 방식으로, 연속으로 걷는 consecutive, 건너뛰며 빨리 수렴하는 skipping, 아무것도 보내지 않는 noop이 있다.",
+   "parent": "dev.git.transfer-protocols",
+   "aliases": [
+    "negotiationAlgorithm",
+    "skipping 협상",
+    "fetch negotiation"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/git-config"
+   ],
    "domain": "dev"
   },
   {
@@ -21652,6 +21966,72 @@
    "domain": "cs"
   },
   {
+   "id": "cs.os.mmap-file-io",
+   "title": "mmap 파일 I/O의 손익: 페이지 폴트와 미리 읽기",
+   "en": "Memory-Mapped File I/O Trade-offs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "운영체제",
+   "summary": "파일을 주소 공간에 매핑해 읽을 때 생기는 페이지 폴트·미리 읽기·되쓰기 시점·SIGBUS를 알고 read 호출과의 손익을 판단한다.",
+   "objectives": [
+    "MAP_SHARED와 MAP_PRIVATE에서 쓰기가 파일과 다른 프로세스에 보이는지 비교할 수 있다",
+    "madvise의 순차·임의 접근 조언과 MAP_POPULATE가 미리 읽기와 폴트 수를 어떻게 바꾸는지 설명할 수 있다",
+    "주 페이지 폴트 수와 파일 끝 너머 접근의 SIGBUS를 근거로 mmap 기반 코드의 지연과 장애를 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.os.virtual-memory"
+   ],
+   "related": [
+    "cs.os.dirty-page-writeback",
+    "cs.os.page-replacement"
+   ],
+   "aliases": [
+    "mmap",
+    "메모리 맵 파일",
+    "memory-mapped file",
+    "madvise"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man2/mmap.2.html",
+    "https://man7.org/linux/man-pages/man2/madvise.2.html",
+    "https://man7.org/linux/man-pages/man2/getrusage.2.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.malloc-arenas",
+   "title": "glibc malloc의 아레나와 mmap 문턱",
+   "en": "glibc malloc Arenas and mmap Threshold",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "운영체제",
+   "summary": "스레드 경합을 줄이려 여러 아레나를 두고 큰 요청은 mmap으로 받는 glibc 할당자의 구조가 메모리 사용량을 키우는 손익을 다룬다.",
+   "objectives": [
+    "아레나 수가 CPU 수에 비례해 늘어나는 구조가 다중 스레드 프로세스의 RSS를 키우는 이유를 설명할 수 있다",
+    "mmap 문턱이 해제된 블록 크기에 따라 동적으로 오르고 이때 힙 반환 문턱도 함께 바뀌는 동작을 설명할 수 있다",
+    "MALLOC_ARENA_MAX와 문턱 설정이 경합과 메모리 사용 사이에서 무엇을 맞바꾸는지 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.os.stack-heap"
+   ],
+   "related": [
+    "cs.os.memory-usage-metrics",
+    "dev.debug.pymalloc-arena"
+   ],
+   "aliases": [
+    "glibc malloc",
+    "malloc 아레나",
+    "malloc arena",
+    "mallopt"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man3/mallopt.3.html"
+   ],
+   "domain": "cs"
+  },
+  {
    "id": "cs.os.page-replacement",
    "title": "페이지 교체 정책: LRU 근사와 스래싱",
    "en": "Page Replacement Policies: Approximating LRU and Thrashing",
@@ -22241,6 +22621,98 @@
    ],
    "refs": [
     "https://docs.kernel.org/admin-guide/mm/zswap.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.vdso-syscall-cost",
+   "title": "시스템 호출의 비용과 vDSO",
+   "en": "System Call Cost and the vDSO",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "커널 진입·복귀 비용 때문에 시각 조회 같은 잦은 호출을 커널이 매핑한 공유 객체 안의 사용자 공간 함수로 처리하는 구조와 그 손익을 다룬다.",
+   "objectives": [
+    "커널 모드 전환 비용이 잦은 호출에서 성능을 좌우하는 이유를 설명할 수 있다",
+    "clock_gettime·gettimeofday가 vDSO로 커널 진입 없이 처리되는 경로를 설명할 수 있다",
+    "vDSO로 처리된 호출이 strace와 seccomp 필터에 보이지 않는 점을 근거로 추적·보안 정책의 빈틈을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.os.what-os-does"
+   ],
+   "related": [
+    "cs.os.wall-vs-monotonic-clock",
+    "ops.container.seccomp-filter"
+   ],
+   "aliases": [
+    "syscall overhead",
+    "시스템 호출 오버헤드"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man7/vdso.7.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.zero-copy-transfer",
+   "title": "커널 안 복사 줄이기: sendfile과 splice",
+   "en": "Zero-Copy Transfer with sendfile and splice",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "파일과 소켓 사이 데이터를 사용자 공간에 올리지 않고 커널 안에서 옮겨 복사와 모드 전환을 줄이는 방식과 그 제약을 다룬다.",
+   "objectives": [
+    "read·write 반복과 sendfile의 데이터 경로를 복사 횟수로 비교할 수 있다",
+    "splice가 파이프 버퍼의 페이지 참조를 넘겨 복사를 피하는 구조를 설명할 수 있다",
+    "부분 전송·입력 설명자 제약·전송 중 파일 변경 같은 제약을 근거로 영복사 적용 여부를 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.os.pipe-ipc"
+   ],
+   "related": [
+    "cs.os.io-uring"
+   ],
+   "aliases": [
+    "splice(2)",
+    "커널 영복사 전송",
+    "sendfile zero-copy"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man2/sendfile.2.html",
+    "https://man7.org/linux/man-pages/man2/splice.2.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.tcp-fast-open",
+   "title": "TCP Fast Open: SYN에 데이터 싣기",
+   "en": "TCP Fast Open",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "네트워크",
+   "summary": "서버가 준 쿠키로 SYN에 데이터를 실어 왕복 하나를 줄이는 TCP 확장과 재전송 중복·미들박스·공격 위험의 손익을 다룬다.",
+   "objectives": [
+    "쿠키 발급·검증 과정으로 SYN 데이터가 언제 받아들여지는지 설명할 수 있다",
+    "SYN 데이터가 응용에 두 번 전달될 수 있어 멱등이 아닌 요청에 쓰면 안 되는 이유를 설명할 수 있다",
+    "미들박스 차단 시 되돌아가기와 SYN 홍수·반사 공격 완화를 근거로 TFO를 켤지 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.net.tcp-vs-udp"
+   ],
+   "related": [
+    "ops.network.tcp-internals"
+   ],
+   "aliases": [
+    "TFO",
+    "TCP_FASTOPEN",
+    "RFC 7413",
+    "SYN 데이터"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc7413.html"
    ],
    "domain": "cs"
   },
@@ -23190,6 +23662,154 @@
    ],
    "refs": [
     "https://docs.kernel.org/admin-guide/mm/zswap.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.vdso",
+   "title": "vDSO(가상 동적 공유 객체)",
+   "en": "vDSO (virtual Dynamic Shared Object)",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "커널이 모든 프로세스에 자동으로 매핑해 시각 조회 같은 호출을 커널 진입 없이 처리하게 하는 작은 공유 라이브러리다.",
+   "parent": "cs.os.vdso-syscall-cost",
+   "aliases": [
+    "linux-vdso.so.1",
+    "__vdso_clock_gettime",
+    "AT_SYSINFO_EHDR"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man7/vdso.7.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.sendfile",
+   "title": "sendfile(커널 안 파일 전송)",
+   "en": "sendfile",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "한 파일 디스크립터의 내용을 사용자 공간을 거치지 않고 커널 안에서 다른 디스크립터로 옮기는 리눅스 시스템 호출이다.",
+   "parent": "cs.os.zero-copy-transfer",
+   "aliases": [
+    "sendfile(2)",
+    "sendfile 시스템 호출",
+    "os.sendfile"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man2/sendfile.2.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.major-minor-page-fault",
+   "title": "주 페이지 폴트와 부 페이지 폴트",
+   "en": "Major and Minor Page Faults",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "디스크 같은 I/O가 있어야 채우는 주 폴트와 메모리 안에서 바로 해결되는 부 폴트로 페이지 폴트를 나눠 비용 차이를 보는 구분이다.",
+   "parent": "cs.os.mmap-file-io",
+   "related": [
+    "cs.os.page-fault"
+   ],
+   "aliases": [
+    "major fault",
+    "minor fault",
+    "ru_majflt",
+    "hard page fault",
+    "soft page fault"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man2/getrusage.2.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.madv-free",
+   "title": "MADV_FREE와 MADV_DONTNEED",
+   "en": "MADV_FREE and MADV_DONTNEED",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "다 쓴 메모리 범위를 커널에 돌려주는 두 madvise 조언으로, DONTNEED는 즉시 RSS를 줄이고 FREE는 메모리 압박 때까지 해제를 미룬다.",
+   "parent": "cs.os.mmap-file-io",
+   "related": [
+    "cs.os.resident-set-size"
+   ],
+   "aliases": [
+    "MADV_FREE",
+    "MADV_DONTNEED",
+    "지연 해제 조언"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man2/madvise.2.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.malloc-arena-max",
+   "title": "MALLOC_ARENA_MAX(아레나 수 상한)",
+   "en": "MALLOC_ARENA_MAX",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "glibc 할당자가 만들 아레나 수의 상한을 첫 할당 전에 정하는 환경 변수로, mallopt의 M_ARENA_MAX와 같은 값을 다룬다.",
+   "parent": "cs.os.malloc-arenas",
+   "aliases": [
+    "M_ARENA_MAX",
+    "arena max",
+    "아레나 수 제한"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man3/mallopt.3.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.mmap-threshold",
+   "title": "mmap 문턱(M_MMAP_THRESHOLD)",
+   "en": "mmap Threshold",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "이 크기 이상의 할당 요청을 힙 대신 mmap으로 받게 하는 glibc 기준값으로, 기본 128KiB에서 해제된 블록 크기에 따라 동적으로 오른다.",
+   "parent": "cs.os.malloc-arenas",
+   "aliases": [
+    "M_MMAP_THRESHOLD",
+    "MALLOC_MMAP_THRESHOLD_",
+    "mmap threshold"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man3/mallopt.3.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.tfo-cookie",
+   "title": "TFO 쿠키(Fast Open 쿠키)",
+   "en": "TCP Fast Open Cookie",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "네트워크",
+   "summary": "서버가 클라이언트 IP 주소로 만든 메시지 인증 코드로, 클라이언트가 저장해 두었다가 다음 SYN에 실어 데이터 수락을 받는 값이다.",
+   "parent": "cs.net.tcp-fast-open",
+   "aliases": [
+    "Fast Open cookie",
+    "TFO cookie",
+    "Fast Open 쿠키 옵션"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc7413.html"
    ],
    "domain": "cs"
   },
@@ -57029,6 +57649,144 @@
    "domain": "db"
   },
   {
+   "id": "db.internals.join-methods",
+   "title": "조인 방식의 손익: 중첩 루프·병합·해시 조인",
+   "en": "Join Methods: Nested Loop, Merge and Hash Joins",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "PostgreSQL 플래너가 중첩 루프·병합·해시 조인 가운데 비용이 가장 낮다고 본 방식을 고르는 기준과 각 방식이 느려지는 조건을 따진다.",
+   "objectives": [
+    "중첩 루프·병합·해시 조인이 각각 입력을 몇 번 읽고 어떤 준비(인덱스·정렬·해시 표)를 요구하는지 비교할 수 있다",
+    "행 수 추정이 틀렸을 때 플래너가 중첩 루프를 잘못 골라 느려지는 과정을 실행 계획으로 분석할 수 있다",
+    "enable_nestloop·enable_hashjoin 같은 설정이 계획을 거칠게 바꾸는 임시 수단일 뿐이고 비용 상수·ANALYZE·통계 목표 조정이 근본 대책인 까닭을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "db.internals.query-planner"
+   ],
+   "related": [
+    "db.internals.join-order-search",
+    "db.internals.partitionwise-join-aggregate"
+   ],
+   "aliases": [
+    "조인 알고리즘",
+    "join algorithm",
+    "hash join",
+    "해시 조인",
+    "nested loop join",
+    "merge join"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/planner-optimizer.html",
+    "https://www.postgresql.org/docs/current/runtime-config-query.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.work-mem-spill",
+   "title": "work_mem과 정렬·해시의 디스크 넘침",
+   "en": "work_mem and Sort/Hash Spills to Disk",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "정렬과 해시 연산마다 따로 잡히는 work_mem 한도를 넘으면 임시 파일로 넘치는 구조와, 크게 잡을 때 생기는 메모리 위험을 함께 따진다.",
+   "objectives": [
+    "work_mem이 쿼리 하나가 아니라 정렬·해시 연산 하나마다, 병렬 작업자마다 적용되어 전체 메모리가 여러 배로 커질 수 있음을 계산할 수 있다",
+    "EXPLAIN ANALYZE의 Sort Method와 Hash 노드의 Batches 값으로 연산이 디스크로 넘쳤는지 판단할 수 있다",
+    "세션 단위로 work_mem을 올리는 방법과 서버 전체로 올리는 방법의 손익을 동시 접속 수와 함께 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "db.internals.query-planner"
+   ],
+   "related": [
+    "db.internals.hash-mem-multiplier",
+    "db.internals.shared-buffers"
+   ],
+   "aliases": [
+    "work_mem",
+    "PostgreSQL 정렬 메모리",
+    "external merge sort",
+    "디스크 정렬",
+    "temp file spill"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+    "https://www.postgresql.org/docs/current/using-explain.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.process-model",
+   "title": "PostgreSQL 프로세스 구조와 연결 비용",
+   "en": "PostgreSQL Process Model and Connection Cost",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "PostgreSQL은 연결마다 백엔드 프로세스를 새로 띄우고 공유 메모리로 협력하므로, 연결 수가 메모리와 문맥 전환 비용으로 곧바로 이어진다.",
+   "objectives": [
+    "postmaster가 연결 요청마다 백엔드 프로세스를 만들고 공유 메모리와 세마포어로 협력하는 구조를 설명할 수 있다",
+    "max_connections를 크게 올리면 공유 메모리 할당과 연결별 메모리 사용이 함께 늘어나는 손익을 따질 수 있다",
+    "연결 풀이나 PgBouncer를 앞에 두는 설계가 프로세스 구조의 비용을 어떻게 줄이는지 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "db.sql.pgbouncer-pool-modes"
+   ],
+   "related": [
+    "db.orm.connection-pool",
+    "db.basics.concurrent-connections"
+   ],
+   "aliases": [
+    "process per connection",
+    "연결당 프로세스",
+    "postmaster",
+    "PostgreSQL 백엔드 프로세스"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/connect-estab.html",
+    "https://www.postgresql.org/docs/current/runtime-config-connection.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.cache.redis-latency-diagnosis",
+   "title": "Redis 지연 원인 분석: 느린 명령·fork·스와프·AOF",
+   "en": "Diagnosing Redis Latency: Slow Commands, Fork, Swapping and AOF",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "캐시",
+   "summary": "단일 스레드로 명령을 처리하는 Redis에서 느린 명령, fork의 페이지 표 복사, 스와프, AOF fsync가 지연을 만드는 원리를 알고 원인을 좁힌다.",
+   "objectives": [
+    "단일 스레드 구조 때문에 KEYS 같은 O(N) 명령 하나가 다른 모든 클라이언트를 기다리게 하는 과정을 설명할 수 있다",
+    "BGSAVE·BGREWRITEAOF의 fork가 페이지 표 크기(메모리 크기)에 비례해 멈춤을 만드는 까닭과 Xen 기반 가상 머신에서 특히 커지는 까닭을 설명할 수 있다",
+    "redis-cli --intrinsic-latency, SLOWLOG, LATENCY DOCTOR로 환경 자체의 지연과 Redis 내부 지연을 구분할 수 있다",
+    "appendfsync 설정별로 내구성과 지연의 손익을 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "db.cache.redis-persistence"
+   ],
+   "related": [
+    "db.cache.redis-key-expiration",
+    "db.cache.aof-fsync-policy",
+    "cs.os.transparent-huge-pages"
+   ],
+   "aliases": [
+    "Redis 지연",
+    "Redis latency",
+    "Redis 지연 스파이크",
+    "Redis latency spike",
+    "redis-cli --latency"
+   ],
+   "refs": [
+    "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/",
+    "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency-monitor/"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.internals.wal-replication",
    "title": "WAL과 복제",
    "en": "WAL and Replication",
@@ -57551,6 +58309,39 @@
    "domain": "db"
   },
   {
+   "id": "db.internals.sqlite-query-optimizer",
+   "title": "SQLite 쿼리 최적화기의 내부",
+   "en": "SQLite Query Optimizer Internals",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "SQLite가 WHERE 조건을 쪼개 인덱스 사용을 정하고, 조인을 중첩 루프로만 돌리며 순서를 고르고, 부분 질의를 펼치는 방식을 따진다.",
+   "objectives": [
+    "인덱스 열이 빈틈없는 앞부분으로 쓰여야 하고 부등호는 마지막 열에만 쓸 수 있다는 규칙으로 인덱스가 안 쓰이는 원인을 찾을 수 있다",
+    "SQLite가 모든 조인을 중첩 루프로 처리하므로 조인 순서와 자동 인덱스가 성능을 가르는 까닭을 설명할 수 있다",
+    "ANALYZE 통계와 CROSS JOIN, 단항 + 같은 수단이 계획 선택에 주는 영향과 위험을 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "db.internals.index-design"
+   ],
+   "related": [
+    "db.internals.query-planner",
+    "db.internals.join-methods"
+   ],
+   "aliases": [
+    "SQLite 쿼리 플래너",
+    "SQLite query planner",
+    "SQLite optimizer",
+    "NGQP",
+    "SQLite 최적화기"
+   ],
+   "refs": [
+    "https://www.sqlite.org/optoverview.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.internals.xid-wraparound",
    "title": "트랜잭션 ID 겹침과 동결(freeze)",
    "en": "Transaction ID Wraparound and Freezing",
@@ -57810,6 +58601,49 @@
    "refs": [
     "https://www.postgresql.org/docs/current/indexes-index-only-scans.html",
     "https://www.postgresql.org/docs/current/sql-createindex.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.default-statistics-target",
+   "title": "default_statistics_target: 통계 표본 크기",
+   "en": "default_statistics_target",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "ANALYZE가 열마다 모으는 최빈값 목록과 히스토그램의 최대 크기(기본 100)를 정하는 값으로, 올리면 추정이 좋아질 수 있지만 ANALYZE 시간과 통계 저장 공간이 늘어난다.",
+   "parent": "db.internals.row-estimation",
+   "related": [
+    "db.internals.most-common-values"
+   ],
+   "aliases": [
+    "SET STATISTICS",
+    "statistics target",
+    "통계 목표값"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/runtime-config-query.html",
+    "https://www.postgresql.org/docs/current/planner-stats.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.max-connections",
+   "title": "max_connections: 동시 연결 상한",
+   "en": "max_connections",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "PostgreSQL이 받을 동시 연결 수의 상한으로, 서버 시작 때 이 값에 맞춰 공유 메모리를 잡으므로 바꾸려면 재시작이 필요하다.",
+   "parent": "db.internals.process-model",
+   "aliases": [
+    "too many clients",
+    "PostgreSQL 최대 연결 수"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/runtime-config-connection.html"
    ],
    "domain": "db"
   },
@@ -58464,6 +59298,109 @@
    ],
    "refs": [
     "https://docs.sqlalchemy.org/en/20/core/connections.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.memoize-node",
+   "title": "Memoize 노드: 매개변수 스캔 결과 캐시",
+   "en": "Memoize Plan Node",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "중첩 루프 조인 안쪽의 매개변수 스캔 결과를 캐시해, 같은 값이 다시 오면 스캔을 건너뛰게 하는 PostgreSQL 실행 계획 노드다.",
+   "parent": "db.internals.join-methods",
+   "related": [
+    "cs.algo.memoization"
+   ],
+   "aliases": [
+    "enable_memoize",
+    "PostgreSQL Memoize",
+    "Memoize 노드"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/runtime-config-query.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.incremental-sort",
+   "title": "Incremental Sort: 앞 키가 정렬된 입력의 부분 정렬",
+   "en": "Incremental Sort",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "입력이 정렬 키의 앞부분으로 이미 정렬되어 있을 때 나머지 키만 묶음별로 정렬해, LIMIT에서 빨리 행을 내고 메모리를 덜 쓰는 정렬 방식이다.",
+   "parent": "db.internals.work-mem-spill",
+   "aliases": [
+    "증분 정렬",
+    "enable_incremental_sort",
+    "Presorted Key"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/using-explain.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.cache.latency-monitor-threshold",
+   "title": "latency-monitor-threshold와 LATENCY 명령",
+   "en": "Redis Latency Monitor Threshold",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "캐시",
+   "summary": "이 밀리초 값보다 오래 걸린 fork·명령·만료 주기 같은 사건을 기록하게 하는 Redis 설정으로, 기록은 LATENCY LATEST·DOCTOR로 읽는다.",
+   "parent": "db.cache.redis-latency-diagnosis",
+   "aliases": [
+    "Redis 지연 모니터",
+    "Redis latency monitor",
+    "LATENCY DOCTOR",
+    "LATENCY LATEST"
+   ],
+   "refs": [
+    "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency-monitor/"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.sqlite-automatic-index",
+   "title": "SQLite 자동 인덱스: 쿼리 동안만 쓰는 임시 인덱스",
+   "en": "SQLite Automatic Indexes",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "SQLite가 한 문장을 실행하는 동안만 쓸 임시 인덱스를 만들어 사실상 해시 조인처럼 조인을 빠르게 하는 최적화다.",
+   "parent": "db.internals.sqlite-query-optimizer",
+   "aliases": [
+    "automatic_index",
+    "AUTOMATIC COVERING INDEX",
+    "SQLite 임시 인덱스"
+   ],
+   "refs": [
+    "https://www.sqlite.org/optoverview.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.temp-file-limit",
+   "title": "temp_file_limit: 임시 파일 디스크 상한",
+   "en": "temp_file_limit",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "정렬·해시가 work_mem을 넘어 쓰는 임시 파일의 프로세스별 총량을 묶어, 넘으면 그 트랜잭션을 취소해 디스크가 차는 장애를 막는 설정이다.",
+   "parent": "db.internals.work-mem-spill",
+   "aliases": [
+    "PostgreSQL 임시 파일 한도",
+    "temporary file limit"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/runtime-config-resource.html"
    ],
    "domain": "db"
   },
@@ -68044,6 +68981,26 @@
    "domain": "fe"
   },
   {
+   "id": "fe.html.element-internals",
+   "title": "ElementInternals",
+   "en": "ElementInternals",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "HTML",
+   "summary": "사용자 정의 요소가 폼 값 제출·유효성 검사·기본 ARIA 의미·사용자 정의 상태를 내장 컨트롤처럼 갖게 해 주는 인터페이스다.",
+   "aliases": [
+    "attachInternals",
+    "폼 연결 사용자 정의 요소",
+    "form-associated custom element",
+    "formAssociated"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.internals.render-pipeline",
    "title": "브라우저 렌더링 파이프라인",
    "en": "Browser Rendering Pipeline",
@@ -68723,6 +69680,73 @@
    "domain": "fe"
   },
   {
+   "id": "fe.internals.storage-quota-eviction",
+   "title": "브라우저 저장소 할당량과 축출 기준",
+   "en": "Browser Storage Quotas and Eviction Criteria",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "프론트엔드 내부",
+   "summary": "브라우저가 출처별 저장 한도를 정하고 공간이 모자랄 때 최근에 덜 쓴 출처의 데이터를 통째로 지우는 규칙이다.",
+   "objectives": [
+    "최선 노력 저장과 지속 저장이 축출될 때 어떻게 다른지 설명할 수 있다",
+    "출처 단위 LRU 축출과 전부 아니면 전무 삭제가 오프라인 앱 설계에 주는 손익을 판단할 수 있다",
+    "브라우저별 할당량 차이와 QuotaExceededError를 근거로 저장 실패 장애를 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.basics.client-storage-idea"
+   ],
+   "related": [
+    "fe.internals.service-worker-caching"
+   ],
+   "aliases": [
+    "출처 단위 LRU 축출",
+    "최선 노력 저장소",
+    "best-effort storage",
+    "브라우저 저장소 축출 기준"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "fe"
+  },
+  {
+   "id": "fe.security.state-partitioning",
+   "title": "상태 분할: 최상위 사이트로 나눈 브라우저 저장소",
+   "en": "State Partitioning",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "프론트엔드 내부",
+   "summary": "삽입된 제3자 콘텐츠의 저장소와 캐시를 자기 출처와 최상위 사이트의 쌍으로 나눠 사이트 간 추적을 막는 브라우저 구조다.",
+   "objectives": [
+    "이중 키(출처와 최상위 사이트)로 저장소가 나뉘는 원리를 설명할 수 있다",
+    "정적·네트워크·동적 분할에 드는 API를 구분할 수 있다",
+    "iframe 안의 로그인·결제 위젯이 상태를 잃는 장애를 분할 구조로 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.security.browser-model"
+   ],
+   "related": [
+    "be.http.partitioned-cookie"
+   ],
+   "aliases": [
+    "상태 분할",
+    "state partitioning",
+    "저장소 분할",
+    "storage partitioning",
+    "이중 키 저장소"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "fe"
+  },
+  {
    "id": "fe.internals.web-vitals",
    "title": "Core Web Vitals 분석과 최적화",
    "en": "Core Web Vitals Optimization",
@@ -69231,6 +70255,69 @@
    "domain": "fe"
   },
   {
+   "id": "fe.html.custom-element-reactions",
+   "title": "사용자 정의 요소의 업그레이드와 반응 큐",
+   "en": "Custom Element Upgrades and Reactions",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "HTML",
+   "summary": "정의되기 전 요소가 나중에 클래스로 업그레이드되고 생명주기 콜백이 반응 큐에 쌓였다가 정해진 시점에 실행되는 HTML 표준의 동작이다.",
+   "objectives": [
+    "요소 상태가 undefined에서 custom이나 failed로 바뀌는 업그레이드 과정을 설명할 수 있다",
+    "콜백이 쌓이는 시점과 실행되는 시점의 차이로 connectedCallback 순서 문제를 분석할 수 있다",
+    "생성자에서 속성과 자식을 건드리면 안 되는 이유를 표준 근거로 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.internals.event-loop"
+   ],
+   "related": [
+    "fe.internals.event-dispatch"
+   ],
+   "aliases": [
+    "커스텀 엘리먼트 업그레이드",
+    "custom element upgrade",
+    "CEReactions"
+   ],
+   "refs": [
+    "https://html.spec.whatwg.org/multipage/custom-elements.html",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.internals.indexeddb-transactions",
+   "title": "IndexedDB 트랜잭션 수명과 스케줄링",
+   "en": "IndexedDB Transaction Lifetime and Scheduling",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "프론트엔드 내부",
+   "summary": "IndexedDB 트랜잭션이 활성·비활성·커밋 중·완료 상태를 거쳐 자동 커밋되고 범위가 겹치면 순서대로 실행되는 표준의 동작이다.",
+   "objectives": [
+    "이벤트 루프로 돌아가면 트랜잭션이 비활성이 되고 자동 커밋되는 이유를 설명할 수 있다",
+    "await 사이에 트랜잭션이 끝나 TransactionInactiveError가 나는 장애를 분석할 수 있다",
+    "범위가 겹치는 읽기·쓰기 트랜잭션의 대기 규칙으로 동시성 손익을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.internals.event-loop"
+   ],
+   "related": [
+    "fe.internals.storage-quota-eviction"
+   ],
+   "aliases": [
+    "IndexedDB 트랜잭션",
+    "IDBTransaction",
+    "TransactionInactiveError",
+    "IndexedDB 자동 커밋"
+   ],
+   "refs": [
+    "https://w3c.github.io/IndexedDB/",
+    "https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.internals.top-level-await",
    "title": "최상위 await",
    "en": "Top-level await",
@@ -69309,6 +70396,52 @@
    "refs": [
     "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html"
    ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.internals.persistent-storage",
+   "title": "지속 저장소 요청(navigator.storage.persist)",
+   "en": "Persistent Storage Request",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "프론트엔드 내부",
+   "summary": "출처의 저장소를 저장 공간 압박에도 지우지 않게 해 달라고 브라우저에 요청하는 API로, 허락 여부는 브라우저가 정한다.",
+   "parent": "fe.internals.storage-quota-eviction",
+   "aliases": [
+    "storage.persist",
+    "navigator.storage.persist",
+    "StorageManager.persist"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persist"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.security.storage-access-api",
+   "title": "Storage Access API",
+   "en": "Storage Access API",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "프론트엔드 내부",
+   "summary": "삽입된 제3자 iframe이 사용자 동작을 받아 분할되지 않은 쿠키와 상태에 접근을 요청하는 브라우저 API다.",
+   "parent": "fe.security.state-partitioning",
+   "related": [
+    "be.http.partitioned-cookie"
+   ],
+   "aliases": [
+    "저장소 접근 API",
+    "requestStorageAccess",
+    "hasStorageAccess",
+    "제3자 쿠키 접근 요청"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Storage_Access_API"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
    "domain": "fe"
   },
   {
@@ -70281,6 +71414,69 @@
    "refs": [
     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.html.customized-built-in",
+   "title": "사용자 정의 내장 요소(is 속성)",
+   "en": "Customized Built-in Element",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "HTML",
+   "summary": "기존 HTML 요소를 확장해 is 속성으로 붙이는 사용자 정의 요소로, Safari가 지원하지 않아 쓰기 전에 손익을 따져야 한다.",
+   "parent": "fe.html.custom-element-reactions",
+   "aliases": [
+    "is 속성",
+    "customized built-in",
+    "내장 요소 확장"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/is"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "fe"
+  },
+  {
+   "id": "fe.internals.indexeddb-versionchange",
+   "title": "IndexedDB versionchange와 blocked 이벤트",
+   "en": "IndexedDB versionchange and blocked Events",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "프론트엔드 내부",
+   "summary": "스키마를 올리는 업그레이드 트랜잭션은 다른 연결이 모두 닫혀야 시작되며, 열린 탭이 버티면 요청 쪽에 blocked 이벤트가 온다.",
+   "parent": "fe.internals.indexeddb-transactions",
+   "aliases": [
+    "versionchange 트랜잭션",
+    "IndexedDB blocked",
+    "onversionchange"
+   ],
+   "refs": [
+    "https://w3c.github.io/IndexedDB/#upgrade-transaction-construct"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.internals.indexeddb-durability",
+   "title": "IndexedDB 트랜잭션 내구성 힌트",
+   "en": "IndexedDB Transaction Durability Hint",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "프론트엔드 내부",
+   "summary": "트랜잭션 커밋을 디스크 기록 확인 뒤로 미룰지(strict) 운영체제에 넘긴 즉시로 볼지(relaxed) 정해 속도와 유실 위험을 맞바꾸는 옵션이다.",
+   "parent": "fe.internals.indexeddb-transactions",
+   "aliases": [
+    "durability 힌트",
+    "durability relaxed",
+    "durability strict",
+    "IDB durability"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/durability"
    ],
    "domain": "fe"
   },
@@ -142720,6 +143916,42 @@
    "domain": "mlops"
   },
   {
+   "id": "mlops.serve.inference-gateway-epp",
+   "title": "추론 게이트웨이의 엔드포인트 선택: InferencePool과 EPP",
+   "en": "Inference Gateway Endpoint Selection: InferencePool and EPP",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "게이트웨이가 요청마다 외부 선택기에 물어 KV 캐시·대기열 상태가 좋은 모델 서버 파드로 보내는 구조와 그 손익이다.",
+   "objectives": [
+    "게이트웨이와 엔드포인트 선택기가 ext_proc 호출로 목적지 엔드포인트를 주고받는 흐름을 설명할 수 있다",
+    "일반 Service 부하 분산과 모델 지표 기반 선택을 지연·캐시 적중·운영 복잡도로 비교할 수 있다",
+    "선택기가 응답하지 못할 때 FailOpen과 FailClose가 가용성과 품질에 주는 영향을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.gateway-api",
+    "mlops.serve.vllm-prefix-cache-ops"
+   ],
+   "related": [
+    "mlops.serve.sglang-cache-aware-routing"
+   ],
+   "aliases": [
+    "Gateway API Inference Extension",
+    "추론 게이트웨이",
+    "inference gateway",
+    "모델 인식 라우팅",
+    "model-aware routing"
+   ],
+   "refs": [
+    "https://gateway-api-inference-extension.sigs.k8s.io/",
+    "https://gateway-api-inference-extension.sigs.k8s.io/guides/implementers/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "mlops"
+  },
+  {
    "id": "mlops.serve.inference-optimization",
    "title": "모델 서빙과 양자화",
    "en": "Model Serving and Quantization",
@@ -143320,6 +144552,135 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-13",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.kueue-quota-preemption",
+   "title": "Kueue 할당량 빌리기와 선점: ClusterQueue·코호트",
+   "en": "Kueue Quota Borrowing and Preemption: ClusterQueue and Cohort",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "여러 팀이 GPU 학습·배치 작업을 나눌 때 큐별 할당량을 빌려주고 되찾는 규칙과 선점 대상 선택의 손익이다.",
+   "objectives": [
+    "nominalQuota·borrowingLimit·lendingLimit이 코호트 안에서 남는 GPU를 어떻게 오가게 하는지 설명할 수 있다",
+    "reclaimWithinCohort와 withinClusterQueue 선점 정책이 작업 중단과 활용률에 주는 영향을 비교할 수 있다",
+    "고전 선점과 공정 공유 선점 가운데 조직의 작업 성격에 맞는 쪽을 근거를 들어 고를 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.pod-priority-preemption"
+   ],
+   "related": [
+    "mlops.serve.gpu-sharing-mig-time-slicing"
+   ],
+   "aliases": [
+    "ClusterQueue",
+    "클러스터 큐",
+    "작업 대기열 할당량",
+    "Kueue preemption",
+    "Kueue 선점"
+   ],
+   "refs": [
+    "https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/",
+    "https://kueue.sigs.k8s.io/docs/concepts/preemption/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.kueue-topology-aware",
+   "title": "Kueue 토폴로지 인식 스케줄링: 랙·블록 단위 배치",
+   "en": "Kueue Topology Aware Scheduling",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "분산 학습 파드를 같은 랙이나 블록에 몰아 통신 대역폭을 얻는 대신 대기 시간과 스케줄링 비용을 치르는 방식이다.",
+   "objectives": [
+    "Topology 객체의 단계와 노드 레이블이 데이터센터 계층을 어떻게 나타내는지 설명할 수 있다",
+    "필수 토폴로지와 선호 토폴로지 지정이 대기 시간과 통신 성능에 주는 손익을 비교할 수 있다",
+    "노드 장애 때 랙 전체를 쓰는 작업이 복구되지 않는 원인을 분석하고 대응 설정을 고를 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.topology-spread"
+   ],
+   "related": [
+    "mlops.serve.ray-placement-group"
+   ],
+   "aliases": [
+    "토폴로지 인식 스케줄링",
+    "Topology Aware Scheduling",
+    "Kueue TAS",
+    "랙 단위 배치"
+   ],
+   "refs": [
+    "https://kueue.sigs.k8s.io/docs/concepts/topology_aware_scheduling/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.lws-multihost-failure",
+   "title": "LeaderWorkerSet 다중 호스트 추론: 그룹 단위 복구와 출시",
+   "en": "LeaderWorkerSet Multi-Host Inference: Group Recovery and Rollout",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "여러 노드에 나눠 올린 모델을 리더와 워커 묶음 하나로 다뤄, 파드 하나가 죽어도 그룹 전체를 다시 만드는 설계와 그 비용이다.",
+   "objectives": [
+    "텐서·파이프라인 병렬 추론에서 파드 하나의 장애가 그룹 전체의 집합 통신을 깨는 이유를 설명할 수 있다",
+    "그룹 재생성과 개별 재시작 정책을 복구 비용·재시작 반복 위험으로 비교해 고를 수 있다",
+    "그룹 단위 롤링 업데이트가 서비스 용량에 주는 영향을 계산할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.serve.vllm-parallelism"
+   ],
+   "related": [
+    "mlops.serve.ray-serve-fault-tolerance"
+   ],
+   "aliases": [
+    "LeaderWorkerSet",
+    "LWS"
+   ],
+   "refs": [
+    "https://lws.sigs.k8s.io/docs/overview/",
+    "https://lws.sigs.k8s.io/docs/concepts/leaderworkerset/failure-handling/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.vllm-batch-invariance",
+   "title": "vLLM 배치 불변성: 결정적 추론의 손익",
+   "en": "vLLM Batch Invariance",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "같은 입력이 배치 크기나 함께 들어온 요청에 따라 다른 답을 내지 않도록 커널과 축약 순서를 고정하고 속도를 내주는 방식이다.",
+   "objectives": [
+    "같은 프롬프트의 출력이 배치 구성에 따라 달라지는 원인을 연산 순서 관점에서 설명할 수 있다",
+    "배치 불변 모드가 어텐션·행렬곱·all-reduce에서 무엇을 바꾸고 무엇을 끄는지 설명할 수 있다",
+    "강화학습 롤아웃·회귀 시험처럼 재현성이 필요한 경우와 처리량이 우선인 경우를 나눠 켤지 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.serve.vllm-parallelism"
+   ],
+   "related": [
+    "llm.internals.nondeterminism",
+    "mlops.serve.vllm-cudagraph-modes"
+   ],
+   "aliases": [
+    "batch invariance",
+    "배치 불변",
+    "batch-invariant"
+   ],
+   "refs": [
+    "https://docs.vllm.ai/en/latest/features/batch_invariance/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
    "domain": "mlops"
   },
   {
@@ -144343,6 +145704,149 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-13",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.inference-pool",
+   "title": "InferencePool(모델 서버 파드 묶음)",
+   "en": "InferencePool",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "같은 기본 모델과 가속기를 쓰는 모델 서버 파드를 레이블로 묶고 엔드포인트 선택기를 연결하는 쿠버네티스 자원이다.",
+   "parent": "mlops.serve.inference-gateway-epp",
+   "aliases": [
+    "InferencePool",
+    "인퍼런스 풀",
+    "추론 풀"
+   ],
+   "refs": [
+    "https://gateway-api-inference-extension.sigs.k8s.io/api-types/inferencepool/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.epp-failure-mode",
+   "title": "엔드포인트 선택기 장애 모드(FailOpen·FailClose)",
+   "en": "Endpoint Picker Failure Mode",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "엔드포인트 선택기가 답하지 못할 때 게이트웨이가 아무 파드로라도 보낼지 요청을 실패시킬지 정하는 InferencePool 설정이다.",
+   "parent": "mlops.serve.inference-gateway-epp",
+   "aliases": [
+    "FailOpen",
+    "FailClose",
+    "EPP 장애 모드"
+   ],
+   "refs": [
+    "https://gateway-api-inference-extension.sigs.k8s.io/api-types/inferencepool/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.kueue-borrowing-lending-limit",
+   "title": "Kueue 빌리기·빌려주기 한도(borrowingLimit)",
+   "en": "Kueue borrowingLimit and lendingLimit",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "코호트 안에서 한 큐가 남의 남는 할당량을 얼마나 빌리고 제 몫을 얼마나 내줄지 정하는 상한이다.",
+   "parent": "mlops.serve.kueue-quota-preemption",
+   "aliases": [
+    "borrowingLimit",
+    "lendingLimit",
+    "코호트 빌리기"
+   ],
+   "refs": [
+    "https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.kueue-queueing-strategy",
+   "title": "StrictFIFO와 BestEffortFIFO(Kueue 대기열 전략)",
+   "en": "Kueue Queueing Strategy",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "앞선 작업이 자리를 못 얻을 때 뒤의 작은 작업을 먼저 들여보낼지 막을지 정하는 ClusterQueue 대기열 방식이다.",
+   "parent": "mlops.serve.kueue-quota-preemption",
+   "aliases": [
+    "queueingStrategy",
+    "StrictFIFO",
+    "BestEffortFIFO",
+    "Kueue 대기열 전략"
+   ],
+   "refs": [
+    "https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.kueue-podset-topology",
+   "title": "Kueue 필수·선호 토폴로지 주석",
+   "en": "Kueue PodSet Required and Preferred Topology",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "작업의 파드 전체를 한 랙·블록 안에 반드시 넣을지, 안 되면 한 단계씩 넓혀 나눌지 정하는 Kueue 주석이다.",
+   "parent": "mlops.serve.kueue-topology-aware",
+   "aliases": [
+    "podset-required-topology",
+    "podset-preferred-topology",
+    "토폴로지 주석"
+   ],
+   "refs": [
+    "https://kueue.sigs.k8s.io/docs/concepts/topology_aware_scheduling/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.lws-restart-policy",
+   "title": "LWS 재시작 정책(RecreateGroupOnPodRestart 등)",
+   "en": "LeaderWorkerSet Restart Policy",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "그룹의 파드 하나가 실패하면 리더와 워커 전체를 다시 만들지, 그 파드만 되살릴지, 모두 뜬 뒤에만 다시 만들지 고르는 설정이다.",
+   "parent": "mlops.serve.lws-multihost-failure",
+   "aliases": [
+    "RecreateGroupOnPodRestart",
+    "RecreateGroupAfterStart",
+    "LWS restartPolicy",
+    "그룹 재생성"
+   ],
+   "refs": [
+    "https://lws.sigs.k8s.io/docs/concepts/leaderworkerset/failure-handling/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.vllm-batch-invariant-env",
+   "title": "VLLM_BATCH_INVARIANT(배치 불변 모드 켜기)",
+   "en": "VLLM_BATCH_INVARIANT",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "vLLM을 결정적 커널과 고정 축약 순서로 돌려 배치 구성과 상관없이 같은 출력을 내게 하는 환경 변수이다.",
+   "parent": "mlops.serve.vllm-batch-invariance",
+   "aliases": [
+    "VLLM_BATCH_INVARIANT",
+    "배치 불변 모드"
+   ],
+   "refs": [
+    "https://docs.vllm.ai/en/latest/features/batch_invariance/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
    "domain": "mlops"
   }
  ]

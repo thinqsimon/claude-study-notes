@@ -10085,6 +10085,41 @@
     ]
   },
   {
+    "id": "mlops.serve.inference-gateway-epp",
+    "title": "추론 게이트웨이의 엔드포인트 선택: InferencePool과 EPP",
+    "en": "Inference Gateway Endpoint Selection: InferencePool and EPP",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "게이트웨이가 요청마다 외부 선택기에 물어 KV 캐시·대기열 상태가 좋은 모델 서버 파드로 보내는 구조와 그 손익이다.",
+    "objectives": [
+      "게이트웨이와 엔드포인트 선택기가 ext_proc 호출로 목적지 엔드포인트를 주고받는 흐름을 설명할 수 있다",
+      "일반 Service 부하 분산과 모델 지표 기반 선택을 지연·캐시 적중·운영 복잡도로 비교할 수 있다",
+      "선택기가 응답하지 못할 때 FailOpen과 FailClose가 가용성과 품질에 주는 영향을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.gateway-api",
+      "mlops.serve.vllm-prefix-cache-ops"
+    ],
+    "related": [
+      "mlops.serve.sglang-cache-aware-routing"
+    ],
+    "aliases": [
+      "Gateway API Inference Extension",
+      "추론 게이트웨이",
+      "inference gateway",
+      "모델 인식 라우팅",
+      "model-aware routing"
+    ],
+    "refs": [
+      "https://gateway-api-inference-extension.sigs.k8s.io/",
+      "https://gateway-api-inference-extension.sigs.k8s.io/guides/implementers/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
     "id": "mlops.serve.inference-optimization",
     "title": "모델 서빙과 양자화",
     "en": "Model Serving and Quantization",
@@ -10668,6 +10703,131 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-13"
+  },
+  {
+    "id": "mlops.serve.kueue-quota-preemption",
+    "title": "Kueue 할당량 빌리기와 선점: ClusterQueue·코호트",
+    "en": "Kueue Quota Borrowing and Preemption: ClusterQueue and Cohort",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "여러 팀이 GPU 학습·배치 작업을 나눌 때 큐별 할당량을 빌려주고 되찾는 규칙과 선점 대상 선택의 손익이다.",
+    "objectives": [
+      "nominalQuota·borrowingLimit·lendingLimit이 코호트 안에서 남는 GPU를 어떻게 오가게 하는지 설명할 수 있다",
+      "reclaimWithinCohort와 withinClusterQueue 선점 정책이 작업 중단과 활용률에 주는 영향을 비교할 수 있다",
+      "고전 선점과 공정 공유 선점 가운데 조직의 작업 성격에 맞는 쪽을 근거를 들어 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.pod-priority-preemption"
+    ],
+    "related": [
+      "mlops.serve.gpu-sharing-mig-time-slicing"
+    ],
+    "aliases": [
+      "ClusterQueue",
+      "클러스터 큐",
+      "작업 대기열 할당량",
+      "Kueue preemption",
+      "Kueue 선점"
+    ],
+    "refs": [
+      "https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/",
+      "https://kueue.sigs.k8s.io/docs/concepts/preemption/"
+    ]
+  },
+  {
+    "id": "mlops.serve.kueue-topology-aware",
+    "title": "Kueue 토폴로지 인식 스케줄링: 랙·블록 단위 배치",
+    "en": "Kueue Topology Aware Scheduling",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "분산 학습 파드를 같은 랙이나 블록에 몰아 통신 대역폭을 얻는 대신 대기 시간과 스케줄링 비용을 치르는 방식이다.",
+    "objectives": [
+      "Topology 객체의 단계와 노드 레이블이 데이터센터 계층을 어떻게 나타내는지 설명할 수 있다",
+      "필수 토폴로지와 선호 토폴로지 지정이 대기 시간과 통신 성능에 주는 손익을 비교할 수 있다",
+      "노드 장애 때 랙 전체를 쓰는 작업이 복구되지 않는 원인을 분석하고 대응 설정을 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.topology-spread"
+    ],
+    "related": [
+      "mlops.serve.ray-placement-group"
+    ],
+    "aliases": [
+      "토폴로지 인식 스케줄링",
+      "Topology Aware Scheduling",
+      "Kueue TAS",
+      "랙 단위 배치"
+    ],
+    "refs": [
+      "https://kueue.sigs.k8s.io/docs/concepts/topology_aware_scheduling/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
+  },
+  {
+    "id": "mlops.serve.lws-multihost-failure",
+    "title": "LeaderWorkerSet 다중 호스트 추론: 그룹 단위 복구와 출시",
+    "en": "LeaderWorkerSet Multi-Host Inference: Group Recovery and Rollout",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "여러 노드에 나눠 올린 모델을 리더와 워커 묶음 하나로 다뤄, 파드 하나가 죽어도 그룹 전체를 다시 만드는 설계와 그 비용이다.",
+    "objectives": [
+      "텐서·파이프라인 병렬 추론에서 파드 하나의 장애가 그룹 전체의 집합 통신을 깨는 이유를 설명할 수 있다",
+      "그룹 재생성과 개별 재시작 정책을 복구 비용·재시작 반복 위험으로 비교해 고를 수 있다",
+      "그룹 단위 롤링 업데이트가 서비스 용량에 주는 영향을 계산할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.vllm-parallelism"
+    ],
+    "related": [
+      "mlops.serve.ray-serve-fault-tolerance"
+    ],
+    "aliases": [
+      "LeaderWorkerSet",
+      "LWS"
+    ],
+    "refs": [
+      "https://lws.sigs.k8s.io/docs/overview/",
+      "https://lws.sigs.k8s.io/docs/concepts/leaderworkerset/failure-handling/"
+    ]
+  },
+  {
+    "id": "mlops.serve.vllm-batch-invariance",
+    "title": "vLLM 배치 불변성: 결정적 추론의 손익",
+    "en": "vLLM Batch Invariance",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "같은 입력이 배치 크기나 함께 들어온 요청에 따라 다른 답을 내지 않도록 커널과 축약 순서를 고정하고 속도를 내주는 방식이다.",
+    "objectives": [
+      "같은 프롬프트의 출력이 배치 구성에 따라 달라지는 원인을 연산 순서 관점에서 설명할 수 있다",
+      "배치 불변 모드가 어텐션·행렬곱·all-reduce에서 무엇을 바꾸고 무엇을 끄는지 설명할 수 있다",
+      "강화학습 롤아웃·회귀 시험처럼 재현성이 필요한 경우와 처리량이 우선인 경우를 나눠 켤지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.vllm-parallelism"
+    ],
+    "related": [
+      "llm.internals.nondeterminism",
+      "mlops.serve.vllm-cudagraph-modes"
+    ],
+    "aliases": [
+      "batch invariance",
+      "배치 불변",
+      "batch-invariant"
+    ],
+    "refs": [
+      "https://docs.vllm.ai/en/latest/features/batch_invariance/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   },
   {
     "id": "mlops.guardrail.torch-load-weights-only",
@@ -11643,5 +11803,141 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-13"
+  },
+  {
+    "id": "mlops.serve.inference-pool",
+    "title": "InferencePool(모델 서버 파드 묶음)",
+    "en": "InferencePool",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "같은 기본 모델과 가속기를 쓰는 모델 서버 파드를 레이블로 묶고 엔드포인트 선택기를 연결하는 쿠버네티스 자원이다.",
+    "parent": "mlops.serve.inference-gateway-epp",
+    "aliases": [
+      "InferencePool",
+      "인퍼런스 풀",
+      "추론 풀"
+    ],
+    "refs": [
+      "https://gateway-api-inference-extension.sigs.k8s.io/api-types/inferencepool/"
+    ]
+  },
+  {
+    "id": "mlops.serve.epp-failure-mode",
+    "title": "엔드포인트 선택기 장애 모드(FailOpen·FailClose)",
+    "en": "Endpoint Picker Failure Mode",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "엔드포인트 선택기가 답하지 못할 때 게이트웨이가 아무 파드로라도 보낼지 요청을 실패시킬지 정하는 InferencePool 설정이다.",
+    "parent": "mlops.serve.inference-gateway-epp",
+    "aliases": [
+      "FailOpen",
+      "FailClose",
+      "EPP 장애 모드"
+    ],
+    "refs": [
+      "https://gateway-api-inference-extension.sigs.k8s.io/api-types/inferencepool/"
+    ]
+  },
+  {
+    "id": "mlops.serve.kueue-borrowing-lending-limit",
+    "title": "Kueue 빌리기·빌려주기 한도(borrowingLimit)",
+    "en": "Kueue borrowingLimit and lendingLimit",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "코호트 안에서 한 큐가 남의 남는 할당량을 얼마나 빌리고 제 몫을 얼마나 내줄지 정하는 상한이다.",
+    "parent": "mlops.serve.kueue-quota-preemption",
+    "aliases": [
+      "borrowingLimit",
+      "lendingLimit",
+      "코호트 빌리기"
+    ],
+    "refs": [
+      "https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/"
+    ]
+  },
+  {
+    "id": "mlops.serve.kueue-queueing-strategy",
+    "title": "StrictFIFO와 BestEffortFIFO(Kueue 대기열 전략)",
+    "en": "Kueue Queueing Strategy",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "앞선 작업이 자리를 못 얻을 때 뒤의 작은 작업을 먼저 들여보낼지 막을지 정하는 ClusterQueue 대기열 방식이다.",
+    "parent": "mlops.serve.kueue-quota-preemption",
+    "aliases": [
+      "queueingStrategy",
+      "StrictFIFO",
+      "BestEffortFIFO",
+      "Kueue 대기열 전략"
+    ],
+    "refs": [
+      "https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/"
+    ]
+  },
+  {
+    "id": "mlops.serve.kueue-podset-topology",
+    "title": "Kueue 필수·선호 토폴로지 주석",
+    "en": "Kueue PodSet Required and Preferred Topology",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "작업의 파드 전체를 한 랙·블록 안에 반드시 넣을지, 안 되면 한 단계씩 넓혀 나눌지 정하는 Kueue 주석이다.",
+    "parent": "mlops.serve.kueue-topology-aware",
+    "aliases": [
+      "podset-required-topology",
+      "podset-preferred-topology",
+      "토폴로지 주석"
+    ],
+    "refs": [
+      "https://kueue.sigs.k8s.io/docs/concepts/topology_aware_scheduling/"
+    ]
+  },
+  {
+    "id": "mlops.serve.lws-restart-policy",
+    "title": "LWS 재시작 정책(RecreateGroupOnPodRestart 등)",
+    "en": "LeaderWorkerSet Restart Policy",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "그룹의 파드 하나가 실패하면 리더와 워커 전체를 다시 만들지, 그 파드만 되살릴지, 모두 뜬 뒤에만 다시 만들지 고르는 설정이다.",
+    "parent": "mlops.serve.lws-multihost-failure",
+    "aliases": [
+      "RecreateGroupOnPodRestart",
+      "RecreateGroupAfterStart",
+      "LWS restartPolicy",
+      "그룹 재생성"
+    ],
+    "refs": [
+      "https://lws.sigs.k8s.io/docs/concepts/leaderworkerset/failure-handling/"
+    ]
+  },
+  {
+    "id": "mlops.serve.vllm-batch-invariant-env",
+    "title": "VLLM_BATCH_INVARIANT(배치 불변 모드 켜기)",
+    "en": "VLLM_BATCH_INVARIANT",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "vLLM을 결정적 커널과 고정 축약 순서로 돌려 배치 구성과 상관없이 같은 출력을 내게 하는 환경 변수이다.",
+    "parent": "mlops.serve.vllm-batch-invariance",
+    "aliases": [
+      "VLLM_BATCH_INVARIANT",
+      "배치 불변 모드"
+    ],
+    "refs": [
+      "https://docs.vllm.ai/en/latest/features/batch_invariance/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-15"
   }
 ]

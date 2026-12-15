@@ -9754,6 +9754,140 @@
     ]
   },
   {
+    "id": "db.internals.join-methods",
+    "title": "조인 방식의 손익: 중첩 루프·병합·해시 조인",
+    "en": "Join Methods: Nested Loop, Merge and Hash Joins",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "PostgreSQL 플래너가 중첩 루프·병합·해시 조인 가운데 비용이 가장 낮다고 본 방식을 고르는 기준과 각 방식이 느려지는 조건을 따진다.",
+    "objectives": [
+      "중첩 루프·병합·해시 조인이 각각 입력을 몇 번 읽고 어떤 준비(인덱스·정렬·해시 표)를 요구하는지 비교할 수 있다",
+      "행 수 추정이 틀렸을 때 플래너가 중첩 루프를 잘못 골라 느려지는 과정을 실행 계획으로 분석할 수 있다",
+      "enable_nestloop·enable_hashjoin 같은 설정이 계획을 거칠게 바꾸는 임시 수단일 뿐이고 비용 상수·ANALYZE·통계 목표 조정이 근본 대책인 까닭을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.query-planner"
+    ],
+    "related": [
+      "db.internals.join-order-search",
+      "db.internals.partitionwise-join-aggregate"
+    ],
+    "aliases": [
+      "조인 알고리즘",
+      "join algorithm",
+      "hash join",
+      "해시 조인",
+      "nested loop join",
+      "merge join"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/planner-optimizer.html",
+      "https://www.postgresql.org/docs/current/runtime-config-query.html"
+    ]
+  },
+  {
+    "id": "db.internals.work-mem-spill",
+    "title": "work_mem과 정렬·해시의 디스크 넘침",
+    "en": "work_mem and Sort/Hash Spills to Disk",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "정렬과 해시 연산마다 따로 잡히는 work_mem 한도를 넘으면 임시 파일로 넘치는 구조와, 크게 잡을 때 생기는 메모리 위험을 함께 따진다.",
+    "objectives": [
+      "work_mem이 쿼리 하나가 아니라 정렬·해시 연산 하나마다, 병렬 작업자마다 적용되어 전체 메모리가 여러 배로 커질 수 있음을 계산할 수 있다",
+      "EXPLAIN ANALYZE의 Sort Method와 Hash 노드의 Batches 값으로 연산이 디스크로 넘쳤는지 판단할 수 있다",
+      "세션 단위로 work_mem을 올리는 방법과 서버 전체로 올리는 방법의 손익을 동시 접속 수와 함께 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.query-planner"
+    ],
+    "related": [
+      "db.internals.hash-mem-multiplier",
+      "db.internals.shared-buffers"
+    ],
+    "aliases": [
+      "work_mem",
+      "PostgreSQL 정렬 메모리",
+      "external merge sort",
+      "디스크 정렬",
+      "temp file spill"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+      "https://www.postgresql.org/docs/current/using-explain.html"
+    ]
+  },
+  {
+    "id": "db.internals.process-model",
+    "title": "PostgreSQL 프로세스 구조와 연결 비용",
+    "en": "PostgreSQL Process Model and Connection Cost",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "PostgreSQL은 연결마다 백엔드 프로세스를 새로 띄우고 공유 메모리로 협력하므로, 연결 수가 메모리와 문맥 전환 비용으로 곧바로 이어진다.",
+    "objectives": [
+      "postmaster가 연결 요청마다 백엔드 프로세스를 만들고 공유 메모리와 세마포어로 협력하는 구조를 설명할 수 있다",
+      "max_connections를 크게 올리면 공유 메모리 할당과 연결별 메모리 사용이 함께 늘어나는 손익을 따질 수 있다",
+      "연결 풀이나 PgBouncer를 앞에 두는 설계가 프로세스 구조의 비용을 어떻게 줄이는지 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "db.sql.pgbouncer-pool-modes"
+    ],
+    "related": [
+      "db.orm.connection-pool",
+      "db.basics.concurrent-connections"
+    ],
+    "aliases": [
+      "process per connection",
+      "연결당 프로세스",
+      "postmaster",
+      "PostgreSQL 백엔드 프로세스"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/connect-estab.html",
+      "https://www.postgresql.org/docs/current/runtime-config-connection.html"
+    ]
+  },
+  {
+    "id": "db.cache.redis-latency-diagnosis",
+    "title": "Redis 지연 원인 분석: 느린 명령·fork·스와프·AOF",
+    "en": "Diagnosing Redis Latency: Slow Commands, Fork, Swapping and AOF",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "캐시",
+    "summary": "단일 스레드로 명령을 처리하는 Redis에서 느린 명령, fork의 페이지 표 복사, 스와프, AOF fsync가 지연을 만드는 원리를 알고 원인을 좁힌다.",
+    "objectives": [
+      "단일 스레드 구조 때문에 KEYS 같은 O(N) 명령 하나가 다른 모든 클라이언트를 기다리게 하는 과정을 설명할 수 있다",
+      "BGSAVE·BGREWRITEAOF의 fork가 페이지 표 크기(메모리 크기)에 비례해 멈춤을 만드는 까닭과 Xen 기반 가상 머신에서 특히 커지는 까닭을 설명할 수 있다",
+      "redis-cli --intrinsic-latency, SLOWLOG, LATENCY DOCTOR로 환경 자체의 지연과 Redis 내부 지연을 구분할 수 있다",
+      "appendfsync 설정별로 내구성과 지연의 손익을 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "db.cache.redis-persistence"
+    ],
+    "related": [
+      "db.cache.redis-key-expiration",
+      "db.cache.aof-fsync-policy",
+      "cs.os.transparent-huge-pages"
+    ],
+    "aliases": [
+      "Redis 지연",
+      "Redis latency",
+      "Redis 지연 스파이크",
+      "Redis latency spike",
+      "redis-cli --latency"
+    ],
+    "refs": [
+      "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/",
+      "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency-monitor/"
+    ]
+  },
+  {
     "id": "db.internals.wal-replication",
     "title": "WAL과 복제",
     "en": "WAL and Replication",
@@ -10260,6 +10394,38 @@
     ]
   },
   {
+    "id": "db.internals.sqlite-query-optimizer",
+    "title": "SQLite 쿼리 최적화기의 내부",
+    "en": "SQLite Query Optimizer Internals",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "SQLite가 WHERE 조건을 쪼개 인덱스 사용을 정하고, 조인을 중첩 루프로만 돌리며 순서를 고르고, 부분 질의를 펼치는 방식을 따진다.",
+    "objectives": [
+      "인덱스 열이 빈틈없는 앞부분으로 쓰여야 하고 부등호는 마지막 열에만 쓸 수 있다는 규칙으로 인덱스가 안 쓰이는 원인을 찾을 수 있다",
+      "SQLite가 모든 조인을 중첩 루프로 처리하므로 조인 순서와 자동 인덱스가 성능을 가르는 까닭을 설명할 수 있다",
+      "ANALYZE 통계와 CROSS JOIN, 단항 + 같은 수단이 계획 선택에 주는 영향과 위험을 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.index-design"
+    ],
+    "related": [
+      "db.internals.query-planner",
+      "db.internals.join-methods"
+    ],
+    "aliases": [
+      "SQLite 쿼리 플래너",
+      "SQLite query planner",
+      "SQLite optimizer",
+      "NGQP",
+      "SQLite 최적화기"
+    ],
+    "refs": [
+      "https://www.sqlite.org/optoverview.html"
+    ]
+  },
+  {
     "id": "db.internals.xid-wraparound",
     "title": "트랜잭션 ID 겹침과 동결(freeze)",
     "en": "Transaction ID Wraparound and Freezing",
@@ -10508,6 +10674,47 @@
     "refs": [
       "https://www.postgresql.org/docs/current/indexes-index-only-scans.html",
       "https://www.postgresql.org/docs/current/sql-createindex.html"
+    ]
+  },
+  {
+    "id": "db.internals.default-statistics-target",
+    "title": "default_statistics_target: 통계 표본 크기",
+    "en": "default_statistics_target",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "ANALYZE가 열마다 모으는 최빈값 목록과 히스토그램의 최대 크기(기본 100)를 정하는 값으로, 올리면 추정이 좋아질 수 있지만 ANALYZE 시간과 통계 저장 공간이 늘어난다.",
+    "parent": "db.internals.row-estimation",
+    "related": [
+      "db.internals.most-common-values"
+    ],
+    "aliases": [
+      "SET STATISTICS",
+      "statistics target",
+      "통계 목표값"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/runtime-config-query.html",
+      "https://www.postgresql.org/docs/current/planner-stats.html"
+    ]
+  },
+  {
+    "id": "db.internals.max-connections",
+    "title": "max_connections: 동시 연결 상한",
+    "en": "max_connections",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "PostgreSQL이 받을 동시 연결 수의 상한으로, 서버 시작 때 이 값에 맞춰 공유 메모리를 잡으므로 바꾸려면 재시작이 필요하다.",
+    "parent": "db.internals.process-model",
+    "aliases": [
+      "too many clients",
+      "PostgreSQL 최대 연결 수"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/runtime-config-connection.html"
     ]
   },
   {
@@ -11131,6 +11338,104 @@
     ],
     "refs": [
       "https://docs.sqlalchemy.org/en/20/core/connections.html"
+    ]
+  },
+  {
+    "id": "db.internals.memoize-node",
+    "title": "Memoize 노드: 매개변수 스캔 결과 캐시",
+    "en": "Memoize Plan Node",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "중첩 루프 조인 안쪽의 매개변수 스캔 결과를 캐시해, 같은 값이 다시 오면 스캔을 건너뛰게 하는 PostgreSQL 실행 계획 노드다.",
+    "parent": "db.internals.join-methods",
+    "related": [
+      "cs.algo.memoization"
+    ],
+    "aliases": [
+      "enable_memoize",
+      "PostgreSQL Memoize",
+      "Memoize 노드"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/runtime-config-query.html"
+    ]
+  },
+  {
+    "id": "db.internals.incremental-sort",
+    "title": "Incremental Sort: 앞 키가 정렬된 입력의 부분 정렬",
+    "en": "Incremental Sort",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "입력이 정렬 키의 앞부분으로 이미 정렬되어 있을 때 나머지 키만 묶음별로 정렬해, LIMIT에서 빨리 행을 내고 메모리를 덜 쓰는 정렬 방식이다.",
+    "parent": "db.internals.work-mem-spill",
+    "aliases": [
+      "증분 정렬",
+      "enable_incremental_sort",
+      "Presorted Key"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/using-explain.html"
+    ]
+  },
+  {
+    "id": "db.cache.latency-monitor-threshold",
+    "title": "latency-monitor-threshold와 LATENCY 명령",
+    "en": "Redis Latency Monitor Threshold",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "캐시",
+    "summary": "이 밀리초 값보다 오래 걸린 fork·명령·만료 주기 같은 사건을 기록하게 하는 Redis 설정으로, 기록은 LATENCY LATEST·DOCTOR로 읽는다.",
+    "parent": "db.cache.redis-latency-diagnosis",
+    "aliases": [
+      "Redis 지연 모니터",
+      "Redis latency monitor",
+      "LATENCY DOCTOR",
+      "LATENCY LATEST"
+    ],
+    "refs": [
+      "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency-monitor/"
+    ]
+  },
+  {
+    "id": "db.internals.sqlite-automatic-index",
+    "title": "SQLite 자동 인덱스: 쿼리 동안만 쓰는 임시 인덱스",
+    "en": "SQLite Automatic Indexes",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "SQLite가 한 문장을 실행하는 동안만 쓸 임시 인덱스를 만들어 사실상 해시 조인처럼 조인을 빠르게 하는 최적화다.",
+    "parent": "db.internals.sqlite-query-optimizer",
+    "aliases": [
+      "automatic_index",
+      "AUTOMATIC COVERING INDEX",
+      "SQLite 임시 인덱스"
+    ],
+    "refs": [
+      "https://www.sqlite.org/optoverview.html"
+    ]
+  },
+  {
+    "id": "db.internals.temp-file-limit",
+    "title": "temp_file_limit: 임시 파일 디스크 상한",
+    "en": "temp_file_limit",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "정렬·해시가 work_mem을 넘어 쓰는 임시 파일의 프로세스별 총량을 묶어, 넘으면 그 트랜잭션을 취소해 디스크가 차는 장애를 막는 설정이다.",
+    "parent": "db.internals.work-mem-spill",
+    "aliases": [
+      "PostgreSQL 임시 파일 한도",
+      "temporary file limit"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/runtime-config-resource.html"
     ]
   }
 ]

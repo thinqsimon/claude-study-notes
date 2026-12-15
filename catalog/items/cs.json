@@ -9415,6 +9415,70 @@
     ]
   },
   {
+    "id": "cs.os.mmap-file-io",
+    "title": "mmap 파일 I/O의 손익: 페이지 폴트와 미리 읽기",
+    "en": "Memory-Mapped File I/O Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "운영체제",
+    "summary": "파일을 주소 공간에 매핑해 읽을 때 생기는 페이지 폴트·미리 읽기·되쓰기 시점·SIGBUS를 알고 read 호출과의 손익을 판단한다.",
+    "objectives": [
+      "MAP_SHARED와 MAP_PRIVATE에서 쓰기가 파일과 다른 프로세스에 보이는지 비교할 수 있다",
+      "madvise의 순차·임의 접근 조언과 MAP_POPULATE가 미리 읽기와 폴트 수를 어떻게 바꾸는지 설명할 수 있다",
+      "주 페이지 폴트 수와 파일 끝 너머 접근의 SIGBUS를 근거로 mmap 기반 코드의 지연과 장애를 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.os.virtual-memory"
+    ],
+    "related": [
+      "cs.os.dirty-page-writeback",
+      "cs.os.page-replacement"
+    ],
+    "aliases": [
+      "mmap",
+      "메모리 맵 파일",
+      "memory-mapped file",
+      "madvise"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man2/mmap.2.html",
+      "https://man7.org/linux/man-pages/man2/madvise.2.html",
+      "https://man7.org/linux/man-pages/man2/getrusage.2.html"
+    ]
+  },
+  {
+    "id": "cs.os.malloc-arenas",
+    "title": "glibc malloc의 아레나와 mmap 문턱",
+    "en": "glibc malloc Arenas and mmap Threshold",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "운영체제",
+    "summary": "스레드 경합을 줄이려 여러 아레나를 두고 큰 요청은 mmap으로 받는 glibc 할당자의 구조가 메모리 사용량을 키우는 손익을 다룬다.",
+    "objectives": [
+      "아레나 수가 CPU 수에 비례해 늘어나는 구조가 다중 스레드 프로세스의 RSS를 키우는 이유를 설명할 수 있다",
+      "mmap 문턱이 해제된 블록 크기에 따라 동적으로 오르고 이때 힙 반환 문턱도 함께 바뀌는 동작을 설명할 수 있다",
+      "MALLOC_ARENA_MAX와 문턱 설정이 경합과 메모리 사용 사이에서 무엇을 맞바꾸는지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.os.stack-heap"
+    ],
+    "related": [
+      "cs.os.memory-usage-metrics",
+      "dev.debug.pymalloc-arena"
+    ],
+    "aliases": [
+      "glibc malloc",
+      "malloc 아레나",
+      "malloc arena",
+      "mallopt"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man3/mallopt.3.html"
+    ]
+  },
+  {
     "id": "cs.os.page-replacement",
     "title": "페이지 교체 정책: LRU 근사와 스래싱",
     "en": "Page Replacement Policies: Approximating LRU and Thrashing",
@@ -9987,6 +10051,95 @@
     ],
     "refs": [
       "https://docs.kernel.org/admin-guide/mm/zswap.html"
+    ]
+  },
+  {
+    "id": "cs.os.vdso-syscall-cost",
+    "title": "시스템 호출의 비용과 vDSO",
+    "en": "System Call Cost and the vDSO",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "커널 진입·복귀 비용 때문에 시각 조회 같은 잦은 호출을 커널이 매핑한 공유 객체 안의 사용자 공간 함수로 처리하는 구조와 그 손익을 다룬다.",
+    "objectives": [
+      "커널 모드 전환 비용이 잦은 호출에서 성능을 좌우하는 이유를 설명할 수 있다",
+      "clock_gettime·gettimeofday가 vDSO로 커널 진입 없이 처리되는 경로를 설명할 수 있다",
+      "vDSO로 처리된 호출이 strace와 seccomp 필터에 보이지 않는 점을 근거로 추적·보안 정책의 빈틈을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.os.what-os-does"
+    ],
+    "related": [
+      "cs.os.wall-vs-monotonic-clock",
+      "ops.container.seccomp-filter"
+    ],
+    "aliases": [
+      "syscall overhead",
+      "시스템 호출 오버헤드"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man7/vdso.7.html"
+    ]
+  },
+  {
+    "id": "cs.os.zero-copy-transfer",
+    "title": "커널 안 복사 줄이기: sendfile과 splice",
+    "en": "Zero-Copy Transfer with sendfile and splice",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "파일과 소켓 사이 데이터를 사용자 공간에 올리지 않고 커널 안에서 옮겨 복사와 모드 전환을 줄이는 방식과 그 제약을 다룬다.",
+    "objectives": [
+      "read·write 반복과 sendfile의 데이터 경로를 복사 횟수로 비교할 수 있다",
+      "splice가 파이프 버퍼의 페이지 참조를 넘겨 복사를 피하는 구조를 설명할 수 있다",
+      "부분 전송·입력 설명자 제약·전송 중 파일 변경 같은 제약을 근거로 영복사 적용 여부를 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.os.pipe-ipc"
+    ],
+    "related": [
+      "cs.os.io-uring"
+    ],
+    "aliases": [
+      "splice(2)",
+      "커널 영복사 전송",
+      "sendfile zero-copy"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man2/sendfile.2.html",
+      "https://man7.org/linux/man-pages/man2/splice.2.html"
+    ]
+  },
+  {
+    "id": "cs.net.tcp-fast-open",
+    "title": "TCP Fast Open: SYN에 데이터 싣기",
+    "en": "TCP Fast Open",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "서버가 준 쿠키로 SYN에 데이터를 실어 왕복 하나를 줄이는 TCP 확장과 재전송 중복·미들박스·공격 위험의 손익을 다룬다.",
+    "objectives": [
+      "쿠키 발급·검증 과정으로 SYN 데이터가 언제 받아들여지는지 설명할 수 있다",
+      "SYN 데이터가 응용에 두 번 전달될 수 있어 멱등이 아닌 요청에 쓰면 안 되는 이유를 설명할 수 있다",
+      "미들박스 차단 시 되돌아가기와 SYN 홍수·반사 공격 완화를 근거로 TFO를 켤지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.net.tcp-vs-udp"
+    ],
+    "related": [
+      "ops.network.tcp-internals"
+    ],
+    "aliases": [
+      "TFO",
+      "TCP_FASTOPEN",
+      "RFC 7413",
+      "SYN 데이터"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc7413.html"
     ]
   },
   {
@@ -10889,6 +11042,147 @@
     ],
     "refs": [
       "https://docs.kernel.org/admin-guide/mm/zswap.html"
+    ]
+  },
+  {
+    "id": "cs.os.vdso",
+    "title": "vDSO(가상 동적 공유 객체)",
+    "en": "vDSO (virtual Dynamic Shared Object)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "커널이 모든 프로세스에 자동으로 매핑해 시각 조회 같은 호출을 커널 진입 없이 처리하게 하는 작은 공유 라이브러리다.",
+    "parent": "cs.os.vdso-syscall-cost",
+    "aliases": [
+      "linux-vdso.so.1",
+      "__vdso_clock_gettime",
+      "AT_SYSINFO_EHDR"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man7/vdso.7.html"
+    ]
+  },
+  {
+    "id": "cs.os.sendfile",
+    "title": "sendfile(커널 안 파일 전송)",
+    "en": "sendfile",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "한 파일 디스크립터의 내용을 사용자 공간을 거치지 않고 커널 안에서 다른 디스크립터로 옮기는 리눅스 시스템 호출이다.",
+    "parent": "cs.os.zero-copy-transfer",
+    "aliases": [
+      "sendfile(2)",
+      "sendfile 시스템 호출",
+      "os.sendfile"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man2/sendfile.2.html"
+    ]
+  },
+  {
+    "id": "cs.os.major-minor-page-fault",
+    "title": "주 페이지 폴트와 부 페이지 폴트",
+    "en": "Major and Minor Page Faults",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "디스크 같은 I/O가 있어야 채우는 주 폴트와 메모리 안에서 바로 해결되는 부 폴트로 페이지 폴트를 나눠 비용 차이를 보는 구분이다.",
+    "parent": "cs.os.mmap-file-io",
+    "related": [
+      "cs.os.page-fault"
+    ],
+    "aliases": [
+      "major fault",
+      "minor fault",
+      "ru_majflt",
+      "hard page fault",
+      "soft page fault"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man2/getrusage.2.html"
+    ]
+  },
+  {
+    "id": "cs.os.madv-free",
+    "title": "MADV_FREE와 MADV_DONTNEED",
+    "en": "MADV_FREE and MADV_DONTNEED",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "다 쓴 메모리 범위를 커널에 돌려주는 두 madvise 조언으로, DONTNEED는 즉시 RSS를 줄이고 FREE는 메모리 압박 때까지 해제를 미룬다.",
+    "parent": "cs.os.mmap-file-io",
+    "related": [
+      "cs.os.resident-set-size"
+    ],
+    "aliases": [
+      "MADV_FREE",
+      "MADV_DONTNEED",
+      "지연 해제 조언"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man2/madvise.2.html"
+    ]
+  },
+  {
+    "id": "cs.os.malloc-arena-max",
+    "title": "MALLOC_ARENA_MAX(아레나 수 상한)",
+    "en": "MALLOC_ARENA_MAX",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "glibc 할당자가 만들 아레나 수의 상한을 첫 할당 전에 정하는 환경 변수로, mallopt의 M_ARENA_MAX와 같은 값을 다룬다.",
+    "parent": "cs.os.malloc-arenas",
+    "aliases": [
+      "M_ARENA_MAX",
+      "arena max",
+      "아레나 수 제한"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man3/mallopt.3.html"
+    ]
+  },
+  {
+    "id": "cs.os.mmap-threshold",
+    "title": "mmap 문턱(M_MMAP_THRESHOLD)",
+    "en": "mmap Threshold",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "이 크기 이상의 할당 요청을 힙 대신 mmap으로 받게 하는 glibc 기준값으로, 기본 128KiB에서 해제된 블록 크기에 따라 동적으로 오른다.",
+    "parent": "cs.os.malloc-arenas",
+    "aliases": [
+      "M_MMAP_THRESHOLD",
+      "MALLOC_MMAP_THRESHOLD_",
+      "mmap threshold"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man3/mallopt.3.html"
+    ]
+  },
+  {
+    "id": "cs.net.tfo-cookie",
+    "title": "TFO 쿠키(Fast Open 쿠키)",
+    "en": "TCP Fast Open Cookie",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "서버가 클라이언트 IP 주소로 만든 메시지 인증 코드로, 클라이언트가 저장해 두었다가 다음 SYN에 실어 데이터 수락을 받는 값이다.",
+    "parent": "cs.net.tcp-fast-open",
+    "aliases": [
+      "Fast Open cookie",
+      "TFO cookie",
+      "Fast Open 쿠키 옵션"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc7413.html"
     ]
   }
 ]
