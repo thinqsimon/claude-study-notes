@@ -7817,6 +7817,140 @@
     ]
   },
   {
+    "id": "ops.k8s.stuck-rollout-diagnosis",
+    "title": "멈춘 Deployment 롤아웃 진단",
+    "en": "Diagnosing a Stuck Deployment Rollout",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "새 버전 배포가 끝나지 않을 때 진행 기한과 상태 조건으로 멈춤을 알아채고, 원인을 찾아 되돌리거나 고친다.",
+    "objectives": [
+      "Progressing 조건과 ProgressDeadlineExceeded 사유를 보고 롤아웃이 멈췄는지 판단할 수 있다",
+      "kubectl rollout status의 종료 코드로 CI 배포 단계를 실패시키도록 설계할 수 있다",
+      "쿼터 부족·준비 프로브 실패·이미지 받기 오류 중 롤아웃을 막은 원인을 찾을 수 있다",
+      "maxSurge·maxUnavailable 값이 배포 속도와 여유 자원에 주는 손익을 근거로 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ops.deploy.rollout-basics",
+      "ops.k8s.basics"
+    ],
+    "related": [
+      "ops.k8s.debug-pod-failures",
+      "ops.deploy.zero-downtime",
+      "ops.k8s.probe-design"
+    ],
+    "aliases": [
+      "롤아웃 멈춤",
+      "stuck rollout",
+      "kubectl rollout status",
+      "배포 진행 기한"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#failed-deployment",
+      "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#strategy"
+    ]
+  },
+  {
+    "id": "ops.k8s.topology-spread",
+    "title": "파드를 노드·영역에 고르게 나누기",
+    "en": "Spreading Pods Across Nodes and Zones",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "복제본이 한 노드나 한 영역에 몰려 함께 죽지 않도록 토폴로지 분산 제약과 파드 안티어피니티 중에서 골라 배치를 설계한다.",
+    "objectives": [
+      "topologyKey로 노드 단위와 영역 단위 분산을 구분해 설정할 수 있다",
+      "DoNotSchedule과 ScheduleAnyway 중 가용성과 배치 실패 위험을 따져 고를 수 있다",
+      "토폴로지 분산 제약과 파드 안티어피니티의 차이를 근거로 둘 중 하나를 고를 수 있다",
+      "축소 뒤 쏠림이나 레이블 불일치처럼 분산이 깨지는 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.basics"
+    ],
+    "related": [
+      "ops.k8s.disruption-budget",
+      "ops.k8s.scheduling"
+    ],
+    "aliases": [
+      "topologySpreadConstraints",
+      "토폴로지 분산 제약",
+      "파드 분산 배치",
+      "영역 분산",
+      "zone spread"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/",
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity"
+    ]
+  },
+  {
+    "id": "ops.k8s.config-update-propagation",
+    "title": "ConfigMap 변경이 파드에 반영되는 방식",
+    "en": "How ConfigMap Updates Reach Pods",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "ConfigMap을 고쳤는데 앱 설정이 안 바뀔 때 소비 방식별 반영 규칙으로 원인을 찾고, 다시 시작이나 불변 ConfigMap으로 반영 방법을 설계한다.",
+    "objectives": [
+      "환경 변수·볼륨·subPath 마운트 중 어느 방식이 자동 갱신되는지 구분해 반영이 안 된 원인을 찾을 수 있다",
+      "볼륨 파일 갱신이 늦게 보이는 까닭을 kubelet 동기화와 캐시로 설명할 수 있다",
+      "설정 변경 뒤 파드를 다시 띄우는 절차와 불변 ConfigMap을 쓰는 방식의 손익을 비교해 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.configmap-intro",
+      "ops.k8s.basics"
+    ],
+    "related": [
+      "ops.k8s.configmap-volume",
+      "ops.k8s.secrets-security"
+    ],
+    "aliases": [
+      "ConfigMap 갱신",
+      "ConfigMap 변경 반영",
+      "ConfigMap 미반영",
+      "configmap update"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/configuration/configmap/"
+    ]
+  },
+  {
+    "id": "ops.docker.daemon-attack-surface",
+    "title": "Docker 데몬 공격 면과 rootless 모드",
+    "en": "Docker Daemon Attack Surface and Rootless Mode",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "Docker 데몬을 부릴 수 있으면 호스트 루트와 같다는 점을 알고, 소켓 노출·docker 그룹·rootless 모드 중에서 위험을 줄이는 설계를 고른다.",
+    "objectives": [
+      "docker 그룹 가입이나 데몬 소켓 접근이 호스트 루트 권한과 같은 까닭을 설명할 수 있다",
+      "데몬 API를 원격에 열 때 TLS나 SSH를 써야 하는 이유와 위험을 말할 수 있다",
+      "rootless 모드와 userns-remap의 차이를 알고 서버 용도에 맞게 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ops.docker.first-container"
+    ],
+    "related": [
+      "ops.container.linux-capabilities",
+      "ops.docker.ufw-bypass",
+      "ops.docker.daemon-client"
+    ],
+    "aliases": [
+      "Docker 데몬 보안",
+      "Docker engine security",
+      "docker.sock 노출"
+    ],
+    "refs": [
+      "https://docs.docker.com/engine/security/",
+      "https://docs.docker.com/engine/security/rootless/",
+      "https://docs.docker.com/engine/install/linux-postinstall/"
+    ]
+  },
+  {
     "id": "ops.network.edge-waf",
     "title": "웹 방화벽(WAF)과 오탐 분석",
     "en": "WAF Rules and False Positives",
@@ -8709,6 +8843,45 @@
     ]
   },
   {
+    "id": "ops.k8s.progress-deadline-seconds",
+    "title": "진행 기한(progressDeadlineSeconds)",
+    "en": "progressDeadlineSeconds",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "정한 시간 동안 롤아웃에 진척이 없으면 Deployment에 ProgressDeadlineExceeded 조건을 붙이는 기한이며, 스스로 되돌리지는 않는다.",
+    "parent": "ops.k8s.stuck-rollout-diagnosis",
+    "aliases": [
+      "ProgressDeadlineExceeded",
+      "롤아웃 진행 기한",
+      "exceeded its progress deadline"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#progress-deadline-seconds"
+    ]
+  },
+  {
+    "id": "ops.docker.docker-group-root",
+    "title": "docker 그룹과 루트 권한",
+    "en": "The docker Group and Root Privileges",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "sudo 없이 docker를 쓰려고 사용자를 docker 그룹에 넣으면 호스트 루트를 쓸 수 있는 권한을 주는 것과 같다.",
+    "parent": "ops.docker.daemon-attack-surface",
+    "aliases": [
+      "docker 그룹",
+      "docker group",
+      "usermod -aG docker",
+      "도커 소켓 권한"
+    ],
+    "refs": [
+      "https://docs.docker.com/engine/install/linux-postinstall/"
+    ]
+  },
+  {
     "id": "ops.linux.flock",
     "title": "파일 잠금(flock)으로 동시 실행 막기",
     "en": "flock: File Locking Against Concurrent Runs",
@@ -9035,6 +9208,103 @@
     ],
     "refs": [
       "https://developer.hashicorp.com/terraform/language/block/removed"
+    ]
+  },
+  {
+    "id": "ops.k8s.max-skew",
+    "title": "maxSkew와 whenUnsatisfiable",
+    "en": "maxSkew and whenUnsatisfiable",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "영역 사이 파드 수 차이의 허용 한도와, 그 한도를 지킬 수 없을 때 배치를 멈출지 그래도 배치할지를 정하는 분산 제약의 두 필드다.",
+    "parent": "ops.k8s.topology-spread",
+    "aliases": [
+      "maxSkew",
+      "whenUnsatisfiable",
+      "DoNotSchedule",
+      "ScheduleAnyway"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/"
+    ]
+  },
+  {
+    "id": "ops.k8s.pod-anti-affinity",
+    "title": "파드 안티어피니티",
+    "en": "Pod Anti-Affinity",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "특정 레이블의 파드가 이미 있는 노드나 영역을 피해 배치하게 하는 규칙으로, 필수형은 토폴로지 도메인(노드·영역 등)마다 하나만 허용하고 큰 클러스터에서는 스케줄링을 느리게 한다.",
+    "parent": "ops.k8s.topology-spread",
+    "aliases": [
+      "podAntiAffinity",
+      "pod anti-affinity",
+      "안티 어피니티",
+      "파드 반친화성"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity"
+    ]
+  },
+  {
+    "id": "ops.k8s.subpath-no-update",
+    "title": "subPath 마운트는 갱신되지 않음",
+    "en": "subPath Mounts Do Not Receive Updates",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "ConfigMap을 subPath로 파일 하나만 마운트하면 ConfigMap을 고쳐도 그 파일은 바뀌지 않아 파드를 다시 띄워야 한다.",
+    "parent": "ops.k8s.config-update-propagation",
+    "aliases": [
+      "subPath ConfigMap",
+      "subPath 갱신 안 됨"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/configuration/configmap/"
+    ]
+  },
+  {
+    "id": "ops.k8s.immutable-configmap",
+    "title": "불변 ConfigMap(immutable)",
+    "en": "Immutable ConfigMap",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "immutable: true로 내용 변경을 막아 실수로 인한 장애와 API 서버 감시 부담을 줄이며, 바꾸려면 지우고 다시 만든 뒤 파드도 다시 띄워야 한다.",
+    "parent": "ops.k8s.config-update-propagation",
+    "aliases": [
+      "immutable ConfigMap",
+      "immutable: true",
+      "변경 불가 ConfigMap"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/configuration/configmap/#configmap-immutable"
+    ]
+  },
+  {
+    "id": "ops.docker.rootless-mode",
+    "title": "Docker rootless 모드",
+    "en": "Docker Rootless Mode",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Docker",
+    "summary": "데몬과 컨테이너를 모두 일반 사용자로 user namespace 안에서 돌려, 데몬이나 런타임이 뚫려도 호스트 피해를 줄이는 실행 방식이다.",
+    "parent": "ops.docker.daemon-attack-surface",
+    "aliases": [
+      "rootless Docker",
+      "rootless mode",
+      "dockerd-rootless-setuptool.sh",
+      "루트리스 도커"
+    ],
+    "refs": [
+      "https://docs.docker.com/engine/security/rootless/"
     ]
   },
   {

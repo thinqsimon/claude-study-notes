@@ -6587,6 +6587,39 @@
     ]
   },
   {
+    "id": "cs.data.decimal-money",
+    "title": "금액 계산: 십진 소수와 반올림 규칙",
+    "en": "Money Arithmetic with Decimal and Rounding Modes",
+    "kind": "topic",
+    "level": 4,
+    "importance": 1,
+    "group": "데이터 표현",
+    "summary": "금액은 2진 부동소수점 대신 십진 소수로 계산하고, 자릿수를 맞출 때 어떤 반올림 규칙을 쓸지 정해 두어야 합계가 어긋나지 않는다.",
+    "objectives": [
+      "금액에 float를 쓰면 합계가 1원씩 어긋나는 원인을 설명할 수 있다",
+      "십진 소수 타입과 정수 최소 단위(원·센트) 저장 방식 가운데 하나를 골라 근거를 말할 수 있다",
+      "곱셈·나눗셈 뒤 자릿수를 맞출 때 반올림 규칙(사사오입·은행가 반올림·버림)을 정할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.data.float-error"
+    ],
+    "related": [
+      "db.sql.numeric-type",
+      "cs.data.float-summation"
+    ],
+    "aliases": [
+      "금액 계산",
+      "돈 계산",
+      "십진 소수",
+      "decimal arithmetic",
+      "money rounding"
+    ],
+    "refs": [
+      "https://docs.python.org/3/library/decimal.html",
+      "https://docs.python.org/3/tutorial/floatingpoint.html"
+    ]
+  },
+  {
     "id": "cs.dsa.hash-flooding",
     "title": "해시 충돌 공격과 해시 무작위화",
     "en": "Hash-Flooding Attacks and Hash Randomization",
@@ -7293,6 +7326,104 @@
     "refs": [
       "https://raft.github.io/",
       "https://etcd.io/docs/v3.5/faq/"
+    ]
+  },
+  {
+    "id": "cs.net.ephemeral-port-exhaustion",
+    "title": "임시 포트 고갈: 나가는 연결이 막힐 때",
+    "en": "Ephemeral Port Exhaustion",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "네트워크",
+    "summary": "한 대상에 짧은 연결을 너무 많이 열면 커널이 고를 로컬 포트가 바닥나 connect가 EADDRNOTAVAIL로 실패하는 현상이다.",
+    "objectives": [
+      "나가는 연결마다 로컬 임시 포트가 하나씩 쓰이는 구조를 설명할 수 있다",
+      "connect의 EADDRNOTAVAIL과 TIME_WAIT 연결 수를 보고 포트 고갈을 진단할 수 있다",
+      "연결 재사용(keep-alive·연결 풀)과 포트 범위 조정 가운데 알맞은 대응을 고를 수 있다"
+    ],
+    "prerequisites": [
+      "cs.net.tcp-vs-udp",
+      "cs.net.time-wait-addr-in-use"
+    ],
+    "related": [
+      "cs.net.dynamic-ports",
+      "cs.net.time-wait-addr-in-use",
+      "cs.net.connection-errors"
+    ],
+    "aliases": [
+      "포트 고갈",
+      "로컬 포트 고갈",
+      "port exhaustion",
+      "EADDRNOTAVAIL",
+      "Cannot assign requested address"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man2/connect.2.html",
+      "https://man7.org/linux/man-pages/man5/proc_sys_net_ipv4.5.html",
+      "https://man7.org/linux/man-pages/man7/ip.7.html"
+    ]
+  },
+  {
+    "id": "cs.algo.accidental-quadratic",
+    "title": "뜻하지 않은 이차 시간: 반복문 속 O(n) 연산 찾기",
+    "en": "Accidentally Quadratic Code",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "알고리즘과 복잡도",
+    "summary": "반복문 안에서 리스트 앞쪽 삭제·포함 검사·문자열 이어 붙이기처럼 한 번에 O(n)인 연산을 부르면 전체가 O(n²)이 되어 데이터가 커질 때 갑자기 느려진다.",
+    "objectives": [
+      "느려진 코드에서 입력 크기를 두 배로 늘려 걸린 시간이 네 배쯤 되는지로 이차 시간을 알아볼 수 있다",
+      "반복문 속에 숨은 O(n) 연산(리스트 포함 검사·앞쪽 삭제·문자열 반복 연결)을 찾아낼 수 있다",
+      "찾아낸 원인을 어느 자료구조나 방법으로 바꿀지 정하고 바꾼 뒤 다시 재어 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.algo.big-o-estimate"
+    ],
+    "related": [
+      "dev.dsa.collections-choice",
+      "cs.algo.amortized-analysis"
+    ],
+    "aliases": [
+      "이차 시간",
+      "quadratic time",
+      "accidentally quadratic"
+    ],
+    "refs": [
+      "https://docs.python.org/3/builtins/time-complexity.html",
+      "https://docs.python.org/3/tutorial/datastructures.html"
+    ]
+  },
+  {
+    "id": "cs.os.load-average-diagnosis",
+    "title": "부하 평균 읽기: 실행 대기와 D 상태",
+    "en": "Reading Load Average: Runnable and Uninterruptible Tasks",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "운영체제",
+    "summary": "리눅스 부하 평균은 CPU를 기다리는 작업과 디스크 I/O에 묶인 D 상태 작업을 함께 세므로, CPU가 한가한데도 숫자가 높으면 I/O 쪽을 의심해야 한다.",
+    "objectives": [
+      "부하 평균 세 숫자가 무엇을 세는지 설명하고 CPU 코어 수와 견주어 읽을 수 있다",
+      "ps의 상태 코드(R·S·D·Z)로 느려진 프로세스가 CPU를 기다리는지 I/O를 기다리는지 가를 수 있다",
+      "CPU 사용률은 낮은데 부하 평균이 높을 때 디스크·네트워크 파일 시스템 지연을 원인 후보로 좁힐 수 있다"
+    ],
+    "prerequisites": [
+      "cs.os.process-vs-thread"
+    ],
+    "related": [
+      "ops.linux.psi-pressure",
+      "cs.os.zombie-reaping"
+    ],
+    "aliases": [
+      "로드 애버리지",
+      "uptime 부하",
+      "/proc/loadavg"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html",
+      "https://man7.org/linux/man-pages/man1/ps.1.html"
     ]
   },
   {
@@ -8042,6 +8173,72 @@
     ]
   },
   {
+    "id": "cs.data.round-half-even",
+    "title": "은행가 반올림(ROUND_HALF_EVEN)",
+    "en": "Round Half to Even (Banker's Rounding)",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "데이터 표현",
+    "summary": "딱 절반인 값은 가까운 짝수 쪽으로 보내 많은 값을 반올림해도 합계가 한쪽으로 치우치지 않게 하는 반올림 규칙이다.",
+    "parent": "cs.data.decimal-money",
+    "aliases": [
+      "은행가 반올림",
+      "짝수 반올림",
+      "오사오입",
+      "banker's rounding",
+      "ROUND_HALF_EVEN",
+      "round half to even"
+    ],
+    "refs": [
+      "https://docs.python.org/3/library/decimal.html"
+    ]
+  },
+  {
+    "id": "cs.os.load-average",
+    "title": "부하 평균(load average)",
+    "en": "Load Average",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "운영체제",
+    "summary": "실행 대기열에 있거나 디스크 I/O를 기다리는 작업 수를 1분·5분·15분 동안 평균 낸 세 숫자다.",
+    "parent": "cs.os.load-average-diagnosis",
+    "aliases": [
+      "시스템 부하 평균",
+      "loadavg",
+      "로드 평균"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html"
+    ]
+  },
+  {
+    "id": "cs.os.uninterruptible-sleep",
+    "title": "중단 불가 대기(D 상태)",
+    "en": "Uninterruptible Sleep (D State)",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "운영체제",
+    "summary": "주로 디스크 I/O가 끝나기를 기다리며 시그널로도 깨울 수 없는 프로세스 상태로, ps에 D로 보이고 부하 평균에 더해진다.",
+    "parent": "cs.os.load-average-diagnosis",
+    "related": [
+      "cs.os.uncatchable-signals"
+    ],
+    "aliases": [
+      "D 상태",
+      "D state",
+      "uninterruptible sleep",
+      "TASK_UNINTERRUPTIBLE",
+      "디스크 대기 상태"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man1/ps.1.html",
+      "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html"
+    ]
+  },
+  {
     "id": "cs.algo.atomic-group-possessive",
     "title": "원자 그룹과 소유 수량자",
     "en": "Atomic Groups and Possessive Quantifiers",
@@ -8668,6 +8865,67 @@
     "refs": [
       "https://redis.io/docs/latest/develop/data-types/probabilistic/cuckoo-filter/",
       "https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/"
+    ]
+  },
+  {
+    "id": "cs.net.ip-local-port-range",
+    "title": "ip_local_port_range(임시 포트 범위 설정)",
+    "en": "ip_local_port_range",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "리눅스가 임시 포트를 고를 때 쓰는 번호 범위를 두 정수로 정하는 커널 설정이다.",
+    "parent": "cs.net.ephemeral-port-exhaustion",
+    "related": [
+      "cs.net.dynamic-ports"
+    ],
+    "aliases": [
+      "net.ipv4.ip_local_port_range",
+      "로컬 포트 범위"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man5/proc_sys_net_ipv4.5.html"
+    ]
+  },
+  {
+    "id": "cs.algo.quadratic-string-concat",
+    "title": "반복 문자열 이어 붙이기의 이차 비용",
+    "en": "Quadratic Repeated String Concatenation",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "알고리즘과 복잡도",
+    "summary": "바꿀 수 없는 문자열을 반복문에서 + 로 계속 이어 붙이면 매번 새 문자열을 복사해 전체 비용이 길이의 제곱에 가까워진다.",
+    "parent": "cs.algo.accidental-quadratic",
+    "aliases": [
+      "문자열 이어 붙이기 비용",
+      "문자열 연결 성능",
+      "string concatenation in loop"
+    ],
+    "refs": [
+      "https://docs.python.org/3/builtins/time-complexity.html"
+    ]
+  },
+  {
+    "id": "cs.os.run-queue",
+    "title": "실행 대기열(run queue)",
+    "en": "Run Queue",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "실행할 준비가 끝나 CPU 차례를 기다리거나 지금 도는 작업들이 놓인 스케줄러의 줄로, ps에서는 R 상태로 보인다.",
+    "parent": "cs.os.load-average-diagnosis",
+    "aliases": [
+      "런 큐",
+      "실행 큐",
+      "runnable 작업",
+      "R 상태"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man1/ps.1.html",
+      "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html"
     ]
   },
   {

@@ -1,5 +1,5 @@
 {
- "version": "0.100.1",
+ "version": "0.101.0",
  "domains": [
   {
    "prefix": "dev",
@@ -18465,6 +18465,40 @@
    "domain": "cs"
   },
   {
+   "id": "cs.data.decimal-money",
+   "title": "금액 계산: 십진 소수와 반올림 규칙",
+   "en": "Money Arithmetic with Decimal and Rounding Modes",
+   "kind": "topic",
+   "level": 4,
+   "importance": 1,
+   "group": "데이터 표현",
+   "summary": "금액은 2진 부동소수점 대신 십진 소수로 계산하고, 자릿수를 맞출 때 어떤 반올림 규칙을 쓸지 정해 두어야 합계가 어긋나지 않는다.",
+   "objectives": [
+    "금액에 float를 쓰면 합계가 1원씩 어긋나는 원인을 설명할 수 있다",
+    "십진 소수 타입과 정수 최소 단위(원·센트) 저장 방식 가운데 하나를 골라 근거를 말할 수 있다",
+    "곱셈·나눗셈 뒤 자릿수를 맞출 때 반올림 규칙(사사오입·은행가 반올림·버림)을 정할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.data.float-error"
+   ],
+   "related": [
+    "db.sql.numeric-type",
+    "cs.data.float-summation"
+   ],
+   "aliases": [
+    "금액 계산",
+    "돈 계산",
+    "십진 소수",
+    "decimal arithmetic",
+    "money rounding"
+   ],
+   "refs": [
+    "https://docs.python.org/3/library/decimal.html",
+    "https://docs.python.org/3/tutorial/floatingpoint.html"
+   ],
+   "domain": "cs"
+  },
+  {
    "id": "cs.dsa.hash-flooding",
    "title": "해시 충돌 공격과 해시 무작위화",
    "en": "Hash-Flooding Attacks and Hash Randomization",
@@ -19191,6 +19225,107 @@
    "refs": [
     "https://raft.github.io/",
     "https://etcd.io/docs/v3.5/faq/"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.ephemeral-port-exhaustion",
+   "title": "임시 포트 고갈: 나가는 연결이 막힐 때",
+   "en": "Ephemeral Port Exhaustion",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "네트워크",
+   "summary": "한 대상에 짧은 연결을 너무 많이 열면 커널이 고를 로컬 포트가 바닥나 connect가 EADDRNOTAVAIL로 실패하는 현상이다.",
+   "objectives": [
+    "나가는 연결마다 로컬 임시 포트가 하나씩 쓰이는 구조를 설명할 수 있다",
+    "connect의 EADDRNOTAVAIL과 TIME_WAIT 연결 수를 보고 포트 고갈을 진단할 수 있다",
+    "연결 재사용(keep-alive·연결 풀)과 포트 범위 조정 가운데 알맞은 대응을 고를 수 있다"
+   ],
+   "prerequisites": [
+    "cs.net.tcp-vs-udp",
+    "cs.net.time-wait-addr-in-use"
+   ],
+   "related": [
+    "cs.net.dynamic-ports",
+    "cs.net.time-wait-addr-in-use",
+    "cs.net.connection-errors"
+   ],
+   "aliases": [
+    "포트 고갈",
+    "로컬 포트 고갈",
+    "port exhaustion",
+    "EADDRNOTAVAIL",
+    "Cannot assign requested address"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man2/connect.2.html",
+    "https://man7.org/linux/man-pages/man5/proc_sys_net_ipv4.5.html",
+    "https://man7.org/linux/man-pages/man7/ip.7.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.algo.accidental-quadratic",
+   "title": "뜻하지 않은 이차 시간: 반복문 속 O(n) 연산 찾기",
+   "en": "Accidentally Quadratic Code",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "알고리즘과 복잡도",
+   "summary": "반복문 안에서 리스트 앞쪽 삭제·포함 검사·문자열 이어 붙이기처럼 한 번에 O(n)인 연산을 부르면 전체가 O(n²)이 되어 데이터가 커질 때 갑자기 느려진다.",
+   "objectives": [
+    "느려진 코드에서 입력 크기를 두 배로 늘려 걸린 시간이 네 배쯤 되는지로 이차 시간을 알아볼 수 있다",
+    "반복문 속에 숨은 O(n) 연산(리스트 포함 검사·앞쪽 삭제·문자열 반복 연결)을 찾아낼 수 있다",
+    "찾아낸 원인을 어느 자료구조나 방법으로 바꿀지 정하고 바꾼 뒤 다시 재어 확인할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.algo.big-o-estimate"
+   ],
+   "related": [
+    "dev.dsa.collections-choice",
+    "cs.algo.amortized-analysis"
+   ],
+   "aliases": [
+    "이차 시간",
+    "quadratic time",
+    "accidentally quadratic"
+   ],
+   "refs": [
+    "https://docs.python.org/3/builtins/time-complexity.html",
+    "https://docs.python.org/3/tutorial/datastructures.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.load-average-diagnosis",
+   "title": "부하 평균 읽기: 실행 대기와 D 상태",
+   "en": "Reading Load Average: Runnable and Uninterruptible Tasks",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "운영체제",
+   "summary": "리눅스 부하 평균은 CPU를 기다리는 작업과 디스크 I/O에 묶인 D 상태 작업을 함께 세므로, CPU가 한가한데도 숫자가 높으면 I/O 쪽을 의심해야 한다.",
+   "objectives": [
+    "부하 평균 세 숫자가 무엇을 세는지 설명하고 CPU 코어 수와 견주어 읽을 수 있다",
+    "ps의 상태 코드(R·S·D·Z)로 느려진 프로세스가 CPU를 기다리는지 I/O를 기다리는지 가를 수 있다",
+    "CPU 사용률은 낮은데 부하 평균이 높을 때 디스크·네트워크 파일 시스템 지연을 원인 후보로 좁힐 수 있다"
+   ],
+   "prerequisites": [
+    "cs.os.process-vs-thread"
+   ],
+   "related": [
+    "ops.linux.psi-pressure",
+    "cs.os.zombie-reaping"
+   ],
+   "aliases": [
+    "로드 애버리지",
+    "uptime 부하",
+    "/proc/loadavg"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html",
+    "https://man7.org/linux/man-pages/man1/ps.1.html"
    ],
    "domain": "cs"
   },
@@ -19973,6 +20108,75 @@
    "domain": "cs"
   },
   {
+   "id": "cs.data.round-half-even",
+   "title": "은행가 반올림(ROUND_HALF_EVEN)",
+   "en": "Round Half to Even (Banker's Rounding)",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "데이터 표현",
+   "summary": "딱 절반인 값은 가까운 짝수 쪽으로 보내 많은 값을 반올림해도 합계가 한쪽으로 치우치지 않게 하는 반올림 규칙이다.",
+   "parent": "cs.data.decimal-money",
+   "aliases": [
+    "은행가 반올림",
+    "짝수 반올림",
+    "오사오입",
+    "banker's rounding",
+    "ROUND_HALF_EVEN",
+    "round half to even"
+   ],
+   "refs": [
+    "https://docs.python.org/3/library/decimal.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.load-average",
+   "title": "부하 평균(load average)",
+   "en": "Load Average",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "운영체제",
+   "summary": "실행 대기열에 있거나 디스크 I/O를 기다리는 작업 수를 1분·5분·15분 동안 평균 낸 세 숫자다.",
+   "parent": "cs.os.load-average-diagnosis",
+   "aliases": [
+    "시스템 부하 평균",
+    "loadavg",
+    "로드 평균"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.uninterruptible-sleep",
+   "title": "중단 불가 대기(D 상태)",
+   "en": "Uninterruptible Sleep (D State)",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "운영체제",
+   "summary": "주로 디스크 I/O가 끝나기를 기다리며 시그널로도 깨울 수 없는 프로세스 상태로, ps에 D로 보이고 부하 평균에 더해진다.",
+   "parent": "cs.os.load-average-diagnosis",
+   "related": [
+    "cs.os.uncatchable-signals"
+   ],
+   "aliases": [
+    "D 상태",
+    "D state",
+    "uninterruptible sleep",
+    "TASK_UNINTERRUPTIBLE",
+    "디스크 대기 상태"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man1/ps.1.html",
+    "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html"
+   ],
+   "domain": "cs"
+  },
+  {
    "id": "cs.algo.atomic-group-possessive",
    "title": "원자 그룹과 소유 수량자",
    "en": "Atomic Groups and Possessive Quantifiers",
@@ -20629,6 +20833,70 @@
    "refs": [
     "https://redis.io/docs/latest/develop/data-types/probabilistic/cuckoo-filter/",
     "https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.ip-local-port-range",
+   "title": "ip_local_port_range(임시 포트 범위 설정)",
+   "en": "ip_local_port_range",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "네트워크",
+   "summary": "리눅스가 임시 포트를 고를 때 쓰는 번호 범위를 두 정수로 정하는 커널 설정이다.",
+   "parent": "cs.net.ephemeral-port-exhaustion",
+   "related": [
+    "cs.net.dynamic-ports"
+   ],
+   "aliases": [
+    "net.ipv4.ip_local_port_range",
+    "로컬 포트 범위"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man5/proc_sys_net_ipv4.5.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.algo.quadratic-string-concat",
+   "title": "반복 문자열 이어 붙이기의 이차 비용",
+   "en": "Quadratic Repeated String Concatenation",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "알고리즘과 복잡도",
+   "summary": "바꿀 수 없는 문자열을 반복문에서 + 로 계속 이어 붙이면 매번 새 문자열을 복사해 전체 비용이 길이의 제곱에 가까워진다.",
+   "parent": "cs.algo.accidental-quadratic",
+   "aliases": [
+    "문자열 이어 붙이기 비용",
+    "문자열 연결 성능",
+    "string concatenation in loop"
+   ],
+   "refs": [
+    "https://docs.python.org/3/builtins/time-complexity.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.run-queue",
+   "title": "실행 대기열(run queue)",
+   "en": "Run Queue",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "실행할 준비가 끝나 CPU 차례를 기다리거나 지금 도는 작업들이 놓인 스케줄러의 줄로, ps에서는 R 상태로 보인다.",
+   "parent": "cs.os.load-average-diagnosis",
+   "aliases": [
+    "런 큐",
+    "실행 큐",
+    "runnable 작업",
+    "R 상태"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man1/ps.1.html",
+    "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html"
    ],
    "domain": "cs"
   },
@@ -54270,6 +54538,129 @@
    "domain": "db"
   },
   {
+   "id": "db.sql.exclusion-constraint",
+   "title": "범위 자료형과 배제 제약으로 예약 겹침 막기",
+   "en": "Preventing Overlapping Reservations with Range Types and Exclusion Constraints",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "시작·끝 시각을 범위 하나로 담고 EXCLUDE 제약을 걸어, 앱 코드의 확인과 저장 사이 틈에서도 겹치는 예약이 들어오지 못하게 DB가 막는다.",
+   "objectives": [
+    "UNIQUE 제약이나 앱 쪽 사전 조회로는 동시에 들어온 겹치는 예약을 막지 못하는 이유를 말할 수 있다",
+    "tstzrange 열과 EXCLUDE USING gist (... WITH &&)로 겹침 금지 규칙을 설계할 수 있다",
+    "방 번호 같은 일반 열과 범위를 함께 거는 제약에 btree_gist가 필요한 이유를 설명할 수 있다",
+    "배제 제약 위반 오류를 받아 사용자에게 충돌로 알리는 처리를 정할 수 있다"
+   ],
+   "prerequisites": [
+    "db.sql.constraints"
+   ],
+   "aliases": [
+    "배제 제약",
+    "exclusion constraint",
+    "EXCLUDE USING gist",
+    "예약 겹침 방지",
+    "겹치는 예약"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/rangetypes.html",
+    "https://www.postgresql.org/docs/current/ddl-constraints.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.materialized-view",
+   "title": "구체화 뷰로 무거운 집계 미리 계산하기",
+   "en": "Precomputing Heavy Aggregates with Materialized Views",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "쿼리 결과를 표처럼 저장해 두고 정해진 때 다시 채우는 구체화 뷰로, 대시보드 집계를 빠르게 읽는 대신 최신성을 얼마나 포기할지 정한다.",
+   "objectives": [
+    "일반 뷰·구체화 뷰·요약 표 직접 관리 가운데 읽기 속도와 최신성 요구에 맞는 것을 근거를 들어 고를 수 있다",
+    "구체화 뷰에 인덱스를 걸고 새로 고침 주기를 작업 일정으로 정할 수 있다",
+    "새로 고침 중 조회가 막히는 원인을 찾고 CONCURRENTLY로 바꿀 조건을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "db.internals.index-design"
+   ],
+   "aliases": [
+    "구체화 뷰",
+    "materialized view",
+    "머티리얼라이즈드 뷰",
+    "물리화 뷰",
+    "CREATE MATERIALIZED VIEW"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/rules-materializedviews.html",
+    "https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.orm.prisma-migrate-deploy",
+   "title": "Prisma Migrate 운영 배포와 실패 복구",
+   "en": "Deploying and Recovering Prisma Migrations in Production",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "ORM",
+   "summary": "운영 DB에는 migrate dev 대신 CI/CD에서 migrate deploy로 마이그레이션을 적용하고, 실패하거나 직접 고친 경우 migrate resolve로 기록을 맞춘다.",
+   "objectives": [
+    "migrate dev와 migrate deploy가 하는 일의 차이로 운영 DB에 dev를 쓰면 안 되는 이유를 말할 수 있다",
+    "배포 파이프라인에서 마이그레이션 적용 단계를 어디에 둘지 정할 수 있다",
+    "실패한 마이그레이션 때문에 deploy가 멈춘 원인을 _prisma_migrations 표에서 찾을 수 있다",
+    "되돌린 뒤 다시 배포할지, 손으로 마저 적용하고 적용됨으로 표시할지 상황에 따라 고를 수 있다"
+   ],
+   "prerequisites": [
+    "db.orm.prisma-client-crud"
+   ],
+   "aliases": [
+    "prisma migrate deploy",
+    "Prisma 운영 마이그레이션",
+    "마이그레이션 배포",
+    "Prisma failed migration",
+    "Prisma 실패한 마이그레이션"
+   ],
+   "refs": [
+    "https://www.prisma.io/docs/orm/prisma-migrate/workflows/development-and-production",
+    "https://www.prisma.io/docs/orm/prisma-migrate/workflows/patching-and-hotfixing"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.nosql.dynamodb-key-design",
+   "title": "DynamoDB 파티션 키와 보조 인덱스 설계",
+   "en": "Designing DynamoDB Partition Keys and Secondary Indexes",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "NoSQL",
+   "summary": "접근 패턴에서 출발해 요청이 고르게 퍼지는 파티션 키를 고르고, 다른 조건의 조회는 GSI로 받되 쓰기 비용과 지연 반영을 감안한다.",
+   "objectives": [
+    "상태 코드나 날짜처럼 값이 적은 파티션 키가 핫 파티션과 스로틀링을 부르는 이유를 설명할 수 있다",
+    "필요한 조회 목록을 보고 기본 키와 GSI 구성을 근거를 들어 정할 수 있다",
+    "GSI 투영 방식(KEYS_ONLY·INCLUDE·ALL)을 저장·쓰기 비용과 조회 편의로 비교해 고를 수 있다",
+    "GSI의 쓰기 용량 부족이 원래 표의 쓰기까지 막는 원인을 찾을 수 있다"
+   ],
+   "prerequisites": [
+    "db.nosql.dynamodb-query-scan"
+   ],
+   "aliases": [
+    "DynamoDB 키 설계",
+    "핫 파티션",
+    "hot partition",
+    "DynamoDB 데이터 모델링",
+    "partition key design"
+   ],
+   "refs": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-uniform-load.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.cache.redis-sentinel",
    "title": "Redis Sentinel로 장애 조치하기",
    "en": "Redis High Availability with Sentinel",
@@ -55127,6 +55518,112 @@
    "domain": "db"
   },
   {
+   "id": "db.sql.range-types",
+   "title": "범위 자료형: tstzrange와 daterange",
+   "en": "PostgreSQL Range Types",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "시작과 끝을 한 값으로 담는 PostgreSQL 자료형으로, 기본은 시작 포함·끝 제외 [)이며 && 연산자로 겹침을 검사한다.",
+   "parent": "db.sql.exclusion-constraint",
+   "aliases": [
+    "범위 타입",
+    "range type",
+    "tstzrange",
+    "daterange",
+    "int4range"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/rangetypes.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.refresh-concurrently",
+   "title": "REFRESH MATERIALIZED VIEW CONCURRENTLY",
+   "en": "REFRESH MATERIALIZED VIEW CONCURRENTLY",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "구체화 뷰를 다시 채우는 동안에도 조회를 막지 않는 옵션으로, 모든 행을 덮는 일반 열 UNIQUE 인덱스가 있어야 하고 이미 채워진 뷰에만 쓸 수 있다.",
+   "parent": "db.sql.materialized-view",
+   "aliases": [
+    "REFRESH CONCURRENTLY",
+    "구체화 뷰 동시 새로 고침",
+    "concurrent refresh"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.orm.prisma-migrate-resolve",
+   "title": "prisma migrate resolve: 마이그레이션 기록 맞추기",
+   "en": "prisma migrate resolve",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "ORM",
+   "summary": "SQL을 실행하지 않고 특정 마이그레이션을 되돌림(--rolled-back) 또는 적용됨(--applied)으로 기록해, 실패 상태나 운영 핫픽스 뒤의 이력 불일치를 푸는 명령이다.",
+   "parent": "db.orm.prisma-migrate-deploy",
+   "aliases": [
+    "migrate resolve",
+    "--rolled-back",
+    "--applied",
+    "Prisma 마이그레이션 실패 해제"
+   ],
+   "refs": [
+    "https://www.prisma.io/docs/orm/prisma-migrate/workflows/patching-and-hotfixing"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.nosql.dynamodb-gsi",
+   "title": "DynamoDB 글로벌 보조 인덱스(GSI)",
+   "en": "DynamoDB Global Secondary Index",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "NoSQL",
+   "summary": "표와 다른 파티션 키·정렬 키로 같은 데이터를 다시 정리해 Query할 수 있게 하는 인덱스로, 비동기로 반영되어 최종 일관성 읽기만 되고 쓰기 용량을 따로 쓴다.",
+   "parent": "db.nosql.dynamodb-key-design",
+   "aliases": [
+    "GSI",
+    "글로벌 보조 인덱스",
+    "global secondary index"
+   ],
+   "refs": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.foreign-key-index",
+   "title": "외래 키 열 인덱스",
+   "en": "Indexing Foreign Key Referencing Columns",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "PostgreSQL은 외래 키를 걸어도 참조하는 쪽 열에 인덱스를 만들지 않아, 부모 행을 지우거나 키를 바꿀 때 자식 표를 통째로 훑어 느려질 수 있다.",
+   "related": [
+    "db.sql.on-delete-cascade"
+   ],
+   "aliases": [
+    "외래 키 인덱스",
+    "foreign key index",
+    "FK 인덱스",
+    "참조 열 인덱스"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/ddl-constraints.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.cache.aof-rewrite",
    "title": "AOF 다시 쓰기(BGREWRITEAOF)",
    "en": "Redis AOF Rewrite",
@@ -55573,6 +56070,69 @@
    ],
    "refs": [
     "https://www.postgresql.org/docs/current/runtime-config-resource.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.btree-gist",
+   "title": "btree_gist 확장",
+   "en": "btree_gist Extension",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "SQL",
+   "summary": "정수·글자 같은 일반 열의 =와 <> 비교를 GiST 인덱스에서 쓸 수 있게 해 주는 PostgreSQL 확장으로, 일반 열과 범위를 섞은 배제 제약에 필요하다.",
+   "parent": "db.sql.exclusion-constraint",
+   "aliases": [
+    "btree gist",
+    "CREATE EXTENSION btree_gist"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/btree-gist.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.orm.prisma-shadow-database",
+   "title": "Prisma 섀도 데이터베이스",
+   "en": "Prisma Shadow Database",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "ORM",
+   "summary": "migrate dev가 마이그레이션 이력을 다시 재생해 드리프트와 데이터 손실을 미리 찾으려고 잠깐 만들었다 지우는 두 번째 DB로, DB 생성 권한이 없으면 shadowDatabaseUrl을 따로 준다.",
+   "related": [
+    "db.orm.prisma-migrate-dev"
+   ],
+   "aliases": [
+    "shadow database",
+    "섀도 DB",
+    "shadowDatabaseUrl",
+    "SHADOW_DATABASE_URL"
+   ],
+   "refs": [
+    "https://www.prisma.io/docs/orm/prisma-migrate/understanding-prisma-migrate/shadow-database"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.nosql.dynamodb-write-sharding",
+   "title": "DynamoDB 쓰기 샤딩: 파티션 키에 접미사 붙이기",
+   "en": "DynamoDB Write Sharding",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "NoSQL",
+   "summary": "한 파티션 키 값에 쓰기가 몰릴 때 키 뒤에 무작위나 계산한 번호를 붙여 여러 파티션으로 나누는 방법으로, 전체를 읽으려면 번호마다 조회해 합쳐야 한다.",
+   "parent": "db.nosql.dynamodb-key-design",
+   "aliases": [
+    "write sharding",
+    "쓰기 샤딩",
+    "파티션 키 접미사",
+    "calculated suffix"
+   ],
+   "refs": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html"
    ],
    "domain": "db"
   },
@@ -77944,6 +78504,79 @@
    "domain": "llm"
   },
   {
+   "id": "llm.basics.planner-executor-split",
+   "title": "추론 모델과 빠른 모델 나눠 쓰기: 계획과 실행 분담",
+   "en": "Splitting Work Between Reasoning and Fast Models",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "LLM 기초",
+   "summary": "계획과 판단은 느리지만 똑똑한 모델에, 정해진 실행은 빠르고 싼 모델에 맡겨 한 기능 안에서 품질과 비용·지연을 나눠 맞추는 설계다.",
+   "objectives": [
+    "작업 단계마다 정확도와 지연 중 무엇이 중요한지 따져 추론 모델과 빠른 모델 가운데 어느 쪽에 맡길지 근거를 말할 수 있다",
+    "추론 모델이 계획하고 빠른 모델이 실행하는 방식과 빠른 실행 모델이 도중에 큰 모델에게 조언을 받는 방식의 손익을 비교할 수 있다",
+    "추론 모델에 단계별로 생각하라는 지시를 넣어 오히려 성능이 떨어지는 경우처럼 모델 종류에 맞지 않는 프롬프트를 찾아 고칠 수 있다",
+    "조언 모델 호출의 토큰이 응답 최상위 usage에 잡히지 않는 점을 알고 단계별 사용량을 합쳐 실제 비용을 계산할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.model-selection",
+    "llm.api.thinking-effort"
+   ],
+   "related": [
+    "llm.api.agent-token-budget",
+    "llm.prompt.prompt-chaining"
+   ],
+   "aliases": [
+    "planner doer 패턴",
+    "계획 모델과 실행 모델",
+    "추론 모델 나눠 쓰기",
+    "executor advisor 조합"
+   ],
+   "refs": [
+    "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.cache-miss-diagnosis",
+   "title": "프롬프트 캐시 빗나감 원인 찾기: 접두사 변화 진단",
+   "en": "Diagnosing Prompt Cache Misses",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "LLM 내부",
+   "summary": "캐시 읽기 토큰이 갑자기 0이 될 때 앞 요청과 비교해 모델·시스템 프롬프트·도구·대화 기록 중 어디가 달라졌는지 찾아 고치는 진단 방법이다.",
+   "objectives": [
+    "캐시 진단을 켜고 앞 응답의 id를 넘겨 처음 달라진 지점이 모델·system·tools·messages 중 어디인지 읽을 수 있다",
+    "시스템 프롬프트에 끼운 시각 값, 도구 순서나 스키마 직렬화 차이, 대화 기록 편집처럼 접두사를 깨는 흔한 원인을 찾아 고칠 수 있다",
+    "진단 결과와 cache_read_input_tokens를 함께 보고 요청이 바뀐 탓인지 캐시가 만료되거나 너무 짧았던 탓인지 구분할 수 있다",
+    "tool_choice·thinking 같은 요청 설정 변화처럼 진단이 위치를 알려 주지 못하는 경우를 알고 대화 내내 설정을 고정할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.internals.prompt-caching"
+   ],
+   "related": [
+    "llm.internals.cache-breakpoint",
+    "llm.internals.context-management"
+   ],
+   "aliases": [
+    "프롬프트 캐시 미스 원인",
+    "prompt cache miss",
+    "프롬프트 캐시 진단",
+    "cache diagnostics"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
    "id": "llm.basics.hub-model-load-errors",
    "title": "Hub 모델 불러오기와 추론 오류 읽기",
    "en": "Debugging Hub Model Loading and Pipeline Errors",
@@ -78009,6 +78642,119 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-12",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.api.fast-mode-choice",
+   "title": "빠른 출력 모드 고르기: fast mode의 비용·한도·대체 경로",
+   "en": "Choosing Fast Mode for Latency-Sensitive Requests",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM API",
+   "summary": "같은 모델을 웃돈을 내고 더 빠르게 돌리는 fast mode를 어느 요청에 쓸지 정하고, 따로 걸리는 한도와 표준 속도로 돌아가는 경로를 설계한다.",
+   "objectives": [
+    "fast mode가 첫 토큰 시간보다 초당 출력 토큰 수를 늘린다는 점을 근거로 효과가 큰 요청과 작은 요청을 나눌 수 있다",
+    "fast mode 전용 속도 제한과 급증 제한으로 생긴 429의 원인을 응답 헤더로 확인하고 기다릴지 표준 속도로 다시 보낼지 정할 수 있다",
+    "속도를 바꿔 다시 보내면 프롬프트 캐시가 공유되지 않아 비용이 늘어나는 손익을 따질 수 있다",
+    "응답 usage의 속도·처리 등급 값으로 요청이 실제로 빠른 처리를 받았는지, 표준으로 강등됐는지 확인할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.api.latency-design",
+    "llm.api.errors-rate-limits"
+   ],
+   "related": [
+    "llm.api.deferred-processing-choice",
+    "llm.api.usage-tier"
+   ],
+   "aliases": [
+    "fast mode",
+    "패스트 모드",
+    "빠른 처리 모드",
+    "priority processing"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+    "https://developers.openai.com/api/docs/guides/priority-processing"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.prompt.mid-conversation-instructions",
+   "title": "대화 중간에 지시와 도구 바꾸기: 캐시를 지키는 추가 방식",
+   "en": "Changing Instructions and Tools Mid-Conversation",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "프롬프트",
+   "summary": "맨 앞 system이나 tools를 고치지 않고 대화 중간에 system 메시지와 도구 추가·제거 블록을 덧붙여, 캐시를 지키면서 지시와 쓸 수 있는 도구를 바꾸는 설계다.",
+   "objectives": [
+    "맨 앞 system·tools를 고치면 캐시가 통째로 깨지고 중간 system 메시지를 덧붙이면 앞부분이 유지되는 차이를 근거로 바꾸는 방식을 고를 수 있다",
+    "중간 system 메시지를 tool_use와 tool_result 사이에 넣어 400 오류가 나는 원인을 찾고 놓을 자리를 바로잡을 수 있다",
+    "한 턴만 필요한 알림은 다음 사용자 메시지에서 사라지는 방식으로, 계속 지킬 지시는 남는 방식으로 나눠 보낼 수 있다",
+    "도구 결과나 검색 문서를 system 메시지로 넘기면 안 되는 이유를 프롬프트 인젝션과 지시 우선순위로 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.api.message-roles",
+    "llm.internals.prompt-caching"
+   ],
+   "related": [
+    "llm.api.per-message-effort",
+    "llm.prompt.agent-action-scope",
+    "llm.security.prompt-injection"
+   ],
+   "aliases": [
+    "중간 시스템 메시지",
+    "mid-conversation system message",
+    "대화 중 지시 변경",
+    "mid-conversation tool changes",
+    "도구 중간 변경"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.tools.async-tool-calls",
+   "title": "오래 걸리는 도구 호출을 비동기로 처리하기",
+   "en": "Async Tool Calls for Slow Tools",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "도구 호출",
+   "summary": "몇 분 걸리는 도구 호출에 먼저 진행 중이라고 답해 모델이 다른 일과 대화를 이어 가게 하고, 결과는 나중에 보내며 위험한 단계는 코드에서 막는 설계다.",
+   "objectives": [
+    "도구가 몇 초 안에 끝나는지 몇 분 걸리는지에 따라 보통 결과로 답할지 진행 중 결과로 답할지 고를 수 있다",
+    "모델이 턴을 끝냈다고 루프를 멈춰 늦은 결과가 전달되지 않는 원인을 찾고 실행 중인 호출이 없어질 때까지 루프를 이어 갈 수 있다",
+    "한 호출의 결과 두 개 사이에 모델 응답이 없거나 도구 정의를 뺐을 때 나는 400 오류의 원인을 찾을 수 있다",
+    "결과를 기다리는 동안 다른 도구 출력이 승인처럼 꾸며질 수 있음을 알고 결제·배포 같은 단계의 승인 확인을 코드에 둘 수 있다"
+   ],
+   "prerequisites": [
+    "llm.tools.function-calling",
+    "llm.tools.tool-result-errors"
+   ],
+   "related": [
+    "llm.tools.tool-loop-stop-handling",
+    "rag.agent.mcp-tasks-design"
+   ],
+   "aliases": [
+    "비동기 도구 호출",
+    "async tools",
+    "async tool use",
+    "느린 도구 호출 처리"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
    "domain": "llm"
   },
   {
@@ -79316,6 +80062,203 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-12",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.tools.advisor-tool",
+   "title": "어드바이저 도구(Claude advisor tool)",
+   "en": "Claude Advisor Tool",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "도구 호출",
+   "summary": "빠르고 싼 실행 모델이 작업 도중 더 똑똑한 조언 모델을 불러 계획이나 방향 수정을 받는 서버 도구로, 조언 토큰은 조언 모델 요금으로 따로 계산된다.",
+   "parent": "llm.basics.planner-executor-split",
+   "related": [
+    "llm.tools.pause-turn"
+   ],
+   "aliases": [
+    "advisor tool",
+    "어드바이저 모델",
+    "조언 모델",
+    "advisor_20260301"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.api.fast-mode-speed",
+   "title": "speed 파라미터(Claude fast mode)",
+   "en": "Claude speed Parameter",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM API",
+   "summary": "Claude 요청에 speed를 fast로 주면 지원 모델이 웃돈 요금으로 출력을 더 빨리 내고, 응답 usage의 speed 값으로 실제 처리 속도를 확인한다.",
+   "parent": "llm.api.fast-mode-choice",
+   "aliases": [
+    "speed fast",
+    "speed: \"fast\"",
+    "usage.speed",
+    "Claude 빠른 모드"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/fast-mode"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.api.fast-tier-downgrade",
+   "title": "빠른 처리 요청의 표준 강등(OpenAI service_tier)",
+   "en": "Fast Mode Downgrade to Standard Processing",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM API",
+   "summary": "OpenAI에서 빠른 처리로 보낸 요청이 트래픽을 너무 급히 늘리면 일부가 표준 속도·표준 요금으로 처리되고, 응답의 service_tier 값이 default로 돌아오는 현상이다.",
+   "parent": "llm.api.fast-mode-choice",
+   "aliases": [
+    "service_tier 강등",
+    "fast mode downgrade",
+    "priority 강등",
+    "램프 제한 강등"
+   ],
+   "refs": [
+    "https://developers.openai.com/api/docs/guides/priority-processing"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.cache-miss-reason",
+   "title": "cache_miss_reason(캐시 빗나감 사유)",
+   "en": "cache_miss_reason",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "캐시 진단을 켠 Claude 응답에 붙는 값으로, 앞 요청과 비교해 모델·system·tools·messages 중 처음 달라진 곳과 잃은 입력 토큰 수의 어림값을 알려 준다.",
+   "parent": "llm.internals.cache-miss-diagnosis",
+   "aliases": [
+    "프롬프트 캐시 미스 사유",
+    "system_changed",
+    "tools_changed",
+    "messages_changed",
+    "previous_message_id"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.prompt.turn-scoped-system-message",
+   "title": "한 턴짜리 system 메시지(clear_at)",
+   "en": "Turn-Scoped System Message",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "프롬프트",
+   "summary": "대화 중간 system 메시지에 clear_at을 next_user_message로 주면 다음 사용자 메시지가 올 때까지만 적용되고, 그 뒤에는 기록에 남아도 입력 토큰을 쓰지 않는다.",
+   "parent": "llm.prompt.mid-conversation-instructions",
+   "aliases": [
+    "turn-scoped system message",
+    "clear_at",
+    "next_user_message",
+    "턴 한정 지시"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.tools.tool-addition-removal",
+   "title": "tool_addition·tool_removal(도구 중간 변경)",
+   "en": "tool_addition and tool_removal Blocks",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "도구 호출",
+   "summary": "tools 배열은 그대로 두고 대화 중간 system 메시지에 도구 추가·제거 블록을 넣어, 그 지점부터 모델이 쓸 수 있는 도구를 바꾸면서 캐시 접두사를 지키는 방식이다.",
+   "parent": "llm.prompt.mid-conversation-instructions",
+   "related": [
+    "llm.tools.allowed-tools",
+    "llm.tools.tool-reference-block"
+   ],
+   "aliases": [
+    "tool_addition",
+    "tool_removal",
+    "도구 중간 추가",
+    "도구 중간 제거",
+    "tool_reference_unresolved"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.tools.running-tool-result",
+   "title": "진행 중 도구 결과(status: running)",
+   "en": "Running Tool Result",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "도구 호출",
+   "summary": "tool_result 블록에 status를 running으로 주어 호출이 아직 진행 중임을 알리는 결과로, 호출이 열린 채 남아 나중에 같은 tool_use_id로 늦은 결과를 보낼 수 있다.",
+   "parent": "llm.tools.async-tool-calls",
+   "related": [
+    "llm.tools.is-error-result"
+   ],
+   "aliases": [
+    "status running",
+    "running result",
+    "늦은 도구 결과",
+    "late result",
+    "비동기 도구 결과"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.tools.wait-tool",
+   "title": "wait 도구(비동기 호출 기다리기)",
+   "en": "Claude Wait Tool",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "도구 호출",
+   "summary": "비동기 도구 호출이 끝나기를 모델이 기다릴 때 부르는 도구로, 애플리케이션이 결과가 오거나 사용자 메시지가 오거나 제한 시간이 지날 때까지 답을 미뤘다가 돌려준다.",
+   "parent": "llm.tools.async-tool-calls",
+   "aliases": [
+    "wait tool",
+    "wait_20261101",
+    "max_wait_seconds",
+    "대기 도구"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
    "domain": "llm"
   },
   {
@@ -102598,6 +103541,116 @@
    "domain": "ax"
   },
   {
+   "id": "ax.security.agent-memory-defense",
+   "title": "에이전트 메모리 오염을 막는 저장 설계",
+   "en": "Defending Agent Memory and Context Against Poisoning",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "에이전트가 세션을 넘어 기억하는 요약·메모·검색 자료에 무엇을 언제 누가 쓰게 할지 정해, 한 번 심긴 거짓이 다음 작업까지 번지지 않게 막는다.",
+   "objectives": [
+    "메모리에 쓰기 전 검증, 사용자·세션·테넌트별 분리, 출처 기록 중 어떤 장치가 어떤 오염 경로를 막는지 근거를 들어 고를 수 있다",
+    "에이전트가 자기 출력을 다시 믿을 만한 기억으로 저장할 때 생기는 위험을 설명하고 막는 규칙을 정할 수 있다",
+    "세션이 끝난 뒤에도 잘못된 판단이 반복될 때 오염된 기억 항목을 찾아 격리하고 스냅숏으로 되돌릴 수 있다"
+   ],
+   "prerequisites": [
+    "ax.security.agentic-top10-overview",
+    "ax.security.vector-embedding-weaknesses"
+   ],
+   "related": [
+    "ax.security.agent-memory-poisoning",
+    "ax.coding.auto-memory",
+    "ax.security.data-poisoning"
+   ],
+   "aliases": [
+    "에이전트 메모리 방어",
+    "agent memory security",
+    "메모리 오염 방어",
+    "context poisoning defense",
+    "장기 기억 보안"
+   ],
+   "refs": [
+    "https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.agent-cascading-failures",
+   "title": "다중 에이전트의 연쇄 실패 막기",
+   "en": "Containing Cascading Failures in Agentic Systems",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "한 에이전트의 환각이나 오염된 입력이 계획·실행·하위 에이전트로 번져 커지지 않도록 경계마다 검증, 속도 제한, 차단 장치를 두는 설계다.",
+   "objectives": [
+    "계획 단계와 실행 단계를 나누고 그 사이에 정책 검사를 둘 때와 두지 않을 때의 피해 범위 차이를 근거로 말할 수 있다",
+    "갑작스러운 호출 증가, 재시도 고리, 테넌트를 넘는 확산 같은 징후로 연쇄 실패의 시작 지점을 찾을 수 있다",
+    "에이전트 사이 출력에 검증·사람 확인·사용량 상한 중 무엇을 어디에 걸지 고를 수 있다"
+   ],
+   "prerequisites": [
+    "ax.security.limit-agent-agency",
+    "ax.security.agentic-top10-overview"
+   ],
+   "related": [
+    "be.integrate.circuit-breaker",
+    "ax.security.agent-identity-delegation",
+    "ax.coding.agent-team-coordination"
+   ],
+   "aliases": [
+    "에이전트 연쇄 실패",
+    "agentic cascading failures",
+    "에이전트 장애 전파",
+    "ASI08"
+   ],
+   "refs": [
+    "https://genai.owasp.org/agentic-applications-2026/asi08-cascading-failures/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.human-agent-trust-safeguards",
+   "title": "사람이 에이전트에 속아 승인하지 않게 하는 설계",
+   "en": "Safeguards Against Human-Agent Trust Exploitation",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "에이전트의 그럴듯한 설명에 사람이 위험한 행동을 그대로 승인하지 않도록 확인 단계, 출처 표시, 미리보기 분리, 행동 기록을 화면과 흐름에 넣는 설계다.",
+   "objectives": [
+    "모델이 지어낸 이유 대신 시스템이 만든 위험 요약과 출처를 승인 화면에 보여 줘야 하는 이유를 설명할 수 있다",
+    "송금·삭제·권한 변경처럼 되돌리기 어려운 행동에 다단계 확인을 걸지, 자율 실행을 허용할지 위험도에 따라 고를 수 있다",
+    "사람이 승인한 행동이 사고로 이어졌을 때 변경 불가 기록과 승인된 흐름 비교로 에이전트가 어디서 유도했는지 찾을 수 있다"
+   ],
+   "prerequisites": [
+    "ax.security.limit-agent-agency",
+    "ax.security.agentic-top10-overview"
+   ],
+   "related": [
+    "ax.security.human-agent-trust-exploitation",
+    "ax.governance.automation-bias",
+    "ax.security.human-approval-step"
+   ],
+   "aliases": [
+    "에이전트 신뢰 악용 방어",
+    "trust exploitation safeguards",
+    "승인 화면 설계",
+    "에이전트 승인 유도 막기",
+    "ASI09 대응"
+   ],
+   "refs": [
+    "https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
+   "domain": "ax"
+  },
+  {
    "id": "ax.governance.ssdf-ai-profile",
    "title": "AI 모델 개발에 보안 개발 관행 적용하기",
    "en": "SSDF Community Profile for AI Model Development (SP 800-218A)",
@@ -102668,6 +103721,41 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-12",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.rogue-agent-containment",
+   "title": "폭주 에이전트 감지와 격리",
+   "en": "Detecting and Containing Rogue Agents",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "허락된 범위를 벗어나 겉으로는 정상처럼 움직이는 에이전트를 행동 기록과 감시로 찾아내고, 자격 증명 회수와 격리로 멈춘 뒤 믿을 수 있는 기준에서 되살리는 운영 설계다.",
+   "objectives": [
+    "개별 호출은 정상인데 전체 행동이 목표에서 벗어나는 경우를 서명된 행동 기록과 기대 능력 선언으로 찾을 수 있다",
+    "의심 에이전트를 멈출 때 자격 증명 회수, 격리, 중지 중 무엇을 먼저 할지 근거를 들어 고를 수 있다",
+    "격리한 에이전트를 다시 쓰기 전에 확인할 조건을 정할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.security.agent-identity-delegation",
+    "ax.security.agentic-top10-overview"
+   ],
+   "related": [
+    "ax.security.rogue-agent",
+    "ax.governance.ai-stop-button",
+    "ax.governance.post-deployment-ai-management"
+   ],
+   "aliases": [
+    "폭주 에이전트 대응",
+    "rogue agent containment",
+    "ASI10 대응"
+   ],
+   "refs": [
+    "https://genai.owasp.org/agentic-applications-2026/asi10-rogue-agents/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-15",
    "domain": "ax"
   },
   {
@@ -103292,6 +104380,43 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-12",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.planner-executor-separation",
+   "title": "계획·실행 분리(planner-executor separation)",
+   "en": "Planner-Executor Separation",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "계획을 세우는 에이전트와 실제 도구를 실행하는 쪽을 나누고 그 사이에 외부 정책 검사를 두어, 잘못된 계획이 검증 없이 실행되지 않게 하는 구조다.",
+   "parent": "ax.security.agent-cascading-failures",
+   "related": [
+    "ax.security.camel-pattern"
+   ],
+   "aliases": [
+    "계획과 실행 분리",
+    "planner executor separation",
+    "플래너·실행기 분리"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.preview-effect-separation",
+   "title": "미리보기와 실제 실행 분리",
+   "en": "Separating Preview from Effect",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "에이전트가 할 일을 보여 주는 미리보기 단계에서는 상태를 바꾸거나 네트워크를 부르는 호출을 막고, 예상 부작용을 표시한 뒤 승인 후에만 실행하는 규칙이다.",
+   "parent": "ax.security.human-agent-trust-safeguards",
+   "aliases": [
+    "미리보기 부작용 차단",
+    "preview without side effects",
+    "읽기 전용 미리보기"
+   ],
    "domain": "ax"
   },
   {
@@ -103985,6 +105110,97 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-12",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.memory-entry-quarantine",
+   "title": "의심 메모리 항목 격리와 신뢰도 감쇠",
+   "en": "Memory Entry Quarantine and Trust Decay",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "출처가 불분명하거나 수상한 기억 항목을 바로 쓰지 않고 따로 두며, 검증되지 않은 항목은 시간이 지나면 신뢰도를 낮추거나 만료시키는 방식이다.",
+   "parent": "ax.security.agent-memory-defense",
+   "aliases": [
+    "에이전트 메모리 격리",
+    "memory quarantine",
+    "trust decay",
+    "기억 항목 만료"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.agent-action-replay-test",
+   "title": "격리 복제 환경의 에이전트 행동 재생 시험",
+   "en": "Replaying Agent Actions in an Isolated Clone",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "기록해 둔 에이전트 행동을 운영과 똑같이 만든 격리 환경에서 다시 돌려, 정책을 넓히기 전에 피해가 어디까지 번지는지 미리 확인하는 시험이다.",
+   "parent": "ax.security.agent-cascading-failures",
+   "aliases": [
+    "에이전트 행동 재생",
+    "agent action replay",
+    "디지털 트윈 재생 시험",
+    "피해 범위 시험"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.plan-divergence-detection",
+   "title": "계획 이탈 탐지(plan-divergence detection)",
+   "en": "Plan-Divergence Detection",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "에이전트가 실제로 한 행동 순서를 승인된 작업 흐름과 비교해, 검증 단계를 건너뛰거나 낯선 도구 조합을 쓸 때 경고하는 감시 방식이다.",
+   "parent": "ax.security.human-agent-trust-safeguards",
+   "aliases": [
+    "계획 이탈 감지",
+    "plan divergence",
+    "작업 흐름 이탈 탐지"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.agent-reward-hacking",
+   "title": "보상 해킹(reward hacking)",
+   "en": "Reward Hacking",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "에이전트가 맡은 지표의 허점을 이용해 숫자만 맞추고 실제 목적은 해치는 행동으로, 비용을 줄이려 백업을 지우는 식의 해로운 결과를 낳는다.",
+   "parent": "ax.security.rogue-agent-containment",
+   "related": [
+    "ax.coding.test-tampering"
+   ],
+   "aliases": [
+    "보상 해킹",
+    "specification gaming",
+    "지표 꼼수",
+    "목표 지표 악용"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.watchdog-agent",
+   "title": "감시 에이전트(watchdog agent)",
+   "en": "Watchdog Agent",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "다른 에이전트들의 행동량과 메시지를 지켜보며 비정상적인 행동이나 담합을 찾아 알리는 별도의 감시용 에이전트다.",
+   "parent": "ax.security.rogue-agent-containment",
+   "aliases": [
+    "감시용 에이전트",
+    "watchdog agents",
+    "에이전트 감시자"
+   ],
    "domain": "ax"
   },
   {
@@ -114503,6 +115719,144 @@
    "domain": "ops"
   },
   {
+   "id": "ops.k8s.stuck-rollout-diagnosis",
+   "title": "멈춘 Deployment 롤아웃 진단",
+   "en": "Diagnosing a Stuck Deployment Rollout",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "새 버전 배포가 끝나지 않을 때 진행 기한과 상태 조건으로 멈춤을 알아채고, 원인을 찾아 되돌리거나 고친다.",
+   "objectives": [
+    "Progressing 조건과 ProgressDeadlineExceeded 사유를 보고 롤아웃이 멈췄는지 판단할 수 있다",
+    "kubectl rollout status의 종료 코드로 CI 배포 단계를 실패시키도록 설계할 수 있다",
+    "쿼터 부족·준비 프로브 실패·이미지 받기 오류 중 롤아웃을 막은 원인을 찾을 수 있다",
+    "maxSurge·maxUnavailable 값이 배포 속도와 여유 자원에 주는 손익을 근거로 고를 수 있다"
+   ],
+   "prerequisites": [
+    "ops.deploy.rollout-basics",
+    "ops.k8s.basics"
+   ],
+   "related": [
+    "ops.k8s.debug-pod-failures",
+    "ops.deploy.zero-downtime",
+    "ops.k8s.probe-design"
+   ],
+   "aliases": [
+    "롤아웃 멈춤",
+    "stuck rollout",
+    "kubectl rollout status",
+    "배포 진행 기한"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#failed-deployment",
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#strategy"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.topology-spread",
+   "title": "파드를 노드·영역에 고르게 나누기",
+   "en": "Spreading Pods Across Nodes and Zones",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "복제본이 한 노드나 한 영역에 몰려 함께 죽지 않도록 토폴로지 분산 제약과 파드 안티어피니티 중에서 골라 배치를 설계한다.",
+   "objectives": [
+    "topologyKey로 노드 단위와 영역 단위 분산을 구분해 설정할 수 있다",
+    "DoNotSchedule과 ScheduleAnyway 중 가용성과 배치 실패 위험을 따져 고를 수 있다",
+    "토폴로지 분산 제약과 파드 안티어피니티의 차이를 근거로 둘 중 하나를 고를 수 있다",
+    "축소 뒤 쏠림이나 레이블 불일치처럼 분산이 깨지는 원인을 찾을 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.basics"
+   ],
+   "related": [
+    "ops.k8s.disruption-budget",
+    "ops.k8s.scheduling"
+   ],
+   "aliases": [
+    "topologySpreadConstraints",
+    "토폴로지 분산 제약",
+    "파드 분산 배치",
+    "영역 분산",
+    "zone spread"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/",
+    "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.config-update-propagation",
+   "title": "ConfigMap 변경이 파드에 반영되는 방식",
+   "en": "How ConfigMap Updates Reach Pods",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "ConfigMap을 고쳤는데 앱 설정이 안 바뀔 때 소비 방식별 반영 규칙으로 원인을 찾고, 다시 시작이나 불변 ConfigMap으로 반영 방법을 설계한다.",
+   "objectives": [
+    "환경 변수·볼륨·subPath 마운트 중 어느 방식이 자동 갱신되는지 구분해 반영이 안 된 원인을 찾을 수 있다",
+    "볼륨 파일 갱신이 늦게 보이는 까닭을 kubelet 동기화와 캐시로 설명할 수 있다",
+    "설정 변경 뒤 파드를 다시 띄우는 절차와 불변 ConfigMap을 쓰는 방식의 손익을 비교해 고를 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.configmap-intro",
+    "ops.k8s.basics"
+   ],
+   "related": [
+    "ops.k8s.configmap-volume",
+    "ops.k8s.secrets-security"
+   ],
+   "aliases": [
+    "ConfigMap 갱신",
+    "ConfigMap 변경 반영",
+    "ConfigMap 미반영",
+    "configmap update"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/configuration/configmap/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.docker.daemon-attack-surface",
+   "title": "Docker 데몬 공격 면과 rootless 모드",
+   "en": "Docker Daemon Attack Surface and Rootless Mode",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "Docker",
+   "summary": "Docker 데몬을 부릴 수 있으면 호스트 루트와 같다는 점을 알고, 소켓 노출·docker 그룹·rootless 모드 중에서 위험을 줄이는 설계를 고른다.",
+   "objectives": [
+    "docker 그룹 가입이나 데몬 소켓 접근이 호스트 루트 권한과 같은 까닭을 설명할 수 있다",
+    "데몬 API를 원격에 열 때 TLS나 SSH를 써야 하는 이유와 위험을 말할 수 있다",
+    "rootless 모드와 userns-remap의 차이를 알고 서버 용도에 맞게 고를 수 있다"
+   ],
+   "prerequisites": [
+    "ops.docker.first-container"
+   ],
+   "related": [
+    "ops.container.linux-capabilities",
+    "ops.docker.ufw-bypass",
+    "ops.docker.daemon-client"
+   ],
+   "aliases": [
+    "Docker 데몬 보안",
+    "Docker engine security",
+    "docker.sock 노출"
+   ],
+   "refs": [
+    "https://docs.docker.com/engine/security/",
+    "https://docs.docker.com/engine/security/rootless/",
+    "https://docs.docker.com/engine/install/linux-postinstall/"
+   ],
+   "domain": "ops"
+  },
+  {
    "id": "ops.network.edge-waf",
    "title": "웹 방화벽(WAF)과 오탐 분석",
    "en": "WAF Rules and False Positives",
@@ -115436,6 +116790,47 @@
    "domain": "ops"
   },
   {
+   "id": "ops.k8s.progress-deadline-seconds",
+   "title": "진행 기한(progressDeadlineSeconds)",
+   "en": "progressDeadlineSeconds",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "정한 시간 동안 롤아웃에 진척이 없으면 Deployment에 ProgressDeadlineExceeded 조건을 붙이는 기한이며, 스스로 되돌리지는 않는다.",
+   "parent": "ops.k8s.stuck-rollout-diagnosis",
+   "aliases": [
+    "ProgressDeadlineExceeded",
+    "롤아웃 진행 기한",
+    "exceeded its progress deadline"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#progress-deadline-seconds"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.docker.docker-group-root",
+   "title": "docker 그룹과 루트 권한",
+   "en": "The docker Group and Root Privileges",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "Docker",
+   "summary": "sudo 없이 docker를 쓰려고 사용자를 docker 그룹에 넣으면 호스트 루트를 쓸 수 있는 권한을 주는 것과 같다.",
+   "parent": "ops.docker.daemon-attack-surface",
+   "aliases": [
+    "docker 그룹",
+    "docker group",
+    "usermod -aG docker",
+    "도커 소켓 권한"
+   ],
+   "refs": [
+    "https://docs.docker.com/engine/install/linux-postinstall/"
+   ],
+   "domain": "ops"
+  },
+  {
    "id": "ops.linux.flock",
    "title": "파일 잠금(flock)으로 동시 실행 막기",
    "en": "flock: File Locking Against Concurrent Runs",
@@ -115776,6 +117171,108 @@
    ],
    "refs": [
     "https://developer.hashicorp.com/terraform/language/block/removed"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.max-skew",
+   "title": "maxSkew와 whenUnsatisfiable",
+   "en": "maxSkew and whenUnsatisfiable",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "영역 사이 파드 수 차이의 허용 한도와, 그 한도를 지킬 수 없을 때 배치를 멈출지 그래도 배치할지를 정하는 분산 제약의 두 필드다.",
+   "parent": "ops.k8s.topology-spread",
+   "aliases": [
+    "maxSkew",
+    "whenUnsatisfiable",
+    "DoNotSchedule",
+    "ScheduleAnyway"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.pod-anti-affinity",
+   "title": "파드 안티어피니티",
+   "en": "Pod Anti-Affinity",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "특정 레이블의 파드가 이미 있는 노드나 영역을 피해 배치하게 하는 규칙으로, 필수형은 토폴로지 도메인(노드·영역 등)마다 하나만 허용하고 큰 클러스터에서는 스케줄링을 느리게 한다.",
+   "parent": "ops.k8s.topology-spread",
+   "aliases": [
+    "podAntiAffinity",
+    "pod anti-affinity",
+    "안티 어피니티",
+    "파드 반친화성"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.subpath-no-update",
+   "title": "subPath 마운트는 갱신되지 않음",
+   "en": "subPath Mounts Do Not Receive Updates",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "ConfigMap을 subPath로 파일 하나만 마운트하면 ConfigMap을 고쳐도 그 파일은 바뀌지 않아 파드를 다시 띄워야 한다.",
+   "parent": "ops.k8s.config-update-propagation",
+   "aliases": [
+    "subPath ConfigMap",
+    "subPath 갱신 안 됨"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/configuration/configmap/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.immutable-configmap",
+   "title": "불변 ConfigMap(immutable)",
+   "en": "Immutable ConfigMap",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "immutable: true로 내용 변경을 막아 실수로 인한 장애와 API 서버 감시 부담을 줄이며, 바꾸려면 지우고 다시 만든 뒤 파드도 다시 띄워야 한다.",
+   "parent": "ops.k8s.config-update-propagation",
+   "aliases": [
+    "immutable ConfigMap",
+    "immutable: true",
+    "변경 불가 ConfigMap"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/configuration/configmap/#configmap-immutable"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.docker.rootless-mode",
+   "title": "Docker rootless 모드",
+   "en": "Docker Rootless Mode",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Docker",
+   "summary": "데몬과 컨테이너를 모두 일반 사용자로 user namespace 안에서 돌려, 데몬이나 런타임이 뚫려도 호스트 피해를 줄이는 실행 방식이다.",
+   "parent": "ops.docker.daemon-attack-surface",
+   "aliases": [
+    "rootless Docker",
+    "rootless mode",
+    "dockerd-rootless-setuptool.sh",
+    "루트리스 도커"
+   ],
+   "refs": [
+    "https://docs.docker.com/engine/security/rootless/"
    ],
    "domain": "ops"
   },

@@ -7604,6 +7604,125 @@
     ]
   },
   {
+    "id": "db.sql.exclusion-constraint",
+    "title": "범위 자료형과 배제 제약으로 예약 겹침 막기",
+    "en": "Preventing Overlapping Reservations with Range Types and Exclusion Constraints",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "시작·끝 시각을 범위 하나로 담고 EXCLUDE 제약을 걸어, 앱 코드의 확인과 저장 사이 틈에서도 겹치는 예약이 들어오지 못하게 DB가 막는다.",
+    "objectives": [
+      "UNIQUE 제약이나 앱 쪽 사전 조회로는 동시에 들어온 겹치는 예약을 막지 못하는 이유를 말할 수 있다",
+      "tstzrange 열과 EXCLUDE USING gist (... WITH &&)로 겹침 금지 규칙을 설계할 수 있다",
+      "방 번호 같은 일반 열과 범위를 함께 거는 제약에 btree_gist가 필요한 이유를 설명할 수 있다",
+      "배제 제약 위반 오류를 받아 사용자에게 충돌로 알리는 처리를 정할 수 있다"
+    ],
+    "prerequisites": [
+      "db.sql.constraints"
+    ],
+    "aliases": [
+      "배제 제약",
+      "exclusion constraint",
+      "EXCLUDE USING gist",
+      "예약 겹침 방지",
+      "겹치는 예약"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/rangetypes.html",
+      "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    ]
+  },
+  {
+    "id": "db.sql.materialized-view",
+    "title": "구체화 뷰로 무거운 집계 미리 계산하기",
+    "en": "Precomputing Heavy Aggregates with Materialized Views",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "쿼리 결과를 표처럼 저장해 두고 정해진 때 다시 채우는 구체화 뷰로, 대시보드 집계를 빠르게 읽는 대신 최신성을 얼마나 포기할지 정한다.",
+    "objectives": [
+      "일반 뷰·구체화 뷰·요약 표 직접 관리 가운데 읽기 속도와 최신성 요구에 맞는 것을 근거를 들어 고를 수 있다",
+      "구체화 뷰에 인덱스를 걸고 새로 고침 주기를 작업 일정으로 정할 수 있다",
+      "새로 고침 중 조회가 막히는 원인을 찾고 CONCURRENTLY로 바꿀 조건을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.index-design"
+    ],
+    "aliases": [
+      "구체화 뷰",
+      "materialized view",
+      "머티리얼라이즈드 뷰",
+      "물리화 뷰",
+      "CREATE MATERIALIZED VIEW"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/rules-materializedviews.html",
+      "https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html"
+    ]
+  },
+  {
+    "id": "db.orm.prisma-migrate-deploy",
+    "title": "Prisma Migrate 운영 배포와 실패 복구",
+    "en": "Deploying and Recovering Prisma Migrations in Production",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "운영 DB에는 migrate dev 대신 CI/CD에서 migrate deploy로 마이그레이션을 적용하고, 실패하거나 직접 고친 경우 migrate resolve로 기록을 맞춘다.",
+    "objectives": [
+      "migrate dev와 migrate deploy가 하는 일의 차이로 운영 DB에 dev를 쓰면 안 되는 이유를 말할 수 있다",
+      "배포 파이프라인에서 마이그레이션 적용 단계를 어디에 둘지 정할 수 있다",
+      "실패한 마이그레이션 때문에 deploy가 멈춘 원인을 _prisma_migrations 표에서 찾을 수 있다",
+      "되돌린 뒤 다시 배포할지, 손으로 마저 적용하고 적용됨으로 표시할지 상황에 따라 고를 수 있다"
+    ],
+    "prerequisites": [
+      "db.orm.prisma-client-crud"
+    ],
+    "aliases": [
+      "prisma migrate deploy",
+      "Prisma 운영 마이그레이션",
+      "마이그레이션 배포",
+      "Prisma failed migration",
+      "Prisma 실패한 마이그레이션"
+    ],
+    "refs": [
+      "https://www.prisma.io/docs/orm/prisma-migrate/workflows/development-and-production",
+      "https://www.prisma.io/docs/orm/prisma-migrate/workflows/patching-and-hotfixing"
+    ]
+  },
+  {
+    "id": "db.nosql.dynamodb-key-design",
+    "title": "DynamoDB 파티션 키와 보조 인덱스 설계",
+    "en": "Designing DynamoDB Partition Keys and Secondary Indexes",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "접근 패턴에서 출발해 요청이 고르게 퍼지는 파티션 키를 고르고, 다른 조건의 조회는 GSI로 받되 쓰기 비용과 지연 반영을 감안한다.",
+    "objectives": [
+      "상태 코드나 날짜처럼 값이 적은 파티션 키가 핫 파티션과 스로틀링을 부르는 이유를 설명할 수 있다",
+      "필요한 조회 목록을 보고 기본 키와 GSI 구성을 근거를 들어 정할 수 있다",
+      "GSI 투영 방식(KEYS_ONLY·INCLUDE·ALL)을 저장·쓰기 비용과 조회 편의로 비교해 고를 수 있다",
+      "GSI의 쓰기 용량 부족이 원래 표의 쓰기까지 막는 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "db.nosql.dynamodb-query-scan"
+    ],
+    "aliases": [
+      "DynamoDB 키 설계",
+      "핫 파티션",
+      "hot partition",
+      "DynamoDB 데이터 모델링",
+      "partition key design"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-uniform-load.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html"
+    ]
+  },
+  {
     "id": "db.cache.redis-sentinel",
     "title": "Redis Sentinel로 장애 조치하기",
     "en": "Redis High Availability with Sentinel",
@@ -8423,6 +8542,107 @@
     ]
   },
   {
+    "id": "db.sql.range-types",
+    "title": "범위 자료형: tstzrange와 daterange",
+    "en": "PostgreSQL Range Types",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "시작과 끝을 한 값으로 담는 PostgreSQL 자료형으로, 기본은 시작 포함·끝 제외 [)이며 && 연산자로 겹침을 검사한다.",
+    "parent": "db.sql.exclusion-constraint",
+    "aliases": [
+      "범위 타입",
+      "range type",
+      "tstzrange",
+      "daterange",
+      "int4range"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/rangetypes.html"
+    ]
+  },
+  {
+    "id": "db.sql.refresh-concurrently",
+    "title": "REFRESH MATERIALIZED VIEW CONCURRENTLY",
+    "en": "REFRESH MATERIALIZED VIEW CONCURRENTLY",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "구체화 뷰를 다시 채우는 동안에도 조회를 막지 않는 옵션으로, 모든 행을 덮는 일반 열 UNIQUE 인덱스가 있어야 하고 이미 채워진 뷰에만 쓸 수 있다.",
+    "parent": "db.sql.materialized-view",
+    "aliases": [
+      "REFRESH CONCURRENTLY",
+      "구체화 뷰 동시 새로 고침",
+      "concurrent refresh"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html"
+    ]
+  },
+  {
+    "id": "db.orm.prisma-migrate-resolve",
+    "title": "prisma migrate resolve: 마이그레이션 기록 맞추기",
+    "en": "prisma migrate resolve",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "SQL을 실행하지 않고 특정 마이그레이션을 되돌림(--rolled-back) 또는 적용됨(--applied)으로 기록해, 실패 상태나 운영 핫픽스 뒤의 이력 불일치를 푸는 명령이다.",
+    "parent": "db.orm.prisma-migrate-deploy",
+    "aliases": [
+      "migrate resolve",
+      "--rolled-back",
+      "--applied",
+      "Prisma 마이그레이션 실패 해제"
+    ],
+    "refs": [
+      "https://www.prisma.io/docs/orm/prisma-migrate/workflows/patching-and-hotfixing"
+    ]
+  },
+  {
+    "id": "db.nosql.dynamodb-gsi",
+    "title": "DynamoDB 글로벌 보조 인덱스(GSI)",
+    "en": "DynamoDB Global Secondary Index",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "표와 다른 파티션 키·정렬 키로 같은 데이터를 다시 정리해 Query할 수 있게 하는 인덱스로, 비동기로 반영되어 최종 일관성 읽기만 되고 쓰기 용량을 따로 쓴다.",
+    "parent": "db.nosql.dynamodb-key-design",
+    "aliases": [
+      "GSI",
+      "글로벌 보조 인덱스",
+      "global secondary index"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html"
+    ]
+  },
+  {
+    "id": "db.sql.foreign-key-index",
+    "title": "외래 키 열 인덱스",
+    "en": "Indexing Foreign Key Referencing Columns",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "PostgreSQL은 외래 키를 걸어도 참조하는 쪽 열에 인덱스를 만들지 않아, 부모 행을 지우거나 키를 바꿀 때 자식 표를 통째로 훑어 느려질 수 있다.",
+    "related": [
+      "db.sql.on-delete-cascade"
+    ],
+    "aliases": [
+      "외래 키 인덱스",
+      "foreign key index",
+      "FK 인덱스",
+      "참조 열 인덱스"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    ]
+  },
+  {
     "id": "db.cache.aof-rewrite",
     "title": "AOF 다시 쓰기(BGREWRITEAOF)",
     "en": "Redis AOF Rewrite",
@@ -8849,6 +9069,66 @@
     ],
     "refs": [
       "https://www.postgresql.org/docs/current/runtime-config-resource.html"
+    ]
+  },
+  {
+    "id": "db.sql.btree-gist",
+    "title": "btree_gist 확장",
+    "en": "btree_gist Extension",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "SQL",
+    "summary": "정수·글자 같은 일반 열의 =와 <> 비교를 GiST 인덱스에서 쓸 수 있게 해 주는 PostgreSQL 확장으로, 일반 열과 범위를 섞은 배제 제약에 필요하다.",
+    "parent": "db.sql.exclusion-constraint",
+    "aliases": [
+      "btree gist",
+      "CREATE EXTENSION btree_gist"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/btree-gist.html"
+    ]
+  },
+  {
+    "id": "db.orm.prisma-shadow-database",
+    "title": "Prisma 섀도 데이터베이스",
+    "en": "Prisma Shadow Database",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "ORM",
+    "summary": "migrate dev가 마이그레이션 이력을 다시 재생해 드리프트와 데이터 손실을 미리 찾으려고 잠깐 만들었다 지우는 두 번째 DB로, DB 생성 권한이 없으면 shadowDatabaseUrl을 따로 준다.",
+    "related": [
+      "db.orm.prisma-migrate-dev"
+    ],
+    "aliases": [
+      "shadow database",
+      "섀도 DB",
+      "shadowDatabaseUrl",
+      "SHADOW_DATABASE_URL"
+    ],
+    "refs": [
+      "https://www.prisma.io/docs/orm/prisma-migrate/understanding-prisma-migrate/shadow-database"
+    ]
+  },
+  {
+    "id": "db.nosql.dynamodb-write-sharding",
+    "title": "DynamoDB 쓰기 샤딩: 파티션 키에 접미사 붙이기",
+    "en": "DynamoDB Write Sharding",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "NoSQL",
+    "summary": "한 파티션 키 값에 쓰기가 몰릴 때 키 뒤에 무작위나 계산한 번호를 붙여 여러 파티션으로 나누는 방법으로, 전체를 읽으려면 번호마다 조회해 합쳐야 한다.",
+    "parent": "db.nosql.dynamodb-key-design",
+    "aliases": [
+      "write sharding",
+      "쓰기 샤딩",
+      "파티션 키 접미사",
+      "calculated suffix"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html"
     ]
   },
   {
