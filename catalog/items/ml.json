@@ -8344,6 +8344,104 @@
     ]
   },
   {
+    "id": "ml.supervised.out-of-core-learning",
+    "title": "메모리를 넘는 데이터 학습: partial_fit과 아웃오브코어",
+    "en": "Out-of-core Learning with partial_fit",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "메모리에 다 올릴 수 없는 데이터를 미니배치로 흘려 보내며 증분 학습 추정기로 모델을 키우는 설계다.",
+    "objectives": [
+      "데이터 크기를 보고 한 번에 fit할지 미니배치 증분 학습으로 갈지 근거를 들어 고를 수 있다",
+      "partial_fit을 지원하는 추정기와 상태 없는 특성 추출기를 골라 스트리밍 학습 흐름을 짤 수 있다",
+      "첫 미니배치에 없던 클래스 때문에 나는 오류의 원인을 찾아 classes 인자로 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.sklearn-pipeline",
+      "ml.data.text-vectorization"
+    ],
+    "related": [
+      "ml.unsupervised.incremental-pca",
+      "ml.data.feature-hashing"
+    ],
+    "aliases": [
+      "아웃오브코어 학습",
+      "out-of-core learning",
+      "외부 메모리 학습",
+      "scikit-learn out-of-core"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/computing/scaling_strategies.html"
+    ]
+  },
+  {
+    "id": "ml.nn.torch-export",
+    "title": "torch.export로 배포용 모델 그래프 내보내기",
+    "en": "Exporting Models with torch.export",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "PyTorch 모델을 파이썬 없이 돌릴 수 있는 하나의 그래프로 미리 뽑아 저장하고, 막히는 코드를 찾아 고치는 방법이다.",
+    "objectives": [
+      "torch.compile과 torch.export 중 배포 목적에 맞는 쪽을 근거를 들어 고를 수 있다",
+      "입력 크기가 바뀌는 모델에 동적 모양을 지정해 내보낼 수 있다",
+      "모양에 따른 분기나 지원하지 않는 파이썬 코드로 내보내기가 실패할 때 원인을 찾고 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.save-load-model",
+      "ml.nn.module-model-definition"
+    ],
+    "related": [
+      "ml.nn.torch-compile-troubleshooting"
+    ],
+    "aliases": [
+      "torch.export",
+      "ExportedProgram",
+      "PyTorch 모델 내보내기",
+      "PyTorch export",
+      "AOT 그래프 내보내기"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/user_guide/torch_compiler/export.html",
+      "https://docs.pytorch.org/docs/2.15/onnx.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ml.nn.iterable-dataset-choice",
+    "title": "Dataset 방식 고르기: 맵 스타일과 IterableDataset",
+    "en": "Map-style vs Iterable-style Datasets",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "번호로 바로 꺼낼 수 있는 데이터와 흘려 읽어야 하는 데이터를 구분해 Dataset 방식을 고르고, 여러 워커에서 생기는 중복을 막는다.",
+    "objectives": [
+      "데이터 저장 방식에 따라 맵 스타일과 이터러블 스타일 중 하나를 근거를 들어 고를 수 있다",
+      "여러 워커로 IterableDataset을 읽을 때 샘플이 중복되는 원인을 찾아 워커별로 나눠 읽게 고칠 수 있다",
+      "IterableDataset에서 sampler와 shuffle이 동작하지 않는 이유를 설명하고 순서를 직접 섞을 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.dataset-dataloader"
+    ],
+    "related": [
+      "ml.nn.training-throughput-tuning"
+    ],
+    "aliases": [
+      "맵 스타일 데이터셋",
+      "map-style dataset",
+      "torch IterableDataset",
+      "이터러블 데이터셋",
+      "스트리밍 데이터셋 PyTorch"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/data.html"
+    ]
+  },
+  {
     "id": "ml.eval.partial-dependence-ice",
     "title": "부분 의존 그래프와 ICE로 모델 동작 점검",
     "en": "Partial Dependence and ICE Plots",
@@ -8506,6 +8604,72 @@
       "https://scikit-learn.org/stable/modules/gaussian_process.html",
       "https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.GaussianProcessRegressor.html",
       "https://scikit-learn.org/stable/auto_examples/gaussian_process/plot_gpr_prior_posterior.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.metadata-routing",
+    "title": "메타데이터 라우팅: sample_weight·groups 전달",
+    "en": "scikit-learn Metadata Routing",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "파이프라인과 교차 검증 안의 여러 객체 중 누구에게 표본 가중치와 그룹 정보를 넘길지 요청으로 정하는 규칙이다.",
+    "objectives": [
+      "학습과 채점 중 어디에 표본 가중치를 쓸지 정하고 그에 맞게 요청을 설정할 수 있다",
+      "UnsetMetadataPassedError와 요청 미설정 오류의 원인을 찾아 고칠 수 있다",
+      "학습용과 채점용 가중치를 별칭으로 나누어 넘길 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.sklearn-pipeline",
+      "ml.eval.data-splitting-cv"
+    ],
+    "related": [
+      "ml.data.imbalanced-datasets"
+    ],
+    "aliases": [
+      "메타데이터 라우팅",
+      "metadata routing",
+      "enable_metadata_routing",
+      "sample_weight 전달",
+      "set_score_request"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/metadata_routing.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ml.supervised.multioutput-strategies",
+    "title": "다중 출력 문제 다루기: 독립 모델과 체인",
+    "en": "Multioutput Strategies: Independent Models and Chains",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "여러 값을 한꺼번에 예측할 때 목표마다 모델을 따로 둘지, 앞 예측을 뒤 모델에 넘기는 체인으로 묶을지 고르는 일이다.",
+    "objectives": [
+      "목표들 사이의 상관을 보고 독립 모델·체인·기본 다중 출력 추정기 중 하나를 근거를 들어 고를 수 있다",
+      "체인 순서가 결과를 바꾸는 이유를 설명하고 여러 순서의 체인을 평균할 수 있다",
+      "다중 클래스·다중 출력 문제에서 평가 지표가 지원되지 않는 함정을 피할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.multiclass-strategies"
+    ],
+    "related": [
+      "ml.nn.multi-label-classification"
+    ],
+    "aliases": [
+      "다중 출력 회귀",
+      "multioutput",
+      "MultiOutputRegressor",
+      "MultiOutputClassifier",
+      "다중 타깃 예측",
+      "multi-target regression"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/multiclass.html"
     ]
   },
   {
@@ -9214,6 +9378,87 @@
     ]
   },
   {
+    "id": "ml.supervised.partial-fit",
+    "title": "partial_fit(미니배치 증분 학습)",
+    "en": "partial_fit",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "이미 배운 것을 지우지 않고 새 미니배치로 모델을 조금씩 더 학습시키는 scikit-learn 메서드다.",
+    "parent": "ml.supervised.out-of-core-learning",
+    "aliases": [
+      "partial_fit",
+      "sklearn 증분 학습",
+      "partial_fit classes"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/computing/scaling_strategies.html"
+    ]
+  },
+  {
+    "id": "ml.nn.export-dynamic-shapes",
+    "title": "torch.export 동적 모양(Dim)",
+    "en": "torch.export Dynamic Shapes",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "내보낸 그래프가 예시 입력과 다른 크기도 받도록 어떤 축이 변하는지 Dim으로 알려 주는 설정이다.",
+    "parent": "ml.nn.torch-export",
+    "aliases": [
+      "dynamic_shapes",
+      "torch.export.Dim",
+      "Dim.DYNAMIC",
+      "Dim.AUTO",
+      "동적 모양 내보내기"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/user_guide/torch_compiler/export.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ml.nn.onnx",
+    "title": "ONNX(모델 교환 형식)",
+    "en": "ONNX (Open Neural Network Exchange)",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "여러 프레임워크와 추론 엔진이 함께 읽을 수 있도록 모델의 연산 그래프를 표준 연산자로 적는 공개 파일 형식이다.",
+    "parent": "ml.nn.torch-export",
+    "aliases": [
+      "ONNX 모델",
+      "ONNX 형식",
+      "torch.onnx.export",
+      ".onnx 파일"
+    ],
+    "refs": [
+      "https://onnx.ai/",
+      "https://docs.pytorch.org/docs/2.15/onnx.html"
+    ]
+  },
+  {
+    "id": "ml.eval.prediction-bias",
+    "title": "예측 편향(prediction bias)",
+    "en": "Prediction Bias",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "모델 평가",
+    "summary": "모델 예측의 평균과 실제 레이블의 평균이 어긋난 정도로, 데이터·규제·파이프라인 문제를 빨리 알려 주는 신호다.",
+    "aliases": [
+      "prediction bias",
+      "예측 평균 어긋남",
+      "예측 편향 점검"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/crash-course/classification/prediction-bias"
+    ]
+  },
+  {
     "id": "ml.eval.roc-auc",
     "title": "ROC 곡선과 AUC",
     "en": "ROC Curve and AUC",
@@ -9830,6 +10075,88 @@
     ],
     "refs": [
       "https://docs.pytorch.org/docs/2.15/generated/torch.nn.CrossEntropyLoss.html"
+    ]
+  },
+  {
+    "id": "ml.nn.export-strict-mode",
+    "title": "torch.export strict와 non-strict 모드",
+    "en": "Strict vs Non-strict Export",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "딥러닝",
+    "summary": "TorchDynamo로 파이썬 바이트코드를 따라가는 strict=True와 이를 끈 strict=False의 구분으로, torch.onnx는 non-strict로 먼저 내보내고 실패하면 strict로 다시 시도한다.",
+    "parent": "ml.nn.torch-export",
+    "aliases": [
+      "strict=False",
+      "non-strict export",
+      "비엄격 내보내기",
+      "strict export"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/user_guide/torch_compiler/export.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ml.nn.get-worker-info",
+    "title": "get_worker_info(워커별 데이터 나누기)",
+    "en": "torch.utils.data.get_worker_info",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "딥러닝",
+    "summary": "DataLoader 워커 안에서 자기 번호와 전체 워커 수를 알아내 IterableDataset이 겹치지 않는 몫만 읽게 하는 함수다.",
+    "parent": "ml.nn.iterable-dataset-choice",
+    "aliases": [
+      "get_worker_info",
+      "워커별 샤딩",
+      "IterableDataset 중복 샘플",
+      "DataLoader 워커별 데이터 나누기"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/data.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.set-fit-request",
+    "title": "set_fit_request(메타데이터 요청)",
+    "en": "set_fit_request",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "추정기가 fit 때 sample_weight 같은 추가 정보를 받을지, 받지 않을지, 다른 이름으로 받을지 밝히는 메서드다.",
+    "parent": "ml.supervised.metadata-routing",
+    "aliases": [
+      "set_fit_request",
+      "UnsetMetadataPassedError",
+      "set_{method}_request"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/metadata_routing.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ml.supervised.classifier-chain",
+    "title": "ClassifierChain(분류기 사슬)",
+    "en": "ClassifierChain",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "레이블마다 이진 분류기를 줄 세워 앞 분류기의 예측을 뒤 분류기의 입력으로 넘겨 레이블 사이 상관을 쓰는 다중 레이블 모델이다.",
+    "parent": "ml.supervised.multioutput-strategies",
+    "aliases": [
+      "ClassifierChain",
+      "분류기 체인",
+      "classifier chain"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/multiclass.html#classifierchain"
     ]
   },
   {

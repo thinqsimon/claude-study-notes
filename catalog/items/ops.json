@@ -8465,6 +8465,42 @@
     ]
   },
   {
+    "id": "ops.docker.multi-platform-build",
+    "title": "멀티 플랫폼 이미지 빌드: amd64와 arm64",
+    "en": "Multi-Platform Image Builds",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "한 이미지 이름에 amd64·arm64 변형을 함께 담아, ARM 노트북에서 만든 이미지가 x86 서버에서도 돌게 하는 빌드 방식과 그 전략의 손익이다.",
+    "objectives": [
+      "ARM 맥에서 빌드한 이미지가 x86 서버에서 실행되지 않는 원인을 이미지 플랫폼으로 설명할 수 있다",
+      "QEMU 에뮬레이션·네이티브 노드·크로스 컴파일 중 빌드 시간과 관리 부담을 근거로 전략을 고를 수 있다",
+      "docker build --platform으로 여러 플랫폼을 한 번에 만들고 레지스트리에 올리는 흐름을 구성할 수 있다",
+      "멀티 플랫폼 결과를 담을 수 있는 이미지 저장소와 빌더 드라이버 조건을 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.docker.build-tag-push",
+      "ops.docker.dockerfile-instructions"
+    ],
+    "related": [
+      "ops.container.oci-image-index",
+      "ops.docker.multi-stage-build"
+    ],
+    "aliases": [
+      "멀티 아키텍처 이미지",
+      "multi-arch image",
+      "--platform linux/amd64,linux/arm64",
+      "멀티플랫폼 빌드",
+      "docker buildx 멀티 플랫폼"
+    ],
+    "refs": [
+      "https://docs.docker.com/build/building/multi-platform/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "ops.network.edge-waf",
     "title": "웹 방화벽(WAF)과 오탐 분석",
     "en": "WAF Rules and False Positives",
@@ -8584,6 +8620,109 @@
     ],
     "refs": [
       "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+    ]
+  },
+  {
+    "id": "ops.k8s.statefulset-design",
+    "title": "StatefulSet으로 상태 있는 앱 운영하기",
+    "en": "Running Stateful Apps with StatefulSet",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "파드마다 고정 이름과 전용 볼륨을 주고 순서대로 만들고 바꾸는 StatefulSet을 Deployment와 견주어 고르고 운영한다.",
+    "objectives": [
+      "고정 네트워크 이름과 파드별 볼륨이 필요한지를 근거로 Deployment와 StatefulSet 중 하나를 고를 수 있다",
+      "헤드리스 서비스와 파드 순번으로 만들어지는 파드 이름을 읽고 연결 대상을 정할 수 있다",
+      "OrderedReady와 Parallel 관리 정책의 차이로 생성·축소 속도와 순서 보장의 손익을 말할 수 있다",
+      "잘못된 템플릿으로 롤링 업데이트가 멈췄을 때 템플릿을 되돌리고 깨진 파드를 지워 복구할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.basics",
+      "ops.k8s.persistent-volume-claim"
+    ],
+    "related": [
+      "ops.k8s.headless-service",
+      "ops.k8s.stuck-rollout-diagnosis"
+    ],
+    "aliases": [
+      "StatefulSet",
+      "스테이트풀셋",
+      "podManagementPolicy",
+      "Kubernetes StatefulSet"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+    ]
+  },
+  {
+    "id": "ops.k8s.taints-tolerations",
+    "title": "테인트와 톨러레이션으로 노드 골라 쓰기",
+    "en": "Taints and Tolerations",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "노드에 테인트를 걸어 맞는 톨러레이션이 있는 파드만 받게 하고, 노드 장애 때 파드가 얼마나 머물지까지 정하는 배치 규칙이다.",
+    "objectives": [
+      "NoSchedule·PreferNoSchedule·NoExecute 효과가 새 파드와 실행 중인 파드에 주는 영향을 구분할 수 있다",
+      "전용 노드를 만들 때 테인트와 톨러레이션만으로는 해당 파드가 다른 노드에도 놓일 수 있어 노드 레이블과 노드 어피니티를 함께 써야 하는 이유를 설명할 수 있다",
+      "파드가 Pending에 머물 때 이벤트에서 테인트 불일치를 찾아 톨러레이션이나 노드 설정 중 고칠 곳을 정할 수 있다",
+      "노드가 응답하지 않을 때 자동으로 붙는 테인트와 기본 5분 대기 때문에 파드 이동이 늦어지는 현상을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.basics",
+      "ops.k8s.debug-pod-failures"
+    ],
+    "related": [
+      "ops.k8s.topology-spread",
+      "ops.k8s.pod-anti-affinity",
+      "ops.k8s.out-of-service-taint"
+    ],
+    "aliases": [
+      "Kubernetes taint",
+      "Kubernetes toleration",
+      "테인트",
+      "톨러레이션",
+      "kubectl taint",
+      "NoSchedule"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/"
+    ]
+  },
+  {
+    "id": "ops.k8s.ephemeral-debug-containers",
+    "title": "임시 컨테이너와 kubectl debug로 실행 중인 파드 살피기",
+    "en": "Debugging Running Pods with Ephemeral Containers",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "셸이 없는 이미지나 이미 죽은 컨테이너를 kubectl exec 대신 임시 디버그 컨테이너·파드 복사본·노드 디버그로 살피는 방법과 그 권한 설계다.",
+    "objectives": [
+      "kubectl exec가 통하지 않는 distroless 이미지에서 --target을 준 임시 컨테이너로 앱 프로세스를 볼 수 있다",
+      "원본 파드를 건드리지 않아야 할 때 --copy-to로 명령이나 이미지를 바꾼 복사본을 만들어 원인을 찾을 수 있다",
+      "임시 컨테이너가 자원 보장이 없고 추가 뒤 지울 수 없다는 제약을 근거로 운영 중 사용 범위를 정할 수 있다",
+      "pods/ephemeralcontainers 하위 리소스 권한을 누구에게 줄지 RBAC로 설계할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.debug-pod-failures",
+      "ops.k8s.rbac-least-privilege"
+    ],
+    "related": [
+      "ops.k8s.pod-security-standards"
+    ],
+    "aliases": [
+      "kubectl debug",
+      "ephemeral container",
+      "임시 컨테이너",
+      "디버그 컨테이너",
+      "distroless 디버깅"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/",
+      "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
     ]
   },
   {
@@ -9396,6 +9535,49 @@
     ]
   },
   {
+    "id": "ops.docker.build-target-platform-args",
+    "title": "BUILDPLATFORM과 TARGETPLATFORM 빌드 인수",
+    "en": "BUILDPLATFORM and TARGETPLATFORM",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "빌더 자신의 플랫폼과 결과물의 플랫폼을 알려 주는 미리 정의된 빌드 인수로, 빌드 단계를 BUILDPLATFORM에 고정해 에뮬레이션 없이 크로스 컴파일하게 한다.",
+    "parent": "ops.docker.multi-platform-build",
+    "related": [
+      "ops.docker.arg-vs-env"
+    ],
+    "aliases": [
+      "BUILDPLATFORM",
+      "TARGETPLATFORM",
+      "TARGETARCH",
+      "FROM --platform=$BUILDPLATFORM"
+    ],
+    "refs": [
+      "https://docs.docker.com/build/building/multi-platform/"
+    ]
+  },
+  {
+    "id": "ops.docker.qemu-emulation-build",
+    "title": "QEMU 에뮬레이션 빌드",
+    "en": "QEMU Emulation Builds",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "Dockerfile을 고치지 않고 다른 CPU 아키텍처의 빌드를 흉내 내 돌리는 방식으로, 설정은 쉽지만 컴파일처럼 계산이 많은 단계는 크게 느려진다.",
+    "parent": "ops.docker.multi-platform-build",
+    "aliases": [
+      "QEMU 에뮬레이션",
+      "tonistiigi/binfmt",
+      "아키텍처 에뮬레이션",
+      "에뮬레이션 빌드"
+    ],
+    "refs": [
+      "https://docs.docker.com/build/building/multi-platform/"
+    ]
+  },
+  {
     "id": "ops.linux.flock",
     "title": "파일 잠금(flock)으로 동시 실행 막기",
     "en": "flock: File Locking Against Concurrent Runs",
@@ -9819,6 +10001,117 @@
     ],
     "refs": [
       "https://docs.docker.com/engine/security/rootless/"
+    ]
+  },
+  {
+    "id": "ops.k8s.volume-claim-templates",
+    "title": "volumeClaimTemplates: 파드마다 PVC 만들기",
+    "en": "volumeClaimTemplates",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "StatefulSet이 파드 순번마다 PVC를 하나씩 만들어 파드가 다시 떠도 같은 볼륨을 붙이게 하는 템플릿으로, 축소·삭제해도 PVC는 기본으로 남는다.",
+    "parent": "ops.k8s.statefulset-design",
+    "related": [
+      "ops.k8s.persistent-volume-claim",
+      "ops.k8s.storage-class"
+    ],
+    "aliases": [
+      "volumeClaimTemplates",
+      "볼륨 클레임 템플릿",
+      "persistentVolumeClaimRetentionPolicy",
+      "PVC 보존 정책"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+    ]
+  },
+  {
+    "id": "ops.k8s.statefulset-partition",
+    "title": "StatefulSet 파티션 롤링 업데이트",
+    "en": "StatefulSet Partitioned Rolling Update",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "rollingUpdate.partition 값 이상 순번의 파드만 새 템플릿으로 바꾸고 나머지는 옛 버전에 두어 단계적 배포와 카나리를 하는 설정이다.",
+    "parent": "ops.k8s.statefulset-design",
+    "related": [
+      "ops.deploy.zero-downtime"
+    ],
+    "aliases": [
+      "rollingUpdate.partition",
+      "StatefulSet partition",
+      "partitioned rolling update",
+      "StatefulSet 카나리"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+    ]
+  },
+  {
+    "id": "ops.k8s.toleration-seconds",
+    "title": "NoExecute와 tolerationSeconds",
+    "en": "NoExecute and tolerationSeconds",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "NoExecute 테인트가 붙은 노드에 파드가 머무를 시간으로, not-ready·unreachable 테인트에는 기본 300초가 들어가 장애 노드의 파드가 5분 뒤에야 옮겨진다.",
+    "parent": "ops.k8s.taints-tolerations",
+    "aliases": [
+      "tolerationSeconds",
+      "NoExecute 테인트",
+      "taint based eviction",
+      "테인트 기반 축출",
+      "node.kubernetes.io/unreachable"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/"
+    ]
+  },
+  {
+    "id": "ops.k8s.debug-pod-copy",
+    "title": "파드 복사본으로 디버깅(--copy-to)",
+    "en": "Debugging with a Pod Copy",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "kubectl debug --copy-to로 원본은 그대로 두고 명령·이미지를 바꾸거나 프로세스 공유를 켠 파드 복사본을 띄워, 시작하자마자 죽는 컨테이너를 살펴보는 방법이다.",
+    "parent": "ops.k8s.ephemeral-debug-containers",
+    "related": [
+      "ops.k8s.crashloopbackoff"
+    ],
+    "aliases": [
+      "--copy-to",
+      "--share-processes",
+      "kubectl debug --copy-to",
+      "파드 복사 디버깅"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
+    ]
+  },
+  {
+    "id": "ops.k8s.debug-node-shell",
+    "title": "노드 디버그 파드(kubectl debug node/)",
+    "en": "Debugging a Node with kubectl debug",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "kubectl debug node/로 노드에 호스트 IPC·네트워크·PID 네임스페이스를 쓰는 파드를 띄우고 노드 루트 파일 시스템을 /host에서 살피는 방법으로, 필요한 권한 수준은 --profile로 정한다.",
+    "parent": "ops.k8s.ephemeral-debug-containers",
+    "aliases": [
+      "kubectl debug node",
+      "--profile=sysadmin",
+      "chroot /host",
+      "Kubernetes 노드 디버깅"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
     ]
   },
   {

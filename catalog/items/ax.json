@@ -9161,6 +9161,156 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "ax.governance.ai-context-mapping",
+    "title": "AI 기능의 사용 맥락과 영향 정리하기(MAP)",
+    "en": "Mapping AI Context and Impacts with the AI RMF MAP Function",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "NIST AI RMF의 MAP 기능을 따라 AI 기능을 만들기 전에 용도·사용 환경·한계·구성 요소·영향을 정리해 측정과 대응의 출발점을 만든다.",
+    "objectives": [
+      "만들 AI 기능의 의도된 용도, 사용 환경, 사용자 기대, 알려진 한계를 문서로 정리할 수 있다",
+      "기능이 맡는 과업과 쓰는 방식(분류·생성·추천 등)을 정하고 사람이 출력을 어떻게 쓰고 감독할지 적을 수 있다",
+      "외부 모델·데이터·소프트웨어를 포함한 구성 요소마다 법적·기술적 위험과 내부 통제를 짝지을 수 있다",
+      "개인·집단·조직·사회에 미칠 좋은 영향과 나쁜 영향의 가능성과 크기를 근거와 함께 적고 측정 계획으로 넘길 수 있다"
+    ],
+    "prerequisites": [
+      "ax.governance.ai-risk-framing",
+      "ax.governance.genai-profile"
+    ],
+    "related": [
+      "ax.governance.ai-risk-measurement",
+      "ax.governance.post-deployment-ai-management",
+      "ax.governance.ai-system-inventory"
+    ],
+    "aliases": [
+      "AI RMF MAP",
+      "AI RMF MAP 기능",
+      "AI 맥락 매핑",
+      "AI 사용 맥락 정리",
+      "AI context mapping"
+    ],
+    "refs": [
+      "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.governance.high-risk-deployer-duties",
+    "title": "고위험 AI를 도입한 쪽의 의무 설계: 감독자·로그·입력 데이터",
+    "en": "Designing for Deployer Obligations of High-Risk AI Systems",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "EU AI법 제26조가 고위험 AI를 가져다 쓰는 배포자에게 지우는 사용 설명서 준수, 감독자 배정, 입력 데이터 관리, 운영 감시와 보고, 로그 보관을 서비스 설계로 옮긴다.",
+    "objectives": [
+      "제공자와 배포자의 의무를 구분하고 남이 만든 고위험 AI를 서비스에 붙일 때 배포자 쪽에 남는 일을 목록으로 만들 수 있다",
+      "감독을 맡을 사람의 역량·권한·지원과, 위험이 보이면 사용을 멈추고 제공자와 당국에 알리는 절차를 설계할 수 있다",
+      "직접 통제하는 입력 데이터가 의도된 용도에 맞는지 점검하고 자동 기록을 최소 6개월 보관하는 로그 설계를 고를 수 있다",
+      "영향을 받는 사람과 직원에게 AI 사용을 알리는 시점과 개인정보 영향평가·기본권 영향평가와의 연결을 정할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.governance.ai-act-risk-levels",
+      "ax.governance.human-oversight"
+    ],
+    "related": [
+      "ax.governance.high-risk-ai",
+      "ax.governance.post-deployment-ai-management",
+      "ax.governance.privacy-impact-assessment"
+    ],
+    "aliases": [
+      "EU AI법 제26조",
+      "AI Act Article 26",
+      "고위험 AI 배포자 의무",
+      "deployer obligations",
+      "고위험 AI 도입 의무"
+    ],
+    "refs": [
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26",
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12",
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3",
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-27"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.coding.agent-sdk-approval-design",
+    "title": "Agent SDK 앱의 도구 승인 설계: 평가 순서와 canUseTool",
+    "en": "Designing Tool Approval in Claude Agent SDK Apps",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "Claude Agent SDK로 만든 앱에서 훅·deny·ask·권한 모드·allow·canUseTool 순서로 도구 호출이 결정된다는 점을 근거로 승인 흐름을 짜고, 검사가 건너뛰어지는 원인을 찾는다.",
+    "objectives": [
+      "훅, deny 규칙, ask 규칙, 권한 모드, allow 규칙, canUseTool 순서를 근거로 특정 도구 호출이 어디서 결정되는지 설명할 수 있다",
+      "사람이 없는 서버 에이전트에는 allowedTools와 dontAsk, 사용자 승인 화면이 있는 앱에는 canUseTool처럼 상황에 맞는 조합을 고를 수 있다",
+      "bypassPermissions나 이름만 적은 allowedTools 때문에 canUseTool 검사가 건너뛰어지는 원인을 찾고 PreToolUse 훅이나 범위 있는 규칙으로 고칠 수 있다",
+      "도구를 아예 숨기는 tools·disallowedTools와 승인만 바꾸는 allowedTools의 차이로 쓸 수 있는 도구 범위를 설계할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.claude-agent-sdk-quickstart",
+      "ax.coding.permission-rule-debugging"
+    ],
+    "related": [
+      "ax.coding.permission-mode",
+      "ax.coding.hook-gates",
+      "ax.security.limit-agent-agency"
+    ],
+    "aliases": [
+      "Agent SDK 권한",
+      "Agent SDK permissions",
+      "SDK 도구 승인",
+      "Agent SDK 권한 평가 순서"
+    ],
+    "refs": [
+      "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "https://code.claude.com/docs/en/agent-sdk/user-input"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.coding.security-focused-instructions",
+    "title": "AI 코딩 도우미 지시 파일에 보안 규칙 설계하기",
+    "en": "Security-Focused Instructions for AI Code Assistants",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "CLAUDE.md·Copilot 지시 파일 같은 상시 지시에 입력 검증·비밀값·의존성 선택 같은 보안 규칙을 짧고 구체적으로 골라 넣고, 생성 코드를 도구로 다시 검사하는 흐름을 설계한다.",
+    "objectives": [
+      "프로젝트의 언어·플랫폼에 맞는 보안 규칙만 골라 지시 파일에 짧고 실행 가능한 문장으로 넣을 수 있다",
+      "잘 알려진 라이브러리만 쓰고 잠금 파일과 공식 패키지 관리자를 쓰게 하는 공급망 규칙으로 환각 패키지 위험을 줄일 수 있다",
+      "자기 비판과 개선을 되풀이시키는 프롬프트와 린터·SAST·의존성 검사를 묶어 생성 코드 검토 단계를 정할 수 있다",
+      "역할 부여 프롬프트나 관련 없는 규칙이 오히려 결과를 나쁘게 할 수 있다는 점을 근거로 지시 내용을 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ax.coding.review-ai-code",
+      "ax.security.misinformation"
+    ],
+    "related": [
+      "ax.coding.security-guidance",
+      "ax.coding.copilot-instruction-types",
+      "ax.security.hallucinated-package"
+    ],
+    "aliases": [
+      "보안 지시 파일",
+      "AI 보안 코딩 지시",
+      "OpenSSF AI 코드 도우미 가이드",
+      "security-focused instructions",
+      "보안 CLAUDE.md"
+    ],
+    "refs": [
+      "https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions"
+    ]
+  },
+  {
     "id": "ax.governance.ssdf-ai-profile",
     "title": "AI 모델 개발에 보안 개발 관행 적용하기",
     "en": "SSDF Community Profile for AI Model Development (SP 800-218A)",
@@ -9897,6 +10047,110 @@
       "preview without side effects",
       "읽기 전용 미리보기"
     ]
+  },
+  {
+    "id": "ax.governance.intended-purpose",
+    "title": "의도된 용도와 예상 가능한 오용",
+    "en": "Intended Purpose and Reasonably Foreseeable Misuse",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "제공자가 정한 AI의 용도와 사용 맥락·조건, 그리고 그 용도 밖이지만 합리적으로 예상할 수 있는 사람의 행동이나 다른 시스템과의 상호작용에서 생기는 사용을 함께 정해 위험 범위를 긋는 개념이다.",
+    "parent": "ax.governance.ai-context-mapping",
+    "related": [
+      "ax.governance.off-label-use",
+      "ax.governance.high-risk-ai"
+    ],
+    "aliases": [
+      "의도된 용도",
+      "intended purpose",
+      "예상 가능한 오용",
+      "reasonably foreseeable misuse",
+      "AI 사용 목적 정의"
+    ],
+    "refs": [
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3",
+      "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.governance.high-risk-ai-logging",
+    "title": "고위험 AI 자동 기록 의무(EU AI법 제12조)",
+    "en": "Record-Keeping (Logging) for High-Risk AI Systems",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "고위험 AI가 작동하는 동안 사건을 자동으로 기록해 위험 상황 식별, 시판 후 감시, 배포자의 운영 감시를 추적할 수 있게 하라는 요구다.",
+    "parent": "ax.governance.high-risk-deployer-duties",
+    "related": [
+      "ax.coding.agent-otel-monitoring"
+    ],
+    "aliases": [
+      "EU AI법 제12조",
+      "AI Act Article 12",
+      "고위험 AI 로그 의무",
+      "AI 자동 기록",
+      "AI record-keeping"
+    ],
+    "refs": [
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.coding.can-use-tool",
+    "title": "canUseTool 콜백(Agent SDK 실행 중 승인)",
+    "en": "canUseTool Callback",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "앞선 규칙이 정하지 못한 도구 호출과 AskUserQuestion이 오면 실행을 멈추고 앱이 허용·입력 수정·거부 이유를 돌려주게 하는 Agent SDK 콜백이다.",
+    "parent": "ax.coding.agent-sdk-approval-design",
+    "related": [
+      "ax.coding.hook-decision",
+      "ax.security.human-approval-step"
+    ],
+    "aliases": [
+      "canUseTool",
+      "can_use_tool",
+      "SDK 승인 콜백",
+      "PermissionResultAllow"
+    ],
+    "refs": [
+      "https://code.claude.com/docs/en/agent-sdk/user-input"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.coding.can-use-tool-shadowed",
+    "title": "canUseTool이 건너뛰어지는 설정(가려진 콜백)",
+    "en": "Shadowed canUseTool Callback",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "bypassPermissions 모드나 도구 이름만 적은 allowedTools 항목이 먼저 호출을 승인해 canUseTool에 넣은 검사가 조용히 돌지 않는 상황으로, TypeScript SDK는 경고를 낸다.",
+    "parent": "ax.coding.agent-sdk-approval-design",
+    "related": [
+      "ax.coding.hook-fail-open"
+    ],
+    "aliases": [
+      "CLAUDE_SDK_CAN_USE_TOOL_SHADOWED",
+      "canUseTool 가려짐",
+      "canUseTool 안 불림"
+    ],
+    "refs": [
+      "https://code.claude.com/docs/en/agent-sdk/permissions"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "ax.coding.hook-event",
@@ -10645,6 +10899,80 @@
       "감시용 에이전트",
       "watchdog agents",
       "에이전트 감시자"
+    ]
+  },
+  {
+    "id": "ax.governance.fundamental-rights-impact-assessment",
+    "title": "기본권 영향평가(FRIA, EU AI법 제27조)",
+    "en": "Fundamental Rights Impact Assessment",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "공법상 기관·공공 서비스 민간 기관이나 신용 평가·생명·건강 보험에 고위험 AI를 처음 쓰기 전에 배포자가 영향받을 사람, 피해 위험, 감독, 대응 조치를 평가해 당국에 알리는 절차다.",
+    "parent": "ax.governance.high-risk-deployer-duties",
+    "related": [
+      "ax.governance.privacy-impact-assessment"
+    ],
+    "aliases": [
+      "기본권 영향평가",
+      "FRIA",
+      "AI Act Article 27",
+      "EU AI법 제27조"
+    ],
+    "refs": [
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-27"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.coding.sdk-tool-permission-policy",
+    "title": "Agent SDK 도구별 승인 정책(always_ask)",
+    "en": "Per-Tool Permission Policy in the Agent SDK",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "TypeScript Agent SDK에서 커스텀 도구를 always_ask로 두면 allowedTools에 있어도 자동 승인되지 않고 canUseTool로 넘어가며, always_deny는 그 도구를 막는다.",
+    "parent": "ax.coding.agent-sdk-approval-design",
+    "related": [
+      "rag.agent.mcp-tool-annotations"
+    ],
+    "aliases": [
+      "permission_policy",
+      "always_ask",
+      "always_deny",
+      "도구별 승인 정책"
+    ],
+    "refs": [
+      "https://code.claude.com/docs/en/agent-sdk/custom-tools",
+      "https://code.claude.com/docs/en/agent-sdk/permissions"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.coding.recursive-criticism-improvement",
+    "title": "재귀적 비판과 개선(RCI)",
+    "en": "Recursive Criticism and Improvement",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "AI에게 방금 쓴 코드의 문제를 스스로 찾아 적게 한 뒤 그 목록대로 고치게 하는 과정을 되풀이해 보안 결함을 줄이는 프롬프트 방식이다.",
+    "parent": "ax.coding.security-focused-instructions",
+    "related": [
+      "ax.coding.code-review-command"
+    ],
+    "aliases": [
+      "RCI",
+      "recursive criticism and improvement",
+      "자기 비판 프롬프트",
+      "재귀적 자기 검토"
+    ],
+    "refs": [
+      "https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions"
     ]
   },
   {

@@ -8735,6 +8735,149 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "rag.retrieval.chunking-strategy-design",
+    "title": "청크 전략 고르기: 크기·구조·작게 찾고 크게 돌려주기",
+    "en": "Choosing a Chunking Strategy",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "RAG",
+    "summary": "문서 종류와 검색 증상에 맞춰 청크 크기·겹침·나누는 기준·돌려줄 문맥 크기를 정하고 고정된 평가 세트로 비교해 고르는 설계다.",
+    "objectives": [
+      "검색 결과가 너무 잘게 끊기거나 여러 주제가 섞이는 증상을 보고 청크 크기와 겹침을 어느 쪽으로 바꿀지 근거를 들어 정할 수 있다",
+      "마크다운·HTML·소스 코드처럼 구조가 있는 문서에 구조 기준 분할과 크기 기준 분할을 어떤 순서로 붙일지 고를 수 있다",
+      "작은 청크로 찾고 부모 문단을 돌려주는 방식이 정확도와 문맥에 주는 손익을 설명할 수 있다",
+      "여러 청크 전략을 같은 평가 세트로 돌려 검색 품질과 답 품질을 비교해 하나를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "rag.retrieval.load-split",
+      "rag.vector-db.basics"
+    ],
+    "related": [
+      "rag.retrieval.quality",
+      "rag.retrieval.small-to-big",
+      "rag.retrieval.semantic-chunking"
+    ],
+    "aliases": [
+      "청크 전략",
+      "chunking strategy",
+      "청킹 설계",
+      "청크 크기 정하기",
+      "구조 기준 분할",
+      "structure-aware splitting"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/chunking"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.retrieval.query-transform-filter",
+    "title": "질의 변환과 메타데이터 필터로 검색 놓침 줄이기",
+    "en": "Query Transformation and Metadata Filtering",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "RAG",
+    "summary": "표현이 달라 놓치는 문서는 질의를 여러 개로 바꿔 찾고, 엉뚱한 범위가 섞이면 메타데이터 필터로 좁히는 등 증상에 맞춰 검색 기법을 고르는 설계다.",
+    "objectives": [
+      "검색 실패 증상 가운데 범위 섞임과 표현 차이를 가려내 메타데이터 필터와 질의 변환 중 맞는 기법을 고를 수 있다",
+      "다중 질의 확장이 모델 호출을 하나 더 쓰는 대가로 무엇을 얻는지, 에이전트형 RAG에서는 왜 효과가 적은지 설명할 수 있다",
+      "테넌트처럼 범위가 정해진 경우는 코드에서 필터를 고정하고 대화에 따라 범위가 바뀌는 경우는 필터를 도구 인자로 열어 모델이 채우게 하도록 나눠 정할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.retrieval.rag-architectures",
+      "rag.retrieval.search-types"
+    ],
+    "related": [
+      "rag.retrieval.quality",
+      "rag.retrieval.top-k-filter",
+      "rag.retrieval.mmr"
+    ],
+    "aliases": [
+      "질의 변환",
+      "query transformation",
+      "쿼리 확장",
+      "query expansion"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/retrieval-optimization"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.retrieval.grade-rewrite-loop",
+    "title": "검색 문서 채점과 질문 재작성 루프 설계",
+    "en": "Document Grading and Question Rewriting Loop",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "RAG",
+    "summary": "LangGraph로 찾은 문서가 질문과 맞는지 모델이 채점하게 하고, 맞지 않으면 질문을 고쳐 다시 찾는 루프를 짜며 그 비용과 끝나지 않는 위험을 다루는 설계다.",
+    "objectives": [
+      "채점 노드의 예·아니오 결과로 답 생성과 질문 재작성 중 어디로 갈지 나누는 조건부 엣지를 설계할 수 있다",
+      "채점 결과가 계속 아니오로 나와 루프가 돌거나 재귀 한도 오류가 날 때 원인을 찾고 재시도 횟수 상한을 상태에 둘 수 있다",
+      "채점과 재작성이 더하는 모델 호출·지연과 얻는 정확도를 비교해 2단계 RAG로 충분한 경우를 가려낼 수 있다"
+    ],
+    "prerequisites": [
+      "rag.retrieval.rag-architectures",
+      "rag.agent.graph-api",
+      "rag.agent.structured-output"
+    ],
+    "related": [
+      "rag.retrieval.agentic-rag",
+      "rag.agent.recursion-limit",
+      "rag.agent.conditional-edge"
+    ],
+    "aliases": [
+      "문서 채점 루프",
+      "검색 채점 재작성 루프",
+      "LangGraph custom RAG agent"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langgraph/agentic-rag"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.agent.integration-testing-design",
+    "title": "에이전트 통합 테스트 설계: 구조 검사·비용·녹화 재생",
+    "en": "Designing Integration Tests for Agents",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "실제 모델 API를 부르는 에이전트 테스트를 단위 테스트와 떼어 두고, 답 문장 대신 도구 호출 구조를 검사하며, 비용과 녹화 재생으로 흔들림과 지출을 줄이는 설계다.",
+    "objectives": [
+      "통합 테스트를 마커로 나눠 기본 실행에서 빼고 CI에서 언제 돌릴지 정할 수 있다",
+      "모델 답이 매번 달라 테스트가 흔들릴 때 정확한 문장 대신 도구 이름·인자 모양·메시지 개수를 검사하도록 바꿀 수 있다",
+      "작은 모델·출력 상한·녹화 재생 가운데 무엇을 써서 비용을 줄일지 고르고, 녹화 파일이 낡아 실패할 때 다시 녹화할 수 있다",
+      "API 키를 환경 변수와 CI 비밀값으로 넣고 키가 없으면 테스트를 건너뛰게 하며 .env 파일이 저장소에 올라가지 않게 할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.unit-testing",
+      "dev.test.integration"
+    ],
+    "related": [
+      "rag.agent.trajectory-eval-design",
+      "rag.agent.fake-chat-model"
+    ],
+    "aliases": [
+      "에이전트 통합 테스트",
+      "agent integration test",
+      "LLM 통합 테스트",
+      "pytest -m integration"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/test/integration-testing"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "rag.agent.agent-server-cron-webhook",
     "title": "Agent Server 예약 실행과 웹훅 설계: 스레드·정리·완료 알림",
     "en": "Designing Agent Server Cron Jobs and Webhooks",
@@ -8908,6 +9051,43 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-15"
+  },
+  {
+    "id": "rag.retrieval.deepagents-rag-patterns",
+    "title": "Deep Agents RAG 패턴 고르기",
+    "en": "Choosing RAG Patterns for Deep Agents",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "한 번 찾고 답하는 RAG 대신 스킬로 검색 방법을 알려 주거나, 찾은 조각을 파일로 떠넘겨 서브에이전트가 나눠 읽게 하거나, 루브릭으로 근거를 검사하는 방식을 비용과 함께 고르는 설계다.",
+    "objectives": [
+      "스킬 안내 검색·할 일 목록 조사·떠넘기고 맡기기·루브릭 검사 가운데 질문 종류에 맞는 패턴을 근거를 들어 고를 수 있다",
+      "찾은 조각을 오케스트레이터 문맥 대신 파일 백엔드에 두었을 때 문맥 크기와 모델 호출 수가 어떻게 달라지는지 설명할 수 있다",
+      "루브릭 검사의 반복 상한에 걸려 끝난 실행을 상태 값으로 가려내고 상한이나 채점 모델을 조정할 수 있다",
+      "검색된 글이 지시와 같은 문맥에 들어가 생기는 간접 프롬프트 인젝션 위험을 출력 대조로 줄이는 방법을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.deep-agents",
+      "rag.retrieval.rag-architectures"
+    ],
+    "related": [
+      "rag.agent.deepagents-context-compression",
+      "rag.agent.skills-pattern",
+      "rag.agent.tool-result-offloading"
+    ],
+    "aliases": [
+      "Deep Agents RAG",
+      "딥 에이전트 RAG",
+      "에이전트 문서 조사 패턴",
+      "retrieve offload delegate"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/deepagents/rag",
+      "https://docs.langchain.com/oss/python/deepagents/rubric"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "rag.retrieval.reranking",
@@ -10206,6 +10386,159 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-15"
+  },
+  {
+    "id": "rag.retrieval.multi-query-expansion",
+    "title": "다중 질의 확장",
+    "en": "Multi-Query Expansion",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "모델이 질문을 초점이 다른 질의 몇 개로 바꿔 각각 검색하고 겹친 결과를 지워 합치는 방식으로, 모델 호출이 하나 늘어난다.",
+    "parent": "rag.retrieval.query-transform-filter",
+    "aliases": [
+      "다중 질의 검색",
+      "multi-query retrieval",
+      "MultiQueryRetriever",
+      "질의 여러 개로 검색"
+    ]
+  },
+  {
+    "id": "rag.retrieval.filter-as-tool-argument",
+    "title": "도구 인자로 여는 메타데이터 필터",
+    "en": "Metadata Filter as a Tool Argument",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "검색 도구에 섹션·날짜 같은 필터 인자를 허용 값 목록과 함께 두어 모델이 대화에서 값을 골라 채우게 하는 방식으로, 코드에서 범위를 고정하는 필터와 대비된다.",
+    "parent": "rag.retrieval.query-transform-filter",
+    "related": [
+      "rag.retrieval.top-k-filter",
+      "rag.vector-db.multitenancy-design"
+    ],
+    "aliases": [
+      "필터 인자",
+      "모델이 채우는 필터",
+      "검색 도구 필터 인자"
+    ]
+  },
+  {
+    "id": "rag.retrieval.token-based-chunking",
+    "title": "토큰 기준 청크 크기",
+    "en": "Token-Based Chunk Sizing",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "글자 수가 아니라 토큰 수로 청크 크기를 재서 임베딩 모델 입력 한도를 넘지 않게 하고 비용을 예측하는 방식으로, 토크나이저를 임베딩 모델에 맞춰야 한다.",
+    "parent": "rag.retrieval.chunking-strategy-design",
+    "related": [
+      "rag.retrieval.chunk-size"
+    ],
+    "aliases": [
+      "토큰 기준 분할",
+      "token-based splitting",
+      "토큰 수로 자르기",
+      "from_tiktoken_encoder"
+    ]
+  },
+  {
+    "id": "rag.retrieval.markdown-header-splitting",
+    "title": "마크다운 제목 기준 분할",
+    "en": "Markdown Header Splitting",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "마크다운 문서를 제목 경계로 나누고 제목을 청크 메타데이터로 남겨 나중에 필터와 인용에 쓰게 하는 분할로, 길면 크기 기준 분할을 뒤에 붙인다.",
+    "parent": "rag.retrieval.chunking-strategy-design",
+    "related": [
+      "rag.retrieval.chunk-metadata"
+    ],
+    "aliases": [
+      "제목 기준 분할",
+      "MarkdownHeaderTextSplitter",
+      "헤더 기준 청킹",
+      "header-based chunking"
+    ]
+  },
+  {
+    "id": "rag.retrieval.document-grader",
+    "title": "문서 관련성 채점기",
+    "en": "Document Relevance Grader",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "찾은 문서가 질문과 관련 있는지 모델이 구조화된 출력으로 예·아니오를 내게 해 다음 노드를 고르는 라우팅 함수다.",
+    "parent": "rag.retrieval.grade-rewrite-loop",
+    "aliases": [
+      "문서 채점",
+      "document grading",
+      "관련성 채점",
+      "grade_documents",
+      "retrieval grader"
+    ]
+  },
+  {
+    "id": "rag.retrieval.question-rewrite",
+    "title": "질문 재작성 노드",
+    "en": "Question Rewriting Node",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "검색이 빗나갔을 때 모델이 원래 질문의 뜻을 따져 더 검색하기 좋은 문장으로 고쳐 다시 검색 단계로 보내는 노드다.",
+    "parent": "rag.retrieval.grade-rewrite-loop",
+    "related": [
+      "rag.retrieval.multi-query-expansion"
+    ],
+    "aliases": [
+      "질문 재작성",
+      "question rewriting",
+      "rewrite_question"
+    ]
+  },
+  {
+    "id": "rag.agent.rubric-middleware",
+    "title": "루브릭 미들웨어(RubricMiddleware)",
+    "en": "RubricMiddleware",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "Deep Agents 결과를 별도 채점 모델이 기준표로 판정해 통과할 때까지 고치게 하는 미들웨어로, 상한(기본 3)에 걸리면 max_iterations_reached 상태로 끝난다.",
+    "parent": "rag.retrieval.deepagents-rag-patterns",
+    "related": [
+      "mlops.eval.grading-rubric"
+    ],
+    "aliases": [
+      "루브릭 미들웨어",
+      "루브릭 채점 루프",
+      "max_iterations_reached",
+      "Deep Agents rubric"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.agent.vcr-cassette",
+    "title": "HTTP 녹화 재생 테스트(VCR 카세트)",
+    "en": "Record and Replay with VCR Cassettes",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "첫 실행 때 모델 API 요청과 응답을 파일로 녹화하고 다음부터는 그 파일을 재생해 테스트를 빠르고 공짜로 돌리는 방식으로, 프롬프트나 도구가 바뀌면 다시 녹화해야 한다.",
+    "parent": "rag.agent.integration-testing-design",
+    "aliases": [
+      "VCR 카세트",
+      "vcrpy",
+      "pytest-recording",
+      "녹화 재생 테스트"
+    ]
   },
   {
     "id": "rag.vector-index.internals",
