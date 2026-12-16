@@ -5971,6 +5971,73 @@
     ]
   },
   {
+    "id": "cs.os.reader-writer-lock",
+    "title": "읽기-쓰기 잠금: 읽기는 함께, 쓰기는 혼자",
+    "en": "Reader-Writer Locks",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "읽기만 하는 스레드는 여럿이 동시에 들어오게 하고 고치는 스레드만 혼자 들어오게 해 읽기가 많은 공유 데이터를 지키는 잠금이다.",
+    "objectives": [
+      "읽기 잠금과 쓰기 잠금이 각각 누구와 함께 잡힐 수 있는지 구분할 수 있다",
+      "읽기가 대부분인 공유 데이터에 뮤텍스 대신 읽기-쓰기 잠금을 쓸지 판단할 수 있다",
+      "쓰기 잠금을 쥔 스레드가 같은 잠금에 읽기 잠금을 다시 걸어 교착에 빠지는 실수를 찾아 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "cs.os.mutex-lock"
+    ],
+    "related": [
+      "cs.os.mutex-lock",
+      "be.async.semaphore"
+    ],
+    "aliases": [
+      "읽기 쓰기 락",
+      "reader-writer lock",
+      "rwlock",
+      "RW 락",
+      "공유 읽기 잠금",
+      "pthread_rwlock"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man3/pthread_rwlock_rdlock.3p.html",
+      "https://man7.org/linux/man-pages/man3/pthread_rwlockattr_setkind_np.3.html",
+      "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf"
+    ]
+  },
+  {
+    "id": "cs.algo.minimum-spanning-tree",
+    "title": "최소 신장 트리: 모든 점을 가장 싸게 잇기",
+    "en": "Minimum Spanning Tree",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "알고리즘과 복잡도",
+    "summary": "가중 그래프의 모든 정점을 사이클 없이 이으면서 간선 가중치 합이 가장 작은 트리를 크루스칼이나 프림 방법으로 구한다.",
+    "objectives": [
+      "한 정점에서 시작해 트리 밖 정점과 잇는 가장 가벼운 간선을 하나씩 더하는 프림 방법의 과정을 설명할 수 있다",
+      "간선을 가중치 순으로 정렬하고 유니온-파인드로 사이클을 막는 크루스칼 방법을 구현할 수 있다",
+      "같은 집합에 속한 두 점을 잇는 간선을 넣어 사이클을 만드는 실수를 찾아 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "cs.algo.greedy",
+      "cs.algo.sorting"
+    ],
+    "related": [
+      "cs.algo.shortest-path"
+    ],
+    "aliases": [
+      "최소 스패닝 트리",
+      "minimum spanning tree",
+      "MST 알고리즘",
+      "최소 비용 신장 트리"
+    ],
+    "refs": [
+      "https://xlinux.nist.gov/dads/HTML/minimumSpanningTree.html",
+      "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-12-notes/"
+    ]
+  },
+  {
     "id": "cs.os.process",
     "title": "프로세스",
     "en": "Process",
@@ -7469,6 +7536,118 @@
     "refs": [
       "https://xlinux.nist.gov/dads/HTML/balancedtree.html",
       "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec7/"
+    ]
+  },
+  {
+    "id": "cs.algo.kruskal",
+    "title": "크루스칼 알고리즘",
+    "en": "Kruskal's Algorithm",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "알고리즘과 복잡도",
+    "summary": "가장 가벼운 간선부터 차례로 보며 서로 다른 덩어리를 잇는 간선만 골라 최소 신장 트리를 만드는 그리디 방법이다.",
+    "parent": "cs.algo.minimum-spanning-tree",
+    "related": [
+      "cs.algo.prim"
+    ],
+    "aliases": [
+      "크루스칼",
+      "Kruskal",
+      "kruskal algorithm"
+    ],
+    "refs": [
+      "https://xlinux.nist.gov/dads/HTML/kruskalsalgo.html"
+    ]
+  },
+  {
+    "id": "cs.algo.prim",
+    "title": "프림 알고리즘",
+    "en": "Prim's Algorithm",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "알고리즘과 복잡도",
+    "summary": "한 정점에서 시작해 지금까지 만든 트리에 붙일 수 있는 가장 가벼운 간선을 우선순위 큐로 골라 하나씩 늘리는 최소 신장 트리 방법이다.",
+    "parent": "cs.algo.minimum-spanning-tree",
+    "related": [
+      "cs.algo.kruskal",
+      "cs.algo.dijkstra"
+    ],
+    "aliases": [
+      "프림",
+      "Prim",
+      "Prim-Jarnik",
+      "프림-야르니크"
+    ],
+    "refs": [
+      "https://xlinux.nist.gov/dads/HTML/primJarnik.html",
+      "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-12-notes/"
+    ]
+  },
+  {
+    "id": "cs.dsa.union-find",
+    "title": "유니온-파인드(서로소 집합 자료구조)",
+    "en": "Union-Find (Disjoint-Set Data Structure)",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "자료구조",
+    "summary": "원소들을 겹치지 않는 묶음으로 나눠 두고 두 원소가 같은 묶음인지 찾기와 두 묶음 합치기를 빠르게 해 주는 자료구조다.",
+    "parent": "cs.algo.minimum-spanning-tree",
+    "aliases": [
+      "유니온 파인드",
+      "union-find",
+      "disjoint set",
+      "서로소 집합",
+      "DSU",
+      "disjoint-set union"
+    ],
+    "refs": [
+      "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-12-notes/"
+    ]
+  },
+  {
+    "id": "cs.os.writer-starvation",
+    "title": "쓰기 스레드 기아",
+    "en": "Writer Starvation",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "읽기 스레드가 끊임없이 읽기 잠금을 잡아 기다리는 쓰기 스레드가 오래도록 잠금을 얻지 못하는 현상이다.",
+    "parent": "cs.os.reader-writer-lock",
+    "aliases": [
+      "writer starvation",
+      "쓰기 기아",
+      "rwlock 쓰기 기아",
+      "PTHREAD_RWLOCK_PREFER_WRITER_NONRECURSIVE_NP"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man3/pthread_rwlockattr_setkind_np.3.html"
+    ]
+  },
+  {
+    "id": "cs.algo.connected-components",
+    "title": "연결 요소",
+    "en": "Connected Components",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "알고리즘과 복잡도",
+    "summary": "무방향 그래프에서 서로 길이 이어진 정점끼리 묶은 덩어리로, 아직 안 간 정점마다 BFS나 DFS를 새로 시작해 그 개수를 센다.",
+    "parent": "cs.algo.graph-traversal",
+    "related": [
+      "cs.dsa.union-find"
+    ],
+    "aliases": [
+      "연결 성분",
+      "connected component",
+      "섬 개수 세기",
+      "그래프 덩어리"
+    ],
+    "refs": [
+      "https://xlinux.nist.gov/dads/HTML/connectedComponents.html"
     ]
   },
   {

@@ -5994,6 +5994,73 @@
     ]
   },
   {
+    "id": "rag.vector-db.qdrant-hybrid-query",
+    "title": "Qdrant 하이브리드 검색 만들기: prefetch와 결합",
+    "en": "Qdrant Hybrid Queries with Prefetch and Fusion",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "밀집 벡터와 희소 벡터로 따로 찾은 후보를 Qdrant 질의 한 번에 모아 RRF나 DBSF로 한 순위표로 합치는 방법이다.",
+    "objectives": [
+      "밀집·희소 명명 벡터를 함께 가진 컬렉션을 만들고 점을 넣을 수 있다",
+      "prefetch 두 개와 RRF 결합으로 하이브리드 질의를 짤 수 있다",
+      "prefetch limit이 최종 limit보다 작아 결과가 비는 실수를 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "rag.vector-db.qdrant-quickstart"
+    ],
+    "related": [
+      "rag.retrieval.keyword-vs-vector",
+      "rag.retrieval.rrf"
+    ],
+    "aliases": [
+      "Qdrant hybrid search",
+      "Qdrant 하이브리드 질의",
+      "Qdrant Query API 하이브리드",
+      "Qdrant fusion"
+    ],
+    "refs": [
+      "https://qdrant.tech/documentation/search/hybrid-queries/",
+      "https://qdrant.tech/documentation/manage-data/vectors/"
+    ]
+  },
+  {
+    "id": "rag.vector-db.pinecone-document-search",
+    "title": "Pinecone 통합 임베딩 인덱스로 의미·키워드 검색하기",
+    "en": "Pinecone Integrated Embedding Index Search",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "벡터를 직접 만들지 않고 글만 올려 Pinecone이 임베딩하게 한 뒤 의미 검색과 BM25 키워드 검색을 각각 돌리는 방법이다.",
+    "objectives": [
+      "임베딩과 전문 검색을 켠 문자열 필드로 스키마를 정의해 인덱스를 만들 수 있다",
+      "글과 메타데이터를 올리고 비동기 색인을 기다린 뒤 검색할 수 있다",
+      "score_by를 embed와 text로 바꿔 의미 검색과 키워드 검색 결과를 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.vector-db.basics"
+    ],
+    "related": [
+      "rag.vector-db.qdrant-hybrid-query",
+      "rag.retrieval.keyword-vs-vector"
+    ],
+    "aliases": [
+      "Pinecone quickstart",
+      "Pinecone 시작하기",
+      "Pinecone 문서 검색",
+      "파인콘 검색",
+      "Pinecone documents.search"
+    ],
+    "refs": [
+      "https://docs.pinecone.io/guides/get-started/quickstart",
+      "https://docs.pinecone.io/guides/search/integrated-embedding"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "rag.agent.node-config",
     "title": "LangGraph 노드 설정: 시간 제한·오류 처리·캐시",
     "en": "Configuring LangGraph Nodes: Timeouts, Error Handlers and Caching",
@@ -7080,6 +7147,67 @@
     ]
   },
   {
+    "id": "rag.vector-db.qdrant-named-vectors",
+    "title": "Qdrant 명명 벡터",
+    "en": "Qdrant Named Vectors",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "한 점에 이름 붙인 벡터를 여럿 담고 질의 때 using으로 어느 벡터 공간을 찾을지 고르는 Qdrant의 방식이다.",
+    "parent": "rag.vector-db.qdrant-hybrid-query",
+    "aliases": [
+      "named vectors",
+      "Qdrant using",
+      "Qdrant 여러 벡터",
+      "sparse_vectors_config"
+    ],
+    "refs": [
+      "https://qdrant.tech/documentation/manage-data/vectors/"
+    ]
+  },
+  {
+    "id": "rag.vector-db.qdrant-prefetch",
+    "title": "Qdrant prefetch",
+    "en": "Qdrant Prefetch",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "본 질의보다 먼저 돌려 후보를 모으는 하위 질의로, 결과를 본 질의가 결합하거나 다시 채점한다.",
+    "parent": "rag.vector-db.qdrant-hybrid-query",
+    "aliases": [
+      "Qdrant prefetch 질의",
+      "models.Prefetch",
+      "Qdrant 다단계 질의",
+      "Qdrant multi-stage query"
+    ],
+    "refs": [
+      "https://qdrant.tech/documentation/search/hybrid-queries/"
+    ]
+  },
+  {
+    "id": "rag.vector-db.pinecone-integrated-embedding",
+    "title": "Pinecone 통합 임베딩",
+    "en": "Pinecone Integrated Embedding",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "벡터 DB",
+    "summary": "스키마의 문자열 필드에 임베딩 설정을 달아 두면 Pinecone이 쓰기와 검색 때 글을 벡터로 바꿔 주는 기능이다.",
+    "parent": "rag.vector-db.pinecone-document-search",
+    "aliases": [
+      "integrated embedding",
+      "Pinecone embed 필드",
+      "Pinecone 호스팅 임베딩"
+    ],
+    "refs": [
+      "https://docs.pinecone.io/guides/search/integrated-embedding"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "rag.retrieval.mmr",
     "title": "MMR(최대 한계 관련성)",
     "en": "Maximum Marginal Relevance",
@@ -7770,6 +7898,51 @@
     "refs": [
       "https://docs.haystack.deepset.ai/docs/components"
     ]
+  },
+  {
+    "id": "rag.vector-db.qdrant-dbsf",
+    "title": "DBSF(분포 기반 점수 결합)",
+    "en": "Distribution-Based Score Fusion",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "검색기마다 점수를 평균과 표준편차로 정규화한 뒤 더해 하나의 순위를 만드는 결합 방식으로, 순위만 보는 RRF와 다르다.",
+    "parent": "rag.vector-db.qdrant-hybrid-query",
+    "related": [
+      "rag.retrieval.rrf"
+    ],
+    "aliases": [
+      "DBSF",
+      "distribution-based score fusion",
+      "분포 기반 점수 결합",
+      "fusion dbsf"
+    ],
+    "refs": [
+      "https://qdrant.tech/documentation/search/hybrid-queries/"
+    ]
+  },
+  {
+    "id": "rag.vector-db.pinecone-score-by",
+    "title": "Pinecone score_by(embed·text)",
+    "en": "Pinecone score_by Clause",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "Pinecone 검색에서 의미 유사도로 매길지 BM25 낱말 일치로 매길지 정하는 인자로, 두 결과의 점수는 서로 비교할 수 없다.",
+    "parent": "rag.vector-db.pinecone-document-search",
+    "aliases": [
+      "score_by",
+      "Pinecone 점수 방식",
+      "Pinecone text 검색",
+      "Pinecone embed 검색"
+    ],
+    "refs": [
+      "https://docs.pinecone.io/guides/get-started/quickstart"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "rag.retrieval.quality",

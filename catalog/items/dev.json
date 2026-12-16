@@ -4934,6 +4934,38 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "dev.basics.npm-lockfile-ci",
+    "title": "package-lock.json과 npm ci로 같은 패키지 설치하기",
+    "en": "Reproducible Installs with package-lock.json and npm ci",
+    "kind": "topic",
+    "level": 3,
+    "importance": 1,
+    "group": "개발 환경",
+    "summary": "npm이 만든 잠금 파일을 저장소에 함께 올리고, 다른 컴퓨터와 CI에서는 npm ci로 그 파일에 적힌 버전 그대로 설치하는 방법이다.",
+    "objectives": [
+      "package-lock.json이 언제 생기고 왜 저장소에 함께 올려야 하는지 설명할 수 있다",
+      "npm install과 npm ci가 잠금 파일·node_modules를 다루는 방식의 차이를 구분할 수 있다",
+      "package.json과 잠금 파일이 어긋나 npm ci가 실패할 때 npm install로 잠금 파일을 다시 맞출 수 있다"
+    ],
+    "prerequisites": [
+      "dev.basics.package-manager-idea"
+    ],
+    "related": [
+      "dev.basics.uv-project",
+      "dev.basics.uv-lock-file"
+    ],
+    "aliases": [
+      "package-lock.json",
+      "npm ci",
+      "npm 잠금 파일",
+      "npm lockfile"
+    ],
+    "refs": [
+      "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json",
+      "https://docs.npmjs.com/cli/v10/commands/npm-ci"
+    ]
+  },
+  {
     "id": "dev.test.tdd",
     "title": "테스트 먼저 쓰기: TDD",
     "en": "Test-Driven Development",
@@ -5798,6 +5830,74 @@
     ],
     "refs": [
       "https://mypy.readthedocs.io/en/stable/getting_started.html"
+    ]
+  },
+  {
+    "id": "dev.test.vitest-mocking",
+    "title": "Vitest 모킹: vi.fn·vi.spyOn·vi.mock",
+    "en": "Mocking in Vitest: vi.fn, vi.spyOn, and vi.mock",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "테스트",
+    "summary": "Vitest의 vi.fn으로 가짜 함수를 만들고 vi.spyOn·vi.mock으로 기존 함수나 모듈을 바꿔 끼워, 외부 호출 없이 무엇이 어떤 인수로 불렸는지 확인한다.",
+    "objectives": [
+      "새 가짜 함수가 필요할 때는 vi.fn, 기존 객체의 메서드를 지켜볼 때는 vi.spyOn을 골라 쓸 수 있다",
+      "toHaveBeenCalledTimes와 toHaveBeenCalledWith로 호출 횟수와 인수를 단언할 수 있다",
+      "vi.mock과 importOriginal로 모듈 전체나 일부 내보내기만 바꿔 끼울 수 있다",
+      "테스트마다 모의 상태를 되돌려 다른 테스트로 새지 않게 할 수 있다"
+    ],
+    "prerequisites": [
+      "dev.test.vitest-first"
+    ],
+    "related": [
+      "be.test.mocking",
+      "dev.test.mock-patch-target"
+    ],
+    "aliases": [
+      "Vitest 모킹",
+      "vitest mock",
+      "vi.fn",
+      "vi.spyOn",
+      "Vitest 스파이",
+      "vi.mock"
+    ],
+    "refs": [
+      "https://vitest.dev/guide/mocking",
+      "https://vitest.dev/guide/mocking/functions",
+      "https://vitest.dev/guide/mocking/modules"
+    ]
+  },
+  {
+    "id": "dev.test.vitest-snapshot",
+    "title": "Vitest 스냅샷 테스트: 저장한 결과와 비교하기",
+    "en": "Snapshot Testing with Vitest",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "테스트",
+    "summary": "함수나 화면의 출력을 처음 실행 때 파일로 저장해 두고, 다음부터는 그 저장본과 비교해 뜻하지 않은 변화를 잡는 테스트 방식이다.",
+    "objectives": [
+      "toMatchSnapshot으로 스냅샷을 만들고 생성된 __snapshots__ 파일을 읽을 수 있다",
+      "스냅샷이 어긋났을 때 버그인지 의도한 변경인지 판단하고 -u나 감시 모드의 u 키로 갱신할 수 있다",
+      "스냅샷 파일을 코드와 함께 커밋하고 리뷰에서 바뀐 내용을 확인할 수 있다",
+      "CI에서는 스냅샷이 새로 쓰이지 않고 없거나 남는 스냅샷도 실패로 처리된다는 점을 알고 대비할 수 있다"
+    ],
+    "prerequisites": [
+      "dev.test.vitest-first"
+    ],
+    "related": [
+      "dev.test.vitest-tobe-toequal"
+    ],
+    "aliases": [
+      "스냅샷 테스트",
+      "snapshot test",
+      "toMatchSnapshot",
+      "vitest -u",
+      "__snapshots__"
+    ],
+    "refs": [
+      "https://vitest.dev/guide/snapshot"
     ]
   },
   {
@@ -6817,6 +6917,75 @@
     ]
   },
   {
+    "id": "dev.basics.npm-version-ranges",
+    "title": "npm 버전 범위: ^와 ~",
+    "en": "npm Version Ranges: Caret and Tilde",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "개발 환경",
+    "summary": "package.json의 ^1.2.3은 주 버전이 같은 새 버전까지, ~1.2.3은 부 버전이 같은 수정 버전까지 받아들인다는 뜻의 버전 범위 표기다.",
+    "parent": "dev.basics.npm-lockfile-ci",
+    "related": [
+      "dev.git.semver"
+    ],
+    "aliases": [
+      "캐럿 범위",
+      "틸드 범위",
+      "caret range",
+      "tilde range",
+      "npm 버전 범위",
+      "semver range"
+    ],
+    "refs": [
+      "https://docs.npmjs.com/cli/v10/configuring-npm/package-json#dependencies",
+      "https://github.com/npm/node-semver#versions"
+    ]
+  },
+  {
+    "id": "dev.test.vi-mock-hoisting",
+    "title": "vi.mock 끌어올림과 vi.hoisted",
+    "en": "vi.mock Hoisting and vi.hoisted",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "테스트",
+    "summary": "vi.mock은 어디에 써도 파일 맨 위로 옮겨져 import보다 먼저 실행되므로, 팩토리 안에서 바깥 변수를 쓰려면 vi.hoisted로 값을 함께 끌어올려야 한다.",
+    "parent": "dev.test.vitest-mocking",
+    "aliases": [
+      "vi.mock 호이스팅",
+      "vi.mock hoisting",
+      "vi.hoisted"
+    ],
+    "refs": [
+      "https://vitest.dev/api/vi"
+    ]
+  },
+  {
+    "id": "dev.git.switch-vs-checkout",
+    "title": "git switch와 git checkout",
+    "en": "git switch vs git checkout",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "Git",
+    "summary": "git checkout은 브랜치 전환과 파일 복원을 함께 맡고, git switch는 브랜치 전환만 하며 새 브랜치는 git switch -c로 만든다.",
+    "related": [
+      "dev.git.restore",
+      "dev.git.detached-head"
+    ],
+    "aliases": [
+      "git switch",
+      "git switch -c",
+      "git checkout -b",
+      "git switch -"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/git-switch",
+      "https://git-scm.com/docs/git-checkout"
+    ]
+  },
+  {
     "id": "dev.git.upstream-remote",
     "title": "업스트림 원격",
     "en": "Upstream Remote",
@@ -7402,6 +7571,72 @@
       "mypy strict",
       "mypy --strict 옵션",
       "disallow-untyped-defs"
+    ]
+  },
+  {
+    "id": "dev.test.inline-snapshot",
+    "title": "인라인 스냅샷(toMatchInlineSnapshot)",
+    "en": "Inline Snapshots",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "테스트",
+    "summary": "스냅샷을 별도 파일이 아니라 테스트 코드 안의 문자열로 적어 두어, 기대하는 출력을 테스트를 읽으며 바로 볼 수 있게 하는 방식이다.",
+    "parent": "dev.test.vitest-snapshot",
+    "aliases": [
+      "인라인 스냅샷",
+      "inline snapshot",
+      "toMatchInlineSnapshot"
+    ],
+    "refs": [
+      "https://vitest.dev/guide/snapshot#inline-snapshots"
+    ]
+  },
+  {
+    "id": "dev.git.co-authored-by",
+    "title": "공동 작성자 트레일러(Co-authored-by)",
+    "en": "Co-authored-by Trailer",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "Git",
+    "summary": "커밋 메시지 끝에 빈 줄을 두고 Co-authored-by: 이름 <이메일> 줄을 더해, 함께 작업한 사람을 그 커밋의 작성자로 함께 올리는 표기다.",
+    "related": [
+      "ax.coding.commit-attribution"
+    ],
+    "aliases": [
+      "Co-authored-by",
+      "공동 작성자",
+      "co-author commit",
+      "여러 작성자 커밋"
+    ],
+    "refs": [
+      "https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors"
+    ]
+  },
+  {
+    "id": "dev.dsa.bisect-insort",
+    "title": "bisect로 정렬된 리스트에서 자리 찾기",
+    "en": "Using the bisect Module",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "자료구조와 알고리즘",
+    "summary": "정렬된 리스트에서 bisect로 값이 들어갈 자리를 빠르게 찾고 insort로 순서를 지키며 끼워 넣는 표준 라이브러리 모듈로, 점수 구간 나누기 같은 범위 찾기에 쓴다.",
+    "parent": "dev.dsa.collections-choice",
+    "related": [
+      "cs.algo.binary-search"
+    ],
+    "aliases": [
+      "bisect.insort",
+      "bisect_left",
+      "bisect_right",
+      "insort",
+      "정렬 유지 삽입"
+    ],
+    "refs": [
+      "https://docs.python.org/3/library/bisect.html",
+      "https://docs.python.org/3/tutorial/stdlib2.html#tools-for-working-with-lists"
     ]
   },
   {

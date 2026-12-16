@@ -1,5 +1,5 @@
 {
- "version": "0.126.0",
+ "version": "0.127.0",
  "domains": [
   {
    "prefix": "dev",
@@ -5401,6 +5401,39 @@
    "domain": "dev"
   },
   {
+   "id": "dev.basics.npm-lockfile-ci",
+   "title": "package-lock.json과 npm ci로 같은 패키지 설치하기",
+   "en": "Reproducible Installs with package-lock.json and npm ci",
+   "kind": "topic",
+   "level": 3,
+   "importance": 1,
+   "group": "개발 환경",
+   "summary": "npm이 만든 잠금 파일을 저장소에 함께 올리고, 다른 컴퓨터와 CI에서는 npm ci로 그 파일에 적힌 버전 그대로 설치하는 방법이다.",
+   "objectives": [
+    "package-lock.json이 언제 생기고 왜 저장소에 함께 올려야 하는지 설명할 수 있다",
+    "npm install과 npm ci가 잠금 파일·node_modules를 다루는 방식의 차이를 구분할 수 있다",
+    "package.json과 잠금 파일이 어긋나 npm ci가 실패할 때 npm install로 잠금 파일을 다시 맞출 수 있다"
+   ],
+   "prerequisites": [
+    "dev.basics.package-manager-idea"
+   ],
+   "related": [
+    "dev.basics.uv-project",
+    "dev.basics.uv-lock-file"
+   ],
+   "aliases": [
+    "package-lock.json",
+    "npm ci",
+    "npm 잠금 파일",
+    "npm lockfile"
+   ],
+   "refs": [
+    "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json",
+    "https://docs.npmjs.com/cli/v10/commands/npm-ci"
+   ],
+   "domain": "dev"
+  },
+  {
    "id": "dev.test.tdd",
    "title": "테스트 먼저 쓰기: TDD",
    "en": "Test-Driven Development",
@@ -6290,6 +6323,76 @@
    ],
    "refs": [
     "https://mypy.readthedocs.io/en/stable/getting_started.html"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.test.vitest-mocking",
+   "title": "Vitest 모킹: vi.fn·vi.spyOn·vi.mock",
+   "en": "Mocking in Vitest: vi.fn, vi.spyOn, and vi.mock",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "테스트",
+   "summary": "Vitest의 vi.fn으로 가짜 함수를 만들고 vi.spyOn·vi.mock으로 기존 함수나 모듈을 바꿔 끼워, 외부 호출 없이 무엇이 어떤 인수로 불렸는지 확인한다.",
+   "objectives": [
+    "새 가짜 함수가 필요할 때는 vi.fn, 기존 객체의 메서드를 지켜볼 때는 vi.spyOn을 골라 쓸 수 있다",
+    "toHaveBeenCalledTimes와 toHaveBeenCalledWith로 호출 횟수와 인수를 단언할 수 있다",
+    "vi.mock과 importOriginal로 모듈 전체나 일부 내보내기만 바꿔 끼울 수 있다",
+    "테스트마다 모의 상태를 되돌려 다른 테스트로 새지 않게 할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.test.vitest-first"
+   ],
+   "related": [
+    "be.test.mocking",
+    "dev.test.mock-patch-target"
+   ],
+   "aliases": [
+    "Vitest 모킹",
+    "vitest mock",
+    "vi.fn",
+    "vi.spyOn",
+    "Vitest 스파이",
+    "vi.mock"
+   ],
+   "refs": [
+    "https://vitest.dev/guide/mocking",
+    "https://vitest.dev/guide/mocking/functions",
+    "https://vitest.dev/guide/mocking/modules"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.test.vitest-snapshot",
+   "title": "Vitest 스냅샷 테스트: 저장한 결과와 비교하기",
+   "en": "Snapshot Testing with Vitest",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "테스트",
+   "summary": "함수나 화면의 출력을 처음 실행 때 파일로 저장해 두고, 다음부터는 그 저장본과 비교해 뜻하지 않은 변화를 잡는 테스트 방식이다.",
+   "objectives": [
+    "toMatchSnapshot으로 스냅샷을 만들고 생성된 __snapshots__ 파일을 읽을 수 있다",
+    "스냅샷이 어긋났을 때 버그인지 의도한 변경인지 판단하고 -u나 감시 모드의 u 키로 갱신할 수 있다",
+    "스냅샷 파일을 코드와 함께 커밋하고 리뷰에서 바뀐 내용을 확인할 수 있다",
+    "CI에서는 스냅샷이 새로 쓰이지 않고 없거나 남는 스냅샷도 실패로 처리된다는 점을 알고 대비할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.test.vitest-first"
+   ],
+   "related": [
+    "dev.test.vitest-tobe-toequal"
+   ],
+   "aliases": [
+    "스냅샷 테스트",
+    "snapshot test",
+    "toMatchSnapshot",
+    "vitest -u",
+    "__snapshots__"
+   ],
+   "refs": [
+    "https://vitest.dev/guide/snapshot"
    ],
    "domain": "dev"
   },
@@ -7356,6 +7459,78 @@
    "domain": "dev"
   },
   {
+   "id": "dev.basics.npm-version-ranges",
+   "title": "npm 버전 범위: ^와 ~",
+   "en": "npm Version Ranges: Caret and Tilde",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "개발 환경",
+   "summary": "package.json의 ^1.2.3은 주 버전이 같은 새 버전까지, ~1.2.3은 부 버전이 같은 수정 버전까지 받아들인다는 뜻의 버전 범위 표기다.",
+   "parent": "dev.basics.npm-lockfile-ci",
+   "related": [
+    "dev.git.semver"
+   ],
+   "aliases": [
+    "캐럿 범위",
+    "틸드 범위",
+    "caret range",
+    "tilde range",
+    "npm 버전 범위",
+    "semver range"
+   ],
+   "refs": [
+    "https://docs.npmjs.com/cli/v10/configuring-npm/package-json#dependencies",
+    "https://github.com/npm/node-semver#versions"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.test.vi-mock-hoisting",
+   "title": "vi.mock 끌어올림과 vi.hoisted",
+   "en": "vi.mock Hoisting and vi.hoisted",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "테스트",
+   "summary": "vi.mock은 어디에 써도 파일 맨 위로 옮겨져 import보다 먼저 실행되므로, 팩토리 안에서 바깥 변수를 쓰려면 vi.hoisted로 값을 함께 끌어올려야 한다.",
+   "parent": "dev.test.vitest-mocking",
+   "aliases": [
+    "vi.mock 호이스팅",
+    "vi.mock hoisting",
+    "vi.hoisted"
+   ],
+   "refs": [
+    "https://vitest.dev/api/vi"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.switch-vs-checkout",
+   "title": "git switch와 git checkout",
+   "en": "git switch vs git checkout",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "Git",
+   "summary": "git checkout은 브랜치 전환과 파일 복원을 함께 맡고, git switch는 브랜치 전환만 하며 새 브랜치는 git switch -c로 만든다.",
+   "related": [
+    "dev.git.restore",
+    "dev.git.detached-head"
+   ],
+   "aliases": [
+    "git switch",
+    "git switch -c",
+    "git checkout -b",
+    "git switch -"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/git-switch",
+    "https://git-scm.com/docs/git-checkout"
+   ],
+   "domain": "dev"
+  },
+  {
    "id": "dev.git.upstream-remote",
    "title": "업스트림 원격",
    "en": "Upstream Remote",
@@ -7968,6 +8143,75 @@
     "mypy strict",
     "mypy --strict 옵션",
     "disallow-untyped-defs"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.test.inline-snapshot",
+   "title": "인라인 스냅샷(toMatchInlineSnapshot)",
+   "en": "Inline Snapshots",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "테스트",
+   "summary": "스냅샷을 별도 파일이 아니라 테스트 코드 안의 문자열로 적어 두어, 기대하는 출력을 테스트를 읽으며 바로 볼 수 있게 하는 방식이다.",
+   "parent": "dev.test.vitest-snapshot",
+   "aliases": [
+    "인라인 스냅샷",
+    "inline snapshot",
+    "toMatchInlineSnapshot"
+   ],
+   "refs": [
+    "https://vitest.dev/guide/snapshot#inline-snapshots"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.co-authored-by",
+   "title": "공동 작성자 트레일러(Co-authored-by)",
+   "en": "Co-authored-by Trailer",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "Git",
+   "summary": "커밋 메시지 끝에 빈 줄을 두고 Co-authored-by: 이름 <이메일> 줄을 더해, 함께 작업한 사람을 그 커밋의 작성자로 함께 올리는 표기다.",
+   "related": [
+    "ax.coding.commit-attribution"
+   ],
+   "aliases": [
+    "Co-authored-by",
+    "공동 작성자",
+    "co-author commit",
+    "여러 작성자 커밋"
+   ],
+   "refs": [
+    "https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.dsa.bisect-insort",
+   "title": "bisect로 정렬된 리스트에서 자리 찾기",
+   "en": "Using the bisect Module",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "자료구조와 알고리즘",
+   "summary": "정렬된 리스트에서 bisect로 값이 들어갈 자리를 빠르게 찾고 insort로 순서를 지키며 끼워 넣는 표준 라이브러리 모듈로, 점수 구간 나누기 같은 범위 찾기에 쓴다.",
+   "parent": "dev.dsa.collections-choice",
+   "related": [
+    "cs.algo.binary-search"
+   ],
+   "aliases": [
+    "bisect.insort",
+    "bisect_left",
+    "bisect_right",
+    "insort",
+    "정렬 유지 삽입"
+   ],
+   "refs": [
+    "https://docs.python.org/3/library/bisect.html",
+    "https://docs.python.org/3/tutorial/stdlib2.html#tools-for-working-with-lists"
    ],
    "domain": "dev"
   },
@@ -20057,6 +20301,75 @@
    "domain": "cs"
   },
   {
+   "id": "cs.os.reader-writer-lock",
+   "title": "읽기-쓰기 잠금: 읽기는 함께, 쓰기는 혼자",
+   "en": "Reader-Writer Locks",
+   "kind": "topic",
+   "level": 3,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "읽기만 하는 스레드는 여럿이 동시에 들어오게 하고 고치는 스레드만 혼자 들어오게 해 읽기가 많은 공유 데이터를 지키는 잠금이다.",
+   "objectives": [
+    "읽기 잠금과 쓰기 잠금이 각각 누구와 함께 잡힐 수 있는지 구분할 수 있다",
+    "읽기가 대부분인 공유 데이터에 뮤텍스 대신 읽기-쓰기 잠금을 쓸지 판단할 수 있다",
+    "쓰기 잠금을 쥔 스레드가 같은 잠금에 읽기 잠금을 다시 걸어 교착에 빠지는 실수를 찾아 고칠 수 있다"
+   ],
+   "prerequisites": [
+    "cs.os.mutex-lock"
+   ],
+   "related": [
+    "cs.os.mutex-lock",
+    "be.async.semaphore"
+   ],
+   "aliases": [
+    "읽기 쓰기 락",
+    "reader-writer lock",
+    "rwlock",
+    "RW 락",
+    "공유 읽기 잠금",
+    "pthread_rwlock"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man3/pthread_rwlock_rdlock.3p.html",
+    "https://man7.org/linux/man-pages/man3/pthread_rwlockattr_setkind_np.3.html",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.algo.minimum-spanning-tree",
+   "title": "최소 신장 트리: 모든 점을 가장 싸게 잇기",
+   "en": "Minimum Spanning Tree",
+   "kind": "topic",
+   "level": 3,
+   "importance": 3,
+   "group": "알고리즘과 복잡도",
+   "summary": "가중 그래프의 모든 정점을 사이클 없이 이으면서 간선 가중치 합이 가장 작은 트리를 크루스칼이나 프림 방법으로 구한다.",
+   "objectives": [
+    "한 정점에서 시작해 트리 밖 정점과 잇는 가장 가벼운 간선을 하나씩 더하는 프림 방법의 과정을 설명할 수 있다",
+    "간선을 가중치 순으로 정렬하고 유니온-파인드로 사이클을 막는 크루스칼 방법을 구현할 수 있다",
+    "같은 집합에 속한 두 점을 잇는 간선을 넣어 사이클을 만드는 실수를 찾아 고칠 수 있다"
+   ],
+   "prerequisites": [
+    "cs.algo.greedy",
+    "cs.algo.sorting"
+   ],
+   "related": [
+    "cs.algo.shortest-path"
+   ],
+   "aliases": [
+    "최소 스패닝 트리",
+    "minimum spanning tree",
+    "MST 알고리즘",
+    "최소 비용 신장 트리"
+   ],
+   "refs": [
+    "https://xlinux.nist.gov/dads/HTML/minimumSpanningTree.html",
+    "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-12-notes/"
+   ],
+   "domain": "cs"
+  },
+  {
    "id": "cs.os.process",
    "title": "프로세스",
    "en": "Process",
@@ -21625,6 +21938,123 @@
    "refs": [
     "https://xlinux.nist.gov/dads/HTML/balancedtree.html",
     "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec7/"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.algo.kruskal",
+   "title": "크루스칼 알고리즘",
+   "en": "Kruskal's Algorithm",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "알고리즘과 복잡도",
+   "summary": "가장 가벼운 간선부터 차례로 보며 서로 다른 덩어리를 잇는 간선만 골라 최소 신장 트리를 만드는 그리디 방법이다.",
+   "parent": "cs.algo.minimum-spanning-tree",
+   "related": [
+    "cs.algo.prim"
+   ],
+   "aliases": [
+    "크루스칼",
+    "Kruskal",
+    "kruskal algorithm"
+   ],
+   "refs": [
+    "https://xlinux.nist.gov/dads/HTML/kruskalsalgo.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.algo.prim",
+   "title": "프림 알고리즘",
+   "en": "Prim's Algorithm",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "알고리즘과 복잡도",
+   "summary": "한 정점에서 시작해 지금까지 만든 트리에 붙일 수 있는 가장 가벼운 간선을 우선순위 큐로 골라 하나씩 늘리는 최소 신장 트리 방법이다.",
+   "parent": "cs.algo.minimum-spanning-tree",
+   "related": [
+    "cs.algo.kruskal",
+    "cs.algo.dijkstra"
+   ],
+   "aliases": [
+    "프림",
+    "Prim",
+    "Prim-Jarnik",
+    "프림-야르니크"
+   ],
+   "refs": [
+    "https://xlinux.nist.gov/dads/HTML/primJarnik.html",
+    "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-12-notes/"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.dsa.union-find",
+   "title": "유니온-파인드(서로소 집합 자료구조)",
+   "en": "Union-Find (Disjoint-Set Data Structure)",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "자료구조",
+   "summary": "원소들을 겹치지 않는 묶음으로 나눠 두고 두 원소가 같은 묶음인지 찾기와 두 묶음 합치기를 빠르게 해 주는 자료구조다.",
+   "parent": "cs.algo.minimum-spanning-tree",
+   "aliases": [
+    "유니온 파인드",
+    "union-find",
+    "disjoint set",
+    "서로소 집합",
+    "DSU",
+    "disjoint-set union"
+   ],
+   "refs": [
+    "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-12-notes/"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.writer-starvation",
+   "title": "쓰기 스레드 기아",
+   "en": "Writer Starvation",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "읽기 스레드가 끊임없이 읽기 잠금을 잡아 기다리는 쓰기 스레드가 오래도록 잠금을 얻지 못하는 현상이다.",
+   "parent": "cs.os.reader-writer-lock",
+   "aliases": [
+    "writer starvation",
+    "쓰기 기아",
+    "rwlock 쓰기 기아",
+    "PTHREAD_RWLOCK_PREFER_WRITER_NONRECURSIVE_NP"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man3/pthread_rwlockattr_setkind_np.3.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.algo.connected-components",
+   "title": "연결 요소",
+   "en": "Connected Components",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "알고리즘과 복잡도",
+   "summary": "무방향 그래프에서 서로 길이 이어진 정점끼리 묶은 덩어리로, 아직 안 간 정점마다 BFS나 DFS를 새로 시작해 그 개수를 센다.",
+   "parent": "cs.algo.graph-traversal",
+   "related": [
+    "cs.dsa.union-find"
+   ],
+   "aliases": [
+    "연결 성분",
+    "connected component",
+    "섬 개수 세기",
+    "그래프 덩어리"
+   ],
+   "refs": [
+    "https://xlinux.nist.gov/dads/HTML/connectedComponents.html"
    ],
    "domain": "cs"
   },
@@ -33308,6 +33738,107 @@
    "domain": "plan"
   },
   {
+   "id": "plan.figma.grid-auto-layout",
+   "title": "그리드 오토 레이아웃으로 2차원 화면 배치하기",
+   "en": "Grid Auto Layout Flow in Figma",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "Figma와 디자인 시스템",
+   "summary": "행과 열의 칸에 요소를 채워 대시보드·카드 목록 같은 2차원 화면을 프레임 크기에 맞춰 늘고 줄게 만드는 Figma 오토 레이아웃 방식이다.",
+   "objectives": [
+    "행·열 개수와 간격·패딩을 정해 카드 목록이나 대시보드 칸을 그리드 오토 레이아웃으로 만들 수 있다",
+    "트랙 크기를 고정·채우기(fr)·내용 맞춤 중에서 골라 프레임 폭이 바뀌어도 칸 비율을 유지할 수 있다",
+    "Column span·Row span으로 요소가 여러 칸에 걸치게 배치할 수 있다",
+    "그리드 오토 레이아웃과 화면에만 보이는 레이아웃 가이드의 차이를 구분할 수 있다"
+   ],
+   "prerequisites": [
+    "plan.figma.auto-layout"
+   ],
+   "related": [
+    "plan.figma.layout-guides",
+    "plan.figma.auto-layout"
+   ],
+   "aliases": [
+    "그리드 오토 레이아웃",
+    "grid auto layout",
+    "Figma grid flow",
+    "Figma 그리드 흐름"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/31289469907863-Use-the-grid-auto-layout-flow"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.dates-pattern",
+   "title": "날짜를 묻는 질문 설계하기",
+   "en": "Asking Users for Dates",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "기획 기초",
+   "summary": "생일처럼 외우는 날짜, 서류에 적힌 날짜, 대략의 날짜, 예약처럼 가까운 날짜를 구분해 알맞은 입력 방식을 고르는 화면 설계다.",
+   "objectives": [
+    "외우는 날짜에는 일·월·년 입력 칸을, 가까운 날짜 고르기에는 달력 선택기를 골라 쓸 수 있다",
+    "달력 선택기만 두지 않고 직접 입력할 길을 함께 두는 흐름을 설계할 수 있다",
+    "정확한 날짜를 모르는 사용자를 위해 월·년만 받는 질문을 만들 수 있다",
+    "예시 날짜를 일·월 순서가 헷갈리지 않는 값으로 적을 수 있다"
+   ],
+   "prerequisites": [
+    "plan.basics.question-pages"
+   ],
+   "related": [
+    "plan.basics.hint-text",
+    "plan.basics.form-error-messages"
+   ],
+   "aliases": [
+    "날짜 입력 패턴",
+    "dates pattern",
+    "날짜 질문",
+    "date input vs date picker",
+    "날짜 입력 방식"
+   ],
+   "refs": [
+    "https://design-system.service.gov.uk/patterns/dates/"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.check-service-suitable",
+   "title": "자격 확인 질문으로 서비스 대상인지 먼저 알려 주기",
+   "en": "Checking a Service Is Suitable",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "기획 기초",
+   "summary": "자격 조건이 복잡한 서비스에서 신청 전에 짧은 질문 몇 개로 이용 가능 여부·비용·걸리는 시간을 알려 주는 흐름 설계다.",
+   "objectives": [
+    "자격 조건을 시작 페이지에 둘지 확인 질문 흐름으로 만들지 고를 수 있다",
+    "대상이 아닌 사용자를 가능한 한 이른 질문에서 결과 페이지로 보내는 흐름을 그릴 수 있다",
+    "대상이 아니라는 결과 페이지에 이유와 대신 할 일을 적을 수 있다",
+    "확인 질문에서 받은 답을 신청 단계에서 다시 묻지 않게 범위를 정할 수 있다"
+   ],
+   "prerequisites": [
+    "plan.basics.question-pages"
+   ],
+   "related": [
+    "plan.basics.start-page",
+    "plan.basics.question-branching"
+   ],
+   "aliases": [
+    "자격 확인 흐름",
+    "check a service is suitable",
+    "eligibility checker",
+    "자격 확인 질문",
+    "check before you start"
+   ],
+   "refs": [
+    "https://design-system.service.gov.uk/patterns/check-a-service-is-suitable/"
+   ],
+   "domain": "plan"
+  },
+  {
    "id": "plan.figma.branch-and-publish",
    "title": "Figma 브랜치에서 고치고 라이브러리 업데이트 게시하기",
    "en": "Editing in a Figma Branch and Publishing Library Updates",
@@ -34369,6 +34900,30 @@
    "domain": "plan"
   },
   {
+   "id": "plan.figma.ignore-auto-layout",
+   "title": "오토 레이아웃 무시(Ignore auto layout)",
+   "en": "Ignore Auto Layout (Absolute Position)",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "Figma와 디자인 시스템",
+   "summary": "오토 레이아웃 프레임 안에 두되 흐름에서 빼서 배지처럼 부모 기준 원하는 자리에 놓게 하는 설정으로, 예전 이름은 absolute position이다.",
+   "parent": "plan.figma.auto-layout",
+   "related": [
+    "plan.figma.constraints"
+   ],
+   "aliases": [
+    "Figma absolute position",
+    "Figma 절대 위치",
+    "오토 레이아웃 무시",
+    "ignore auto layout"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout"
+   ],
+   "domain": "plan"
+  },
+  {
    "id": "plan.figma.constraints",
    "title": "제약(constraints)",
    "en": "Figma Constraints",
@@ -35000,6 +35555,94 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-15",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.grid-span",
+   "title": "그리드 칸 걸치기(span)",
+   "en": "Grid Column and Row Span",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "그리드 오토 레이아웃 안의 요소가 여러 열이나 행에 걸쳐 차지하게 하는 설정으로, 요소가 채우기(fill) 크기여야 쓸 수 있다.",
+   "parent": "plan.figma.grid-auto-layout",
+   "aliases": [
+    "Figma column span",
+    "Figma row span",
+    "그리드 열 걸치기",
+    "그리드 행 걸치기"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/31289469907863-Use-the-grid-auto-layout-flow"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.grid-fr-track",
+   "title": "그리드 트랙의 fr 비율 크기",
+   "en": "Fractional (fr) Track Sizing in Figma Grid",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "채우기로 둔 그리드 트랙이 남는 공간을 자기 fr 값의 비율만큼 나눠 갖게 하는 크기 단위다.",
+   "parent": "plan.figma.grid-auto-layout",
+   "related": [
+    "plan.figma.hug-fill-fixed"
+   ],
+   "aliases": [
+    "Figma fr 단위",
+    "Figma 그리드 fr",
+    "Figma 그리드 트랙 크기"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/31289469907863-Use-the-grid-auto-layout-flow"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.memorable-date",
+   "title": "기억하는 날짜(memorable date)",
+   "en": "Memorable Date",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "생일처럼 사용자가 이미 외우고 있어 달력에서 고르기보다 일·월·년 칸에 바로 치는 편이 빠른 날짜다.",
+   "parent": "plan.basics.dates-pattern",
+   "aliases": [
+    "memorable date",
+    "외우는 날짜",
+    "생년월일 입력"
+   ],
+   "refs": [
+    "https://design-system.service.gov.uk/patterns/dates/"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.ineligible-result-page",
+   "title": "대상 아님 결과 페이지",
+   "en": "Ineligible Result Page",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "자격 확인 질문에서 대상이 아니라고 판정된 사용자에게 그 이유와 대신 할 수 있는 일을 알려 주는 페이지다.",
+   "parent": "plan.basics.check-service-suitable",
+   "related": [
+    "plan.basics.confirmation-page"
+   ],
+   "aliases": [
+    "자격 없음 안내",
+    "not eligible page",
+    "대상 아님 안내",
+    "ineligible page"
+   ],
+   "refs": [
+    "https://design-system.service.gov.uk/patterns/check-a-service-is-suitable/"
+   ],
    "domain": "plan"
   },
   {
@@ -102647,6 +103290,75 @@
    "domain": "rag"
   },
   {
+   "id": "rag.vector-db.qdrant-hybrid-query",
+   "title": "Qdrant 하이브리드 검색 만들기: prefetch와 결합",
+   "en": "Qdrant Hybrid Queries with Prefetch and Fusion",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "벡터 DB",
+   "summary": "밀집 벡터와 희소 벡터로 따로 찾은 후보를 Qdrant 질의 한 번에 모아 RRF나 DBSF로 한 순위표로 합치는 방법이다.",
+   "objectives": [
+    "밀집·희소 명명 벡터를 함께 가진 컬렉션을 만들고 점을 넣을 수 있다",
+    "prefetch 두 개와 RRF 결합으로 하이브리드 질의를 짤 수 있다",
+    "prefetch limit이 최종 limit보다 작아 결과가 비는 실수를 고칠 수 있다"
+   ],
+   "prerequisites": [
+    "rag.vector-db.qdrant-quickstart"
+   ],
+   "related": [
+    "rag.retrieval.keyword-vs-vector",
+    "rag.retrieval.rrf"
+   ],
+   "aliases": [
+    "Qdrant hybrid search",
+    "Qdrant 하이브리드 질의",
+    "Qdrant Query API 하이브리드",
+    "Qdrant fusion"
+   ],
+   "refs": [
+    "https://qdrant.tech/documentation/search/hybrid-queries/",
+    "https://qdrant.tech/documentation/manage-data/vectors/"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.pinecone-document-search",
+   "title": "Pinecone 통합 임베딩 인덱스로 의미·키워드 검색하기",
+   "en": "Pinecone Integrated Embedding Index Search",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "벡터 DB",
+   "summary": "벡터를 직접 만들지 않고 글만 올려 Pinecone이 임베딩하게 한 뒤 의미 검색과 BM25 키워드 검색을 각각 돌리는 방법이다.",
+   "objectives": [
+    "임베딩과 전문 검색을 켠 문자열 필드로 스키마를 정의해 인덱스를 만들 수 있다",
+    "글과 메타데이터를 올리고 비동기 색인을 기다린 뒤 검색할 수 있다",
+    "score_by를 embed와 text로 바꿔 의미 검색과 키워드 검색 결과를 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.vector-db.basics"
+   ],
+   "related": [
+    "rag.vector-db.qdrant-hybrid-query",
+    "rag.retrieval.keyword-vs-vector"
+   ],
+   "aliases": [
+    "Pinecone quickstart",
+    "Pinecone 시작하기",
+    "Pinecone 문서 검색",
+    "파인콘 검색",
+    "Pinecone documents.search"
+   ],
+   "refs": [
+    "https://docs.pinecone.io/guides/get-started/quickstart",
+    "https://docs.pinecone.io/guides/search/integrated-embedding"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
    "id": "rag.agent.node-config",
    "title": "LangGraph 노드 설정: 시간 제한·오류 처리·캐시",
    "en": "Configuring LangGraph Nodes: Timeouts, Error Handlers and Caching",
@@ -103778,6 +104490,70 @@
    "domain": "rag"
   },
   {
+   "id": "rag.vector-db.qdrant-named-vectors",
+   "title": "Qdrant 명명 벡터",
+   "en": "Qdrant Named Vectors",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "벡터 DB",
+   "summary": "한 점에 이름 붙인 벡터를 여럿 담고 질의 때 using으로 어느 벡터 공간을 찾을지 고르는 Qdrant의 방식이다.",
+   "parent": "rag.vector-db.qdrant-hybrid-query",
+   "aliases": [
+    "named vectors",
+    "Qdrant using",
+    "Qdrant 여러 벡터",
+    "sparse_vectors_config"
+   ],
+   "refs": [
+    "https://qdrant.tech/documentation/manage-data/vectors/"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.qdrant-prefetch",
+   "title": "Qdrant prefetch",
+   "en": "Qdrant Prefetch",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "벡터 DB",
+   "summary": "본 질의보다 먼저 돌려 후보를 모으는 하위 질의로, 결과를 본 질의가 결합하거나 다시 채점한다.",
+   "parent": "rag.vector-db.qdrant-hybrid-query",
+   "aliases": [
+    "Qdrant prefetch 질의",
+    "models.Prefetch",
+    "Qdrant 다단계 질의",
+    "Qdrant multi-stage query"
+   ],
+   "refs": [
+    "https://qdrant.tech/documentation/search/hybrid-queries/"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.pinecone-integrated-embedding",
+   "title": "Pinecone 통합 임베딩",
+   "en": "Pinecone Integrated Embedding",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "벡터 DB",
+   "summary": "스키마의 문자열 필드에 임베딩 설정을 달아 두면 Pinecone이 쓰기와 검색 때 글을 벡터로 바꿔 주는 기능이다.",
+   "parent": "rag.vector-db.pinecone-document-search",
+   "aliases": [
+    "integrated embedding",
+    "Pinecone embed 필드",
+    "Pinecone 호스팅 임베딩"
+   ],
+   "refs": [
+    "https://docs.pinecone.io/guides/search/integrated-embedding"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
    "id": "rag.retrieval.mmr",
    "title": "MMR(최대 한계 관련성)",
    "en": "Maximum Marginal Relevance",
@@ -104497,6 +105273,53 @@
    "refs": [
     "https://docs.haystack.deepset.ai/docs/components"
    ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.qdrant-dbsf",
+   "title": "DBSF(분포 기반 점수 결합)",
+   "en": "Distribution-Based Score Fusion",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "벡터 DB",
+   "summary": "검색기마다 점수를 평균과 표준편차로 정규화한 뒤 더해 하나의 순위를 만드는 결합 방식으로, 순위만 보는 RRF와 다르다.",
+   "parent": "rag.vector-db.qdrant-hybrid-query",
+   "related": [
+    "rag.retrieval.rrf"
+   ],
+   "aliases": [
+    "DBSF",
+    "distribution-based score fusion",
+    "분포 기반 점수 결합",
+    "fusion dbsf"
+   ],
+   "refs": [
+    "https://qdrant.tech/documentation/search/hybrid-queries/"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.pinecone-score-by",
+   "title": "Pinecone score_by(embed·text)",
+   "en": "Pinecone score_by Clause",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "벡터 DB",
+   "summary": "Pinecone 검색에서 의미 유사도로 매길지 BM25 낱말 일치로 매길지 정하는 인자로, 두 결과의 점수는 서로 비교할 수 없다.",
+   "parent": "rag.vector-db.pinecone-document-search",
+   "aliases": [
+    "score_by",
+    "Pinecone 점수 방식",
+    "Pinecone text 검색",
+    "Pinecone embed 검색"
+   ],
+   "refs": [
+    "https://docs.pinecone.io/guides/get-started/quickstart"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "rag"
   },
   {
@@ -131481,6 +132304,111 @@
    "domain": "ops"
   },
   {
+   "id": "ops.k8s.helm-chart-install",
+   "title": "Helm으로 차트 설치하고 업그레이드하기",
+   "en": "Installing and Upgrading Charts with Helm",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "남이 만든 Helm 차트를 찾아 값을 바꿔 클러스터에 설치하고, 릴리스를 업그레이드하거나 이전 리비전으로 되돌린다.",
+   "objectives": [
+    "helm search와 helm repo로 차트를 찾아 helm install로 이름 있는 릴리스를 만들 수 있다",
+    "values 파일과 --set으로 차트 기본값을 바꾸고 둘이 겹칠 때 어느 쪽이 이기는지 말할 수 있다",
+    "helm upgrade로 설정을 바꾸고 잘못되면 helm history를 보고 helm rollback으로 되돌릴 수 있다",
+    "helm uninstall 뒤에는 되돌릴 수 없다는 점을 알고 --keep-history를 쓸지 정할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.apply-manifest"
+   ],
+   "related": [
+    "ops.k8s.kustomize-overlays"
+   ],
+   "aliases": [
+    "Helm 차트",
+    "helm install",
+    "helm upgrade",
+    "헬름 차트",
+    "Helm chart"
+   ],
+   "refs": [
+    "https://helm.sh/docs/intro/using_helm/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.observe.prometheus-first-scrape",
+   "title": "Prometheus로 지표 모으기 시작하기",
+   "en": "Getting Started with Prometheus Scraping",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "관측",
+   "summary": "Prometheus를 띄우고 설정 파일에 수집 대상을 적어 지표를 모은 뒤, 표현식 화면에서 PromQL로 값과 그래프를 확인한다.",
+   "objectives": [
+    "prometheus.yml의 scrape_configs에 잡과 대상을 추가하고 수집 주기를 정할 수 있다",
+    "웹 화면의 대상 목록에서 수집이 성공했는지 확인할 수 있다",
+    "표현식 화면에서 지표 이름과 레이블로 시계열을 골라 그래프로 볼 수 있다",
+    "_total로 끝나는 카운터는 값 그대로가 아니라 rate()로 감싸 봐야 하는 이유를 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.docker.first-container"
+   ],
+   "related": [
+    "ops.observe.metrics"
+   ],
+   "aliases": [
+    "Prometheus 설치",
+    "프로메테우스 시작",
+    "prometheus.yml",
+    "Prometheus 스크랩",
+    "PromQL 입문"
+   ],
+   "refs": [
+    "https://prometheus.io/docs/prometheus/latest/getting_started/",
+    "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.deploy.cloud-run-deploy",
+   "title": "Cloud Run에 컨테이너 배포하기",
+   "en": "Deploying Containers to Cloud Run",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "배포",
+   "summary": "레지스트리에 올린 컨테이너 이미지를 gcloud run deploy로 Cloud Run 서비스에 올려 공개 URL을 얻고, 문제가 생기면 이전 리비전으로 트래픽을 돌린다.",
+   "objectives": [
+    "gcloud run deploy에 이미지 주소와 리전을 주어 새 서비스를 만들고 공개 여부를 정할 수 있다",
+    "컨테이너가 PORT 환경 변수의 포트와 0.0.0.0에서 요청을 받도록 앱을 고칠 수 있다",
+    "배포마다 새 리비전이 생기는 것을 확인하고 update-traffic으로 이전 리비전에 트래픽을 되돌릴 수 있다",
+    "인스턴스 파일 시스템에 쓴 데이터가 남지 않는다는 점을 알고 저장 위치를 따로 정할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.docker.build-tag-push",
+    "ops.basics.gcloud-cli-first"
+   ],
+   "related": [
+    "ops.deploy.rollout-basics",
+    "ops.network.bind-address"
+   ],
+   "aliases": [
+    "Cloud Run",
+    "gcloud run deploy",
+    "클라우드 런",
+    "Cloud Run 배포"
+   ],
+   "refs": [
+    "https://docs.cloud.google.com/run/docs/deploying",
+    "https://docs.cloud.google.com/run/docs/container-contract",
+    "https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ops"
+  },
+  {
    "id": "ops.docker.compose",
    "title": "Docker Compose",
    "en": "Docker Compose",
@@ -132717,6 +133645,121 @@
     "https://man.openbsd.org/sshd",
     "https://ubuntu.com/server/docs/how-to/security/openssh-server/"
    ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.helm-values-override",
+   "title": "Helm 값 덮어쓰기(-f values 파일과 --set)",
+   "en": "Overriding Helm Values with -f and --set",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "차트의 기본 values를 YAML 파일(-f)이나 명령줄 --set으로 바꾸는 방법으로, 둘을 함께 주면 --set이 우선한다.",
+   "parent": "ops.k8s.helm-chart-install",
+   "aliases": [
+    "values.yaml",
+    "helm --set",
+    "helm -f",
+    "helm get values",
+    "Helm values"
+   ],
+   "refs": [
+    "https://helm.sh/docs/intro/using_helm/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.helm-release-revision",
+   "title": "Helm 릴리스와 리비전",
+   "en": "Helm Releases and Revisions",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "차트를 설치해 생긴 이름 있는 묶음이 릴리스이고, 설치·업그레이드·롤백할 때마다 1부터 늘어나는 번호가 리비전이다.",
+   "parent": "ops.k8s.helm-chart-install",
+   "aliases": [
+    "helm rollback",
+    "helm history",
+    "Helm 릴리스",
+    "Helm release",
+    "Helm 리비전"
+   ],
+   "refs": [
+    "https://helm.sh/docs/intro/using_helm/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.observe.scrape-config",
+   "title": "스크랩 설정(scrape_configs와 scrape_interval)",
+   "en": "Prometheus Scrape Configuration",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "관측",
+   "summary": "Prometheus가 어느 HTTP 주소에서 얼마 간격으로 지표를 가져올지 잡 단위로 적는 설정으로, 전역 주기를 잡마다 바꿀 수 있다.",
+   "parent": "ops.observe.prometheus-first-scrape",
+   "aliases": [
+    "scrape_configs",
+    "scrape_interval",
+    "static_configs",
+    "스크랩 대상",
+    "scrape target"
+   ],
+   "refs": [
+    "https://prometheus.io/docs/prometheus/latest/getting_started/",
+    "https://prometheus.io/docs/prometheus/latest/configuration/configuration/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.observe.promql-rate",
+   "title": "PromQL rate()로 카운터 증가율 보기",
+   "en": "PromQL rate() for Counters",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "관측",
+   "summary": "계속 커지기만 하는 카운터를 [5m] 같은 구간으로 묶어 초당 평균 증가량으로 바꾸는 함수로, 재시작으로 값이 0이 돼도 알아서 처리한다.",
+   "parent": "ops.observe.prometheus-first-scrape",
+   "related": [
+    "ops.observe.recording-rule"
+   ],
+   "aliases": [
+    "PromQL rate",
+    "rate()",
+    "PromQL rate 함수",
+    "카운터 초당 증가율"
+   ],
+   "refs": [
+    "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.deploy.cloud-run-revision",
+   "title": "Cloud Run 리비전과 트래픽 나누기",
+   "en": "Cloud Run Revisions and Traffic Splitting",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "배포",
+   "summary": "배포나 설정 변경마다 생기는 바꿀 수 없는 서비스 버전이 리비전이고, 리비전별로 트래픽 비율을 정해 되돌리거나 조금씩 옮길 수 있다.",
+   "parent": "ops.deploy.cloud-run-deploy",
+   "aliases": [
+    "Cloud Run revision",
+    "update-traffic",
+    "--no-traffic",
+    "Cloud Run 트래픽 분할",
+    "Cloud Run traffic split"
+   ],
+   "refs": [
+    "https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "ops"
   },
   {

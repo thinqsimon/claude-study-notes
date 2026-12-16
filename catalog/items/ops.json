@@ -5880,6 +5880,108 @@
     ]
   },
   {
+    "id": "ops.k8s.helm-chart-install",
+    "title": "Helm으로 차트 설치하고 업그레이드하기",
+    "en": "Installing and Upgrading Charts with Helm",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "남이 만든 Helm 차트를 찾아 값을 바꿔 클러스터에 설치하고, 릴리스를 업그레이드하거나 이전 리비전으로 되돌린다.",
+    "objectives": [
+      "helm search와 helm repo로 차트를 찾아 helm install로 이름 있는 릴리스를 만들 수 있다",
+      "values 파일과 --set으로 차트 기본값을 바꾸고 둘이 겹칠 때 어느 쪽이 이기는지 말할 수 있다",
+      "helm upgrade로 설정을 바꾸고 잘못되면 helm history를 보고 helm rollback으로 되돌릴 수 있다",
+      "helm uninstall 뒤에는 되돌릴 수 없다는 점을 알고 --keep-history를 쓸지 정할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.apply-manifest"
+    ],
+    "related": [
+      "ops.k8s.kustomize-overlays"
+    ],
+    "aliases": [
+      "Helm 차트",
+      "helm install",
+      "helm upgrade",
+      "헬름 차트",
+      "Helm chart"
+    ],
+    "refs": [
+      "https://helm.sh/docs/intro/using_helm/"
+    ]
+  },
+  {
+    "id": "ops.observe.prometheus-first-scrape",
+    "title": "Prometheus로 지표 모으기 시작하기",
+    "en": "Getting Started with Prometheus Scraping",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "관측",
+    "summary": "Prometheus를 띄우고 설정 파일에 수집 대상을 적어 지표를 모은 뒤, 표현식 화면에서 PromQL로 값과 그래프를 확인한다.",
+    "objectives": [
+      "prometheus.yml의 scrape_configs에 잡과 대상을 추가하고 수집 주기를 정할 수 있다",
+      "웹 화면의 대상 목록에서 수집이 성공했는지 확인할 수 있다",
+      "표현식 화면에서 지표 이름과 레이블로 시계열을 골라 그래프로 볼 수 있다",
+      "_total로 끝나는 카운터는 값 그대로가 아니라 rate()로 감싸 봐야 하는 이유를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.docker.first-container"
+    ],
+    "related": [
+      "ops.observe.metrics"
+    ],
+    "aliases": [
+      "Prometheus 설치",
+      "프로메테우스 시작",
+      "prometheus.yml",
+      "Prometheus 스크랩",
+      "PromQL 입문"
+    ],
+    "refs": [
+      "https://prometheus.io/docs/prometheus/latest/getting_started/",
+      "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+    ]
+  },
+  {
+    "id": "ops.deploy.cloud-run-deploy",
+    "title": "Cloud Run에 컨테이너 배포하기",
+    "en": "Deploying Containers to Cloud Run",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "배포",
+    "summary": "레지스트리에 올린 컨테이너 이미지를 gcloud run deploy로 Cloud Run 서비스에 올려 공개 URL을 얻고, 문제가 생기면 이전 리비전으로 트래픽을 돌린다.",
+    "objectives": [
+      "gcloud run deploy에 이미지 주소와 리전을 주어 새 서비스를 만들고 공개 여부를 정할 수 있다",
+      "컨테이너가 PORT 환경 변수의 포트와 0.0.0.0에서 요청을 받도록 앱을 고칠 수 있다",
+      "배포마다 새 리비전이 생기는 것을 확인하고 update-traffic으로 이전 리비전에 트래픽을 되돌릴 수 있다",
+      "인스턴스 파일 시스템에 쓴 데이터가 남지 않는다는 점을 알고 저장 위치를 따로 정할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.docker.build-tag-push",
+      "ops.basics.gcloud-cli-first"
+    ],
+    "related": [
+      "ops.deploy.rollout-basics",
+      "ops.network.bind-address"
+    ],
+    "aliases": [
+      "Cloud Run",
+      "gcloud run deploy",
+      "클라우드 런",
+      "Cloud Run 배포"
+    ],
+    "refs": [
+      "https://docs.cloud.google.com/run/docs/deploying",
+      "https://docs.cloud.google.com/run/docs/container-contract",
+      "https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "ops.docker.compose",
     "title": "Docker Compose",
     "en": "Docker Compose",
@@ -7064,6 +7166,116 @@
       "https://man.openbsd.org/sshd",
       "https://ubuntu.com/server/docs/how-to/security/openssh-server/"
     ]
+  },
+  {
+    "id": "ops.k8s.helm-values-override",
+    "title": "Helm 값 덮어쓰기(-f values 파일과 --set)",
+    "en": "Overriding Helm Values with -f and --set",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "차트의 기본 values를 YAML 파일(-f)이나 명령줄 --set으로 바꾸는 방법으로, 둘을 함께 주면 --set이 우선한다.",
+    "parent": "ops.k8s.helm-chart-install",
+    "aliases": [
+      "values.yaml",
+      "helm --set",
+      "helm -f",
+      "helm get values",
+      "Helm values"
+    ],
+    "refs": [
+      "https://helm.sh/docs/intro/using_helm/"
+    ]
+  },
+  {
+    "id": "ops.k8s.helm-release-revision",
+    "title": "Helm 릴리스와 리비전",
+    "en": "Helm Releases and Revisions",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "차트를 설치해 생긴 이름 있는 묶음이 릴리스이고, 설치·업그레이드·롤백할 때마다 1부터 늘어나는 번호가 리비전이다.",
+    "parent": "ops.k8s.helm-chart-install",
+    "aliases": [
+      "helm rollback",
+      "helm history",
+      "Helm 릴리스",
+      "Helm release",
+      "Helm 리비전"
+    ],
+    "refs": [
+      "https://helm.sh/docs/intro/using_helm/"
+    ]
+  },
+  {
+    "id": "ops.observe.scrape-config",
+    "title": "스크랩 설정(scrape_configs와 scrape_interval)",
+    "en": "Prometheus Scrape Configuration",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "관측",
+    "summary": "Prometheus가 어느 HTTP 주소에서 얼마 간격으로 지표를 가져올지 잡 단위로 적는 설정으로, 전역 주기를 잡마다 바꿀 수 있다.",
+    "parent": "ops.observe.prometheus-first-scrape",
+    "aliases": [
+      "scrape_configs",
+      "scrape_interval",
+      "static_configs",
+      "스크랩 대상",
+      "scrape target"
+    ],
+    "refs": [
+      "https://prometheus.io/docs/prometheus/latest/getting_started/",
+      "https://prometheus.io/docs/prometheus/latest/configuration/configuration/"
+    ]
+  },
+  {
+    "id": "ops.observe.promql-rate",
+    "title": "PromQL rate()로 카운터 증가율 보기",
+    "en": "PromQL rate() for Counters",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "관측",
+    "summary": "계속 커지기만 하는 카운터를 [5m] 같은 구간으로 묶어 초당 평균 증가량으로 바꾸는 함수로, 재시작으로 값이 0이 돼도 알아서 처리한다.",
+    "parent": "ops.observe.prometheus-first-scrape",
+    "related": [
+      "ops.observe.recording-rule"
+    ],
+    "aliases": [
+      "PromQL rate",
+      "rate()",
+      "PromQL rate 함수",
+      "카운터 초당 증가율"
+    ],
+    "refs": [
+      "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+    ]
+  },
+  {
+    "id": "ops.deploy.cloud-run-revision",
+    "title": "Cloud Run 리비전과 트래픽 나누기",
+    "en": "Cloud Run Revisions and Traffic Splitting",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "배포",
+    "summary": "배포나 설정 변경마다 생기는 바꿀 수 없는 서비스 버전이 리비전이고, 리비전별로 트래픽 비율을 정해 되돌리거나 조금씩 옮길 수 있다.",
+    "parent": "ops.deploy.cloud-run-deploy",
+    "aliases": [
+      "Cloud Run revision",
+      "update-traffic",
+      "--no-traffic",
+      "Cloud Run 트래픽 분할",
+      "Cloud Run traffic split"
+    ],
+    "refs": [
+      "https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "ops.deploy.rolling-update",
