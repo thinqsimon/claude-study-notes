@@ -771,6 +771,101 @@
     ]
   },
   {
+    "id": "db.internals.concurrency-control-idea",
+    "title": "동시에 읽고 쓰기: 동시성 제어",
+    "en": "Concurrency Control",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "여러 사람이 같은 자료를 한꺼번에 읽고 고쳐도 서로 엉키지 않게 DB가 순서를 지켜 주는 방법이다.",
+    "objectives": [
+      "여러 사람이 같은 자료를 동시에 고칠 때 생길 수 있는 문제를 일상 비유로 설명할 수 있다",
+      "읽는 사람과 고치는 사람이 서로 기다리지 않게 하는 생각을 사진 비유로 설명할 수 있다",
+      "동시성 제어가 트랜잭션의 약속과 어떻게 이어지는지 말할 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.transaction-idea"
+    ],
+    "related": [
+      "cs.os.lock-idea",
+      "db.internals.mvcc-vacuum"
+    ],
+    "aliases": [
+      "동시성 제어",
+      "concurrency control",
+      "DB 동시성",
+      "DB 동시성 제어"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/mvcc-intro.html"
+    ]
+  },
+  {
+    "id": "db.basics.full-text-search-idea",
+    "title": "전문 검색: 글 속 낱말로 찾기",
+    "en": "Full Text Search Intuition",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "DB 기초",
+    "summary": "긴 글들에서 낱말의 여러 모양까지 맞춰 찾아 주고 더 잘 맞는 글부터 보여 주는 DB의 검색 방식이다.",
+    "objectives": [
+      "단순 글자 맞추기 검색과 전문 검색의 차이를 책 찾기 비유로 설명할 수 있다",
+      "흔한 낱말을 빼고 낱말을 기본형으로 바꾸는 까닭을 말할 수 있다",
+      "검색 결과를 관련 있는 순서로 보여 주는 생각을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "db.basics.what-is-database",
+      "db.internals.index-idea"
+    ],
+    "related": [
+      "db.sql.full-text-search",
+      "rag.retrieval.keyword-vs-vector"
+    ],
+    "aliases": [
+      "FTS",
+      "전문 검색 원리",
+      "full-text search 개념",
+      "본문 검색"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/textsearch-intro.html"
+    ]
+  },
+  {
+    "id": "db.basics.backup-restore-idea",
+    "title": "백업과 복구: 자료를 되살리는 세 갈래",
+    "en": "Backup and Restore",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "DB 기초",
+    "summary": "DB를 글로 떠 두기, 파일째 복사하기, 변경 일지를 이어 모으기라는 세 방법으로 사본을 남기고 사고 뒤에 되살리는 일이다.",
+    "objectives": [
+      "SQL 덤프·파일 시스템 수준 백업·연속 보관이라는 세 가지 백업 방법을 비유로 구분할 수 있다",
+      "세 방법마다 장단점이 달라 상황에 맞게 골라야 한다는 점을 말할 수 있다",
+      "연속 보관을 쓰면 백업 뒤의 원하는 시각으로 DB를 되돌릴 수 있다는 점을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "db.basics.what-is-database"
+    ],
+    "related": [
+      "db.basics.backup",
+      "db.basics.db-replica",
+      "db.sql.pg-dump-restore"
+    ],
+    "aliases": [
+      "백업 방법 세 가지",
+      "PostgreSQL 백업 방법",
+      "DB 되살리기",
+      "백업 방식 종류"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/backup.html"
+    ]
+  },
+  {
     "id": "db.data.etl-idea",
     "title": "ETL: 모으고 다듬어 한곳에 싣기",
     "en": "ETL: Extract, Transform, Load",
@@ -1714,6 +1809,49 @@
     ]
   },
   {
+    "id": "db.internals.mvcc",
+    "title": "MVCC: 자료를 여러 버전으로 두기",
+    "en": "Multiversion Concurrency Control (MVCC)",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "고칠 때 옛 행을 바로 지우지 않고 새 버전을 만들어, 읽는 쪽은 옛 사진을 보고 쓰는 쪽은 새 버전을 쓰게 하는 방식이다.",
+    "parent": "db.internals.concurrency-control-idea",
+    "aliases": [
+      "다중 버전 동시성 제어",
+      "multiversion concurrency",
+      "MVCC 원리"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/mvcc-intro.html"
+    ]
+  },
+  {
+    "id": "db.basics.failover",
+    "title": "DB 장애 조치: 대기 서버가 넘겨받기",
+    "en": "Database Failover",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "DB 기초",
+    "summary": "주 DB 서버가 고장 나면 복제본을 새 주 서버로 올려 일을 이어 가게 하는 일이다.",
+    "related": [
+      "db.basics.db-replica",
+      "db.cache.redis-sentinel"
+    ],
+    "aliases": [
+      "DB 장애 조치",
+      "DB 페일오버",
+      "database failover",
+      "대기 서버 승격",
+      "standby promote"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/warm-standby-failover.html"
+    ]
+  },
+  {
     "id": "db.nosql.what-is-nosql",
     "title": "NoSQL",
     "en": "NoSQL Databases",
@@ -2380,6 +2518,128 @@
     ],
     "refs": [
       "https://www.postgresql.org/docs/current/features.html"
+    ]
+  },
+  {
+    "id": "db.internals.dirty-read",
+    "title": "더티 리드: 확정 전 자료 엿보기",
+    "en": "Dirty Read",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "다른 사람이 아직 확정하지 않은 변경을 읽어 버려, 나중에 취소되면 없던 값을 본 셈이 되는 현상이다.",
+    "parent": "db.internals.concurrency-control-idea",
+    "aliases": [
+      "더티 리드",
+      "dirty read",
+      "커밋 안 된 읽기"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/transaction-iso.html"
+    ]
+  },
+  {
+    "id": "db.internals.vacuum-idea",
+    "title": "VACUUM: 지난 버전 행 청소",
+    "en": "PostgreSQL VACUUM",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "고치거나 지울 때 남은 옛 버전 행을 치워 그 자리를 다시 쓰게 하는 PostgreSQL의 청소 작업이다.",
+    "aliases": [
+      "배큠",
+      "죽은 행 청소",
+      "VACUUM 명령"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/routine-vacuuming.html"
+    ]
+  },
+  {
+    "id": "db.basics.stop-words",
+    "title": "불용어: 검색에서 빼는 흔한 낱말",
+    "en": "Stop Words",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "DB 기초",
+    "summary": "the나 a처럼 거의 모든 글에 나와 검색에 도움이 안 되어 색인에서 빼는 낱말이다.",
+    "parent": "db.basics.full-text-search-idea",
+    "aliases": [
+      "불용어",
+      "stop words",
+      "stopword",
+      "검색 불용어"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/textsearch-intro.html"
+    ]
+  },
+  {
+    "id": "db.basics.stemming",
+    "title": "어간 추출: 낱말을 기본형으로 맞추기",
+    "en": "Stemming",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "DB 기초",
+    "summary": "cats와 cat처럼 모양이 다른 낱말을 같은 기본형으로 바꿔 한 낱말로 찾히게 하는 일이다.",
+    "parent": "db.basics.full-text-search-idea",
+    "aliases": [
+      "어간 추출",
+      "stemming",
+      "스테밍",
+      "기본형 변환"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/textsearch-intro.html"
+    ]
+  },
+  {
+    "id": "db.basics.logical-physical-backup",
+    "title": "논리 백업과 물리 백업",
+    "en": "Logical and Physical Backup",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "DB 기초",
+    "summary": "자료를 SQL 명령 글로 다시 써 두는 것이 논리 백업이고, DB 파일을 그대로 복사해 두는 것이 물리 백업이다.",
+    "parent": "db.basics.backup-restore-idea",
+    "aliases": [
+      "논리 백업",
+      "물리 백업",
+      "logical backup",
+      "physical backup",
+      "SQL 덤프"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/backup.html"
+    ]
+  },
+  {
+    "id": "db.basics.pitr-idea",
+    "title": "시점 복구: 원하는 시각으로 되돌리기",
+    "en": "Point-in-Time Recovery (PITR)",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "DB 기초",
+    "summary": "예전 백업에 그 뒤로 모아 둔 변경 일지를 차례로 다시 적용해, 사고 바로 전 같은 원하는 순간의 상태로 DB를 되돌리는 일이다.",
+    "parent": "db.basics.backup-restore-idea",
+    "related": [
+      "db.internals.wal-idea",
+      "db.sql.pitr"
+    ],
+    "aliases": [
+      "PITR",
+      "특정 시점 복구",
+      "PITR 개념",
+      "원하는 시각으로 DB 되돌리기"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/continuous-archiving.html"
     ]
   },
   {

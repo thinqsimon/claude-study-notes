@@ -1,5 +1,5 @@
 {
- "version": "0.131.0",
+ "version": "0.132.0",
  "domains": [
   {
    "prefix": "dev",
@@ -56181,6 +56181,104 @@
    "domain": "db"
   },
   {
+   "id": "db.internals.concurrency-control-idea",
+   "title": "동시에 읽고 쓰기: 동시성 제어",
+   "en": "Concurrency Control",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "여러 사람이 같은 자료를 한꺼번에 읽고 고쳐도 서로 엉키지 않게 DB가 순서를 지켜 주는 방법이다.",
+   "objectives": [
+    "여러 사람이 같은 자료를 동시에 고칠 때 생길 수 있는 문제를 일상 비유로 설명할 수 있다",
+    "읽는 사람과 고치는 사람이 서로 기다리지 않게 하는 생각을 사진 비유로 설명할 수 있다",
+    "동시성 제어가 트랜잭션의 약속과 어떻게 이어지는지 말할 수 있다"
+   ],
+   "prerequisites": [
+    "db.internals.transaction-idea"
+   ],
+   "related": [
+    "cs.os.lock-idea",
+    "db.internals.mvcc-vacuum"
+   ],
+   "aliases": [
+    "동시성 제어",
+    "concurrency control",
+    "DB 동시성",
+    "DB 동시성 제어"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/mvcc-intro.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.basics.full-text-search-idea",
+   "title": "전문 검색: 글 속 낱말로 찾기",
+   "en": "Full Text Search Intuition",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "DB 기초",
+   "summary": "긴 글들에서 낱말의 여러 모양까지 맞춰 찾아 주고 더 잘 맞는 글부터 보여 주는 DB의 검색 방식이다.",
+   "objectives": [
+    "단순 글자 맞추기 검색과 전문 검색의 차이를 책 찾기 비유로 설명할 수 있다",
+    "흔한 낱말을 빼고 낱말을 기본형으로 바꾸는 까닭을 말할 수 있다",
+    "검색 결과를 관련 있는 순서로 보여 주는 생각을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "db.basics.what-is-database",
+    "db.internals.index-idea"
+   ],
+   "related": [
+    "db.sql.full-text-search",
+    "rag.retrieval.keyword-vs-vector"
+   ],
+   "aliases": [
+    "FTS",
+    "전문 검색 원리",
+    "full-text search 개념",
+    "본문 검색"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/textsearch-intro.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.basics.backup-restore-idea",
+   "title": "백업과 복구: 자료를 되살리는 세 갈래",
+   "en": "Backup and Restore",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "DB 기초",
+   "summary": "DB를 글로 떠 두기, 파일째 복사하기, 변경 일지를 이어 모으기라는 세 방법으로 사본을 남기고 사고 뒤에 되살리는 일이다.",
+   "objectives": [
+    "SQL 덤프·파일 시스템 수준 백업·연속 보관이라는 세 가지 백업 방법을 비유로 구분할 수 있다",
+    "세 방법마다 장단점이 달라 상황에 맞게 골라야 한다는 점을 말할 수 있다",
+    "연속 보관을 쓰면 백업 뒤의 원하는 시각으로 DB를 되돌릴 수 있다는 점을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "db.basics.what-is-database"
+   ],
+   "related": [
+    "db.basics.backup",
+    "db.basics.db-replica",
+    "db.sql.pg-dump-restore"
+   ],
+   "aliases": [
+    "백업 방법 세 가지",
+    "PostgreSQL 백업 방법",
+    "DB 되살리기",
+    "백업 방식 종류"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/backup.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.data.etl-idea",
    "title": "ETL: 모으고 다듬어 한곳에 싣기",
    "en": "ETL: Extract, Transform, Load",
@@ -57164,6 +57262,51 @@
    "domain": "db"
   },
   {
+   "id": "db.internals.mvcc",
+   "title": "MVCC: 자료를 여러 버전으로 두기",
+   "en": "Multiversion Concurrency Control (MVCC)",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "고칠 때 옛 행을 바로 지우지 않고 새 버전을 만들어, 읽는 쪽은 옛 사진을 보고 쓰는 쪽은 새 버전을 쓰게 하는 방식이다.",
+   "parent": "db.internals.concurrency-control-idea",
+   "aliases": [
+    "다중 버전 동시성 제어",
+    "multiversion concurrency",
+    "MVCC 원리"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/mvcc-intro.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.basics.failover",
+   "title": "DB 장애 조치: 대기 서버가 넘겨받기",
+   "en": "Database Failover",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "DB 기초",
+   "summary": "주 DB 서버가 고장 나면 복제본을 새 주 서버로 올려 일을 이어 가게 하는 일이다.",
+   "related": [
+    "db.basics.db-replica",
+    "db.cache.redis-sentinel"
+   ],
+   "aliases": [
+    "DB 장애 조치",
+    "DB 페일오버",
+    "database failover",
+    "대기 서버 승격",
+    "standby promote"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/warm-standby-failover.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.nosql.what-is-nosql",
    "title": "NoSQL",
    "en": "NoSQL Databases",
@@ -57860,6 +58003,134 @@
    ],
    "refs": [
     "https://www.postgresql.org/docs/current/features.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.dirty-read",
+   "title": "더티 리드: 확정 전 자료 엿보기",
+   "en": "Dirty Read",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "다른 사람이 아직 확정하지 않은 변경을 읽어 버려, 나중에 취소되면 없던 값을 본 셈이 되는 현상이다.",
+   "parent": "db.internals.concurrency-control-idea",
+   "aliases": [
+    "더티 리드",
+    "dirty read",
+    "커밋 안 된 읽기"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/transaction-iso.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.vacuum-idea",
+   "title": "VACUUM: 지난 버전 행 청소",
+   "en": "PostgreSQL VACUUM",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "고치거나 지울 때 남은 옛 버전 행을 치워 그 자리를 다시 쓰게 하는 PostgreSQL의 청소 작업이다.",
+   "aliases": [
+    "배큠",
+    "죽은 행 청소",
+    "VACUUM 명령"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/routine-vacuuming.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.basics.stop-words",
+   "title": "불용어: 검색에서 빼는 흔한 낱말",
+   "en": "Stop Words",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "DB 기초",
+   "summary": "the나 a처럼 거의 모든 글에 나와 검색에 도움이 안 되어 색인에서 빼는 낱말이다.",
+   "parent": "db.basics.full-text-search-idea",
+   "aliases": [
+    "불용어",
+    "stop words",
+    "stopword",
+    "검색 불용어"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/textsearch-intro.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.basics.stemming",
+   "title": "어간 추출: 낱말을 기본형으로 맞추기",
+   "en": "Stemming",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "DB 기초",
+   "summary": "cats와 cat처럼 모양이 다른 낱말을 같은 기본형으로 바꿔 한 낱말로 찾히게 하는 일이다.",
+   "parent": "db.basics.full-text-search-idea",
+   "aliases": [
+    "어간 추출",
+    "stemming",
+    "스테밍",
+    "기본형 변환"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/textsearch-intro.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.basics.logical-physical-backup",
+   "title": "논리 백업과 물리 백업",
+   "en": "Logical and Physical Backup",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "DB 기초",
+   "summary": "자료를 SQL 명령 글로 다시 써 두는 것이 논리 백업이고, DB 파일을 그대로 복사해 두는 것이 물리 백업이다.",
+   "parent": "db.basics.backup-restore-idea",
+   "aliases": [
+    "논리 백업",
+    "물리 백업",
+    "logical backup",
+    "physical backup",
+    "SQL 덤프"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/backup.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.basics.pitr-idea",
+   "title": "시점 복구: 원하는 시각으로 되돌리기",
+   "en": "Point-in-Time Recovery (PITR)",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "DB 기초",
+   "summary": "예전 백업에 그 뒤로 모아 둔 변경 일지를 차례로 다시 적용해, 사고 바로 전 같은 원하는 순간의 상태로 DB를 되돌리는 일이다.",
+   "parent": "db.basics.backup-restore-idea",
+   "related": [
+    "db.internals.wal-idea",
+    "db.sql.pitr"
+   ],
+   "aliases": [
+    "PITR",
+    "특정 시점 복구",
+    "PITR 개념",
+    "원하는 시각으로 DB 되돌리기"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/continuous-archiving.html"
    ],
    "domain": "db"
   },
@@ -84410,6 +84681,113 @@
    "domain": "llm"
   },
   {
+   "id": "llm.basics.live-camera-screen",
+   "title": "카메라와 화면을 보여 주며 AI와 대화하기",
+   "en": "Showing Your Camera and Screen to a Voice AI",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "LLM 기초",
+   "summary": "음성 대화 중에 휴대폰 카메라나 화면을 켜 두면 AI가 내가 보는 장면을 함께 보며 말로 답해 준다.",
+   "objectives": [
+    "카메라·화면 공유를 영상 통화로 친구에게 물건을 비춰 보이며 묻는 일에 빗대어 설명할 수 있다",
+    "음성 대화 중에 카메라 공유나 화면 공유를 켜고 끌 수 있다",
+    "화면을 잠그거나 앱을 나가면 공유가 멈추고, 공유한 영상이 대화 기록과 함께 보관될 수 있다는 점을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.voice-chat"
+   ],
+   "related": [
+    "llm.basics.chat-file-upload",
+    "rag.basics.full-duplex-voice"
+   ],
+   "aliases": [
+    "Gemini Live 카메라",
+    "ChatGPT 영상 공유",
+    "AI 화면 보여 주기",
+    "AI 카메라 대화",
+    "live camera AI"
+   ],
+   "refs": [
+    "https://support.google.com/gemini/answer/15274899",
+    "https://help.openai.com/en/articles/8400625-voice-mode-faq"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.model-names",
+   "title": "AI 모델 이름 읽기: 등급과 버전",
+   "en": "Reading AI Model Names: Tiers and Versions",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "LLM 기초",
+   "summary": "AI 모델 이름에는 만든 회사, 성능·속도·값을 나타내는 등급, 나중에 나온 판인지 알려 주는 버전 번호가 함께 들어 있다.",
+   "objectives": [
+    "모델 이름을 자동차의 브랜드·차급·연식 표기에 빗대어 설명할 수 있다",
+    "같은 회사 모델 가운데 가장 똑똑한 등급과 가장 빠르고 싼 등급을 이름으로 구분할 수 있다",
+    "버전 번호가 높을수록 대체로 나중에 나온 판이며 옛 판은 언젠가 은퇴한다는 점을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.model-choices"
+   ],
+   "related": [
+    "llm.api.model-ids",
+    "llm.basics.chat-model-selector",
+    "llm.basics.model-size"
+   ],
+   "aliases": [
+    "모델 이름 읽는 법",
+    "AI 모델 이름 뜻",
+    "모델 이름 규칙",
+    "model naming"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "https://developers.openai.com/api/docs/models"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.streaming-answer",
+   "title": "답이 한 글자씩 써지는 이유: 스트리밍과 멈추기",
+   "en": "Why Answers Appear Word by Word: Streaming and Stopping",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "LLM 기초",
+   "summary": "AI는 답을 조각 하나씩 이어 만들기 때문에 다 쓸 때까지 기다리지 않고 만든 만큼 바로 보여 주며, 원치 않으면 도중에 멈출 수 있다.",
+   "objectives": [
+    "스트리밍을 편지를 다 쓴 뒤 받는 것과 옆에서 쓰는 모습을 지켜보는 것의 차이에 빗대어 설명할 수 있다",
+    "답이 엉뚱한 쪽으로 흘러갈 때 멈춤 버튼으로 생성을 멈추고 질문을 고쳐 다시 보낼 수 있다",
+    "다 써지기 전의 글은 아직 바뀌거나 끊길 수 있는 임시 글이라는 점을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.what-is-llm",
+    "llm.basics.first-chat"
+   ],
+   "related": [
+    "llm.api.sdk-streaming",
+    "llm.basics.redo-response"
+   ],
+   "aliases": [
+    "답이 글자씩 나오는 이유",
+    "스트리밍 답변",
+    "챗봇 스트리밍",
+    "타자 치듯 나오는 답"
+   ],
+   "refs": [
+    "https://developers.openai.com/api/docs/guides/streaming-responses",
+    "https://platform.claude.com/docs/en/build-with-claude/streaming",
+    "https://github.com/microsoft/generative-ai-for-beginners/blob/main/01-introduction-to-genai/README.md"
+   ],
+   "domain": "llm"
+  },
+  {
    "id": "llm.basics.image-generation",
    "title": "이미지 생성 AI: 글로 주문하는 그림",
    "en": "Image Generation from Text",
@@ -85483,6 +85861,54 @@
    "domain": "llm"
   },
   {
+   "id": "llm.basics.model-line",
+   "title": "모델 라인(Opus·Sonnet·Haiku 같은 등급)",
+   "en": "Model Line (Tier)",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "LLM 기초",
+   "summary": "한 회사가 성능과 속도, 값에 따라 나눈 모델 등급의 이름으로, 버전이 바뀌어도 같은 이름을 이어 쓴다.",
+   "parent": "llm.basics.model-names",
+   "aliases": [
+    "모델 라인",
+    "model line",
+    "Opus Sonnet Haiku 차이",
+    "모델 라인업"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/about-claude/models/overview"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.gpt-acronym",
+   "title": "GPT(생성형 사전 학습 트랜스포머)",
+   "en": "Generative Pre-trained Transformer (GPT)",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "LLM 기초",
+   "summary": "글을 만들어 내고, 많은 글로 미리 학습했으며, 트랜스포머 구조를 쓴다는 세 가지 뜻을 묶은 모델 이름이다.",
+   "related": [
+    "llm.basics.transformer",
+    "llm.basics.decoder-model"
+   ],
+   "aliases": [
+    "GPT 뜻",
+    "Generative Pre-trained Transformer",
+    "생성형 사전 학습 트랜스포머",
+    "GPT의 약자"
+   ],
+   "refs": [
+    "https://github.com/microsoft/generative-ai-for-beginners/blob/main/01-introduction-to-genai/README.md",
+    "https://huggingface.co/learn/llm-course/chapter1/4"
+   ],
+   "domain": "llm"
+  },
+  {
    "id": "llm.basics.small-language-model",
    "title": "소형 언어 모델(SLM)",
    "en": "Small Language Model",
@@ -86404,6 +86830,130 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.live-video",
+   "title": "실시간 영상 공유(Live video)",
+   "en": "Live Video Sharing in Voice Mode",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "음성 대화 중 휴대폰 카메라에 비친 장면을 AI에게 실시간으로 보여 주는 기능이다.",
+   "parent": "llm.basics.live-camera-screen",
+   "aliases": [
+    "실시간 영상 공유",
+    "AI 카메라 공유",
+    "Gemini Live 카메라 공유",
+    "ChatGPT Live video"
+   ],
+   "refs": [
+    "https://help.openai.com/en/articles/8400625-voice-mode-faq"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.ai-screen-share",
+   "title": "AI에게 내 화면 공유하기",
+   "en": "Screen Sharing with an AI Assistant",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "음성 대화 중 휴대폰 화면 전체를 AI에게 보여 주어 지금 보고 있는 앱이나 글에 대해 묻게 하는 기능이다.",
+   "parent": "llm.basics.live-camera-screen",
+   "aliases": [
+    "AI 화면 공유",
+    "Gemini 화면 공유",
+    "ChatGPT Share screen",
+    "AI screen sharing"
+   ],
+   "refs": [
+    "https://support.google.com/gemini/answer/15274899"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.voice-interrupt",
+   "title": "AI 음성 답 끊고 말하기",
+   "en": "Interrupting a Voice AI Response",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "음성 대화에서 AI가 말하는 도중에 내가 말을 꺼내면 AI가 멈추고 내 말을 듣는 기능이다.",
+   "related": [
+    "rag.basics.full-duplex-voice"
+   ],
+   "aliases": [
+    "음성 답 끊기",
+    "Gemini Live 끼어들기",
+    "Interrupt Live responses",
+    "AI 말 끊기"
+   ],
+   "refs": [
+    "https://support.google.com/gemini/answer/15274899"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.model-version-number",
+   "title": "모델 세대와 버전 번호",
+   "en": "Model Generation and Version Number",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "모델 이름 속 4.6·5.5 같은 숫자로, 클수록 대체로 나중에 나온 판이며 옛 판은 정해진 날 이후 은퇴한다.",
+   "parent": "llm.basics.model-names",
+   "related": [
+    "llm.api.model-lifecycle"
+   ],
+   "aliases": [
+    "모델 버전 번호",
+    "모델 세대",
+    "model generation",
+    "model version number"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "https://developers.openai.com/api/docs/models"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.stop-generating",
+   "title": "답 생성 멈추기(Stop generating)",
+   "en": "Stop Generating",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "챗봇이 답을 쓰는 도중에 멈춤 버튼을 눌러 생성을 그 자리에서 끝내는 기능이다.",
+   "parent": "llm.basics.streaming-answer",
+   "related": [
+    "llm.basics.regenerate-response"
+   ],
+   "aliases": [
+    "생성 멈추기",
+    "답 멈추기",
+    "응답 중지 버튼",
+    "AI 답 중지"
+   ],
+   "refs": [
+    "https://help.openai.com/en/articles/7996703-troubleshooting-chatgpt-error-messages"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
    "domain": "llm"
   },
   {
@@ -99515,6 +100065,72 @@
    "domain": "rag"
   },
   {
+   "id": "rag.basics.workflow-patterns-idea",
+   "title": "워크플로 패턴: AI 일을 잇고 나누고 다시 보기",
+   "en": "LLM Workflow Patterns at a Glance",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "에이전트 기초",
+   "summary": "AI 호출 여러 번을 줄줄이 잇기, 동시에 나눠 돌리기, 종류별로 보내기, 쓰고 검토하기 같은 정해진 모양으로 엮는 대표 방식들의 큰 그림이다.",
+   "objectives": [
+    "잇기·나눠 돌리기·종류별로 보내기·검토 반복을 공장 조립 라인이나 식당 주방 같은 일상 비유로 설명할 수 있다",
+    "정해진 순서로 도는 워크플로와 스스로 순서를 정하는 에이전트가 어떻게 다른지 말할 수 있다",
+    "번역·고객 문의 같은 예에서 어느 패턴이 어울리는지 골라 말할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.basics.agent-big-picture"
+   ],
+   "related": [
+    "rag.basics.llm-workflow",
+    "rag.agent.workflow-patterns",
+    "rag.basics.orchestration"
+   ],
+   "aliases": [
+    "워크플로 패턴 큰 그림",
+    "LLM 워크플로 패턴",
+    "agentic workflow patterns",
+    "AI 작업 흐름 패턴"
+   ],
+   "refs": [
+    "https://docs.langchain.com/oss/python/langgraph/workflows-agents"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.basics.rag-eval-idea",
+   "title": "RAG 평가: 찾은 자료와 답을 따로 채점하기",
+   "en": "Evaluating RAG at a Glance",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "RAG 기초",
+   "summary": "RAG가 잘 되는지 보려면 찾아온 자료가 질문에 맞는지와 답이 그 자료에 기대어 정확하게 쓰였는지를 나눠서 채점해야 한다는 큰 그림이다.",
+   "objectives": [
+    "RAG 평가를 도서관 사서가 고른 책과 그 책으로 쓴 보고서를 따로 채점하는 일에 빗대어 설명할 수 있다",
+    "답이 틀렸을 때 자료를 잘못 찾은 탓인지 자료를 잘못 읽은 탓인지 나눠 볼 수 있다는 것을 예로 말할 수 있다",
+    "질문·찾은 자료·답·모범 답안 가운데 무엇과 무엇을 견주는 채점인지 네 가지를 구분해 말할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.basics.rag-big-picture"
+   ],
+   "related": [
+    "rag.eval.metrics",
+    "mlops.eval.retrieval-judges",
+    "mlops.eval.agent-eval-picture"
+   ],
+   "aliases": [
+    "RAG 평가 큰 그림",
+    "RAG evaluation",
+    "RAG 채점",
+    "검색 증강 생성 평가"
+   ],
+   "refs": [
+    "https://docs.langchain.com/langsmith/evaluate-rag-tutorial"
+   ],
+   "domain": "rag"
+  },
+  {
    "id": "rag.agent.a2a-idea",
    "title": "A2A: 에이전트끼리 일을 맡기는 공용 규격",
    "en": "A2A at a Glance",
@@ -99749,6 +100365,39 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-11",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.mcp-elicitation-idea",
+   "title": "MCP 되묻기: 서버가 일하다 사용자에게 묻기",
+   "en": "MCP Elicitation at a Glance",
+   "kind": "topic",
+   "level": 1,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "MCP 서버가 일을 하다 정보나 확인이 더 필요하면 잠시 멈추고 앱을 통해 사용자에게 물어본 뒤 답을 받아 이어 가는 기능의 큰 그림이다.",
+   "objectives": [
+    "되묻기를 여행사 직원이 예약 마지막에 좌석과 방을 물어보는 일에 빗대어 설명할 수 있다",
+    "되묻기 요청에 사용자가 답하기·거절하기·그냥 닫기 중 하나로 응할 수 있음을 말할 수 있다",
+    "비밀번호나 카드 정보는 입력 칸으로 묻지 않고 따로 여는 웹 페이지에서 받아야 하는 이유를 말할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.agent.mcp-server-features"
+   ],
+   "related": [
+    "rag.agent.mcp-elicitation",
+    "rag.agent.interrupt"
+   ],
+   "aliases": [
+    "MCP 되묻기",
+    "MCP elicitation 큰 그림",
+    "MCP 서버가 사용자에게 묻기"
+   ],
+   "refs": [
+    "https://modelcontextprotocol.io/docs/learn/client-concepts"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
    "domain": "rag"
   },
   {
@@ -100277,6 +100926,86 @@
    ],
    "refs": [
     "https://docling-project.github.io/docling/concepts/OCR/"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.basics.parallelization-workflow",
+   "title": "병렬화 워크플로",
+   "en": "Parallelization Workflow",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "에이전트 기초",
+   "summary": "서로 기다릴 필요 없는 일을 AI 호출 여러 개로 동시에 돌리거나 같은 일을 여러 번 시켜 결과를 모으는 워크플로 방식이다.",
+   "parent": "rag.basics.workflow-patterns-idea",
+   "related": [
+    "llm.tools.parallel-tool-calls"
+   ],
+   "aliases": [
+    "병렬화 패턴",
+    "parallelization pattern",
+    "병렬 LLM 호출",
+    "동시 실행 워크플로"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.basics.evaluator-optimizer",
+   "title": "평가자-최적화 루프",
+   "en": "Evaluator-Optimizer Loop",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "에이전트 기초",
+   "summary": "한 AI가 답을 쓰고 다른 AI가 기준에 비춰 고칠 점을 알려 주면, 기준을 넘을 때까지 쓰기와 검토를 되풀이하는 워크플로 방식이다.",
+   "parent": "rag.basics.workflow-patterns-idea",
+   "aliases": [
+    "evaluator-optimizer",
+    "평가자 최적화 패턴",
+    "생성-검토 루프",
+    "evaluator-optimizer workflow"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.basics.groundedness",
+   "title": "근거 충실도(groundedness)",
+   "en": "Groundedness",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "RAG 기초",
+   "summary": "RAG의 답이 찾아온 자료에 실제로 적힌 내용에만 기대고 자료에 없는 말을 지어내지 않았는지를 보는 채점 기준이다.",
+   "parent": "rag.basics.rag-eval-idea",
+   "related": [
+    "llm.basics.hallucination"
+   ],
+   "aliases": [
+    "근거성",
+    "근거 기반성",
+    "답의 근거 충실도",
+    "RAG groundedness"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.basics.retrieval-relevance",
+   "title": "검색 관련성(retrieval relevance)",
+   "en": "Retrieved Document Relevance",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "RAG 기초",
+   "summary": "RAG가 찾아온 자료가 애초에 질문과 상관있는 내용을 담고 있는지를 보는 채점 기준으로, 답을 보기 전에 찾기 단계만 따로 잰다.",
+   "parent": "rag.basics.rag-eval-idea",
+   "related": [
+    "rag.retrieval.document-grader"
+   ],
+   "aliases": [
+    "검색 결과 관련성",
+    "retrieval relevance 평가",
+    "찾은 문서 관련성"
    ],
    "domain": "rag"
   },
@@ -101412,6 +102141,61 @@
    ],
    "refs": [
     "https://docling-project.github.io/docling/"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.basics.answer-relevance",
+   "title": "답변 관련성(answer relevance)",
+   "en": "Answer Relevance",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "RAG 기초",
+   "summary": "모범 답안 없이 AI의 답이 사용자가 물은 것에 곧장 답하고 있는지, 딴소리 없이 간결한지를 보는 채점 기준이다.",
+   "parent": "rag.basics.rag-eval-idea",
+   "aliases": [
+    "응답 관련성",
+    "답 관련성 채점",
+    "response relevance"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.basics.answer-correctness",
+   "title": "답 정확성(correctness)",
+   "en": "Answer Correctness",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "RAG 기초",
+   "summary": "미리 마련한 모범 답안과 견주어 AI의 답이 사실 면에서 얼마나 맞는지 보는 채점 기준으로, 네 기준 중 모범 답안이 꼭 있어야 하는 것이다.",
+   "parent": "rag.basics.rag-eval-idea",
+   "related": [
+    "mlops.eval.expectation"
+   ],
+   "aliases": [
+    "답변 정확성",
+    "answer correctness 평가",
+    "모범 답안 대비 채점"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.elicitation-response-actions",
+   "title": "되묻기 응답 세 가지: 수락·거절·취소",
+   "en": "Elicitation Response Actions: Accept, Decline, Cancel",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "MCP 서버의 되묻기에 사용자가 정보를 주거나, 분명히 거절하거나, 아무것도 고르지 않고 닫는 세 가지 응답을 구분하는 약속이다.",
+   "parent": "rag.agent.mcp-elicitation-idea",
+   "aliases": [
+    "accept decline cancel",
+    "되묻기 응답",
+    "elicitation 응답 동작",
+    "일리시테이션 거절과 취소"
    ],
    "domain": "rag"
   },
@@ -129146,6 +129930,107 @@
    "domain": "ops"
   },
   {
+   "id": "ops.docker.compose-idea",
+   "title": "Docker Compose: 여러 컨테이너를 한 묶음으로 띄우기",
+   "en": "The Idea of Docker Compose",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "Docker",
+   "summary": "앱과 데이터베이스처럼 함께 도는 컨테이너들을 파일 하나에 적어 두고 명령 한 번으로 같이 켜고 끄는 방식이다.",
+   "objectives": [
+    "컨테이너를 하나씩 손으로 띄울 때보다 Compose 파일이 편한 이유를 식당 주문서에 빗대어 설명할 수 있다",
+    "웹 앱과 데이터베이스를 서로 다른 컨테이너에 나눠 담는 까닭을 말할 수 있다",
+    "Compose 파일이 '무엇이 있어야 하는지'를 적은 문서라는 점을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.basics.container-idea"
+   ],
+   "related": [
+    "ops.docker.compose",
+    "ops.k8s.idea"
+   ],
+   "aliases": [
+    "컴포즈 큰 그림",
+    "멀티 컨테이너 앱",
+    "multi-container application",
+    "여러 컨테이너 한 번에 실행"
+   ],
+   "refs": [
+    "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose/",
+    "https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.ci.actions-secrets-idea",
+   "title": "Actions 시크릿: 워크플로에 비밀값 맡기기",
+   "en": "The Idea of GitHub Actions Secrets",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "CI/CD",
+   "summary": "API 키 같은 비밀값을 코드에 적지 않고 GitHub에 암호화해 맡겨 두었다가 워크플로가 실행될 때만 꺼내 쓰게 하는 장치다.",
+   "objectives": [
+    "비밀값을 워크플로 파일에 그대로 적으면 안 되는 이유를 말할 수 있다",
+    "시크릿을 은행 금고에 맡긴 열쇠에 빗대어 필요할 때만 꺼내 쓰는 흐름을 설명할 수 있다",
+    "시크릿을 조직·저장소·환경 단위로 맡길 수 있다는 점을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.ci.actions-components-idea",
+    "be.security.why-secrets"
+   ],
+   "related": [
+    "ops.ci.environment-secrets",
+    "ops.k8s.secret-intro"
+   ],
+   "aliases": [
+    "GitHub Actions 시크릿",
+    "Actions secrets",
+    "깃허브 시크릿",
+    "저장소 시크릿",
+    "repository secrets"
+   ],
+   "refs": [
+    "https://docs.github.com/en/actions/concepts/security/secrets"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.storage-idea",
+   "title": "Kubernetes 볼륨: 파드가 쓰는 짐 보관함",
+   "en": "The Idea of Kubernetes Volumes",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "컨테이너가 다시 켜지면 안의 파일이 사라지므로 파드에 볼륨을 붙여 파일을 지키고 컨테이너끼리 나눠 쓰게 하는 Kubernetes의 저장 방식이다.",
+   "objectives": [
+    "컨테이너가 다시 시작될 때 안의 파일이 왜 사라지는지 비유로 설명할 수 있다",
+    "파드와 함께 사라지는 볼륨과 파드보다 오래 남는 볼륨의 차이를 말할 수 있다",
+    "한 파드 안의 여러 컨테이너가 볼륨으로 파일을 나눠 쓰는 모습을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.pod-idea",
+    "ops.docker.persist-data-idea"
+   ],
+   "related": [
+    "ops.k8s.persistent-volume-claim",
+    "ops.docker.persist-data-idea"
+   ],
+   "aliases": [
+    "쿠버네티스 볼륨",
+    "Kubernetes volume",
+    "k8s 볼륨",
+    "파드 볼륨",
+    "k8s 스토리지"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/storage/volumes/"
+   ],
+   "domain": "ops"
+  },
+  {
    "id": "ops.linux.multipass-first-vm",
    "title": "Multipass로 Ubuntu 가상 머신 처음 띄우기",
    "en": "Launching a First Ubuntu VM with Multipass",
@@ -129203,6 +130088,38 @@
    ],
    "refs": [
     "https://sre.google/sre-book/introduction/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.ingress-idea",
+   "title": "Ingress: 클러스터로 들어오는 웹 요청의 안내 데스크",
+   "en": "The Idea of Kubernetes Ingress",
+   "kind": "topic",
+   "level": 1,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "바깥에서 온 웹 요청을 주소와 경로에 따라 알맞은 서비스로 보내 주는 Kubernetes의 입구 규칙이다.",
+   "objectives": [
+    "Ingress를 건물 안내 데스크에 빗대어 주소·경로별로 요청을 나눠 보내는 일을 설명할 수 있다",
+    "규칙만 적어서는 동작하지 않고 그 규칙을 실행할 컨트롤러가 있어야 한다는 점을 말할 수 있다",
+    "Kubernetes가 새로 시작할 때 Ingress 대신 Gateway API를 권한다는 점을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.service-idea"
+   ],
+   "related": [
+    "ops.k8s.ingress-routing",
+    "ops.k8s.gateway-api",
+    "be.http.reverse-proxy"
+   ],
+   "aliases": [
+    "k8s 인그레스 개념",
+    "인그레스 큰 그림",
+    "Kubernetes Ingress 개념"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/services-networking/ingress/"
    ],
    "domain": "ops"
   },
@@ -130352,6 +131269,95 @@
    "domain": "ops"
   },
   {
+   "id": "ops.docker.compose-service",
+   "title": "Compose 서비스",
+   "en": "Compose Service",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "Docker",
+   "summary": "Compose 파일 안에서 컨테이너 한 종류를 이름 붙여 적은 칸으로, 그 이름이 다른 컨테이너가 찾아오는 주소로도 쓰인다.",
+   "parent": "ops.docker.compose-idea",
+   "aliases": [
+    "컴포즈 서비스",
+    "compose service",
+    "services 항목"
+   ],
+   "refs": [
+    "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.ci.secret-masking",
+   "title": "로그 속 시크릿 가리기(마스킹)",
+   "en": "Secret Redaction in Workflow Logs",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "CI/CD",
+   "summary": "워크플로 로그에 시크릿 값이 찍히면 GitHub가 자동으로 별표로 가려 주지만, 값을 바꿔 찍으면 못 가릴 수 있다.",
+   "parent": "ops.ci.actions-secrets-idea",
+   "aliases": [
+    "시크릿 마스킹",
+    "secret masking",
+    "secret redaction",
+    "Actions 로그 시크릿 가리기"
+   ],
+   "refs": [
+    "https://docs.github.com/en/actions/concepts/security/secrets"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.kube-apiserver",
+   "title": "kube-apiserver(API 서버)",
+   "en": "kube-apiserver",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "kubectl과 다른 구성 요소의 모든 요청을 받는 Kubernetes 컨트롤 플레인의 정문 창구다.",
+   "parent": "ops.k8s.idea",
+   "related": [
+    "ops.k8s.control-plane",
+    "ops.k8s.kubectl"
+   ],
+   "aliases": [
+    "쿠버네티스 API 서버",
+    "Kubernetes API server",
+    "kube apiserver"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/overview/components/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.kubelet",
+   "title": "kubelet(노드 관리인)",
+   "en": "kubelet",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "각 노드에서 돌며 배정받은 파드의 컨테이너가 제대로 떠 있는지 지키는 Kubernetes의 현장 관리인이다.",
+   "parent": "ops.k8s.idea",
+   "related": [
+    "ops.k8s.cluster-node",
+    "ops.k8s.container-runtime"
+   ],
+   "aliases": [
+    "큐블릿",
+    "쿠블렛",
+    "Kubernetes kubelet"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/overview/components/"
+   ],
+   "domain": "ops"
+  },
+  {
    "id": "ops.basics.cloud-service-models",
    "title": "클라우드 서비스 모델(IaaS·PaaS·SaaS)",
    "en": "Cloud Service Models",
@@ -130741,6 +131747,121 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-14",
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.ingress-controller",
+   "title": "Ingress 컨트롤러",
+   "en": "Ingress Controller",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "Ingress에 적힌 규칙을 읽어 실제로 바깥 요청을 받아 나눠 주는 프로그램으로, 없으면 Ingress를 만들어도 아무 일도 일어나지 않는다.",
+   "parent": "ops.k8s.ingress-idea",
+   "related": [
+    "ops.k8s.ingress-class"
+   ],
+   "aliases": [
+    "인그레스 컨트롤러",
+    "ingress controller",
+    "k8s 인그레스 컨트롤러"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/",
+    "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.etcd",
+   "title": "etcd(클러스터 상태 저장소)",
+   "en": "etcd",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "Kubernetes 클러스터의 모든 설정과 상태를 적어 두는 키-값 저장소로, 클러스터의 장부에 해당한다.",
+   "parent": "ops.k8s.idea",
+   "related": [
+    "ops.k8s.control-plane"
+   ],
+   "aliases": [
+    "이티시디",
+    "etcd 저장소",
+    "쿠버네티스 etcd"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/overview/components/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.kube-scheduler",
+   "title": "kube-scheduler(스케줄러)",
+   "en": "Kubernetes Scheduler (kube-scheduler)",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "아직 자리가 없는 파드를 보고 그 파드를 돌릴 알맞은 노드를 골라 배정하는 컨트롤 플레인 구성 요소다.",
+   "parent": "ops.k8s.idea",
+   "related": [
+    "ops.k8s.cluster-node"
+   ],
+   "aliases": [
+    "쿠버네티스 스케줄러",
+    "k8s 스케줄러",
+    "Kubernetes scheduler"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/overview/components/",
+    "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.ephemeral-volume",
+   "title": "임시 볼륨(파드와 함께 사라지는 볼륨)",
+   "en": "Ephemeral Volume",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "파드가 생길 때 함께 만들어지고 파드가 없어지면 같이 지워지는 볼륨으로, 잠깐 쓰는 작업 공간이나 캐시에 쓴다.",
+   "parent": "ops.k8s.storage-idea",
+   "related": [
+    "ops.k8s.persistent-volume-claim"
+   ],
+   "aliases": [
+    "에피메럴 볼륨",
+    "ephemeral volume",
+    "emptyDir",
+    "임시 저장 공간(k8s)"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.ci.marketplace-action",
+   "title": "GitHub Marketplace 액션",
+   "en": "GitHub Marketplace Actions",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "CI/CD",
+   "summary": "다른 사람이 만들어 GitHub Marketplace에 올려 둔 액션으로, 내 워크플로에 부품처럼 가져다 쓸 수 있다.",
+   "parent": "ops.ci.actions-components-idea",
+   "aliases": [
+    "마켓플레이스 액션",
+    "Marketplace action",
+    "깃허브 마켓플레이스 액션"
+   ],
+   "refs": [
+    "https://docs.github.com/en/actions/get-started/understand-github-actions"
+   ],
    "domain": "ops"
   },
   {
@@ -142829,6 +143950,38 @@
    "domain": "ml"
   },
   {
+   "id": "ml.training.loss-idea",
+   "title": "손실 맛보기: 틀린 만큼 매기는 벌점",
+   "en": "Loss Intuition: Scoring How Wrong a Prediction Is",
+   "kind": "topic",
+   "level": 1,
+   "importance": 1,
+   "group": "딥러닝",
+   "summary": "모델의 예측이 실제 정답에서 얼마나 떨어졌는지를 하나의 숫자로 매겨, 학습이 그 숫자를 줄이는 쪽으로 가게 하는 벌점이다.",
+   "objectives": [
+    "손실을 과녁 한가운데에서 화살이 떨어진 거리에 빗대어 설명할 수 있다",
+    "차이를 그대로 더하는 벌점과 제곱해서 더하는 벌점이 큰 실수를 어떻게 다르게 다루는지 말할 수 있다",
+    "학습의 목표가 손실을 가장 작게 만드는 일이라는 것을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.supervised.linear-regression-idea"
+   ],
+   "related": [
+    "ml.training.loss-function",
+    "ml.training.gradient-descent-idea"
+   ],
+   "aliases": [
+    "손실 개념",
+    "loss intuition",
+    "모델 손실",
+    "예측 오차 벌점"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/loss"
+   ],
+   "domain": "ml"
+  },
+  {
    "id": "ml.basics.data-quality",
    "title": "AI에게 데이터가 중요한 이유",
    "en": "Why Data Matters to AI",
@@ -143415,6 +144568,74 @@
    "domain": "ml"
   },
   {
+   "id": "ml.training.hyperparameter-idea",
+   "title": "하이퍼파라미터 맛보기: 학습 전에 맞추는 다이얼",
+   "en": "Hyperparameters Intuition: Dials Set Before Training",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "학습률·배치 크기·에폭처럼 사람이 학습을 시작하기 전에 정해 두는 설정값으로, 모델이 스스로 배우는 가중치와는 구분된다.",
+   "objectives": [
+    "모델이 배우는 값과 사람이 미리 정하는 값의 차이를 요리 재료와 불 세기에 빗대어 설명할 수 있다",
+    "학습률이 너무 작거나 너무 클 때 생기는 일을 걸음 폭에 빗대어 말할 수 있다",
+    "배치 크기와 에폭이 각각 무엇을 정하는 다이얼인지 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.training.gradient-descent-idea"
+   ],
+   "related": [
+    "ml.training.hyperparameter",
+    "ml.training.learning-rate",
+    "ml.training.epoch-batch"
+   ],
+   "aliases": [
+    "하이퍼파라미터 개념",
+    "hyperparameter intuition",
+    "학습 설정값",
+    "학습 다이얼"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.training.regularization-idea",
+   "title": "규제 맛보기: 모델이 너무 복잡해지지 않게 붙잡기",
+   "en": "Regularization Intuition: Keeping Models Simple",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "틀린 정도뿐 아니라 모델이 복잡한 정도에도 벌점을 매겨, 연습 데이터만 외우지 않고 새 데이터에도 통하게 만드는 방법의 큰 그림이다.",
+   "objectives": [
+    "규제를 시험 답안에 군더더기를 쓰면 감점하는 규칙에 빗대어 설명할 수 있다",
+    "규제가 너무 약할 때와 너무 강할 때 생기는 문제를 각각 말할 수 있다",
+    "학습을 일찍 멈추는 것도 과적합을 막는 한 방법임을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.training.overfitting-idea",
+    "ml.training.loss-idea"
+   ],
+   "related": [
+    "ml.training.regularization",
+    "ml.training.l2-regularization",
+    "ml.training.early-stopping"
+   ],
+   "aliases": [
+    "규제 개념",
+    "regularization intuition",
+    "모델 단순하게 만들기",
+    "복잡도 벌점"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/crash-course/overfitting/model-complexity",
+    "https://developers.google.com/machine-learning/crash-course/overfitting/regularization"
+   ],
+   "domain": "ml"
+  },
+  {
    "id": "ml.basics.automl",
    "title": "AutoML: 모델 만들기를 자동으로 맡기기",
    "en": "AutoML",
@@ -143507,6 +144728,40 @@
    "refs": [
     "https://developers.google.com/machine-learning/decision-forests/intro-to-decision-forests",
     "https://developers.google.com/machine-learning/decision-forests/intro-to-decision-forests-real"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.dimensionality-reduction-idea",
+   "title": "차원 축소 맛보기: 많은 특성을 몇 개로 요약하기",
+   "en": "Dimensionality Reduction Intuition",
+   "kind": "topic",
+   "level": 1,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "특성이 아주 많은 데이터를 여러 특성을 합친 새 특성이나 비슷한 특성끼리 묶은 특성으로 바꿔, 더 적은 수의 특성으로 줄이는 일의 큰 그림이다.",
+   "objectives": [
+    "차원 축소를 입체 물체의 그림자로 모양을 알아보는 일에 빗대어 설명할 수 있다",
+    "특성 벡터의 칸 수가 곧 데이터의 차원이라는 것을 말할 수 있다",
+    "여러 특성을 합쳐 새 특성을 만드는 방법과 비슷한 특성끼리 묶는 방법이 있다는 것을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.data.feature-vector"
+   ],
+   "related": [
+    "ml.unsupervised.pca-dimensionality-reduction",
+    "ml.data.feature-selection",
+    "ml.data.curse-of-dimensionality"
+   ],
+   "aliases": [
+    "차원 축소 개념",
+    "dimensionality reduction intuition",
+    "특성 개수 줄이기",
+    "차원 줄이기"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/unsupervised_reduction.html",
+    "https://developers.google.com/machine-learning/glossary#dimension-reduction"
    ],
    "domain": "ml"
   },
@@ -143693,6 +144948,28 @@
    ],
    "refs": [
     "https://developers.google.com/machine-learning/crash-course/classification/thresholding"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.training.generalization",
+   "title": "일반화(처음 보는 데이터에도 맞히기)",
+   "en": "Generalization",
+   "kind": "term",
+   "level": 1,
+   "importance": 1,
+   "group": "딥러닝",
+   "summary": "학습 때 보지 못한 새 데이터에서도 모델이 좋은 예측을 내는 능력으로, 과적합의 반대이자 머신러닝의 목표다.",
+   "parent": "ml.training.overfitting-idea",
+   "related": [
+    "ml.training.overfitting-idea",
+    "ml.eval.data-split"
+   ],
+   "aliases": [
+    "generalization",
+    "일반화 성능",
+    "일반화 능력",
+    "generalize well"
    ],
    "domain": "ml"
   },
@@ -144553,6 +145830,71 @@
    "domain": "ml"
   },
   {
+   "id": "ml.training.l1-l2-loss",
+   "title": "L1 손실과 L2 손실(절댓값 벌점과 제곱 벌점)",
+   "en": "L1 Loss and L2 Loss",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "오차의 크기를 그대로 더하면 L1 손실, 제곱해서 더하면 L2 손실이며 L2는 크게 빗나간 예측에 훨씬 무거운 벌점을 준다.",
+   "parent": "ml.training.loss-idea",
+   "related": [
+    "ml.training.loss-function",
+    "ml.eval.rmse"
+   ],
+   "aliases": [
+    "L1 loss",
+    "L2 loss",
+    "제곱 손실",
+    "squared loss",
+    "절대 오차 손실"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.training.convergence",
+   "title": "수렴(손실이 더 줄지 않고 자리 잡음)",
+   "en": "Convergence",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "학습을 되풀이해도 손실이 거의 또는 전혀 바뀌지 않아, 더 학습해도 모델이 나아지지 않는 상태다.",
+   "parent": "ml.training.hyperparameter-idea",
+   "related": [
+    "ml.training.loss-curve"
+   ],
+   "aliases": [
+    "convergence",
+    "학습 수렴",
+    "손실 수렴",
+    "converged"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.training.model-complexity",
+   "title": "모델 복잡도",
+   "en": "Model Complexity",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "모델이 쓰는 특성이나 가중치가 얼마나 많고 큰지를 뜻하며, 복잡할수록 연습 데이터는 잘 맞히지만 새 데이터에는 약해지기 쉽다.",
+   "parent": "ml.training.regularization-idea",
+   "related": [
+    "ml.training.overfitting-idea"
+   ],
+   "aliases": [
+    "model complexity",
+    "복잡한 모델",
+    "모델 단순성",
+    "complex model"
+   ],
+   "domain": "ml"
+  },
+  {
    "id": "ml.basics.reinforcement-learning",
    "title": "강화 학습",
    "en": "Reinforcement Learning",
@@ -145056,6 +146398,119 @@
    "refs": [
     "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
     "https://developers.google.com/machine-learning/glossary#selection-bias"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.training.sgd",
+   "title": "확률적 경사 하강법(SGD)과 미니배치 SGD",
+   "en": "Stochastic Gradient Descent and Mini-batch SGD",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "딥러닝",
+   "summary": "전체 데이터를 다 보지 않고 무작위로 고른 예시 하나나 작은 묶음만 보고 가중치를 자주 고치는 경사 하강법의 변형이다.",
+   "parent": "ml.training.hyperparameter-idea",
+   "related": [
+    "ml.training.epoch-batch",
+    "ml.training.gradient-descent-idea"
+   ],
+   "aliases": [
+    "SGD",
+    "stochastic gradient descent",
+    "mini-batch SGD",
+    "미니배치 SGD",
+    "확률적 경사하강법"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.training.occams-razor",
+   "title": "오컴의 면도날(더 단순한 설명 고르기)",
+   "en": "Occam's Razor",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "딥러닝",
+   "summary": "같은 현상을 설명한다면 더 단순한 설명을 고르라는 오래된 원칙으로, 머신러닝에서는 단순한 모델을 먼저 고르는 근거가 된다.",
+   "parent": "ml.training.regularization-idea",
+   "related": [
+    "ml.training.model-complexity"
+   ],
+   "aliases": [
+    "Occam's razor",
+    "오컴의 원칙",
+    "단순성의 원칙",
+    "Ockham's razor"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.training.iid",
+   "title": "독립 동일 분포(i.i.d.)",
+   "en": "Independent and Identically Distributed (i.i.d.)",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "딥러닝",
+   "summary": "데이터의 예시들이 서로 영향을 주지 않고 모두 같은 곳에서 고르게 뽑혔다는 가정으로, 모델이 일반화하기 위한 조건 중 하나다.",
+   "related": [
+    "ml.training.generalization",
+    "ml.training.stationarity"
+   ],
+   "aliases": [
+    "i.i.d.",
+    "IID 가정",
+    "독립 동일 분포 가정",
+    "independent and identically distributed"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.training.stationarity",
+   "title": "정상성(시간이 지나도 데이터가 그대로임)",
+   "en": "Stationarity",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "딥러닝",
+   "summary": "데이터의 성질이 시간이 흘러도 크게 바뀌지 않는다는 조건으로, 이것이 깨지면 예전 데이터로 배운 모델이 지금 맞지 않게 된다.",
+   "related": [
+    "mlops.observe.drift",
+    "ml.training.iid"
+   ],
+   "aliases": [
+    "stationarity",
+    "stationary data",
+    "데이터 정상성",
+    "nonstationarity"
+   ],
+   "refs": [
+    "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.high-dimensional-data",
+   "title": "고차원 데이터(특성이 아주 많은 데이터)",
+   "en": "High-dimensional Data",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "예시 하나를 나타내는 특성 벡터의 칸, 곧 특성이 아주 많은 데이터로, 차원 축소로 특성 수를 줄이는 대상이 된다.",
+   "parent": "ml.unsupervised.dimensionality-reduction-idea",
+   "related": [
+    "ml.data.curse-of-dimensionality"
+   ],
+   "aliases": [
+    "high-dimensional data",
+    "특성이 많은 데이터",
+    "고차원 특성",
+    "많은 특성 수"
    ],
    "domain": "ml"
   },

@@ -774,6 +774,104 @@
     ]
   },
   {
+    "id": "ops.docker.compose-idea",
+    "title": "Docker Compose: 여러 컨테이너를 한 묶음으로 띄우기",
+    "en": "The Idea of Docker Compose",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "앱과 데이터베이스처럼 함께 도는 컨테이너들을 파일 하나에 적어 두고 명령 한 번으로 같이 켜고 끄는 방식이다.",
+    "objectives": [
+      "컨테이너를 하나씩 손으로 띄울 때보다 Compose 파일이 편한 이유를 식당 주문서에 빗대어 설명할 수 있다",
+      "웹 앱과 데이터베이스를 서로 다른 컨테이너에 나눠 담는 까닭을 말할 수 있다",
+      "Compose 파일이 '무엇이 있어야 하는지'를 적은 문서라는 점을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.basics.container-idea"
+    ],
+    "related": [
+      "ops.docker.compose",
+      "ops.k8s.idea"
+    ],
+    "aliases": [
+      "컴포즈 큰 그림",
+      "멀티 컨테이너 앱",
+      "multi-container application",
+      "여러 컨테이너 한 번에 실행"
+    ],
+    "refs": [
+      "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose/",
+      "https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/"
+    ]
+  },
+  {
+    "id": "ops.ci.actions-secrets-idea",
+    "title": "Actions 시크릿: 워크플로에 비밀값 맡기기",
+    "en": "The Idea of GitHub Actions Secrets",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "CI/CD",
+    "summary": "API 키 같은 비밀값을 코드에 적지 않고 GitHub에 암호화해 맡겨 두었다가 워크플로가 실행될 때만 꺼내 쓰게 하는 장치다.",
+    "objectives": [
+      "비밀값을 워크플로 파일에 그대로 적으면 안 되는 이유를 말할 수 있다",
+      "시크릿을 은행 금고에 맡긴 열쇠에 빗대어 필요할 때만 꺼내 쓰는 흐름을 설명할 수 있다",
+      "시크릿을 조직·저장소·환경 단위로 맡길 수 있다는 점을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.ci.actions-components-idea",
+      "be.security.why-secrets"
+    ],
+    "related": [
+      "ops.ci.environment-secrets",
+      "ops.k8s.secret-intro"
+    ],
+    "aliases": [
+      "GitHub Actions 시크릿",
+      "Actions secrets",
+      "깃허브 시크릿",
+      "저장소 시크릿",
+      "repository secrets"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/concepts/security/secrets"
+    ]
+  },
+  {
+    "id": "ops.k8s.storage-idea",
+    "title": "Kubernetes 볼륨: 파드가 쓰는 짐 보관함",
+    "en": "The Idea of Kubernetes Volumes",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "컨테이너가 다시 켜지면 안의 파일이 사라지므로 파드에 볼륨을 붙여 파일을 지키고 컨테이너끼리 나눠 쓰게 하는 Kubernetes의 저장 방식이다.",
+    "objectives": [
+      "컨테이너가 다시 시작될 때 안의 파일이 왜 사라지는지 비유로 설명할 수 있다",
+      "파드와 함께 사라지는 볼륨과 파드보다 오래 남는 볼륨의 차이를 말할 수 있다",
+      "한 파드 안의 여러 컨테이너가 볼륨으로 파일을 나눠 쓰는 모습을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.pod-idea",
+      "ops.docker.persist-data-idea"
+    ],
+    "related": [
+      "ops.k8s.persistent-volume-claim",
+      "ops.docker.persist-data-idea"
+    ],
+    "aliases": [
+      "쿠버네티스 볼륨",
+      "Kubernetes volume",
+      "k8s 볼륨",
+      "파드 볼륨",
+      "k8s 스토리지"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/storage/volumes/"
+    ]
+  },
+  {
     "id": "ops.linux.multipass-first-vm",
     "title": "Multipass로 Ubuntu 가상 머신 처음 띄우기",
     "en": "Launching a First Ubuntu VM with Multipass",
@@ -830,6 +928,37 @@
     ],
     "refs": [
       "https://sre.google/sre-book/introduction/"
+    ]
+  },
+  {
+    "id": "ops.k8s.ingress-idea",
+    "title": "Ingress: 클러스터로 들어오는 웹 요청의 안내 데스크",
+    "en": "The Idea of Kubernetes Ingress",
+    "kind": "topic",
+    "level": 1,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "바깥에서 온 웹 요청을 주소와 경로에 따라 알맞은 서비스로 보내 주는 Kubernetes의 입구 규칙이다.",
+    "objectives": [
+      "Ingress를 건물 안내 데스크에 빗대어 주소·경로별로 요청을 나눠 보내는 일을 설명할 수 있다",
+      "규칙만 적어서는 동작하지 않고 그 규칙을 실행할 컨트롤러가 있어야 한다는 점을 말할 수 있다",
+      "Kubernetes가 새로 시작할 때 Ingress 대신 Gateway API를 권한다는 점을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.service-idea"
+    ],
+    "related": [
+      "ops.k8s.ingress-routing",
+      "ops.k8s.gateway-api",
+      "be.http.reverse-proxy"
+    ],
+    "aliases": [
+      "k8s 인그레스 개념",
+      "인그레스 큰 그림",
+      "Kubernetes Ingress 개념"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/services-networking/ingress/"
     ]
   },
   {
@@ -1928,6 +2057,91 @@
     ]
   },
   {
+    "id": "ops.docker.compose-service",
+    "title": "Compose 서비스",
+    "en": "Compose Service",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "Compose 파일 안에서 컨테이너 한 종류를 이름 붙여 적은 칸으로, 그 이름이 다른 컨테이너가 찾아오는 주소로도 쓰인다.",
+    "parent": "ops.docker.compose-idea",
+    "aliases": [
+      "컴포즈 서비스",
+      "compose service",
+      "services 항목"
+    ],
+    "refs": [
+      "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose/"
+    ]
+  },
+  {
+    "id": "ops.ci.secret-masking",
+    "title": "로그 속 시크릿 가리기(마스킹)",
+    "en": "Secret Redaction in Workflow Logs",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "CI/CD",
+    "summary": "워크플로 로그에 시크릿 값이 찍히면 GitHub가 자동으로 별표로 가려 주지만, 값을 바꿔 찍으면 못 가릴 수 있다.",
+    "parent": "ops.ci.actions-secrets-idea",
+    "aliases": [
+      "시크릿 마스킹",
+      "secret masking",
+      "secret redaction",
+      "Actions 로그 시크릿 가리기"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/concepts/security/secrets"
+    ]
+  },
+  {
+    "id": "ops.k8s.kube-apiserver",
+    "title": "kube-apiserver(API 서버)",
+    "en": "kube-apiserver",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "kubectl과 다른 구성 요소의 모든 요청을 받는 Kubernetes 컨트롤 플레인의 정문 창구다.",
+    "parent": "ops.k8s.idea",
+    "related": [
+      "ops.k8s.control-plane",
+      "ops.k8s.kubectl"
+    ],
+    "aliases": [
+      "쿠버네티스 API 서버",
+      "Kubernetes API server",
+      "kube apiserver"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/overview/components/"
+    ]
+  },
+  {
+    "id": "ops.k8s.kubelet",
+    "title": "kubelet(노드 관리인)",
+    "en": "kubelet",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "각 노드에서 돌며 배정받은 파드의 컨테이너가 제대로 떠 있는지 지키는 Kubernetes의 현장 관리인이다.",
+    "parent": "ops.k8s.idea",
+    "related": [
+      "ops.k8s.cluster-node",
+      "ops.k8s.container-runtime"
+    ],
+    "aliases": [
+      "큐블릿",
+      "쿠블렛",
+      "Kubernetes kubelet"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/overview/components/"
+    ]
+  },
+  {
     "id": "ops.basics.cloud-service-models",
     "title": "클라우드 서비스 모델(IaaS·PaaS·SaaS)",
     "en": "Cloud Service Models",
@@ -2300,6 +2514,116 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-14"
+  },
+  {
+    "id": "ops.k8s.ingress-controller",
+    "title": "Ingress 컨트롤러",
+    "en": "Ingress Controller",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "Ingress에 적힌 규칙을 읽어 실제로 바깥 요청을 받아 나눠 주는 프로그램으로, 없으면 Ingress를 만들어도 아무 일도 일어나지 않는다.",
+    "parent": "ops.k8s.ingress-idea",
+    "related": [
+      "ops.k8s.ingress-class"
+    ],
+    "aliases": [
+      "인그레스 컨트롤러",
+      "ingress controller",
+      "k8s 인그레스 컨트롤러"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/",
+      "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+    ]
+  },
+  {
+    "id": "ops.k8s.etcd",
+    "title": "etcd(클러스터 상태 저장소)",
+    "en": "etcd",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "Kubernetes 클러스터의 모든 설정과 상태를 적어 두는 키-값 저장소로, 클러스터의 장부에 해당한다.",
+    "parent": "ops.k8s.idea",
+    "related": [
+      "ops.k8s.control-plane"
+    ],
+    "aliases": [
+      "이티시디",
+      "etcd 저장소",
+      "쿠버네티스 etcd"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/overview/components/"
+    ]
+  },
+  {
+    "id": "ops.k8s.kube-scheduler",
+    "title": "kube-scheduler(스케줄러)",
+    "en": "Kubernetes Scheduler (kube-scheduler)",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "아직 자리가 없는 파드를 보고 그 파드를 돌릴 알맞은 노드를 골라 배정하는 컨트롤 플레인 구성 요소다.",
+    "parent": "ops.k8s.idea",
+    "related": [
+      "ops.k8s.cluster-node"
+    ],
+    "aliases": [
+      "쿠버네티스 스케줄러",
+      "k8s 스케줄러",
+      "Kubernetes scheduler"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/overview/components/",
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/"
+    ]
+  },
+  {
+    "id": "ops.k8s.ephemeral-volume",
+    "title": "임시 볼륨(파드와 함께 사라지는 볼륨)",
+    "en": "Ephemeral Volume",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "파드가 생길 때 함께 만들어지고 파드가 없어지면 같이 지워지는 볼륨으로, 잠깐 쓰는 작업 공간이나 캐시에 쓴다.",
+    "parent": "ops.k8s.storage-idea",
+    "related": [
+      "ops.k8s.persistent-volume-claim"
+    ],
+    "aliases": [
+      "에피메럴 볼륨",
+      "ephemeral volume",
+      "emptyDir",
+      "임시 저장 공간(k8s)"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/"
+    ]
+  },
+  {
+    "id": "ops.ci.marketplace-action",
+    "title": "GitHub Marketplace 액션",
+    "en": "GitHub Marketplace Actions",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "CI/CD",
+    "summary": "다른 사람이 만들어 GitHub Marketplace에 올려 둔 액션으로, 내 워크플로에 부품처럼 가져다 쓸 수 있다.",
+    "parent": "ops.ci.actions-components-idea",
+    "aliases": [
+      "마켓플레이스 액션",
+      "Marketplace action",
+      "깃허브 마켓플레이스 액션"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/get-started/understand-github-actions"
+    ]
   },
   {
     "id": "ops.deploy.first-deploy",
