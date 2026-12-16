@@ -113,7 +113,15 @@ class DicMakerTest(unittest.TestCase):
         self.assertEqual(sum(q["topic"] for q in out["quotas"].values()), out["topics"])
         self.assertEqual(sum(q["term"] for q in out["quotas"].values()), out["terms"])
         self.assertLessEqual(len(out["quotas"]), dm.MAX_DOMAINS_PER_RUN)
-        self.assertNotIn("be", out["quotas"])   # 가장 많은 분야는 빠진다
+        # 가장 많은 분야는 빠진다. 실제 사전이 자라면 1위 분야가 바뀌므로 그때그때 센다
+        counts: dict[str, int] = {}
+        for path in (self.repo / "catalog" / "items").glob("*.json"):
+            for item in json.loads(path.read_text(encoding="utf-8")):
+                if item.get("level") == 4:
+                    domain = item["id"].split(".")[0]
+                    counts[domain] = counts.get(domain, 0) + 1
+        most = sorted(counts, key=lambda d: (counts[d], d))[-1]
+        self.assertNotIn(most, out["quotas"])
         self.assertEqual(out["agent_concurrency"], dm.AGENT_CONCURRENCY)
         with self.assertRaises(SystemExit):
             self.run_cmd("start", "--level", "4")
