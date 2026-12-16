@@ -676,6 +676,69 @@
     ]
   },
   {
+    "id": "db.basics.view-idea",
+    "title": "뷰: 자주 보는 쿼리에 이름 붙인 창문",
+    "en": "Views (Big Picture)",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "DB 기초",
+    "summary": "자주 쓰는 쿼리에 이름을 붙여 두면 실제 표처럼 꺼내 볼 수 있는 가상의 표가 뷰다.",
+    "objectives": [
+      "뷰가 자료를 따로 담지 않고 저장된 쿼리를 통해 표를 보여 준다는 것을 비유로 설명할 수 있다",
+      "뷰를 쓰면 복잡한 쿼리를 매번 다시 쓰지 않아도 되는 까닭을 말할 수 있다",
+      "표 구조가 바뀌어도 뷰가 바깥에 같은 모습을 보여 줄 수 있다는 점을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "db.basics.what-is-sql",
+      "db.basics.join-idea"
+    ],
+    "related": [
+      "db.sql.view",
+      "db.sql.materialized-view"
+    ],
+    "aliases": [
+      "뷰 테이블",
+      "가상 테이블",
+      "view table"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/tutorial-views.html"
+    ]
+  },
+  {
+    "id": "db.basics.connection-pool-idea",
+    "title": "커넥션 풀: 연결을 열어 두고 돌려쓰기",
+    "en": "Connection Pooling (Big Picture)",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "DB 기초",
+    "summary": "DB 연결을 매번 새로 맺지 않고 미리 열어 둔 연결을 빌려 쓰고 돌려주어 빠르고 적게 쓰는 방법이다.",
+    "objectives": [
+      "커넥션 풀을 공용 자전거 거치대 같은 비유로 설명할 수 있다",
+      "연결을 매번 새로 맺으면 느려지고 DB가 버거워지는 까닭을 말할 수 있다",
+      "풀이 한꺼번에 쓰는 연결 수를 제한한다는 점을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "db.basics.client-server",
+      "db.basics.concurrent-connections"
+    ],
+    "related": [
+      "db.orm.connection-pool",
+      "db.postgres.neon-pooled-connection"
+    ],
+    "aliases": [
+      "커넥션 풀링",
+      "connection pooling",
+      "DB 풀",
+      "DB 연결 재사용"
+    ],
+    "refs": [
+      "https://docs.sqlalchemy.org/en/20/core/pooling.html"
+    ]
+  },
+  {
     "id": "db.data.etl-idea",
     "title": "ETL: 모으고 다듬어 한곳에 싣기",
     "en": "ETL: Extract, Transform, Load",
@@ -764,6 +827,39 @@
     ],
     "refs": [
       "https://www.mongodb.com/docs/manual/core/timeseries-collections/"
+    ]
+  },
+  {
+    "id": "db.internals.partitioning-idea",
+    "title": "큰 자료 나눠 담기: 파티셔닝과 샤딩",
+    "en": "Partitioning and Sharding (Big Picture)",
+    "kind": "topic",
+    "level": 1,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "아주 큰 표를 기준 열에 따라 조각으로 나누거나 여러 서버에 흩어 담아 찾고 지우기 쉽게 하는 방법이다.",
+    "objectives": [
+      "파티셔닝을 연도별로 나눈 서류철 비유로 설명할 수 있다",
+      "한 서버 안에서 나누는 파티셔닝과 여러 서버에 나누는 샤딩의 차이를 말할 수 있다",
+      "자료를 나누면 필요한 조각만 읽어 빨라지는 까닭을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "db.basics.table-row-column"
+    ],
+    "related": [
+      "db.internals.partitioning",
+      "be.run.horizontal-scaling",
+      "db.basics.db-replica"
+    ],
+    "aliases": [
+      "테이블 파티셔닝",
+      "table partitioning",
+      "DB 샤딩",
+      "데이터 나눠 담기"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+      "https://www.mongodb.com/docs/manual/sharding/"
     ]
   },
   {
@@ -1542,6 +1638,50 @@
     ]
   },
   {
+    "id": "db.internals.wal-idea",
+    "title": "WAL: 먼저 일지에 적고 나서 바꾸기",
+    "en": "Write-Ahead Logging",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "자료를 고치기 전에 무엇을 바꿀지 일지에 먼저 적어 두어, 갑자기 꺼져도 일지를 보고 되살리게 하는 방식이다.",
+    "related": [
+      "db.internals.wal-replication",
+      "db.internals.acid"
+    ],
+    "aliases": [
+      "미리 쓰기 로그",
+      "선행 기록 로그",
+      "트랜잭션 로그",
+      "WAL 로그"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/wal-intro.html"
+    ]
+  },
+  {
+    "id": "db.basics.trigger-idea",
+    "title": "트리거: 일이 생기면 저절로 도는 동작",
+    "en": "Database Trigger",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "DB 기초",
+    "summary": "표에 행이 들어가거나 바뀌거나 지워질 때 DB가 정해 둔 동작을 저절로 실행하게 하는 약속이다.",
+    "related": [
+      "db.sql.trigger-function"
+    ],
+    "aliases": [
+      "DB 트리거",
+      "데이터베이스 트리거",
+      "SQL 트리거"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/trigger-definition.html"
+    ]
+  },
+  {
     "id": "db.nosql.what-is-nosql",
     "title": "NoSQL",
     "en": "NoSQL Databases",
@@ -2168,6 +2308,25 @@
     ],
     "refs": [
       "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/2-batch-stream"
+    ]
+  },
+  {
+    "id": "db.nosql.shard",
+    "title": "샤드: 여러 서버에 나눠 담은 자료 한 몫",
+    "en": "Shard",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "NoSQL",
+    "summary": "자료를 여러 서버에 나눠 담을 때 서버 하나가 맡는 자료의 한 부분이다.",
+    "parent": "db.internals.partitioning-idea",
+    "aliases": [
+      "DB 샤드",
+      "데이터베이스 샤드",
+      "database shard"
+    ],
+    "refs": [
+      "https://www.mongodb.com/docs/manual/sharding/"
     ]
   },
   {

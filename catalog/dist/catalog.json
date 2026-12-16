@@ -1,5 +1,5 @@
 {
- "version": "0.110.0",
+ "version": "0.111.0",
  "domains": [
   {
    "prefix": "dev",
@@ -25034,6 +25034,39 @@
    "domain": "plan"
   },
   {
+   "id": "plan.ai-ux.genai-feature-basics",
+   "title": "생성형 AI 기능을 기획할 때 챙길 것",
+   "en": "Designing Generative AI Features",
+   "kind": "topic",
+   "level": 1,
+   "importance": 1,
+   "group": "AI UX 설계",
+   "summary": "글이나 그림을 만들어 내는 AI 기능은 매번 답이 달라지고 틀릴 수도 있어서, 사람이 고르고 고치고 그만둘 수 있게 화면을 짜야 한다.",
+   "objectives": [
+    "같은 요청에도 결과가 달라지는 생성형 AI의 성질을 일상 비유로 설명할 수 있다",
+    "AI가 만든 결과를 사람이 다시 만들기·고치기·되돌리기 할 수 있어야 하는 이유를 말할 수 있다",
+    "AI를 쓴다는 사실과 틀릴 수 있다는 점을 사용자에게 미리 알려야 하는 까닭을 예로 들 수 있다"
+   ],
+   "prerequisites": [
+    "plan.basics.ai-fit"
+   ],
+   "related": [
+    "plan.ai-ux.errors-graceful-failure",
+    "plan.ai-ux.explain-trust-idea",
+    "llm.basics.why-hallucinate"
+   ],
+   "aliases": [
+    "생성형 AI 기능 설계",
+    "생성형 AI UX",
+    "generative AI design",
+    "AI 생성 기능 기획"
+   ],
+   "refs": [
+    "https://developer.apple.com/design/human-interface-guidelines/generative-ai"
+   ],
+   "domain": "plan"
+  },
+  {
    "id": "plan.basics.mvp-idea",
    "title": "MVP: 작게 만들어 먼저 확인하기",
    "en": "The Idea of an MVP",
@@ -25730,6 +25763,66 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-14",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.information-architecture-idea",
+   "title": "정보 구조: 찾기 쉽게 나누고 이름 붙이기",
+   "en": "Information Architecture",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "기획 기초",
+   "summary": "도서관이 책을 분류하고 표지판을 달듯, 서비스의 내용을 묶고 이름 붙이고 길을 내서 사용자가 원하는 것을 찾게 하는 설계다.",
+   "objectives": [
+    "정보 구조를 도서관이나 마트 진열대에 빗대어 설명할 수 있다",
+    "메뉴 이름이 사용자 말과 다르면 왜 길을 잃는지 예로 들 수 있다",
+    "같은 내용도 사용자마다 다르게 묶을 수 있어 직접 물어봐야 한다는 점을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "plan.basics.user-and-need"
+   ],
+   "related": [
+    "plan.basics.card-sorting",
+    "plan.basics.tree-testing",
+    "fe.basics.sitemap"
+   ],
+   "aliases": [
+    "정보 구조",
+    "정보 설계",
+    "IA 설계",
+    "메뉴 구조 설계"
+   ],
+   "refs": [
+    "https://digital.gov/topics/information-architecture",
+    "https://digital.gov/2022/01/06/open-source-information-architecture-design-using-the-tools-you-have-to-conduct-card-sorting-and-tree-testing"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.ai-ux.irreversible-action-confirm",
+   "title": "되돌릴 수 없는 AI 작업 전 확인",
+   "en": "Confirming Irreversible AI Actions",
+   "kind": "term",
+   "level": 1,
+   "importance": 1,
+   "group": "AI UX 설계",
+   "summary": "삭제나 결제처럼 되돌리기 어려운 일은 AI가 알아서 하지 않고 반드시 사람에게 한 번 더 물어보게 하는 원칙이다.",
+   "parent": "plan.ai-ux.genai-feature-basics",
+   "related": [
+    "plan.basics.error-prevention-design",
+    "ax.security.human-approval-step",
+    "ax.basics.agent-manual-approval"
+   ],
+   "aliases": [
+    "되돌릴 수 없는 작업 확인",
+    "irreversible action confirmation",
+    "destructive action confirmation",
+    "AI 삭제·결제 전 확인"
+   ],
+   "refs": [
+    "https://developer.apple.com/design/human-interface-guidelines/generative-ai"
+   ],
    "domain": "plan"
   },
   {
@@ -26455,6 +26548,95 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-14",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.ai-ux.example-inputs",
+   "title": "예시 입력 제안(추천 요청 문구)",
+   "en": "Suggested Example Inputs",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "AI UX 설계",
+   "summary": "빈 입력창 앞에서 막막하지 않게, AI 기능이 무엇을 할 수 있는지 보여 주는 예시 요청을 미리 몇 개 띄워 두는 방식이다.",
+   "parent": "plan.ai-ux.genai-feature-basics",
+   "aliases": [
+    "추천 프롬프트",
+    "suggested prompts",
+    "starter prompts",
+    "예시 질문 버튼"
+   ],
+   "refs": [
+    "https://developer.apple.com/design/human-interface-guidelines/generative-ai"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.ai-ux.generation-progress-message",
+   "title": "AI 생성 대기 안내 문구",
+   "en": "Generation Progress Message",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "AI UX 설계",
+   "summary": "AI가 답을 만드는 동안 지금 무엇을 하고 있는지 구체적으로 알려 줘서 기다림을 덜 답답하게 만드는 화면 문구다.",
+   "parent": "plan.ai-ux.genai-feature-basics",
+   "related": [
+    "llm.basics.response-latency"
+   ],
+   "aliases": [
+    "AI 로딩 문구",
+    "생성 중 표시",
+    "AI 진행 안내",
+    "AI loading state"
+   ],
+   "refs": [
+    "https://developer.apple.com/design/human-interface-guidelines/generative-ai"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.findability",
+   "title": "찾기 쉬움(findability)",
+   "en": "Findability",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "기획 기초",
+   "summary": "사용자가 필요한 정보나 기능이 어디 있는지 헤매지 않고 찾아낼 수 있는 정도를 가리키는 말이다.",
+   "parent": "plan.basics.information-architecture-idea",
+   "aliases": [
+    "파인더빌리티",
+    "찾기 쉬운 정도",
+    "검색 용이성"
+   ],
+   "refs": [
+    "https://digital.gov/2022/01/06/open-source-information-architecture-design-using-the-tools-you-have-to-conduct-card-sorting-and-tree-testing"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.situational-limitation",
+   "title": "일시적·상황적 제약",
+   "en": "Temporary and Situational Limitations",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "기획 기초",
+   "summary": "팔을 다쳤거나 햇빛에 화면이 안 보이거나 주변이 시끄러울 때처럼, 장애가 없는 사람도 잠시 겪는 사용의 어려움이다.",
+   "related": [
+    "fe.basics.accessibility-idea",
+    "plan.basics.inclusive-design"
+   ],
+   "aliases": [
+    "상황적 장애",
+    "일시적 장애",
+    "situational disability",
+    "temporary impairment"
+   ],
+   "refs": [
+    "https://www.w3.org/WAI/people-use-web/abilities-barriers/"
+   ],
    "domain": "plan"
   },
   {
@@ -27257,6 +27439,55 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-14",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.weave-tools",
+   "title": "Figma Weave 도구",
+   "en": "Weave Tools in Figma",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "Figma 파일 안에서 이미지 변형·보정·스타일 맞추기 같은 생성 작업을 해 주는 AI 앱으로, Figma Weave에서 만든 작업 흐름 위에서 돌아간다.",
+   "parent": "plan.figma.ai-tools-idea",
+   "related": [
+    "plan.figma.ai-image-tools"
+   ],
+   "aliases": [
+    "Figma Weave tools",
+    "피그마 위브 도구",
+    "Figma Weave",
+    "피그마 위브"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/40779260614935-Use-Weave-tools-in-Figma"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.ai-visual-search",
+   "title": "Figma AI 비주얼 검색",
+   "en": "Figma AI Visual Search",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "글로 설명하거나 레이어·이미지를 골라 주면 비슷한 디자인과 컴포넌트를 찾아 주는 Figma의 AI 검색 기능이다.",
+   "parent": "plan.figma.ai-tools-idea",
+   "aliases": [
+    "Find more like",
+    "Find similar designs",
+    "피그마 AI 검색",
+    "비슷한 디자인 찾기"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/24037716110615-Find-assets-and-designs-using-AI"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "plan"
   },
   {
@@ -50200,6 +50431,71 @@
    "domain": "db"
   },
   {
+   "id": "db.basics.view-idea",
+   "title": "뷰: 자주 보는 쿼리에 이름 붙인 창문",
+   "en": "Views (Big Picture)",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "DB 기초",
+   "summary": "자주 쓰는 쿼리에 이름을 붙여 두면 실제 표처럼 꺼내 볼 수 있는 가상의 표가 뷰다.",
+   "objectives": [
+    "뷰가 자료를 따로 담지 않고 저장된 쿼리를 통해 표를 보여 준다는 것을 비유로 설명할 수 있다",
+    "뷰를 쓰면 복잡한 쿼리를 매번 다시 쓰지 않아도 되는 까닭을 말할 수 있다",
+    "표 구조가 바뀌어도 뷰가 바깥에 같은 모습을 보여 줄 수 있다는 점을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "db.basics.what-is-sql",
+    "db.basics.join-idea"
+   ],
+   "related": [
+    "db.sql.view",
+    "db.sql.materialized-view"
+   ],
+   "aliases": [
+    "뷰 테이블",
+    "가상 테이블",
+    "view table"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/tutorial-views.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.basics.connection-pool-idea",
+   "title": "커넥션 풀: 연결을 열어 두고 돌려쓰기",
+   "en": "Connection Pooling (Big Picture)",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "DB 기초",
+   "summary": "DB 연결을 매번 새로 맺지 않고 미리 열어 둔 연결을 빌려 쓰고 돌려주어 빠르고 적게 쓰는 방법이다.",
+   "objectives": [
+    "커넥션 풀을 공용 자전거 거치대 같은 비유로 설명할 수 있다",
+    "연결을 매번 새로 맺으면 느려지고 DB가 버거워지는 까닭을 말할 수 있다",
+    "풀이 한꺼번에 쓰는 연결 수를 제한한다는 점을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "db.basics.client-server",
+    "db.basics.concurrent-connections"
+   ],
+   "related": [
+    "db.orm.connection-pool",
+    "db.postgres.neon-pooled-connection"
+   ],
+   "aliases": [
+    "커넥션 풀링",
+    "connection pooling",
+    "DB 풀",
+    "DB 연결 재사용"
+   ],
+   "refs": [
+    "https://docs.sqlalchemy.org/en/20/core/pooling.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.data.etl-idea",
    "title": "ETL: 모으고 다듬어 한곳에 싣기",
    "en": "ETL: Extract, Transform, Load",
@@ -50290,6 +50586,40 @@
    ],
    "refs": [
     "https://www.mongodb.com/docs/manual/core/timeseries-collections/"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.partitioning-idea",
+   "title": "큰 자료 나눠 담기: 파티셔닝과 샤딩",
+   "en": "Partitioning and Sharding (Big Picture)",
+   "kind": "topic",
+   "level": 1,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "아주 큰 표를 기준 열에 따라 조각으로 나누거나 여러 서버에 흩어 담아 찾고 지우기 쉽게 하는 방법이다.",
+   "objectives": [
+    "파티셔닝을 연도별로 나눈 서류철 비유로 설명할 수 있다",
+    "한 서버 안에서 나누는 파티셔닝과 여러 서버에 나누는 샤딩의 차이를 말할 수 있다",
+    "자료를 나누면 필요한 조각만 읽어 빨라지는 까닭을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "db.basics.table-row-column"
+   ],
+   "related": [
+    "db.internals.partitioning",
+    "be.run.horizontal-scaling",
+    "db.basics.db-replica"
+   ],
+   "aliases": [
+    "테이블 파티셔닝",
+    "table partitioning",
+    "DB 샤딩",
+    "데이터 나눠 담기"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+    "https://www.mongodb.com/docs/manual/sharding/"
    ],
    "domain": "db"
   },
@@ -51103,6 +51433,52 @@
    "domain": "db"
   },
   {
+   "id": "db.internals.wal-idea",
+   "title": "WAL: 먼저 일지에 적고 나서 바꾸기",
+   "en": "Write-Ahead Logging",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "자료를 고치기 전에 무엇을 바꿀지 일지에 먼저 적어 두어, 갑자기 꺼져도 일지를 보고 되살리게 하는 방식이다.",
+   "related": [
+    "db.internals.wal-replication",
+    "db.internals.acid"
+   ],
+   "aliases": [
+    "미리 쓰기 로그",
+    "선행 기록 로그",
+    "트랜잭션 로그",
+    "WAL 로그"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/wal-intro.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.basics.trigger-idea",
+   "title": "트리거: 일이 생기면 저절로 도는 동작",
+   "en": "Database Trigger",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "DB 기초",
+   "summary": "표에 행이 들어가거나 바뀌거나 지워질 때 DB가 정해 둔 동작을 저절로 실행하게 하는 약속이다.",
+   "related": [
+    "db.sql.trigger-function"
+   ],
+   "aliases": [
+    "DB 트리거",
+    "데이터베이스 트리거",
+    "SQL 트리거"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/trigger-definition.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.nosql.what-is-nosql",
    "title": "NoSQL",
    "en": "NoSQL Databases",
@@ -51757,6 +52133,26 @@
    ],
    "refs": [
     "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/2-batch-stream"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.nosql.shard",
+   "title": "샤드: 여러 서버에 나눠 담은 자료 한 몫",
+   "en": "Shard",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "NoSQL",
+   "summary": "자료를 여러 서버에 나눠 담을 때 서버 하나가 맡는 자료의 한 부분이다.",
+   "parent": "db.internals.partitioning-idea",
+   "aliases": [
+    "DB 샤드",
+    "데이터베이스 샤드",
+    "database shard"
+   ],
+   "refs": [
+    "https://www.mongodb.com/docs/manual/sharding/"
    ],
    "domain": "db"
   },
@@ -62103,6 +62499,39 @@
    "domain": "fe"
   },
   {
+   "id": "fe.basics.web-forms-idea",
+   "title": "웹 폼: 사용자에게서 정보를 받는 창구",
+   "en": "Web Forms: Collecting Input from Users",
+   "kind": "topic",
+   "level": 1,
+   "importance": 1,
+   "group": "웹 기초",
+   "summary": "웹 폼은 글 입력 칸·선택 상자·버튼 같은 부품을 모아 사용자가 적은 내용을 서버로 보내거나 화면에 반영하게 하는 웹의 신청서다.",
+   "objectives": [
+    "웹 폼이 하는 일을 종이 신청서를 써서 창구에 내는 일에 빗대어 설명할 수 있다",
+    "로그인·검색·회원 가입 화면에서 입력 칸·이름표·제출 버튼을 찾아 가리킬 수 있다",
+    "폼에 적은 내용이 제출 버튼을 누른 뒤 서버로 간다는 흐름을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.basics.web-page-parts"
+   ],
+   "related": [
+    "fe.html.forms"
+   ],
+   "aliases": [
+    "웹 폼",
+    "web form",
+    "입력 양식",
+    "폼 컨트롤",
+    "form control"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Basic_native_form_controls"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.basics.responsive-idea",
    "title": "화면 크기에 맞추는 반응형 화면",
    "en": "Responsive Screens",
@@ -62600,6 +63029,105 @@
     "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function",
     "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Animation_performance_and_frame_rate",
     "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.basics.dom-idea",
+   "title": "DOM: 브라우저가 웹 페이지를 나무 모양으로 기억하는 법",
+   "en": "The DOM as a Tree of a Web Page",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "웹 기초",
+   "summary": "DOM은 브라우저가 HTML을 읽어 제목·문단·버튼을 가지가 뻗은 나무처럼 기억해 둔 모형이고, JavaScript는 이 나무를 고쳐 화면을 바꾼다.",
+   "objectives": [
+    "HTML 문서가 DOM 나무로 바뀌는 모습을 가계도에 빗대어 설명할 수 있다",
+    "JavaScript가 화면을 바꿀 때 HTML 파일이 아니라 DOM을 고친다는 점을 말할 수 있다",
+    "DOM이 JavaScript 언어의 일부가 아니라 브라우저가 주는 웹 API라는 점을 구분할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.basics.how-browser-draws"
+   ],
+   "related": [
+    "fe.js.dom-events",
+    "fe.basics.web-apis-idea"
+   ],
+   "aliases": [
+    "DOM",
+    "문서 객체 모델",
+    "Document Object Model",
+    "DOM 트리",
+    "DOM tree"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.basics.rendering-places-idea",
+   "title": "화면을 어디서 만드나: 서버 렌더링과 브라우저 렌더링",
+   "en": "Where Pages Are Built: Server vs Client Rendering",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "웹 기초",
+   "summary": "웹 페이지의 HTML은 서버가 미리 완성해 보낼 수도 있고, 브라우저가 JavaScript로 그 자리에서 만들 수도 있으며, 둘을 섞어 쓰기도 한다.",
+   "objectives": [
+    "서버 렌더링과 브라우저 렌더링의 차이를 완성된 요리 배달과 밀키트 조리에 빗대어 설명할 수 있다",
+    "SSR·CSR·SSG라는 줄임말이 각각 HTML을 언제 어디서 만드는 방식인지 말할 수 있다",
+    "Next.js 같은 도구가 서버와 브라우저 양쪽에서 화면을 만든다는 점을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "be.http.web-conversation",
+    "fe.basics.web-page-parts"
+   ],
+   "related": [
+    "fe.internals.rendering-strategy",
+    "fe.basics.spa"
+   ],
+   "aliases": [
+    "렌더링 위치",
+    "서버 렌더링과 클라이언트 렌더링",
+    "server vs client rendering",
+    "렌더링 방식 큰 그림"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/Introduction",
+    "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.basics.ui-state-idea",
+   "title": "상태: 화면이 기억하는 값",
+   "en": "State: What the Screen Remembers",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "웹 기초",
+   "summary": "상태는 장바구니 개수나 입력 중인 글처럼 화면이 기억해 두는 값이며, 이 값이 바뀌면 React가 화면을 새로 그린다.",
+   "objectives": [
+    "상태를 점수판에 적힌 점수에 빗대어 설명할 수 있다",
+    "좋아요 수·열린 메뉴·입력 칸 글자처럼 화면에서 상태에 해당하는 것을 찾아 말할 수 있다",
+    "상태가 바뀌면 화면이 다시 그려진다는 흐름을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.basics.framework-why"
+   ],
+   "related": [
+    "fe.react.state-first"
+   ],
+   "aliases": [
+    "UI 상태",
+    "화면 상태",
+    "컴포넌트 상태",
+    "component state",
+    "React 상태"
+   ],
+   "refs": [
+    "https://react.dev/learn/state-a-components-memory"
    ],
    "domain": "fe"
   },
@@ -63456,6 +63984,129 @@
    "domain": "fe"
   },
   {
+   "id": "fe.basics.form-label",
+   "title": "입력 칸 이름표(label)",
+   "en": "Form Label",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "웹 기초",
+   "summary": "label은 입력 칸 옆에 '이름'·'이메일'처럼 무엇을 적을지 알려 주는 이름표로, 눌러도 그 칸이 선택되고 화면 낭독기가 읽어 준다.",
+   "parent": "fe.basics.web-forms-idea",
+   "related": [
+    "fe.basics.form-placeholder"
+   ],
+   "aliases": [
+    "label 요소",
+    "label element",
+    "폼 레이블",
+    "입력 칸 레이블"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.basics.checkbox-radio",
+   "title": "체크박스와 라디오 버튼",
+   "en": "Checkboxes and Radio Buttons",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "웹 기초",
+   "summary": "체크박스는 여러 개를 함께 고를 수 있는 네모 칸이고, 라디오 버튼은 한 묶음에서 하나만 고를 수 있는 동그라미다.",
+   "parent": "fe.basics.web-forms-idea",
+   "related": [
+    "fe.basics.select-dropdown"
+   ],
+   "aliases": [
+    "체크박스",
+    "checkbox",
+    "라디오 버튼",
+    "radio button",
+    "선택 칸"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Basic_native_form_controls"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.basics.ssr",
+   "title": "서버 사이드 렌더링(SSR)",
+   "en": "Server-Side Rendering (SSR)",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "웹 기초",
+   "summary": "SSR은 서버가 요청을 받을 때 HTML을 완성해 보내 주어 브라우저가 받자마자 내용을 보여 줄 수 있게 하는 방식이다.",
+   "parent": "fe.basics.rendering-places-idea",
+   "related": [
+    "fe.basics.csr",
+    "fe.basics.ssg"
+   ],
+   "aliases": [
+    "SSR",
+    "server-side rendering",
+    "서버 렌더링",
+    "서버측 렌더링"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Glossary/SSR"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.basics.csr",
+   "title": "클라이언트 사이드 렌더링(CSR)",
+   "en": "Client-Side Rendering (CSR)",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "웹 기초",
+   "summary": "CSR은 브라우저가 빈 틀과 JavaScript를 먼저 받은 뒤 그 자리에서 HTML 내용을 만들어 채우는 방식이다.",
+   "parent": "fe.basics.rendering-places-idea",
+   "related": [
+    "fe.basics.ssr",
+    "fe.basics.spa"
+   ],
+   "aliases": [
+    "CSR",
+    "client-side rendering",
+    "클라이언트 렌더링",
+    "클라이언트측 렌더링"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Glossary/CSR"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.basics.mdn-web-docs",
+   "title": "MDN Web Docs",
+   "en": "MDN Web Docs",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "웹 기초",
+   "summary": "MDN Web Docs는 Mozilla가 운영하고 여러 브라우저 회사와 자원봉사자가 함께 쓰는 HTML·CSS·JavaScript·웹 API 무료 참고서다.",
+   "related": [
+    "fe.basics.web-standards",
+    "fe.basics.baseline"
+   ],
+   "aliases": [
+    "MDN",
+    "엠디엔",
+    "MDN 문서",
+    "Mozilla Developer Network"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/about"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.basics.whatwg",
    "title": "WHATWG",
    "en": "Web Hypertext Application Technology Working Group",
@@ -64147,6 +64798,104 @@
    ],
    "refs": [
     "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.basics.form-placeholder",
+   "title": "입력 칸 안내 글(placeholder)",
+   "en": "Placeholder Text",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "웹 기초",
+   "summary": "placeholder는 빈 입력 칸 안에 흐리게 보이는 예시 글로, 글을 쓰기 시작하면 사라지므로 이름표를 대신할 수 없다.",
+   "parent": "fe.basics.web-forms-idea",
+   "related": [
+    "fe.basics.form-label"
+   ],
+   "aliases": [
+    "placeholder 속성",
+    "placeholder attribute",
+    "입력 힌트 문구",
+    "자리 표시 글"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/placeholder"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.basics.select-dropdown",
+   "title": "드롭다운 선택 상자(select)",
+   "en": "Drop-down Select Box",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "웹 기초",
+   "summary": "select는 눌렀을 때 목록이 펼쳐져 그중 하나를 고르게 하는 폼 부품으로, 목록의 항목 하나하나를 option이라 부른다.",
+   "parent": "fe.basics.web-forms-idea",
+   "related": [
+    "fe.basics.checkbox-radio"
+   ],
+   "aliases": [
+    "select 요소",
+    "select element",
+    "선택 상자",
+    "드롭다운 목록 상자"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.basics.ssg",
+   "title": "정적 사이트 생성기(SSG)",
+   "en": "Static Site Generator (SSG)",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "웹 기초",
+   "summary": "SSG는 글과 틀을 미리 HTML 파일로 모두 구워 두어, 누가 와도 같은 페이지를 빠르게 내주는 웹사이트를 만드는 도구다.",
+   "parent": "fe.basics.rendering-places-idea",
+   "related": [
+    "fe.basics.ssr",
+    "be.basics.static-website"
+   ],
+   "aliases": [
+    "SSG",
+    "static site generator",
+    "정적 사이트 생성",
+    "static site generation"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Glossary/SSG"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.basics.open-graph",
+   "title": "링크 미리보기 카드(Open Graph)",
+   "en": "Open Graph Protocol",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "웹 기초",
+   "summary": "Open Graph는 메신저나 SNS에 링크를 붙였을 때 보이는 제목·그림·주소 카드를 정하려고 페이지 머리에 적어 두는 약속이다.",
+   "related": [
+    "fe.basics.seo-idea",
+    "fe.html.meta-description"
+   ],
+   "aliases": [
+    "오픈 그래프",
+    "OG 태그",
+    "og:image",
+    "링크 미리보기",
+    "link preview"
+   ],
+   "refs": [
+    "https://ogp.me/"
    ],
    "domain": "fe"
   },
@@ -101475,6 +102224,113 @@
    "domain": "ax"
   },
   {
+   "id": "ax.governance.ai-vs-software-risk",
+   "title": "AI 위험이 보통 프로그램의 위험과 다른 점",
+   "en": "How AI Risks Differ from Traditional Software Risks",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "AI는 정해진 규칙이 아니라 데이터에서 배운 대로 움직여서, 시간이 지나며 성능이 변하고 속을 들여다보거나 미리 시험하기가 보통 프로그램보다 어렵다.",
+   "objectives": [
+    "규칙대로 움직이는 계산기와 경험으로 배운 신입 사원에 빗대어 보통 프로그램과 AI의 차이를 설명할 수 있다",
+    "학습 데이터가 낡거나 실제 상황과 달라 AI가 틀리게 되는 경우를 예로 들 수 있다",
+    "AI가 왜 같은 질문에 다르게 답하거나 미리 다 시험해 보기 어려운지 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.governance.trustworthy-ai"
+   ],
+   "related": [
+    "ax.governance.ai-risk-framing",
+    "ax.governance.genai-risks-overview"
+   ],
+   "aliases": [
+    "AI 위험과 소프트웨어 위험",
+    "AI 고유 위험",
+    "AI risk vs software risk",
+    "AI만의 위험"
+   ],
+   "refs": [
+    "https://airc.nist.gov/airmf-resources/airmf/appendices/app-b-how-ai-risks-differ-from-traditional-software-risks/",
+    "https://www.nist.gov/itl/ai-risk-management-framework"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.basics.data-subject-rights",
+   "title": "AI 서비스에 내 정보 보여 달라·지워 달라 요청하기",
+   "en": "Exercising Your Data Rights with AI Services",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "AI 회사가 가진 내 개인정보는 내가 보여 달라, 고쳐 달라, 지워 달라, 쓰지 말라고 요구할 수 있고 회사는 정해진 기한 안에 답해야 한다.",
+   "objectives": [
+    "AI 회사가 가진 내 정보에 대해 요구할 수 있는 권리를 은행에 내 거래 내역을 떼 달라는 일에 빗대어 설명할 수 있다",
+    "AI 서비스 설정에서 대화 기록을 내려받거나 지우는 메뉴를 찾을 수 있다",
+    "학습이 끝난 AI 모델에서는 내 정보를 골라 지우기가 어려워 요청이 제한될 수 있다는 점을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.basics.personal-data"
+   ],
+   "related": [
+    "ax.basics.chat-data-training",
+    "ax.governance.ai-training-opt-out",
+    "ax.governance.automated-decision-rights"
+   ],
+   "aliases": [
+    "정보주체 권리",
+    "개인정보 권리 행사",
+    "data subject rights",
+    "개인정보 열람 삭제 요청"
+   ],
+   "refs": [
+    "https://commission.europa.eu/law/law-topic/data-protection/information-individuals_en",
+    "https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/dealing-requests-individuals_en",
+    "https://privacy.claude.com/en/articles/15865314-privacy-rights-requests-relating-to-anthropic-s-training-data",
+    "https://privacy.claude.com/en/articles/9450526-export-your-claude-data"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.basics.ai-coding-cost",
+   "title": "AI 코딩 도구 비용이 쌓이는 원리",
+   "en": "How AI Coding Tool Costs Add Up",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 네이티브 개발",
+   "summary": "코딩 에이전트는 요청할 때마다 지금까지의 대화와 읽은 파일을 다시 보내므로, 대화가 길고 일이 넓을수록 사용량과 비용이 빨리 늘어난다.",
+   "objectives": [
+    "에이전트가 매번 대화 전체를 다시 읽는 일을 택시 미터기에 빗대어 비용이 쌓이는 이유를 설명할 수 있다",
+    "구독 요금제의 사용 한도와 API의 쓴 만큼 내는 요금이 어떻게 다른지 말할 수 있다",
+    "관련 없는 일로 넘어갈 때 대화를 새로 시작하고 요청을 구체적으로 쓰면 비용이 줄어드는 이유를 말할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.basics.ai-coding-tools"
+   ],
+   "related": [
+    "llm.basics.model-choices",
+    "llm.basics.chat-usage-limit",
+    "ax.coding.agent-token-usage",
+    "ax.security.llm-cost-guards"
+   ],
+   "aliases": [
+    "AI 코딩 비용",
+    "AI coding cost",
+    "코딩 에이전트 요금",
+    "AI 코딩 도구 요금"
+   ],
+   "refs": [
+    "https://code.claude.com/docs/en/costs"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
    "id": "ax.governance.ai-value-chain",
    "title": "AI 가치사슬: 남이 만든 부품으로 짓는 AI",
    "en": "The AI Value Chain and Third-Party Components",
@@ -102355,6 +103211,74 @@
    "domain": "ax"
   },
   {
+   "id": "ax.governance.human-ai-configuration",
+   "title": "사람과 AI의 역할 나누기(human-AI configuration)",
+   "en": "Human-AI Configuration",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "AI가 혼자 정하는지, 사람에게 넘기는지, 사람의 판단에 두 번째 의견만 주는지처럼 결정을 사람과 AI가 어떻게 나눠 맡는지의 짜임이다.",
+   "parent": "ax.governance.human-oversight",
+   "related": [
+    "ax.governance.human-on-the-loop",
+    "ax.governance.human-in-command",
+    "ax.basics.automation-vs-augmentation"
+   ],
+   "aliases": [
+    "인간-AI 구성",
+    "사람과 AI 역할 분담",
+    "human-AI configuration"
+   ],
+   "refs": [
+    "https://airc.nist.gov/airmf-resources/airmf/appendices/app-c-ai-risk-management-and-human-ai-interaction/"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.basics.right-of-access",
+   "title": "열람권(right of access)",
+   "en": "Right of Access",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "회사가 내 개인정보를 가지고 있는지 확인하고 그 사본과 쓰임새를 받아 볼 수 있는 권리이다.",
+   "parent": "ax.basics.data-subject-rights",
+   "aliases": [
+    "개인정보 열람권",
+    "열람 요구권",
+    "right of access",
+    "DSAR"
+   ],
+   "refs": [
+    "https://commission.europa.eu/law/law-topic/data-protection/information-individuals_en"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.basics.right-to-erasure",
+   "title": "삭제권(잊힐 권리)",
+   "en": "Right to Erasure",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "더 필요 없거나 부당하게 처리된 내 개인정보를 지워 달라고 요구할 수 있는 권리이다.",
+   "parent": "ax.basics.data-subject-rights",
+   "aliases": [
+    "잊힐 권리",
+    "right to be forgotten",
+    "right to erasure",
+    "개인정보 삭제 요구권"
+   ],
+   "refs": [
+    "https://commission.europa.eu/law/law-topic/data-protection/information-individuals_en",
+    "https://privacy.claude.com/en/articles/15865314-privacy-rights-requests-relating-to-anthropic-s-training-data"
+   ],
+   "domain": "ax"
+  },
+  {
    "id": "ax.governance.oecd-ai-principles",
    "title": "OECD AI 원칙",
    "en": "OECD AI Principles",
@@ -103116,6 +104040,126 @@
    "refs": [
     "https://airc.nist.gov/airmf-resources/airmf/0-ai-rmf-1-0/"
    ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.off-label-use",
+   "title": "목적 밖 사용(off-label use)",
+   "en": "Off-label Use of AI",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "AI를 만든 사람이 의도하고 시험한 용도가 아닌 곳에 가져다 써서 예상 못 한 위험이 생기는 일이다.",
+   "parent": "ax.governance.ai-vs-software-risk",
+   "related": [
+    "ax.governance.ai-value-chain"
+   ],
+   "aliases": [
+    "AI 목적 외 사용",
+    "용도 밖 AI 사용",
+    "off-label AI"
+   ],
+   "refs": [
+    "https://airc.nist.gov/airmf-resources/airmf/appendices/app-b-how-ai-risks-differ-from-traditional-software-risks/"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.human-ai-complementarity",
+   "title": "사람과 AI의 상호 보완(complementarity)",
+   "en": "Human-AI Complementarity",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "역할을 잘 짠 사람과 AI 팀이 서로의 약점을 메워 전체 성과가 나아지는 상태로, 조건이 나쁘면 AI가 사람의 편향을 키워 어느 한쪽만 할 때보다 더 치우친 결정이 나오기도 한다.",
+   "parent": "ax.governance.human-oversight",
+   "related": [
+    "ax.governance.automation-bias",
+    "ax.governance.algorithm-aversion"
+   ],
+   "aliases": [
+    "인간-AI 상호 보완",
+    "human-AI complementarity",
+    "사람과 AI 협업 효과"
+   ],
+   "refs": [
+    "https://airc.nist.gov/airmf-resources/airmf/appendices/app-c-ai-risk-management-and-human-ai-interaction/"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.basics.data-portability",
+   "title": "개인정보 이동권(data portability)",
+   "en": "Right to Data Portability",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "내가 준 개인정보를 기계가 읽을 수 있는 파일로 받아 다른 서비스로 옮길 수 있는 권리이다.",
+   "parent": "ax.basics.data-subject-rights",
+   "aliases": [
+    "데이터 이동권",
+    "개인정보 전송 요구권",
+    "개인정보 이동 요구"
+   ],
+   "refs": [
+    "https://commission.europa.eu/law/law-topic/data-protection/information-individuals_en",
+    "https://privacy.claude.com/en/articles/9450526-export-your-claude-data"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.basics.right-to-object",
+   "title": "처리 반대권(right to object)",
+   "en": "Right to Object",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "회사가 내 개인정보를 광고나 AI 학습 같은 목적에 쓰는 것에 반대하고 멈추라고 요구할 수 있는 권리이다.",
+   "parent": "ax.basics.data-subject-rights",
+   "related": [
+    "ax.governance.ai-training-opt-out"
+   ],
+   "aliases": [
+    "개인정보 처리 반대권",
+    "처리 거부권",
+    "right to object",
+    "처리정지 요구권"
+   ],
+   "refs": [
+    "https://commission.europa.eu/law/law-topic/data-protection/information-individuals_en",
+    "https://privacy.claude.com/en/articles/15865314-privacy-rights-requests-relating-to-anthropic-s-training-data"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.basics.usage-credits",
+   "title": "구독 한도 넘어 쓰는 사용량 크레딧(usage credits)",
+   "en": "Usage Credits",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "구독 요금제의 사용 한도를 다 쓴 뒤에도 미리 정한 월 지출 한도 안에서 쓴 만큼 돈을 내고 계속 일하게 해 주는 추가 사용량이다.",
+   "parent": "ax.basics.ai-coding-cost",
+   "related": [
+    "llm.basics.chat-usage-limit",
+    "llm.api.subscriber-api-credits"
+   ],
+   "aliases": [
+    "사용량 크레딧",
+    "추가 사용량",
+    "extra usage",
+    "usage credits"
+   ],
+   "refs": [
+    "https://code.claude.com/docs/en/costs"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "ax"
   },
   {
@@ -140022,6 +141066,41 @@
    "domain": "mlops"
   },
   {
+   "id": "mlops.serve.llm-speed-metrics-picture",
+   "title": "LLM 서비스 속도 재기의 큰 그림",
+   "en": "Measuring LLM Serving Speed: The Big Picture",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "LLM 서비스가 빠른지 볼 때 첫 글자가 나오기까지의 기다림, 글자가 이어지는 빠르기, 서버 전체가 처리하는 양을 나눠 재야 한다는 큰 그림이다.",
+   "objectives": [
+    "첫 글자가 뜰 때까지의 기다림과 글자가 이어져 나오는 빠르기를 식당에서 첫 접시가 나오는 시간과 다음 접시 간격에 빗대어 설명할 수 있다",
+    "손님 한 명이 느끼는 속도와 서버 전체가 처리하는 양이 다른 잣대라는 것을 예로 들어 말할 수 있다",
+    "동시에 들어오는 요청이 늘면 전체 처리량은 오르다 멈추고 한 사람의 기다림은 길어진다는 것을 설명할 수 있다",
+    "속도 측정과 답의 정확도 확인은 따로 해야 한다는 것을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.what-is-llm"
+   ],
+   "related": [
+    "llm.basics.response-latency",
+    "llm.internals.ttft-tpot",
+    "mlops.serve.llm-throughput"
+   ],
+   "aliases": [
+    "LLM 속도 지표",
+    "LLM inference metrics",
+    "LLM 서빙 지표",
+    "추론 속도 측정"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html",
+    "https://docs.nvidia.com/nim/benchmarking/llm/latest/overview.html"
+   ],
+   "domain": "mlops"
+  },
+  {
    "id": "mlops.prompt.optimization-picture",
    "title": "프롬프트 최적화의 큰 그림: 채점하며 고쳐 쓰기",
    "en": "The Big Picture of Prompt Optimization",
@@ -140115,6 +141194,72 @@
    ],
    "refs": [
     "https://developers.google.com/machine-learning/crash-course/production-ml-systems/questions"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.basics.kubeflow-picture",
+   "title": "Kubeflow의 큰 그림: 쿠버네티스 위 AI 도구 모음",
+   "en": "Kubeflow: The Big Picture",
+   "kind": "topic",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "Kubeflow는 데이터 준비·노트북 개발·분산 학습과 튜닝·파이프라인처럼 AI 작업 단계마다 쓸 오픈소스 도구를 쿠버네티스 위에 모아 둔 AI 플랫폼이다.",
+   "objectives": [
+    "Kubeflow를 쿠버네티스라는 큰 공장 안에 AI 작업별 작업대를 놓은 것에 빗대어 설명할 수 있다",
+    "데이터 준비(Spark Operator)·개발(Notebooks)·학습과 튜닝(Trainer)·작업 흐름 묶기(Pipelines)처럼 단계와 Kubeflow 도구 이름을 짝지을 수 있다",
+    "Kubeflow 도구들은 필요한 것만 따로 골라 쓸 수도 있다는 것을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.basics.ml-system-picture",
+    "ops.k8s.idea"
+   ],
+   "related": [
+    "mlops.basics.kfp-first-pipeline"
+   ],
+   "aliases": [
+    "쿠브플로",
+    "Kubeflow 플랫폼",
+    "Kubeflow platform",
+    "Kubeflow 구성 요소"
+   ],
+   "refs": [
+    "https://www.kubeflow.org/docs/started/introduction/",
+    "https://www.kubeflow.org/docs/started/architecture/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.ray-picture",
+   "title": "Ray의 큰 그림: 여러 컴퓨터에 AI 일 나누기",
+   "en": "Ray: The Big Picture",
+   "kind": "topic",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "Ray는 파이썬으로 짠 데이터 처리·학습·튜닝·서빙 일을 노트북 한 대에서 여러 컴퓨터 묶음까지 나눠 돌리게 해 주는 오픈소스 프레임워크다.",
+   "objectives": [
+    "한 사람이 하던 일을 여러 일꾼에게 나눠 맡기는 것에 빗대어 Ray가 하는 일을 설명할 수 있다",
+    "Ray Data·Train·Tune·Serve가 각각 데이터 처리·학습·튜닝·서빙을 맡는다는 것을 짝지을 수 있다",
+    "Ray의 AI 도구들이 Ray Core라는 공통 바탕 위에 있다는 것을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.os.concurrency-parallelism-idea",
+    "mlops.basics.ml-system-picture"
+   ],
+   "related": [
+    "mlops.serve.ray-core-basics",
+    "mlops.basics.kubeflow-picture"
+   ],
+   "aliases": [
+    "레이 프레임워크",
+    "Ray framework",
+    "Ray AI 라이브러리",
+    "Ray AI Libraries"
+   ],
+   "refs": [
+    "https://docs.ray.io/en/latest/ray-overview/index.html"
    ],
    "domain": "mlops"
   },
@@ -140825,6 +141970,30 @@
    ],
    "refs": [
     "https://mlflow.org/docs/latest/ml/model/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.benchmark-concurrency",
+   "title": "동시 요청 수(LLM 벤치마크의 concurrency)",
+   "en": "Concurrency in LLM Benchmarking",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "LLM 서버 속도를 잴 때 늘 한꺼번에 걸어 두는 요청의 개수로, 늘릴수록 전체 처리량은 한계까지 오르고 한 사람의 기다림은 길어진다.",
+   "parent": "mlops.serve.llm-speed-metrics-picture",
+   "related": [
+    "mlops.serve.llm-throughput"
+   ],
+   "aliases": [
+    "LLM 동시 요청 수",
+    "벤치마크 동시성",
+    "benchmark concurrency",
+    "동시 사용자 수 부하"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/nim/benchmarking/llm/latest/parameters.html"
    ],
    "domain": "mlops"
   },
@@ -141717,6 +142886,163 @@
    ],
    "refs": [
     "https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.tps-per-user",
+   "title": "사용자당 초당 토큰(TPS per user)",
+   "en": "Tokens Per Second per User",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "요청 하나를 받는 사용자에게 글자(토큰)가 1초에 몇 개씩 도착하는지를 나타내는 값으로, 서버 전체 처리량과 달리 한 사람이 느끼는 빠르기다.",
+   "parent": "mlops.serve.llm-speed-metrics-picture",
+   "related": [
+    "mlops.serve.llm-throughput"
+   ],
+   "aliases": [
+    "TPS per user",
+    "사용자당 TPS",
+    "사용자당 토큰 속도",
+    "per-user tokens per second"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.input-output-length",
+   "title": "입력 길이와 출력 길이(ISL·OSL)",
+   "en": "Input and Output Sequence Length",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "LLM에 넣는 글과 받는 글의 토큰 수로, 입력이 길면 첫 글자가 늦어지고 출력이 길면 끝까지 받는 시간이 늘어 속도 측정의 조건이 된다.",
+   "parent": "mlops.serve.llm-speed-metrics-picture",
+   "aliases": [
+    "ISL",
+    "OSL",
+    "input sequence length",
+    "output sequence length",
+    "입력 토큰 길이"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/nim/benchmarking/llm/latest/parameters.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.performance-vs-load-test",
+   "title": "성능 벤치마킹과 부하 시험의 차이",
+   "en": "Performance Benchmarking vs Load Testing",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "성능 벤치마킹은 정해진 조건에서 모델 서버의 처리량과 지연을 재고, 부하 시험은 많은 요청에 서비스 전체가 늘어나고 버티는지를 본다.",
+   "parent": "mlops.serve.llm-speed-metrics-picture",
+   "aliases": [
+    "LLM 속도 벤치마킹",
+    "LLM performance benchmarking",
+    "LLM 부하 시험",
+    "LLM load testing"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/nim/benchmarking/llm/latest/overview.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.basics.kubeflow-notebooks",
+   "title": "Kubeflow Notebooks(클러스터 안의 노트북 작업 공간)",
+   "en": "Kubeflow Notebooks",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "JupyterLab·VS Code 같은 개발 환경을 내 컴퓨터가 아니라 쿠버네티스 클러스터 안에서 띄워 주는 Kubeflow 도구로, 필요한 패키지가 든 표준 환경을 팀이 함께 쓴다.",
+   "parent": "mlops.basics.kubeflow-picture",
+   "aliases": [
+    "Kubeflow 노트북",
+    "쿠브플로 노트북",
+    "Kubeflow notebook server"
+   ],
+   "refs": [
+    "https://www.kubeflow.org/docs/components/notebooks/overview/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.basics.kubeflow-trainer",
+   "title": "Kubeflow Trainer(쿠버네티스 분산 학습 도구)",
+   "en": "Kubeflow Trainer",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "여러 GPU와 여러 컴퓨터에 나눠 모델을 학습하거나 LLM을 파인튜닝하는 일을 쿠버네티스 위에서 돌려 주는 Kubeflow 도구다.",
+   "parent": "mlops.basics.kubeflow-picture",
+   "related": [
+    "mlops.serve.ray-tune"
+   ],
+   "aliases": [
+    "Kubeflow 트레이너",
+    "TrainJob",
+    "Kubeflow 분산 학습",
+    "Kubeflow Training Operator"
+   ],
+   "refs": [
+    "https://www.kubeflow.org/docs/components/trainer/overview/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.ray-cluster",
+   "title": "Ray 클러스터(헤드 노드와 워커 노드)",
+   "en": "Ray Cluster",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "관리 일을 맡는 헤드 노드 하나와 실제 작업을 하는 워커 노드 여럿을 묶은 Ray의 컴퓨터 무리로, 일이 많으면 워커를 늘리고 놀면 줄인다.",
+   "parent": "mlops.serve.ray-picture",
+   "aliases": [
+    "Ray cluster",
+    "Ray 헤드 노드",
+    "Ray head node",
+    "Ray 워커 노드",
+    "Ray worker node"
+   ],
+   "refs": [
+    "https://docs.ray.io/en/latest/cluster/key-concepts.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.ray-tune",
+   "title": "Ray Tune(하이퍼파라미터 탐색 도구)",
+   "en": "Ray Tune",
+   "kind": "term",
+   "level": 1,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "학습 설정값 조합을 여러 개 시험해 가장 좋은 것을 찾는 일을 여러 GPU와 컴퓨터에 나눠 돌리고, 가망 없는 시도는 일찍 멈추는 Ray 라이브러리다.",
+   "parent": "mlops.serve.ray-picture",
+   "related": [
+    "mlops.track.hyperparameter-tuning-runs",
+    "ml.training.hyperparameter"
+   ],
+   "aliases": [
+    "레이 튠",
+    "Ray Tune 튜닝",
+    "Ray 하이퍼파라미터 튜닝"
+   ],
+   "refs": [
+    "https://docs.ray.io/en/latest/tune/index.html"
    ],
    "domain": "mlops"
   },

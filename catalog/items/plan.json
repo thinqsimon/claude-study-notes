@@ -101,6 +101,38 @@
     ]
   },
   {
+    "id": "plan.ai-ux.genai-feature-basics",
+    "title": "생성형 AI 기능을 기획할 때 챙길 것",
+    "en": "Designing Generative AI Features",
+    "kind": "topic",
+    "level": 1,
+    "importance": 1,
+    "group": "AI UX 설계",
+    "summary": "글이나 그림을 만들어 내는 AI 기능은 매번 답이 달라지고 틀릴 수도 있어서, 사람이 고르고 고치고 그만둘 수 있게 화면을 짜야 한다.",
+    "objectives": [
+      "같은 요청에도 결과가 달라지는 생성형 AI의 성질을 일상 비유로 설명할 수 있다",
+      "AI가 만든 결과를 사람이 다시 만들기·고치기·되돌리기 할 수 있어야 하는 이유를 말할 수 있다",
+      "AI를 쓴다는 사실과 틀릴 수 있다는 점을 사용자에게 미리 알려야 하는 까닭을 예로 들 수 있다"
+    ],
+    "prerequisites": [
+      "plan.basics.ai-fit"
+    ],
+    "related": [
+      "plan.ai-ux.errors-graceful-failure",
+      "plan.ai-ux.explain-trust-idea",
+      "llm.basics.why-hallucinate"
+    ],
+    "aliases": [
+      "생성형 AI 기능 설계",
+      "생성형 AI UX",
+      "generative AI design",
+      "AI 생성 기능 기획"
+    ],
+    "refs": [
+      "https://developer.apple.com/design/human-interface-guidelines/generative-ai"
+    ]
+  },
+  {
     "id": "plan.basics.mvp-idea",
     "title": "MVP: 작게 만들어 먼저 확인하기",
     "en": "The Idea of an MVP",
@@ -776,6 +808,64 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-14"
+  },
+  {
+    "id": "plan.basics.information-architecture-idea",
+    "title": "정보 구조: 찾기 쉽게 나누고 이름 붙이기",
+    "en": "Information Architecture",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "기획 기초",
+    "summary": "도서관이 책을 분류하고 표지판을 달듯, 서비스의 내용을 묶고 이름 붙이고 길을 내서 사용자가 원하는 것을 찾게 하는 설계다.",
+    "objectives": [
+      "정보 구조를 도서관이나 마트 진열대에 빗대어 설명할 수 있다",
+      "메뉴 이름이 사용자 말과 다르면 왜 길을 잃는지 예로 들 수 있다",
+      "같은 내용도 사용자마다 다르게 묶을 수 있어 직접 물어봐야 한다는 점을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "plan.basics.user-and-need"
+    ],
+    "related": [
+      "plan.basics.card-sorting",
+      "plan.basics.tree-testing",
+      "fe.basics.sitemap"
+    ],
+    "aliases": [
+      "정보 구조",
+      "정보 설계",
+      "IA 설계",
+      "메뉴 구조 설계"
+    ],
+    "refs": [
+      "https://digital.gov/topics/information-architecture",
+      "https://digital.gov/2022/01/06/open-source-information-architecture-design-using-the-tools-you-have-to-conduct-card-sorting-and-tree-testing"
+    ]
+  },
+  {
+    "id": "plan.ai-ux.irreversible-action-confirm",
+    "title": "되돌릴 수 없는 AI 작업 전 확인",
+    "en": "Confirming Irreversible AI Actions",
+    "kind": "term",
+    "level": 1,
+    "importance": 1,
+    "group": "AI UX 설계",
+    "summary": "삭제나 결제처럼 되돌리기 어려운 일은 AI가 알아서 하지 않고 반드시 사람에게 한 번 더 물어보게 하는 원칙이다.",
+    "parent": "plan.ai-ux.genai-feature-basics",
+    "related": [
+      "plan.basics.error-prevention-design",
+      "ax.security.human-approval-step",
+      "ax.basics.agent-manual-approval"
+    ],
+    "aliases": [
+      "되돌릴 수 없는 작업 확인",
+      "irreversible action confirmation",
+      "destructive action confirmation",
+      "AI 삭제·결제 전 확인"
+    ],
+    "refs": [
+      "https://developer.apple.com/design/human-interface-guidelines/generative-ai"
+    ]
   },
   {
     "id": "plan.basics.wireframe",
@@ -1470,6 +1560,91 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-14"
+  },
+  {
+    "id": "plan.ai-ux.example-inputs",
+    "title": "예시 입력 제안(추천 요청 문구)",
+    "en": "Suggested Example Inputs",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "AI UX 설계",
+    "summary": "빈 입력창 앞에서 막막하지 않게, AI 기능이 무엇을 할 수 있는지 보여 주는 예시 요청을 미리 몇 개 띄워 두는 방식이다.",
+    "parent": "plan.ai-ux.genai-feature-basics",
+    "aliases": [
+      "추천 프롬프트",
+      "suggested prompts",
+      "starter prompts",
+      "예시 질문 버튼"
+    ],
+    "refs": [
+      "https://developer.apple.com/design/human-interface-guidelines/generative-ai"
+    ]
+  },
+  {
+    "id": "plan.ai-ux.generation-progress-message",
+    "title": "AI 생성 대기 안내 문구",
+    "en": "Generation Progress Message",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "AI UX 설계",
+    "summary": "AI가 답을 만드는 동안 지금 무엇을 하고 있는지 구체적으로 알려 줘서 기다림을 덜 답답하게 만드는 화면 문구다.",
+    "parent": "plan.ai-ux.genai-feature-basics",
+    "related": [
+      "llm.basics.response-latency"
+    ],
+    "aliases": [
+      "AI 로딩 문구",
+      "생성 중 표시",
+      "AI 진행 안내",
+      "AI loading state"
+    ],
+    "refs": [
+      "https://developer.apple.com/design/human-interface-guidelines/generative-ai"
+    ]
+  },
+  {
+    "id": "plan.basics.findability",
+    "title": "찾기 쉬움(findability)",
+    "en": "Findability",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "기획 기초",
+    "summary": "사용자가 필요한 정보나 기능이 어디 있는지 헤매지 않고 찾아낼 수 있는 정도를 가리키는 말이다.",
+    "parent": "plan.basics.information-architecture-idea",
+    "aliases": [
+      "파인더빌리티",
+      "찾기 쉬운 정도",
+      "검색 용이성"
+    ],
+    "refs": [
+      "https://digital.gov/2022/01/06/open-source-information-architecture-design-using-the-tools-you-have-to-conduct-card-sorting-and-tree-testing"
+    ]
+  },
+  {
+    "id": "plan.basics.situational-limitation",
+    "title": "일시적·상황적 제약",
+    "en": "Temporary and Situational Limitations",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "기획 기초",
+    "summary": "팔을 다쳤거나 햇빛에 화면이 안 보이거나 주변이 시끄러울 때처럼, 장애가 없는 사람도 잠시 겪는 사용의 어려움이다.",
+    "related": [
+      "fe.basics.accessibility-idea",
+      "plan.basics.inclusive-design"
+    ],
+    "aliases": [
+      "상황적 장애",
+      "일시적 장애",
+      "situational disability",
+      "temporary impairment"
+    ],
+    "refs": [
+      "https://www.w3.org/WAI/people-use-web/abilities-barriers/"
+    ]
   },
   {
     "id": "plan.figma.figjam",
@@ -2237,6 +2412,53 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-14"
+  },
+  {
+    "id": "plan.figma.weave-tools",
+    "title": "Figma Weave 도구",
+    "en": "Weave Tools in Figma",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "Figma와 디자인 시스템",
+    "summary": "Figma 파일 안에서 이미지 변형·보정·스타일 맞추기 같은 생성 작업을 해 주는 AI 앱으로, Figma Weave에서 만든 작업 흐름 위에서 돌아간다.",
+    "parent": "plan.figma.ai-tools-idea",
+    "related": [
+      "plan.figma.ai-image-tools"
+    ],
+    "aliases": [
+      "Figma Weave tools",
+      "피그마 위브 도구",
+      "Figma Weave",
+      "피그마 위브"
+    ],
+    "refs": [
+      "https://help.figma.com/hc/en-us/articles/40779260614935-Use-Weave-tools-in-Figma"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "plan.figma.ai-visual-search",
+    "title": "Figma AI 비주얼 검색",
+    "en": "Figma AI Visual Search",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "Figma와 디자인 시스템",
+    "summary": "글로 설명하거나 레이어·이미지를 골라 주면 비슷한 디자인과 컴포넌트를 찾아 주는 Figma의 AI 검색 기능이다.",
+    "parent": "plan.figma.ai-tools-idea",
+    "aliases": [
+      "Find more like",
+      "Find similar designs",
+      "피그마 AI 검색",
+      "비슷한 디자인 찾기"
+    ],
+    "refs": [
+      "https://help.figma.com/hc/en-us/articles/24037716110615-Find-assets-and-designs-using-AI"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "plan.figma.layers",
