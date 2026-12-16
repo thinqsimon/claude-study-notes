@@ -5870,6 +5870,142 @@
     ]
   },
   {
+    "id": "ml.nn.keras-functional-api",
+    "title": "Keras 함수형 API로 모델 만들기",
+    "en": "Keras Functional API",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "입력 자리를 먼저 만들고 층을 함수처럼 이어 붙여 여러 입력·출력이나 갈림길이 있는 Keras 모델을 짜는 방법이다.",
+    "objectives": [
+      "keras.Input으로 입력 모양을 정하고 층을 차례로 호출해 keras.Model을 만들 수 있다",
+      "입력 두 개를 concatenate로 합치고 출력마다 다른 손실과 가중치를 compile에 줄 수 있다",
+      "Sequential로는 안 되고 함수형 API가 필요한 경우(다중 입출력·잔차 연결·공유 층)를 구분할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.keras-first-classifier"
+    ],
+    "related": [
+      "ml.nn.keras-sequential",
+      "ml.nn.module-model-definition"
+    ],
+    "aliases": [
+      "Keras functional API",
+      "케라스 함수형 API",
+      "다중 입력 모델",
+      "multi-input model"
+    ],
+    "refs": [
+      "https://keras.io/guides/functional_api/"
+    ]
+  },
+  {
+    "id": "ml.nn.keras-callbacks",
+    "title": "Keras 콜백으로 학습 과정 제어하기",
+    "en": "Keras Callbacks",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "fit에 콜백 목록을 넘겨 에폭마다 최고 모델 저장, 학습률 조정, 기록 남기기 같은 일을 자동으로 하게 만드는 방법이다.",
+    "objectives": [
+      "fit의 callbacks 인자에 ModelCheckpoint·EarlyStopping·ReduceLROnPlateau를 함께 넘길 수 있다",
+      "monitor 이름(val_loss 등)이 검증 데이터가 있어야 생긴다는 점을 알고 validation_data나 validation_split을 줄 수 있다",
+      "Callback을 상속해 on_epoch_end에서 logs 값을 읽고 조건에 따라 학습을 멈추는 콜백을 만들 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.keras-first-classifier",
+      "ml.training.regularization"
+    ],
+    "related": [
+      "ml.nn.tensorboard-logging",
+      "ml.nn.training-checkpoint"
+    ],
+    "aliases": [
+      "Keras callback",
+      "케라스 콜백",
+      "keras.callbacks",
+      "on_epoch_end"
+    ],
+    "refs": [
+      "https://keras.io/api/callbacks/",
+      "https://keras.io/guides/writing_your_own_callbacks/",
+      "https://keras.io/api/models/model_training_apis/"
+    ]
+  },
+  {
+    "id": "ml.supervised.lagged-features-forecasting",
+    "title": "지연 특성으로 시계열 예측하기",
+    "en": "Lagged Features for Time Series Forecasting",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "과거 시점의 값과 이동 통계를 특성 열로 만들어 일반 회귀 모델로 다음 시점의 수요 같은 값을 예측하는 방법이다.",
+    "objectives": [
+      "shift로 1시간 전·하루 전·일주일 전 값을 새 열로 만들고 빈 앞부분 행을 지울 수 있다",
+      "shift(1) 뒤에 rolling을 붙여 현재 값을 섞지 않은 이동 평균 특성을 만들 수 있다",
+      "무작위로 섞어 나누면 미래 정보가 학습에 들어가 점수가 부풀려지는 이유를 설명하고 시간 순서로 나눌 수 있다"
+    ],
+    "prerequisites": [
+      "ml.data.pandas-datetime",
+      "ml.supervised.tree-ensembles"
+    ],
+    "related": [
+      "ml.eval.time-series-split",
+      "ml.data.cyclical-time-features",
+      "ml.eval.preprocessing-leakage"
+    ],
+    "aliases": [
+      "시계열 예측",
+      "time series forecasting",
+      "lagged features",
+      "시차 특성",
+      "수요 예측 모델"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html",
+      "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.shift.html",
+      "https://pandas.pydata.org/docs/user_guide/window.html"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.topic-modeling",
+    "title": "토픽 모델링: NMF와 LDA로 문서 주제 찾기",
+    "en": "Topic Modeling with NMF and LDA",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "레이블 없는 문서 모음을 단어 행렬로 바꾼 뒤 NMF나 LDA로 나눠 주제별 대표 단어와 문서별 주제 비율을 뽑는 방법이다.",
+    "objectives": [
+      "NMF에는 TF-IDF 행렬을, LDA에는 단어 개수 행렬을 넣어 n_components개의 주제를 뽑을 수 있다",
+      "components_에서 주제마다 가중치가 큰 단어를 골라 주제에 이름을 붙일 수 있다",
+      "transform 결과로 문서마다 어느 주제가 많이 섞였는지 확인할 수 있다",
+      "주제 수를 바꿔 가며 단어 목록이 어떻게 달라지는지 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.data.text-vectorization"
+    ],
+    "related": [
+      "ml.unsupervised.kmeans-clustering",
+      "ml.unsupervised.pca-dimensionality-reduction",
+      "ml.unsupervised.nmf-solvers-beta-divergence"
+    ],
+    "aliases": [
+      "토픽 모델링",
+      "topic modeling",
+      "주제 모델링",
+      "토픽 추출",
+      "topic extraction"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/auto_examples/applications/plot_topics_extraction_with_nmf_lda.html",
+      "https://scikit-learn.org/stable/modules/decomposition.html"
+    ]
+  },
+  {
     "id": "ml.training.learning-rate",
     "title": "학습률",
     "en": "Learning Rate",
@@ -7011,6 +7147,115 @@
     ]
   },
   {
+    "id": "ml.nn.keras-input",
+    "title": "keras.Input(입력 자리표시자)",
+    "en": "keras.Input",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "배치 크기를 뺀 한 샘플의 모양과 자료형만 정해 두는 기호 입력으로, 함수형 모델 그래프의 시작점이 된다.",
+    "parent": "ml.nn.keras-functional-api",
+    "aliases": [
+      "keras.Input",
+      "Keras Input",
+      "케라스 입력 층"
+    ],
+    "refs": [
+      "https://keras.io/guides/functional_api/"
+    ]
+  },
+  {
+    "id": "ml.nn.keras-model-checkpoint",
+    "title": "ModelCheckpoint(Keras 최고 모델 저장)",
+    "en": "Keras ModelCheckpoint",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "monitor 지표를 보며 에폭마다 모델이나 가중치를 저장하고, save_best_only를 켜면 가장 좋았을 때만 저장하는 Keras 콜백이다.",
+    "parent": "ml.nn.keras-callbacks",
+    "related": [
+      "ml.nn.training-checkpoint"
+    ],
+    "aliases": [
+      "keras.callbacks.ModelCheckpoint",
+      "save_best_only",
+      "케라스 체크포인트",
+      "Keras checkpoint"
+    ],
+    "refs": [
+      "https://keras.io/api/callbacks/model_checkpoint/"
+    ]
+  },
+  {
+    "id": "ml.nn.keras-history",
+    "title": "History 객체(Keras fit 기록)",
+    "en": "Keras History Object",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "fit이 돌려주는 객체로, history 사전에 에폭별 학습·검증 손실과 지표 값이 담겨 손실 곡선을 그릴 때 쓴다.",
+    "parent": "ml.nn.keras-callbacks",
+    "related": [
+      "ml.training.loss-curve"
+    ],
+    "aliases": [
+      "history.history",
+      "Keras History",
+      "fit 반환값",
+      "케라스 학습 기록"
+    ],
+    "refs": [
+      "https://keras.io/api/models/model_training_apis/"
+    ]
+  },
+  {
+    "id": "ml.data.lag-feature",
+    "title": "지연 특성(lag feature)",
+    "en": "Lag Feature",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "같은 열을 몇 시점 뒤로 밀어 과거 값을 현재 행의 특성으로 쓰게 만든 열로, pandas에서는 shift로 만든다.",
+    "parent": "ml.supervised.lagged-features-forecasting",
+    "aliases": [
+      "lag feature",
+      "래그 특성",
+      "시차 변수",
+      "pandas shift",
+      "df.shift"
+    ],
+    "refs": [
+      "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.shift.html"
+    ]
+  },
+  {
+    "id": "ml.data.rolling-window",
+    "title": "이동 창 통계(rolling)",
+    "en": "Rolling Window Statistics",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "최근 몇 개 행이나 일정 시간 범위를 창으로 잡아 미끄러뜨리며 평균·최댓값 같은 통계를 구하는 pandas 계산이다.",
+    "parent": "ml.supervised.lagged-features-forecasting",
+    "related": [
+      "ml.data.resample"
+    ],
+    "aliases": [
+      "rolling window",
+      "df.rolling",
+      "롤링 평균",
+      "pandas rolling"
+    ],
+    "refs": [
+      "https://pandas.pydata.org/docs/user_guide/window.html"
+    ]
+  },
+  {
     "id": "ml.unsupervised.silhouette-score",
     "title": "실루엣 점수",
     "en": "Silhouette Score",
@@ -7417,6 +7662,71 @@
     ],
     "refs": [
       "https://scikit-learn.org/stable/developers/develop.html"
+    ]
+  },
+  {
+    "id": "ml.nn.keras-shared-layer",
+    "title": "공유 층(Keras)",
+    "en": "Shared Layers",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "딥러닝",
+    "summary": "층 객체 하나를 여러 입력에 거듭 호출해 같은 가중치를 함께 쓰게 하는 함수형 API의 구성 방식이다.",
+    "parent": "ml.nn.keras-functional-api",
+    "aliases": [
+      "Keras shared layer",
+      "Keras 공유 층",
+      "Keras 레이어 공유"
+    ],
+    "refs": [
+      "https://keras.io/guides/functional_api/"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.nmf",
+    "title": "NMF(비음수 행렬 분해)",
+    "en": "Non-negative Matrix Factorization",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "음수가 없는 데이터 행렬을 음수 없는 두 행렬의 곱으로 나눠 문서-주제와 주제-단어 같은 더하기 방식의 부분 표현을 얻는 분해법이다.",
+    "parent": "ml.unsupervised.topic-modeling",
+    "related": [
+      "ml.unsupervised.nmf-solvers-beta-divergence"
+    ],
+    "aliases": [
+      "NMF",
+      "비음수 행렬 분해",
+      "non-negative matrix factorization",
+      "NMF 분해"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/decomposition.html#non-negative-matrix-factorization-nmf-or-nnmf"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.latent-dirichlet-allocation",
+    "title": "잠재 디리클레 할당(LDA 토픽 모델)",
+    "en": "Latent Dirichlet Allocation",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "문서를 여러 주제의 혼합으로, 주제를 단어의 확률 분포로 보고 단어 개수만으로 숨은 주제를 추정하는 확률적 토픽 모델이다.",
+    "parent": "ml.unsupervised.topic-modeling",
+    "related": [
+      "ml.unsupervised.nmf"
+    ],
+    "aliases": [
+      "LatentDirichletAllocation",
+      "LDA 토픽 모델",
+      "잠재 디리클레 할당",
+      "latent dirichlet allocation"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/decomposition.html#latent-dirichlet-allocation-lda"
     ]
   },
   {

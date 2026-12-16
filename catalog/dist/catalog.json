@@ -1,5 +1,5 @@
 {
- "version": "0.125.0",
+ "version": "0.126.0",
  "domains": [
   {
    "prefix": "dev",
@@ -73796,6 +73796,142 @@
    "domain": "fe"
   },
   {
+   "id": "fe.ts.classes",
+   "title": "TypeScript 클래스와 멤버 접근 제한",
+   "en": "TypeScript Classes",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "TypeScript",
+   "summary": "클래스 필드·생성자·메서드에 타입을 달고 readonly·접근 제한자·implements로 객체 틀을 안전하게 만드는 TypeScript 문법이다.",
+   "objectives": [
+    "클래스 필드와 생성자 매개변수에 타입을 달고 readonly로 바꾸면 안 되는 값을 막을 수 있다",
+    "public·protected·private로 바깥과 하위 클래스에서 쓸 수 있는 멤버를 나눌 수 있다",
+    "implements로 클래스가 인터페이스 모양을 지키는지 검사하고, 그 검사가 타입을 바꾸지 않는다는 점을 구분할 수 있다",
+    "매개변수 속성으로 생성자에서 필드 선언과 대입을 한 번에 쓸 수 있다"
+   ],
+   "prerequisites": [
+    "fe.ts.object-types",
+    "fe.js.classes"
+   ],
+   "related": [
+    "fe.js.private-fields"
+   ],
+   "aliases": [
+    "타입스크립트 클래스",
+    "TS class",
+    "implements 절",
+    "매개변수 속성",
+    "parameter properties"
+   ],
+   "refs": [
+    "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.js.map-set",
+   "title": "JavaScript Map과 Set",
+   "en": "Map and Set (Keyed Collections)",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "JavaScript",
+   "summary": "아무 값이나 키로 쓰는 Map과 중복 없는 값 모음인 Set으로 객체·배열보다 알맞은 자료 담기를 고르는 방법이다.",
+   "objectives": [
+    "Map의 set·get·has·delete·size로 키와 값을 넣고 찾을 수 있다",
+    "키가 실행 중에 정해지거나 문자열이 아닐 때 객체 대신 Map을 고를 수 있다",
+    "new Set(배열)과 전개 구문으로 배열의 중복을 없앨 수 있다",
+    "for...of로 Map과 Set을 넣은 순서대로 돌 수 있다"
+   ],
+   "prerequisites": [
+    "fe.js.objects-first",
+    "fe.js.arrays-first"
+   ],
+   "related": [
+    "fe.js.array-methods"
+   ],
+   "aliases": [
+    "키 컬렉션",
+    "keyed collections",
+    "Map 객체",
+    "Set 객체",
+    "Set으로 중복 제거",
+    "Map vs Object"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.css.form-styling",
+   "title": "CSS로 폼 컨트롤 꾸미기",
+   "en": "Styling Web Forms",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "CSS",
+   "summary": "글꼴·box-sizing을 맞추고 appearance와 accent-color로 운영체제 기본 모양을 걷어 내거나 색만 바꿔 입력 칸과 체크박스를 꾸미는 방법이다.",
+   "objectives": [
+    "폼 컨트롤이 부모 글꼴을 물려받지 않는 문제를 font: inherit와 box-sizing으로 고칠 수 있다",
+    "accent-color로 체크박스·라디오·범위 입력의 강조색만 바꿀 수 있다",
+    "appearance: none과 :checked 의사 클래스로 체크박스 모양을 직접 그릴 수 있다",
+    "CSS만으로 꾸미기 어려운 select·날짜·파일 입력의 한계를 알고 대안을 고를 수 있다"
+   ],
+   "prerequisites": [
+    "fe.html.forms",
+    "fe.css.box-flex"
+   ],
+   "related": [
+    "fe.html.form-validation"
+   ],
+   "aliases": [
+    "폼 스타일링",
+    "form styling",
+    "체크박스 꾸미기",
+    "appearance none",
+    "입력 칸 꾸미기"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Styling_web_forms",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Advanced_form_styling"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.js.intersection-observer",
+   "title": "IntersectionObserver로 화면에 보이는 요소 감지하기",
+   "en": "Intersection Observer API",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "JavaScript",
+   "summary": "요소가 화면이나 스크롤 영역에 들어오고 나가는 때를 콜백으로 받아 지연 로딩과 무한 스크롤을 만드는 브라우저 API다.",
+   "objectives": [
+    "IntersectionObserver를 만들고 observe로 요소를 등록해 isIntersecting으로 보임 여부를 확인할 수 있다",
+    "목록 끝 표시 요소를 관찰해 다음 데이터를 불러오는 무한 스크롤을 만들 수 있다",
+    "이미지가 보일 때 src를 넣고 unobserve로 관찰을 끝내는 지연 로딩을 만들 수 있다",
+    "scroll 이벤트로 위치를 계산하는 방식과 비교해 이 API를 쓸 때를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "fe.js.dom-events"
+   ],
+   "related": [
+    "fe.react.refs"
+   ],
+   "aliases": [
+    "인터섹션 옵저버",
+    "뷰포트 진입 감지",
+    "IntersectionObserver 무한 스크롤",
+    "IntersectionObserver 지연 로딩"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.react.dependency-array",
    "title": "의존성 배열",
    "en": "Dependency Array",
@@ -75210,6 +75346,125 @@
    "domain": "fe"
   },
   {
+   "id": "fe.ts.access-modifiers",
+   "title": "접근 제한자: public·protected·private",
+   "en": "Member Visibility Modifiers",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "TypeScript",
+   "summary": "클래스 멤버를 어디서나, 하위 클래스까지만, 그 클래스 안에서만 쓰게 나누는 TypeScript 키워드로 검사는 컴파일 때만 한다.",
+   "parent": "fe.ts.classes",
+   "related": [
+    "fe.js.private-fields"
+   ],
+   "aliases": [
+    "접근 제어자",
+    "access modifier",
+    "멤버 가시성",
+    "private 키워드",
+    "protected 멤버"
+   ],
+   "refs": [
+    "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.ts.literal-types",
+   "title": "리터럴 타입과 as const",
+   "en": "Literal Types and const Assertions",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "TypeScript",
+   "summary": "\"GET\"이나 0처럼 값 하나만 허락하는 타입으로, 객체 속성이 string으로 넓어지는 실수를 as const로 막는다.",
+   "parent": "fe.ts.union-narrowing",
+   "aliases": [
+    "리터럴 타입",
+    "literal type",
+    "as const",
+    "const 단언",
+    "리터럴 추론"
+   ],
+   "refs": [
+    "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.js.nullish-coalescing",
+   "title": "널 병합 연산자",
+   "en": "Nullish Coalescing Operator",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "JavaScript",
+   "summary": "왼쪽이 null이나 undefined일 때만 오른쪽 기본값을 쓰는 연산자로, ||와 달리 0과 빈 문자열을 그대로 둔다.",
+   "related": [
+    "fe.js.optional-chaining",
+    "fe.js.truthy-falsy"
+   ],
+   "aliases": [
+    "널 병합",
+    "nullish coalescing",
+    "물음표 두 개",
+    "?? 연산자"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.js.rest-parameters",
+   "title": "나머지 매개변수(...args)",
+   "en": "Rest Parameters",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "JavaScript",
+   "summary": "개수가 정해지지 않은 인수를 마지막 매개변수 하나에 진짜 배열로 모아 받는 문법으로, arguments 객체와 달리 배열 메서드를 바로 쓸 수 있다.",
+   "related": [
+    "fe.js.spread-syntax"
+   ],
+   "aliases": [
+    "나머지 매개변수",
+    "rest parameter",
+    "...args",
+    "가변 인수"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.css.transform",
+   "title": "CSS transform: 이동·회전·크기 바꾸기",
+   "en": "CSS transform",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "CSS",
+   "summary": "translate·rotate·scale 함수로 요소를 옮기고 돌리고 키우는 CSS 속성으로, 함수 순서에 따라 결과가 달라진다.",
+   "related": [
+    "fe.css.transitions",
+    "fe.css.position"
+   ],
+   "aliases": [
+    "CSS 변형",
+    "translate 함수",
+    "rotate 함수",
+    "scale 함수",
+    "transform 속성"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.html.constraint-validation",
    "title": "Constraint Validation API",
    "en": "Constraint Validation API",
@@ -75384,6 +75639,69 @@
    ],
    "refs": [
     "https://www.typescriptlang.org/docs/handbook/enums.html"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.js.intersection-threshold",
+   "title": "교차 관찰 옵션: threshold와 rootMargin",
+   "en": "IntersectionObserver threshold and rootMargin",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "JavaScript",
+   "summary": "threshold는 요소가 몇 퍼센트 보일 때 콜백을 부를지, rootMargin은 감지 영역을 얼마나 넓히거나 줄일지 정하는 관찰 옵션이다.",
+   "parent": "fe.js.intersection-observer",
+   "aliases": [
+    "threshold 옵션",
+    "rootMargin 옵션",
+    "교차 임계값",
+    "미리 불러오기 여백"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.ts.satisfies-operator",
+   "title": "satisfies 연산자",
+   "en": "The satisfies Operator",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "TypeScript",
+   "summary": "값이 어떤 타입에 맞는지 검사하면서도 타입 표시와 달리 값의 좁은 추론 타입을 그대로 남기는 TypeScript 연산자다.",
+   "related": [
+    "fe.ts.type-assertion"
+   ],
+   "aliases": [
+    "satisfies 키워드",
+    "satisfies operator",
+    "satisfies 타입 검사"
+   ],
+   "refs": [
+    "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.css.accent-color",
+   "title": "accent-color로 폼 컨트롤 강조색 바꾸기",
+   "en": "accent-color",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "CSS",
+   "summary": "체크박스·라디오·범위 입력·progress의 기본 모양은 두고 강조색만 바꾸는 CSS 속성이다.",
+   "parent": "fe.css.form-styling",
+   "aliases": [
+    "강조색",
+    "accent color",
+    "체크박스 색 바꾸기"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/accent-color"
    ],
    "domain": "fe"
   },
@@ -87551,6 +87869,75 @@
    "domain": "llm"
   },
   {
+   "id": "llm.prompt.frontend-design-prompt",
+   "title": "뻔한 AI 디자인 벗어나는 프런트엔드 프롬프트",
+   "en": "Prompting for Distinctive Frontend Design",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "프롬프트",
+   "summary": "글꼴·색·움직임·배경을 콕 집어 지시하고 흔한 선택을 피하라고 적어, LLM이 만든 화면이 다 비슷해 보이는 문제를 줄이는 작성법이다.",
+   "objectives": [
+    "글꼴·색 테마·애니메이션·배경을 항목별로 나눈 디자인 지시를 시스템 프롬프트에 넣을 수 있다",
+    "피해야 할 흔한 글꼴과 색 조합을 적어 결과가 한쪽으로 몰리지 않게 할 수 있다",
+    "생성된 화면이 밋밋할 때 어느 디자인 항목의 지시를 보강할지 골라 다시 요청할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.prompt.prompt-structure",
+    "llm.prompt.first-good-prompt"
+   ],
+   "related": [
+    "llm.prompt.output-format-control"
+   ],
+   "aliases": [
+    "프런트엔드 디자인 프롬프트",
+    "frontend aesthetics prompt",
+    "UI 생성 프롬프트",
+    "디자인 지시 프롬프트"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#frontend-design"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.prompt.reasoning-model-prompting",
+   "title": "추론 모델 프롬프트 쓰기: 단계 지시 대신 목표 주기",
+   "en": "Prompting Reasoning Models",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "프롬프트",
+   "summary": "스스로 생각하는 모델에는 단계별로 생각하라는 지시를 빼고, 짧은 지시와 분명한 목표·제약만 주며 예시는 필요할 때만 더한다.",
+   "objectives": [
+    "일반 모델용 프롬프트에서 '단계별로 생각하라' 같은 지시를 빼고 목표와 성공 기준 중심으로 고칠 수 있다",
+    "제로샷으로 먼저 시험하고 결과가 모자랄 때만 지시와 맞는 예시를 더할 수 있다",
+    "추론 모델이 생각을 지나치게 길게 할 때 지시나 effort로 줄일 수 있다",
+    "OpenAI 추론 모델이 기본으로 마크다운을 쓰지 않는 점을 알고 다시 켜는 지시를 넣을 수 있다"
+   ],
+   "prerequisites": [
+    "llm.api.thinking-effort",
+    "llm.prompt.first-good-prompt"
+   ],
+   "related": [
+    "llm.prompt.chain-of-thought",
+    "llm.basics.planner-executor-split"
+   ],
+   "aliases": [
+    "추론 모델 프롬프팅",
+    "reasoning model prompting",
+    "reasoning best practices",
+    "o-series 프롬프트"
+   ],
+   "refs": [
+    "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#overthinking-and-excessive-thoroughness"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
    "id": "llm.api.image-generation-api",
    "title": "이미지 생성 API로 그림 만들고 고치기",
    "en": "Generating and Editing Images with an API",
@@ -87893,6 +88280,76 @@
    ],
    "refs": [
     "https://huggingface.co/learn/llm-course/chapter7/3"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.causal-lm-from-scratch",
+   "title": "작은 GPT-2를 처음부터 학습해 코드 자동 완성 만들기",
+   "en": "Training a Causal Language Model from Scratch",
+   "kind": "topic",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "코드 말뭉치를 일정 길이 조각으로 자르고 설정만으로 만든 빈 GPT-2를 학습시켜, 한 줄 코드를 이어 쓰는 작은 생성 모델을 만든다.",
+   "objectives": [
+    "긴 파일을 정해진 토큰 길이 조각으로 자르고 짧은 자투리를 버려 학습 데이터를 만들 수 있다",
+    "토크나이저 어휘 크기와 문맥 길이에 맞춘 설정으로 가중치 없는 새 모델을 만들 수 있다",
+    "mlm=False 데이터 콜레이터로 다음 토큰 맞히기 학습을 Trainer로 돌릴 수 있다",
+    "학습한 모델을 text-generation 파이프라인에 넣어 이어 쓰기 결과를 확인할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.trainer-fine-tune",
+    "llm.basics.datasets-library"
+   ],
+   "related": [
+    "llm.basics.mlm-domain-adaptation",
+    "llm.basics.causal-language-modeling"
+   ],
+   "aliases": [
+    "인과 언어 모델 처음부터 학습",
+    "GPT-2 처음부터 학습",
+    "GPT-2 from scratch",
+    "코드 생성 모델 처음부터 학습"
+   ],
+   "refs": [
+    "https://huggingface.co/learn/llm-course/chapter7/6"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.accelerate-training-loop",
+   "title": "Trainer 없이 학습 루프 짜고 Accelerate로 옮기기",
+   "en": "Custom Training Loop with Hugging Face Accelerate",
+   "kind": "topic",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "Trainer가 해 주던 옵티마이저·스케줄러·평가를 직접 쓴 루프로 옮긴 뒤, 몇 줄만 바꿔 Accelerate로 GPU 여러 장에서도 돌게 만든다.",
+   "objectives": [
+    "Transformers 모델을 AdamW와 get_scheduler로 직접 짠 학습·평가 루프에서 미세 조정할 수 있다",
+    "Accelerator를 만들고 prepare와 accelerator.backward로 기존 루프를 바꿔 장치 이동 코드를 없앨 수 있다",
+    "accelerate config로 환경을 저장하고 accelerate launch로 같은 스크립트를 실행할 수 있다",
+    "검증 데이터로더도 prepare에 넘기고 gather_for_metrics로 여러 장치의 예측을 모아 평가할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.basics.trainer-fine-tune",
+    "ml.nn.training-loop"
+   ],
+   "related": [
+    "llm.basics.trainer-fine-tune",
+    "ml.nn.training-loop"
+   ],
+   "aliases": [
+    "HF Accelerate",
+    "Accelerate 학습 루프",
+    "직접 짠 학습 루프",
+    "custom training loop",
+    "🤗 Accelerate"
+   ],
+   "refs": [
+    "https://huggingface.co/learn/llm-course/chapter3/4",
+    "https://huggingface.co/docs/accelerate/quicktour"
    ],
    "domain": "llm"
   },
@@ -88670,6 +89127,58 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.gradient-accumulation",
+   "title": "기울기 누적(gradient accumulation)",
+   "en": "Gradient Accumulation",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "LLM 기초",
+   "summary": "메모리에 다 못 올리는 큰 배치 대신 작은 배치 여러 번의 기울기를 모았다가 한 번에 가중치를 고쳐 큰 배치처럼 학습하는 방법이다.",
+   "parent": "llm.basics.accelerate-training-loop",
+   "related": [
+    "llm.internals.token-normalized-grad-accum"
+   ],
+   "aliases": [
+    "기울기 누적",
+    "gradient_accumulation_steps",
+    "그래디언트 누적",
+    "accelerator.accumulate"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/accelerate/usage_guides/gradient_accumulation",
+    "https://huggingface.co/learn/llm-course/chapter7/6"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.prompt.overthinking",
+   "title": "과잉 사고(overthinking)",
+   "en": "Overthinking",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "프롬프트",
+   "summary": "생각하는 모델이 묻지 않은 조사까지 벌이거나 결정을 거듭 뒤집어 생각 토큰과 응답 시간이 불필요하게 늘어나는 현상이다.",
+   "parent": "llm.prompt.reasoning-model-prompting",
+   "related": [
+    "llm.api.effort",
+    "llm.api.reasoning-tokens"
+   ],
+   "aliases": [
+    "과잉 사고",
+    "overthinking",
+    "excessive thoroughness",
+    "생각 과다"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#overthinking-and-excessive-thoroughness"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "llm"
   },
   {
@@ -89563,6 +90072,136 @@
     "https://huggingface.co/learn/llm-course/chapter7/3",
     "https://huggingface.co/docs/transformers/main_classes/data_collator"
    ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.from-config-init",
+   "title": "설정으로 빈 모델 만들기(from_config)",
+   "en": "Initializing a Model from Config",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "체크포인트의 학습된 가중치 없이 구조 설정만으로 무작위 가중치 모델을 만드는 방법으로, 처음부터 학습할 때 쓴다.",
+   "parent": "llm.basics.causal-lm-from-scratch",
+   "related": [
+    "llm.basics.model-checkpoint"
+   ],
+   "aliases": [
+    "AutoModel.from_config",
+    "무작위 초기화 모델",
+    "random init model",
+    "from_config 초기화"
+   ],
+   "refs": [
+    "https://huggingface.co/learn/llm-course/chapter7/6",
+    "https://huggingface.co/docs/transformers/model_doc/auto"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.accelerator-prepare",
+   "title": "accelerator.prepare(학습 객체 감싸기)",
+   "en": "Accelerator.prepare",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "모델·옵티마이저·데이터로더·스케줄러를 넘기면 실행 환경에 맞게 장치에 올리고 데이터를 나눠 주도록 감싸 돌려주는 Accelerate 메서드다.",
+   "parent": "llm.basics.accelerate-training-loop",
+   "aliases": [
+    "accelerator.prepare",
+    "Accelerate prepare"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/accelerate/quicktour"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.basics.accelerate-launch",
+   "title": "accelerate config와 accelerate launch",
+   "en": "accelerate config and accelerate launch",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 기초",
+   "summary": "accelerate config로 GPU 수·혼합 정밀도 같은 실행 환경을 파일에 저장해 두고, accelerate launch로 그 설정대로 학습 스크립트를 띄우는 명령이다.",
+   "parent": "llm.basics.accelerate-training-loop",
+   "aliases": [
+    "accelerate launch",
+    "accelerate config",
+    "default_config.yaml"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/accelerate/basic_tutorials/launch"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.prompt.ai-slop-aesthetic",
+   "title": "AI 슬롭 디자인(AI slop aesthetic)",
+   "en": "AI Slop Aesthetic",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "프롬프트",
+   "summary": "지시 없이 생성한 화면이 흔한 글꼴·보라색 그라데이션·뻔한 배치로 몰려 누가 봐도 AI가 만든 듯 비슷해지는 현상이다.",
+   "parent": "llm.prompt.frontend-design-prompt",
+   "aliases": [
+    "AI slop 디자인",
+    "AI 슬롭 디자인",
+    "AI 티 나는 디자인",
+    "generic AI design"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#frontend-design"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.prompt.latex-output",
+   "title": "LaTeX 수식 출력과 일반 글자 수식",
+   "en": "LaTeX Output in Responses",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "프롬프트",
+   "summary": "최신 모델이 수식을 LaTeX로 쓰는 기본 동작 때문에 렌더링하지 않는 화면에 기호가 깨져 보일 때, 일반 글자로 쓰라고 지시해 고친다.",
+   "parent": "llm.prompt.output-format-control",
+   "aliases": [
+    "LaTeX 출력",
+    "MathJax 출력",
+    "plain text math",
+    "LaTeX 수식 깨짐"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#latex-output"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.prompt.formatting-reenabled",
+   "title": "Formatting re-enabled(추론 모델 마크다운 다시 켜기)",
+   "en": "Formatting re-enabled",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "프롬프트",
+   "summary": "기본으로 마크다운을 쓰지 않는 OpenAI 추론 모델에게 developer 메시지 첫 줄에 이 문구를 넣어 마크다운 서식을 다시 쓰게 하는 지시다.",
+   "parent": "llm.prompt.reasoning-model-prompting",
+   "aliases": [
+    "Formatting re-enabled",
+    "추론 모델 마크다운",
+    "마크다운 다시 켜기"
+   ],
+   "refs": [
+    "https://developers.openai.com/api/docs/guides/reasoning-best-practices"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "llm"
   },
   {
@@ -116496,6 +117135,41 @@
    "domain": "ax"
   },
   {
+   "id": "ax.coding.copilot-cloud-agent-mcp",
+   "title": "Copilot 클라우드 에이전트에 MCP 서버 붙이기",
+   "en": "Extending Copilot Cloud Agent with MCP",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "AI 네이티브 개발",
+   "summary": "저장소 설정의 MCP 구성 JSON에 서버를 등록하고 쓸 도구와 비밀값을 정해 Copilot 클라우드 에이전트가 외부 도구를 쓰게 하는 방법이다.",
+   "objectives": [
+    "저장소 설정에 mcpServers JSON을 넣어 로컬 서버와 원격 서버를 등록할 수 있다",
+    "tools 목록에 읽기 전용 도구만 적어 에이전트가 묻지 않고 쓰는 범위를 좁힐 수 있다",
+    "COPILOT_MCP_ 접두사 비밀값을 만들어 env나 headers에서 참조할 수 있다",
+    "기본으로 켜진 GitHub MCP 서버가 현재 저장소만 읽을 수 있는 토큰을 쓴다는 점을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.security.third-party-mcp-risks"
+   ],
+   "related": [
+    "ax.coding.mcp-servers",
+    "ax.coding.copilot-cloud-agent-safeguards"
+   ],
+   "aliases": [
+    "Copilot MCP 설정",
+    "Copilot cloud agent MCP",
+    "Copilot 에이전트 MCP 서버",
+    "MCP configuration 저장소 설정"
+   ],
+   "refs": [
+    "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/extend-cloud-agent-with-mcp"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
    "id": "ax.coding.scheduled-tasks",
    "title": "에이전트 작업 예약하기: /loop와 클라우드 예약 작업",
    "en": "Scheduling Agent Work with /loop and Cloud Scheduled Tasks",
@@ -116567,6 +117241,115 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-13",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.gemini-custom-commands",
+   "title": "Gemini CLI 사용자 명령 만들기: .toml 명령 파일",
+   "en": "Gemini CLI Custom Commands",
+   "kind": "topic",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "자주 쓰는 프롬프트를 .gemini/commands 아래 TOML 파일로 저장해 /이름으로 부르고, 인자·파일·셸 결과를 끼워 넣는 방법이다.",
+   "objectives": [
+    "사용자 폴더와 프로젝트 폴더 중 명령 파일을 둘 곳을 고르고 같은 이름일 때 어느 쪽이 이기는지 설명할 수 있다",
+    "prompt와 description을 채운 TOML 파일을 만들고 하위 폴더로 /git:commit 같은 이름 공간을 붙일 수 있다",
+    "{{args}}·@{...}·!{...}로 인자와 파일 내용, 셸 명령 결과를 프롬프트에 넣는 명령을 만들 수 있다",
+    "파일을 고친 뒤 /commands reload로 다시 읽고 /commands list로 확인할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.coding.gemini-cli-quickstart"
+   ],
+   "related": [
+    "ax.coding.skills",
+    "ax.coding.slash-command"
+   ],
+   "aliases": [
+    "Gemini CLI 사용자 명령",
+    "Gemini custom commands",
+    ".gemini/commands",
+    "Gemini 명령 파일",
+    "Gemini CLI 슬래시 명령 만들기"
+   ],
+   "refs": [
+    "https://geminicli.com/docs/cli/custom-commands/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.gemini-headless",
+   "title": "스크립트에서 Gemini CLI 돌리기: -p와 JSON 출력",
+   "en": "Gemini CLI Headless Mode",
+   "kind": "topic",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "gemini -p로 대화창 없이 한 번 실행하고 --output-format으로 JSON이나 JSONL 이벤트를 받아 스크립트와 CI에서 결과를 처리하는 방법이다.",
+   "objectives": [
+    "gemini -p로 프롬프트를 넘겨 대화창 없이 결과를 받을 수 있다",
+    "--output-format json 결과의 response·stats·error 칸을 꺼내 다음 단계에 넘길 수 있다",
+    "json과 stream-json 중 한 번에 받을지 진행 중 이벤트를 받을지 골라 쓸 수 있다",
+    "종료 코드로 성공·입력 오류·턴 한도 초과를 나눠 스크립트에서 처리할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.coding.gemini-cli-quickstart"
+   ],
+   "related": [
+    "ax.coding.headless-mode",
+    "ax.coding.codex-exec"
+   ],
+   "aliases": [
+    "gemini -p",
+    "Gemini CLI 헤드리스 모드",
+    "Gemini headless mode",
+    "gemini --output-format",
+    "Gemini CLI 비대화형 실행"
+   ],
+   "refs": [
+    "https://geminicli.com/docs/cli/headless/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.gemini-sandbox",
+   "title": "Gemini CLI 샌드박스 방식 고르기: Seatbelt와 컨테이너",
+   "en": "Choosing a Gemini CLI Sandbox",
+   "kind": "topic",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "Gemini CLI를 --sandbox로 켜고 macOS Seatbelt·Docker·Podman 같은 격리 방식과 프로필을 골라 파일 쓰기와 네트워크 범위를 좁히는 방법이다.",
+   "objectives": [
+    "플래그·GEMINI_SANDBOX 환경 변수·settings.json 중 어느 것으로 샌드박스를 켰는지와 우선순위를 설명할 수 있다",
+    "운영체제에 맞춰 Seatbelt와 Docker·Podman 중 격리 방식을 고를 수 있다",
+    "permissive·restrictive·strict 프로필과 open·proxied 차이를 보고 작업에 맞는 프로필을 고를 수 있다",
+    "컨테이너 샌드박스에서 현재 폴더만 보이는 탓에 생기는 실패를 알아채고 고칠 수 있다"
+   ],
+   "prerequisites": [
+    "ax.coding.gemini-cli-quickstart",
+    "ax.coding.sandbox-basics"
+   ],
+   "related": [
+    "ax.coding.agent-sandbox",
+    "ax.coding.devcontainer"
+   ],
+   "aliases": [
+    "Gemini CLI 샌드박스",
+    "gemini --sandbox",
+    "GEMINI_SANDBOX",
+    "Gemini sandboxing",
+    "gemini -s"
+   ],
+   "refs": [
+    "https://geminicli.com/docs/cli/sandbox/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "ax"
   },
   {
@@ -117488,6 +118271,26 @@
    "domain": "ax"
   },
   {
+   "id": "ax.coding.copilot-mcp-tools-allowlist",
+   "title": "Copilot MCP 도구 허용 목록(tools)",
+   "en": "Copilot MCP Tools Allowlist",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "AI 네이티브 개발",
+   "summary": "Copilot 클라우드 에이전트가 승인 없이 쓸 MCP 도구를 서버마다 적는 필수 목록으로, \"*\"는 모든 도구를 연다.",
+   "parent": "ax.coding.copilot-cloud-agent-mcp",
+   "related": [
+    "ax.coding.subagent-tool-allowlist",
+    "ax.security.limit-agent-agency"
+   ],
+   "aliases": [
+    "Copilot MCP tools",
+    "Copilot MCP 도구 허용 목록"
+   ],
+   "domain": "ax"
+  },
+  {
    "id": "ax.governance.gpai-model",
    "title": "범용 AI 모델(GPAI)",
    "en": "General-Purpose AI Model",
@@ -118267,6 +119070,150 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-15",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.gemini-command-args",
+   "title": "Gemini 명령 인자 자리({{args}})",
+   "en": "{{args}} Placeholder",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "사용자 명령 뒤에 적은 글을 프롬프트 안 정해진 자리에 넣는 표시로, 없으면 인자가 프롬프트 끝에 붙고 셸 블록 안에서는 이스케이프된다.",
+   "parent": "ax.coding.gemini-custom-commands",
+   "aliases": [
+    "{{args}}",
+    "Gemini 명령 인자",
+    "Gemini command arguments"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.gemini-shell-injection",
+   "title": "명령 안 셸 결과 넣기(!{...})",
+   "en": "Shell Command Injection in Custom Commands",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "사용자 명령의 프롬프트 안에서 셸 명령을 실행해 그 출력을 끼워 넣는 문법으로, 실행 전에 사용자가 정확한 명령을 확인해야 한다.",
+   "parent": "ax.coding.gemini-custom-commands",
+   "related": [
+    "ax.coding.gemini-command-args"
+   ],
+   "aliases": [
+    "!{...}",
+    "Gemini 셸 주입",
+    "Gemini shell injection",
+    "git diff 넣는 명령"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.gemini-file-injection",
+   "title": "명령 안 파일 내용 넣기(@{...})",
+   "en": "File Content Injection in Custom Commands",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "사용자 명령의 프롬프트에 파일이나 폴더 내용을 끼워 넣는 문법으로, .gitignore를 따르고 이미지·PDF는 멀티모달 입력으로 보낸다.",
+   "parent": "ax.coding.gemini-custom-commands",
+   "related": [
+    "ax.coding.gemini-shell-injection",
+    "ax.coding.file-mention"
+   ],
+   "aliases": [
+    "@{...}",
+    "Gemini 파일 주입",
+    "Gemini file injection"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.gemini-stream-json",
+   "title": "Gemini CLI 스트리밍 JSON 이벤트(stream-json)",
+   "en": "Gemini CLI Streaming JSON Output",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "헤드리스 실행 중 init·message·tool_use·tool_result·error·result 이벤트를 한 줄에 하나씩 JSON으로 내보내는 출력 형식이다.",
+   "parent": "ax.coding.gemini-headless",
+   "related": [
+    "ax.coding.codex-exec-json-events",
+    "ax.coding.headless-json-output"
+   ],
+   "aliases": [
+    "--output-format stream-json",
+    "Gemini JSONL 이벤트",
+    "Gemini stream-json"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.seatbelt-profile",
+   "title": "Seatbelt 프로필(SEATBELT_PROFILE)",
+   "en": "macOS Seatbelt Profile",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "macOS의 sandbox-exec로 Gemini CLI를 가둘 때 쓰기·읽기 제한 강도와 네트워크를 프록시로 보낼지를 정하는 미리 만든 규칙 묶음이다.",
+   "parent": "ax.coding.gemini-sandbox",
+   "aliases": [
+    "SEATBELT_PROFILE",
+    "permissive-open",
+    "sandbox-exec 프로필",
+    "macOS Seatbelt"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.gemini-checkpointing",
+   "title": "Gemini CLI 체크포인트와 /restore",
+   "en": "Gemini CLI Checkpointing",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "파일을 고치는 도구가 돌기 전에 그림자 git 저장소에 프로젝트 상태와 대화를 저장해 두고 /restore로 그 시점으로 되돌리는 기능이다.",
+   "related": [
+    "ax.coding.checkpoints",
+    "ax.coding.rewind-menu"
+   ],
+   "aliases": [
+    "Gemini 체크포인트",
+    "Gemini /restore",
+    "Gemini checkpointing",
+    "그림자 git 저장소"
+   ],
+   "refs": [
+    "https://geminicli.com/docs/cli/checkpointing/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.coding.copilot-mcp-secret-prefix",
+   "title": "COPILOT_MCP_ 비밀값 접두사",
+   "en": "COPILOT_MCP_ Secret Prefix",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 네이티브 개발",
+   "summary": "Copilot 클라우드 에이전트의 MCP 구성에서 참조할 수 있도록 Agents 비밀값과 변수 이름 앞에 붙이는 접두사이다.",
+   "parent": "ax.coding.copilot-cloud-agent-mcp",
+   "related": [
+    "ax.coding.cloud-network-secret"
+   ],
+   "aliases": [
+    "COPILOT_MCP_",
+    "Copilot MCP 비밀값",
+    "COPILOT_MCP 접두사"
+   ],
    "domain": "ax"
   },
   {
@@ -144255,6 +145202,146 @@
    "domain": "ml"
   },
   {
+   "id": "ml.nn.keras-functional-api",
+   "title": "Keras 함수형 API로 모델 만들기",
+   "en": "Keras Functional API",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "입력 자리를 먼저 만들고 층을 함수처럼 이어 붙여 여러 입력·출력이나 갈림길이 있는 Keras 모델을 짜는 방법이다.",
+   "objectives": [
+    "keras.Input으로 입력 모양을 정하고 층을 차례로 호출해 keras.Model을 만들 수 있다",
+    "입력 두 개를 concatenate로 합치고 출력마다 다른 손실과 가중치를 compile에 줄 수 있다",
+    "Sequential로는 안 되고 함수형 API가 필요한 경우(다중 입출력·잔차 연결·공유 층)를 구분할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.nn.keras-first-classifier"
+   ],
+   "related": [
+    "ml.nn.keras-sequential",
+    "ml.nn.module-model-definition"
+   ],
+   "aliases": [
+    "Keras functional API",
+    "케라스 함수형 API",
+    "다중 입력 모델",
+    "multi-input model"
+   ],
+   "refs": [
+    "https://keras.io/guides/functional_api/"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.nn.keras-callbacks",
+   "title": "Keras 콜백으로 학습 과정 제어하기",
+   "en": "Keras Callbacks",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "fit에 콜백 목록을 넘겨 에폭마다 최고 모델 저장, 학습률 조정, 기록 남기기 같은 일을 자동으로 하게 만드는 방법이다.",
+   "objectives": [
+    "fit의 callbacks 인자에 ModelCheckpoint·EarlyStopping·ReduceLROnPlateau를 함께 넘길 수 있다",
+    "monitor 이름(val_loss 등)이 검증 데이터가 있어야 생긴다는 점을 알고 validation_data나 validation_split을 줄 수 있다",
+    "Callback을 상속해 on_epoch_end에서 logs 값을 읽고 조건에 따라 학습을 멈추는 콜백을 만들 수 있다"
+   ],
+   "prerequisites": [
+    "ml.nn.keras-first-classifier",
+    "ml.training.regularization"
+   ],
+   "related": [
+    "ml.nn.tensorboard-logging",
+    "ml.nn.training-checkpoint"
+   ],
+   "aliases": [
+    "Keras callback",
+    "케라스 콜백",
+    "keras.callbacks",
+    "on_epoch_end"
+   ],
+   "refs": [
+    "https://keras.io/api/callbacks/",
+    "https://keras.io/guides/writing_your_own_callbacks/",
+    "https://keras.io/api/models/model_training_apis/"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.supervised.lagged-features-forecasting",
+   "title": "지연 특성으로 시계열 예측하기",
+   "en": "Lagged Features for Time Series Forecasting",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "AI 기초",
+   "summary": "과거 시점의 값과 이동 통계를 특성 열로 만들어 일반 회귀 모델로 다음 시점의 수요 같은 값을 예측하는 방법이다.",
+   "objectives": [
+    "shift로 1시간 전·하루 전·일주일 전 값을 새 열로 만들고 빈 앞부분 행을 지울 수 있다",
+    "shift(1) 뒤에 rolling을 붙여 현재 값을 섞지 않은 이동 평균 특성을 만들 수 있다",
+    "무작위로 섞어 나누면 미래 정보가 학습에 들어가 점수가 부풀려지는 이유를 설명하고 시간 순서로 나눌 수 있다"
+   ],
+   "prerequisites": [
+    "ml.data.pandas-datetime",
+    "ml.supervised.tree-ensembles"
+   ],
+   "related": [
+    "ml.eval.time-series-split",
+    "ml.data.cyclical-time-features",
+    "ml.eval.preprocessing-leakage"
+   ],
+   "aliases": [
+    "시계열 예측",
+    "time series forecasting",
+    "lagged features",
+    "시차 특성",
+    "수요 예측 모델"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html",
+    "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.shift.html",
+    "https://pandas.pydata.org/docs/user_guide/window.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.topic-modeling",
+   "title": "토픽 모델링: NMF와 LDA로 문서 주제 찾기",
+   "en": "Topic Modeling with NMF and LDA",
+   "kind": "topic",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "레이블 없는 문서 모음을 단어 행렬로 바꾼 뒤 NMF나 LDA로 나눠 주제별 대표 단어와 문서별 주제 비율을 뽑는 방법이다.",
+   "objectives": [
+    "NMF에는 TF-IDF 행렬을, LDA에는 단어 개수 행렬을 넣어 n_components개의 주제를 뽑을 수 있다",
+    "components_에서 주제마다 가중치가 큰 단어를 골라 주제에 이름을 붙일 수 있다",
+    "transform 결과로 문서마다 어느 주제가 많이 섞였는지 확인할 수 있다",
+    "주제 수를 바꿔 가며 단어 목록이 어떻게 달라지는지 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.data.text-vectorization"
+   ],
+   "related": [
+    "ml.unsupervised.kmeans-clustering",
+    "ml.unsupervised.pca-dimensionality-reduction",
+    "ml.unsupervised.nmf-solvers-beta-divergence"
+   ],
+   "aliases": [
+    "토픽 모델링",
+    "topic modeling",
+    "주제 모델링",
+    "토픽 추출",
+    "topic extraction"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/auto_examples/applications/plot_topics_extraction_with_nmf_lda.html",
+    "https://scikit-learn.org/stable/modules/decomposition.html"
+   ],
+   "domain": "ml"
+  },
+  {
    "id": "ml.training.learning-rate",
    "title": "학습률",
    "en": "Learning Rate",
@@ -145449,6 +146536,120 @@
    "domain": "ml"
   },
   {
+   "id": "ml.nn.keras-input",
+   "title": "keras.Input(입력 자리표시자)",
+   "en": "keras.Input",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "배치 크기를 뺀 한 샘플의 모양과 자료형만 정해 두는 기호 입력으로, 함수형 모델 그래프의 시작점이 된다.",
+   "parent": "ml.nn.keras-functional-api",
+   "aliases": [
+    "keras.Input",
+    "Keras Input",
+    "케라스 입력 층"
+   ],
+   "refs": [
+    "https://keras.io/guides/functional_api/"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.nn.keras-model-checkpoint",
+   "title": "ModelCheckpoint(Keras 최고 모델 저장)",
+   "en": "Keras ModelCheckpoint",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "monitor 지표를 보며 에폭마다 모델이나 가중치를 저장하고, save_best_only를 켜면 가장 좋았을 때만 저장하는 Keras 콜백이다.",
+   "parent": "ml.nn.keras-callbacks",
+   "related": [
+    "ml.nn.training-checkpoint"
+   ],
+   "aliases": [
+    "keras.callbacks.ModelCheckpoint",
+    "save_best_only",
+    "케라스 체크포인트",
+    "Keras checkpoint"
+   ],
+   "refs": [
+    "https://keras.io/api/callbacks/model_checkpoint/"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.nn.keras-history",
+   "title": "History 객체(Keras fit 기록)",
+   "en": "Keras History Object",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "fit이 돌려주는 객체로, history 사전에 에폭별 학습·검증 손실과 지표 값이 담겨 손실 곡선을 그릴 때 쓴다.",
+   "parent": "ml.nn.keras-callbacks",
+   "related": [
+    "ml.training.loss-curve"
+   ],
+   "aliases": [
+    "history.history",
+    "Keras History",
+    "fit 반환값",
+    "케라스 학습 기록"
+   ],
+   "refs": [
+    "https://keras.io/api/models/model_training_apis/"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.data.lag-feature",
+   "title": "지연 특성(lag feature)",
+   "en": "Lag Feature",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "AI 기초",
+   "summary": "같은 열을 몇 시점 뒤로 밀어 과거 값을 현재 행의 특성으로 쓰게 만든 열로, pandas에서는 shift로 만든다.",
+   "parent": "ml.supervised.lagged-features-forecasting",
+   "aliases": [
+    "lag feature",
+    "래그 특성",
+    "시차 변수",
+    "pandas shift",
+    "df.shift"
+   ],
+   "refs": [
+    "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.shift.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.data.rolling-window",
+   "title": "이동 창 통계(rolling)",
+   "en": "Rolling Window Statistics",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "AI 기초",
+   "summary": "최근 몇 개 행이나 일정 시간 범위를 창으로 잡아 미끄러뜨리며 평균·최댓값 같은 통계를 구하는 pandas 계산이다.",
+   "parent": "ml.supervised.lagged-features-forecasting",
+   "related": [
+    "ml.data.resample"
+   ],
+   "aliases": [
+    "rolling window",
+    "df.rolling",
+    "롤링 평균",
+    "pandas rolling"
+   ],
+   "refs": [
+    "https://pandas.pydata.org/docs/user_guide/window.html"
+   ],
+   "domain": "ml"
+  },
+  {
    "id": "ml.unsupervised.silhouette-score",
    "title": "실루엣 점수",
    "en": "Silhouette Score",
@@ -145873,6 +147074,74 @@
    ],
    "refs": [
     "https://scikit-learn.org/stable/developers/develop.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.nn.keras-shared-layer",
+   "title": "공유 층(Keras)",
+   "en": "Shared Layers",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "딥러닝",
+   "summary": "층 객체 하나를 여러 입력에 거듭 호출해 같은 가중치를 함께 쓰게 하는 함수형 API의 구성 방식이다.",
+   "parent": "ml.nn.keras-functional-api",
+   "aliases": [
+    "Keras shared layer",
+    "Keras 공유 층",
+    "Keras 레이어 공유"
+   ],
+   "refs": [
+    "https://keras.io/guides/functional_api/"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.nmf",
+   "title": "NMF(비음수 행렬 분해)",
+   "en": "Non-negative Matrix Factorization",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "음수가 없는 데이터 행렬을 음수 없는 두 행렬의 곱으로 나눠 문서-주제와 주제-단어 같은 더하기 방식의 부분 표현을 얻는 분해법이다.",
+   "parent": "ml.unsupervised.topic-modeling",
+   "related": [
+    "ml.unsupervised.nmf-solvers-beta-divergence"
+   ],
+   "aliases": [
+    "NMF",
+    "비음수 행렬 분해",
+    "non-negative matrix factorization",
+    "NMF 분해"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/decomposition.html#non-negative-matrix-factorization-nmf-or-nnmf"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.latent-dirichlet-allocation",
+   "title": "잠재 디리클레 할당(LDA 토픽 모델)",
+   "en": "Latent Dirichlet Allocation",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "문서를 여러 주제의 혼합으로, 주제를 단어의 확률 분포로 보고 단어 개수만으로 숨은 주제를 추정하는 확률적 토픽 모델이다.",
+   "parent": "ml.unsupervised.topic-modeling",
+   "related": [
+    "ml.unsupervised.nmf"
+   ],
+   "aliases": [
+    "LatentDirichletAllocation",
+    "LDA 토픽 모델",
+    "잠재 디리클레 할당",
+    "latent dirichlet allocation"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/decomposition.html#latent-dirichlet-allocation-lda"
    ],
    "domain": "ml"
   },
@@ -157968,6 +159237,157 @@
    "domain": "mlops"
   },
   {
+   "id": "mlops.track.wandb-artifacts",
+   "title": "W&B Artifacts로 데이터셋과 모델 버전 남기기",
+   "en": "Versioning Datasets and Models with W&B Artifacts",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "학습에 넣은 데이터셋과 학습이 만든 모델 파일을 W&B 아티팩트로 올려 버전을 매기고, 다른 run에서 이름과 별칭으로 꺼내 쓰는 방법이다.",
+   "objectives": [
+    "wandb.Artifact에 type을 정하고 add_file로 파일을 담아 run.log_artifact로 올릴 수 있다",
+    "run.use_artifact와 download로 이름:별칭 형식의 아티팩트를 내려받아 학습에 쓸 수 있다",
+    "내용을 바꿔 다시 올렸을 때 새 버전이 생기는 것을 화면에서 확인할 수 있다",
+    "run 안에서 쓰는 use_artifact와 run 없이 쓰는 Api().artifact의 차이를 말할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.track.wandb-first-experiment"
+   ],
+   "related": [
+    "mlops.track.data-versioning",
+    "mlops.track.params-metrics-artifacts",
+    "mlops.track.model-registry"
+   ],
+   "aliases": [
+    "W&B 아티팩트",
+    "wandb artifact",
+    "wandb.Artifact",
+    "run.log_artifact",
+    "W&B 데이터셋 버전"
+   ],
+   "refs": [
+    "https://docs.coreweave.com/guides/artifacts/",
+    "https://docs.coreweave.com/products/wandb/artifacts/create-a-new-artifact-version",
+    "https://docs.coreweave.com/products/wandb/artifacts/download-and-use-an-artifact"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.track.wandb-sweeps",
+   "title": "W&B Sweeps로 하이퍼파라미터 탐색 돌리기",
+   "en": "Hyperparameter Search with W&B Sweeps",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "찾을 하이퍼파라미터 범위와 목표 지표를 스윕 설정에 적고 에이전트를 띄워 여러 조합을 자동으로 돌린 뒤 W&B 화면에서 결과를 비교하는 방법이다.",
+   "objectives": [
+    "method·metric·parameters를 넣은 스윕 설정을 YAML이나 딕셔너리로 쓸 수 있다",
+    "스윕을 만들어 받은 ID로 에이전트를 띄우고 count로 시도 횟수를 정할 수 있다",
+    "grid·random·bayes 탐색 방식의 차이를 알고 상황에 맞게 고를 수 있다",
+    "count를 빼먹어 random·bayes 스윕이 끝나지 않는 실수를 피할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.track.wandb-first-experiment"
+   ],
+   "related": [
+    "mlops.track.hyperparameter-tuning-runs",
+    "ml.supervised.hyperparameter-search"
+   ],
+   "aliases": [
+    "W&B 스윕",
+    "wandb sweep",
+    "wandb sweeps",
+    "W&B 하이퍼파라미터 튜닝",
+    "스윕 실행"
+   ],
+   "refs": [
+    "https://docs.coreweave.com/guides/sweeps/",
+    "https://docs.coreweave.com/products/wandb/sweeps/define-sweep-configuration",
+    "https://docs.coreweave.com/products/wandb/sweeps/start-sweep-agents",
+    "https://docs.coreweave.com/products/wandb/sweeps/sweep-config-keys"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.custom-pyfunc-model",
+   "title": "PythonModel로 내 추론 코드를 MLflow 모델로 포장하기",
+   "en": "Custom Models with MLflow PythonModel",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "전처리·후처리나 LLM 호출이 섞인 추론 코드를 PythonModel의 predict로 감싸 기록하면 다른 MLflow 모델처럼 불러오고 서빙할 수 있다.",
+   "objectives": [
+    "PythonModel을 상속해 predict를 구현하고 pyfunc.log_model로 기록할 수 있다",
+    "load_context에서 파일이나 모델을 한 번만 불러 두고 predict에서 재사용할 수 있다",
+    "predict 입력에 list 타입 힌트를 달아 시그니처를 자동으로 만들고 입력 오류를 막을 수 있다",
+    "기록한 모델을 pyfunc.load_model로 불러와 서빙 전에 예측을 시험할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.track.experiment-tracking"
+   ],
+   "related": [
+    "mlops.track.model-flavor",
+    "mlops.track.models-from-code",
+    "mlops.serve.responses-agent",
+    "mlops.serve.local-model-serving"
+   ],
+   "aliases": [
+    "MLflow PythonModel",
+    "커스텀 pyfunc",
+    "custom pyfunc",
+    "mlflow.pyfunc.PythonModel",
+    "사용자 정의 MLflow 모델"
+   ],
+   "refs": [
+    "https://mlflow.org/docs/latest/ml/model/python_model/",
+    "https://mlflow.org/docs/latest/api_reference/python_api/mlflow.pyfunc.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.prompt.langfuse-prompt-management",
+   "title": "Langfuse 프롬프트 관리: 버전과 라벨로 불러오기",
+   "en": "Langfuse Prompt Management with Versions and Labels",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "프롬프트를 Langfuse에 만들어 버전을 쌓고 production 라벨이 붙은 버전을 코드에서 불러와 변수를 채워 쓰며, 그 호출을 트레이스와 묶어 버전별 성적을 보는 방법이다.",
+   "objectives": [
+    "create_prompt로 text·chat 프롬프트를 만들고 같은 이름으로 다시 만들어 새 버전을 쌓을 수 있다",
+    "get_prompt로 라벨이나 버전 번호를 골라 불러오고 compile로 변수를 채울 수 있다",
+    "production 라벨을 옮겨 배포하고 되돌릴 수 있다",
+    "불러온 프롬프트를 generation에 연결해 버전별 지연·비용·점수를 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.prompt.register-load",
+    "mlops.observe.langfuse-tracing-quickstart"
+   ],
+   "related": [
+    "mlops.prompt.registry",
+    "mlops.prompt.langfuse-prompt-cache"
+   ],
+   "aliases": [
+    "Langfuse 프롬프트 관리",
+    "Langfuse prompt management",
+    "langfuse get_prompt",
+    "langfuse create_prompt"
+   ],
+   "refs": [
+    "https://langfuse.com/docs/prompt-management/get-started",
+    "https://langfuse.com/docs/prompt-management/features/prompt-version-control",
+    "https://langfuse.com/docs/prompt-management/features/link-to-traces"
+   ],
+   "domain": "mlops"
+  },
+  {
    "id": "mlops.track.experiment-tracking",
    "title": "실험 추적: 파라미터·지표·모델 기록하기",
    "en": "Experiment Tracking with MLflow",
@@ -159831,6 +161251,185 @@
    ],
    "refs": [
     "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.track.wandb-artifact-version-alias",
+   "title": "W&B 아티팩트 버전과 별칭(v0·latest)",
+   "en": "W&B Artifact Versions and Aliases",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "같은 이름의 아티팩트를 내용이 바뀐 채 다시 올리면 v0·v1처럼 버전이 늘고, latest 같은 별칭으로 원하는 버전을 가리켜 꺼낸다.",
+   "parent": "mlops.track.wandb-artifacts",
+   "related": [
+    "mlops.prompt.alias"
+   ],
+   "aliases": [
+    "아티팩트 별칭",
+    "artifact alias",
+    "아티팩트 버전",
+    ":latest 별칭"
+   ],
+   "refs": [
+    "https://docs.coreweave.com/products/wandb/artifacts/create-a-new-artifact-version"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.track.wandb-use-artifact-lineage",
+   "title": "use_artifact와 아티팩트 계보(lineage)",
+   "en": "use_artifact and Artifact Lineage",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "run 안에서 use_artifact로 아티팩트를 가져오면 그 run의 입력으로 기록되어 어떤 데이터로 어떤 모델이 나왔는지 이어진 계보가 남는다.",
+   "parent": "mlops.track.wandb-artifacts",
+   "aliases": [
+    "use_artifact",
+    "아티팩트 계보",
+    "artifact lineage",
+    "W&B lineage"
+   ],
+   "refs": [
+    "https://docs.coreweave.com/products/wandb/artifacts/download-and-use-an-artifact"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.track.wandb-sweep-config",
+   "title": "스윕 설정(method·metric·parameters)",
+   "en": "W&B Sweep Configuration",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "탐색 방식(method), 최적화할 지표와 방향(metric), 값 목록이나 분포·범위로 적는 하이퍼파라미터(parameters)를 담은 W&B 스윕의 설계도다.",
+   "parent": "mlops.track.wandb-sweeps",
+   "aliases": [
+    "sweep configuration",
+    "스윕 config",
+    "sweep.yaml",
+    "스윕 설정 파일"
+   ],
+   "refs": [
+    "https://docs.coreweave.com/products/wandb/sweeps/define-sweep-configuration"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.track.wandb-sweep-agent-count",
+   "title": "스윕 에이전트와 count(시도 횟수 상한)",
+   "en": "W&B Sweep Agent and count",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "스윕 ID로 띄운 에이전트가 설정 조합을 받아 학습 함수를 차례로 실행하며, count를 주지 않으면 random·bayes 탐색은 멈추지 않는다.",
+   "parent": "mlops.track.wandb-sweeps",
+   "aliases": [
+    "wandb agent",
+    "wandb.agent",
+    "스윕 에이전트",
+    "sweep agent"
+   ],
+   "refs": [
+    "https://docs.coreweave.com/products/wandb/sweeps/start-sweep-agents"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.pyfunc-load-context",
+   "title": "load_context와 context.artifacts",
+   "en": "PythonModel load_context and Context Artifacts",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "log_model의 artifacts 딕셔너리로 함께 담은 파일을 모델을 불러올 때 load_context에서 context.artifacts[이름] 경로로 한 번만 읽어 두는 방법이다.",
+   "parent": "mlops.serve.custom-pyfunc-model",
+   "aliases": [
+    "load_context",
+    "context.artifacts",
+    "PythonModelContext",
+    "pyfunc artifacts"
+   ],
+   "refs": [
+    "https://mlflow.org/docs/latest/api_reference/python_api/mlflow.pyfunc.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.pyfunc-type-hints",
+   "title": "PythonModel 타입 힌트 시그니처",
+   "en": "Type Hint-Based Signatures for PythonModel",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "predict 입력에 list[...] 같은 타입 힌트를 달면 MLflow가 시그니처를 만들고 들어온 입력을 검사하며, 서빙 요청은 inputs 키로 보내야 한다.",
+   "parent": "mlops.serve.custom-pyfunc-model",
+   "related": [
+    "mlops.track.model-signature"
+   ],
+   "aliases": [
+    "pyfunc 타입 힌트",
+    "type hint signature",
+    "TypeFromExample",
+    "타입 힌트 시그니처"
+   ],
+   "refs": [
+    "https://mlflow.org/docs/latest/ml/model/python_model/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.prompt.langfuse-prompt-label",
+   "title": "Langfuse 프롬프트 라벨(production·latest)",
+   "en": "Langfuse Prompt Labels",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "Langfuse는 라벨 없이 부르면 production 버전을 주고 latest는 가장 최근 버전을 자동으로 가리키며, 없는 라벨을 부르면 다른 라벨로 대신하지 않고 실패한다.",
+   "parent": "mlops.prompt.langfuse-prompt-management",
+   "related": [
+    "mlops.prompt.alias"
+   ],
+   "aliases": [
+    "Langfuse 라벨",
+    "prompt label",
+    "production 라벨",
+    "프롬프트 라벨"
+   ],
+   "refs": [
+    "https://langfuse.com/docs/prompt-management/features/prompt-version-control"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.prompt.langfuse-prompt-trace-link",
+   "title": "프롬프트와 generation 연결하기(prompt 인자)",
+   "en": "Linking Langfuse Prompts to Generations",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "불러온 프롬프트 객체를 generation 기록에 prompt로 넘기면 Langfuse가 프롬프트 버전마다 지연·토큰·비용·점수를 모아 보여 준다.",
+   "parent": "mlops.prompt.langfuse-prompt-management",
+   "aliases": [
+    "프롬프트 트레이스 연결",
+    "link prompt to trace",
+    "update_current_generation",
+    "프롬프트 버전별 지표"
+   ],
+   "refs": [
+    "https://langfuse.com/docs/prompt-management/features/link-to-traces"
    ],
    "domain": "mlops"
   },

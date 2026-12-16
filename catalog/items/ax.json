@@ -6444,6 +6444,40 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "ax.coding.copilot-cloud-agent-mcp",
+    "title": "Copilot 클라우드 에이전트에 MCP 서버 붙이기",
+    "en": "Extending Copilot Cloud Agent with MCP",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "저장소 설정의 MCP 구성 JSON에 서버를 등록하고 쓸 도구와 비밀값을 정해 Copilot 클라우드 에이전트가 외부 도구를 쓰게 하는 방법이다.",
+    "objectives": [
+      "저장소 설정에 mcpServers JSON을 넣어 로컬 서버와 원격 서버를 등록할 수 있다",
+      "tools 목록에 읽기 전용 도구만 적어 에이전트가 묻지 않고 쓰는 범위를 좁힐 수 있다",
+      "COPILOT_MCP_ 접두사 비밀값을 만들어 env나 headers에서 참조할 수 있다",
+      "기본으로 켜진 GitHub MCP 서버가 현재 저장소만 읽을 수 있는 토큰을 쓴다는 점을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.security.third-party-mcp-risks"
+    ],
+    "related": [
+      "ax.coding.mcp-servers",
+      "ax.coding.copilot-cloud-agent-safeguards"
+    ],
+    "aliases": [
+      "Copilot MCP 설정",
+      "Copilot cloud agent MCP",
+      "Copilot 에이전트 MCP 서버",
+      "MCP configuration 저장소 설정"
+    ],
+    "refs": [
+      "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/extend-cloud-agent-with-mcp"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "ax.coding.scheduled-tasks",
     "title": "에이전트 작업 예약하기: /loop와 클라우드 예약 작업",
     "en": "Scheduling Agent Work with /loop and Cloud Scheduled Tasks",
@@ -6514,6 +6548,112 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-13"
+  },
+  {
+    "id": "ax.coding.gemini-custom-commands",
+    "title": "Gemini CLI 사용자 명령 만들기: .toml 명령 파일",
+    "en": "Gemini CLI Custom Commands",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "자주 쓰는 프롬프트를 .gemini/commands 아래 TOML 파일로 저장해 /이름으로 부르고, 인자·파일·셸 결과를 끼워 넣는 방법이다.",
+    "objectives": [
+      "사용자 폴더와 프로젝트 폴더 중 명령 파일을 둘 곳을 고르고 같은 이름일 때 어느 쪽이 이기는지 설명할 수 있다",
+      "prompt와 description을 채운 TOML 파일을 만들고 하위 폴더로 /git:commit 같은 이름 공간을 붙일 수 있다",
+      "{{args}}·@{...}·!{...}로 인자와 파일 내용, 셸 명령 결과를 프롬프트에 넣는 명령을 만들 수 있다",
+      "파일을 고친 뒤 /commands reload로 다시 읽고 /commands list로 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.coding.gemini-cli-quickstart"
+    ],
+    "related": [
+      "ax.coding.skills",
+      "ax.coding.slash-command"
+    ],
+    "aliases": [
+      "Gemini CLI 사용자 명령",
+      "Gemini custom commands",
+      ".gemini/commands",
+      "Gemini 명령 파일",
+      "Gemini CLI 슬래시 명령 만들기"
+    ],
+    "refs": [
+      "https://geminicli.com/docs/cli/custom-commands/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.coding.gemini-headless",
+    "title": "스크립트에서 Gemini CLI 돌리기: -p와 JSON 출력",
+    "en": "Gemini CLI Headless Mode",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "gemini -p로 대화창 없이 한 번 실행하고 --output-format으로 JSON이나 JSONL 이벤트를 받아 스크립트와 CI에서 결과를 처리하는 방법이다.",
+    "objectives": [
+      "gemini -p로 프롬프트를 넘겨 대화창 없이 결과를 받을 수 있다",
+      "--output-format json 결과의 response·stats·error 칸을 꺼내 다음 단계에 넘길 수 있다",
+      "json과 stream-json 중 한 번에 받을지 진행 중 이벤트를 받을지 골라 쓸 수 있다",
+      "종료 코드로 성공·입력 오류·턴 한도 초과를 나눠 스크립트에서 처리할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.coding.gemini-cli-quickstart"
+    ],
+    "related": [
+      "ax.coding.headless-mode",
+      "ax.coding.codex-exec"
+    ],
+    "aliases": [
+      "gemini -p",
+      "Gemini CLI 헤드리스 모드",
+      "Gemini headless mode",
+      "gemini --output-format",
+      "Gemini CLI 비대화형 실행"
+    ],
+    "refs": [
+      "https://geminicli.com/docs/cli/headless/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.coding.gemini-sandbox",
+    "title": "Gemini CLI 샌드박스 방식 고르기: Seatbelt와 컨테이너",
+    "en": "Choosing a Gemini CLI Sandbox",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "Gemini CLI를 --sandbox로 켜고 macOS Seatbelt·Docker·Podman 같은 격리 방식과 프로필을 골라 파일 쓰기와 네트워크 범위를 좁히는 방법이다.",
+    "objectives": [
+      "플래그·GEMINI_SANDBOX 환경 변수·settings.json 중 어느 것으로 샌드박스를 켰는지와 우선순위를 설명할 수 있다",
+      "운영체제에 맞춰 Seatbelt와 Docker·Podman 중 격리 방식을 고를 수 있다",
+      "permissive·restrictive·strict 프로필과 open·proxied 차이를 보고 작업에 맞는 프로필을 고를 수 있다",
+      "컨테이너 샌드박스에서 현재 폴더만 보이는 탓에 생기는 실패를 알아채고 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "ax.coding.gemini-cli-quickstart",
+      "ax.coding.sandbox-basics"
+    ],
+    "related": [
+      "ax.coding.agent-sandbox",
+      "ax.coding.devcontainer"
+    ],
+    "aliases": [
+      "Gemini CLI 샌드박스",
+      "gemini --sandbox",
+      "GEMINI_SANDBOX",
+      "Gemini sandboxing",
+      "gemini -s"
+    ],
+    "refs": [
+      "https://geminicli.com/docs/cli/sandbox/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "ax.coding.slash-command",
@@ -7398,6 +7538,25 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "ax.coding.copilot-mcp-tools-allowlist",
+    "title": "Copilot MCP 도구 허용 목록(tools)",
+    "en": "Copilot MCP Tools Allowlist",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "AI 네이티브 개발",
+    "summary": "Copilot 클라우드 에이전트가 승인 없이 쓸 MCP 도구를 서버마다 적는 필수 목록으로, \"*\"는 모든 도구를 연다.",
+    "parent": "ax.coding.copilot-cloud-agent-mcp",
+    "related": [
+      "ax.coding.subagent-tool-allowlist",
+      "ax.security.limit-agent-agency"
+    ],
+    "aliases": [
+      "Copilot MCP tools",
+      "Copilot MCP 도구 허용 목록"
+    ]
+  },
+  {
     "id": "ax.governance.gpai-model",
     "title": "범용 AI 모델(GPAI)",
     "en": "General-Purpose AI Model",
@@ -8146,6 +8305,143 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ax.coding.gemini-command-args",
+    "title": "Gemini 명령 인자 자리({{args}})",
+    "en": "{{args}} Placeholder",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "사용자 명령 뒤에 적은 글을 프롬프트 안 정해진 자리에 넣는 표시로, 없으면 인자가 프롬프트 끝에 붙고 셸 블록 안에서는 이스케이프된다.",
+    "parent": "ax.coding.gemini-custom-commands",
+    "aliases": [
+      "{{args}}",
+      "Gemini 명령 인자",
+      "Gemini command arguments"
+    ]
+  },
+  {
+    "id": "ax.coding.gemini-shell-injection",
+    "title": "명령 안 셸 결과 넣기(!{...})",
+    "en": "Shell Command Injection in Custom Commands",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "사용자 명령의 프롬프트 안에서 셸 명령을 실행해 그 출력을 끼워 넣는 문법으로, 실행 전에 사용자가 정확한 명령을 확인해야 한다.",
+    "parent": "ax.coding.gemini-custom-commands",
+    "related": [
+      "ax.coding.gemini-command-args"
+    ],
+    "aliases": [
+      "!{...}",
+      "Gemini 셸 주입",
+      "Gemini shell injection",
+      "git diff 넣는 명령"
+    ]
+  },
+  {
+    "id": "ax.coding.gemini-file-injection",
+    "title": "명령 안 파일 내용 넣기(@{...})",
+    "en": "File Content Injection in Custom Commands",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "사용자 명령의 프롬프트에 파일이나 폴더 내용을 끼워 넣는 문법으로, .gitignore를 따르고 이미지·PDF는 멀티모달 입력으로 보낸다.",
+    "parent": "ax.coding.gemini-custom-commands",
+    "related": [
+      "ax.coding.gemini-shell-injection",
+      "ax.coding.file-mention"
+    ],
+    "aliases": [
+      "@{...}",
+      "Gemini 파일 주입",
+      "Gemini file injection"
+    ]
+  },
+  {
+    "id": "ax.coding.gemini-stream-json",
+    "title": "Gemini CLI 스트리밍 JSON 이벤트(stream-json)",
+    "en": "Gemini CLI Streaming JSON Output",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "헤드리스 실행 중 init·message·tool_use·tool_result·error·result 이벤트를 한 줄에 하나씩 JSON으로 내보내는 출력 형식이다.",
+    "parent": "ax.coding.gemini-headless",
+    "related": [
+      "ax.coding.codex-exec-json-events",
+      "ax.coding.headless-json-output"
+    ],
+    "aliases": [
+      "--output-format stream-json",
+      "Gemini JSONL 이벤트",
+      "Gemini stream-json"
+    ]
+  },
+  {
+    "id": "ax.coding.seatbelt-profile",
+    "title": "Seatbelt 프로필(SEATBELT_PROFILE)",
+    "en": "macOS Seatbelt Profile",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "macOS의 sandbox-exec로 Gemini CLI를 가둘 때 쓰기·읽기 제한 강도와 네트워크를 프록시로 보낼지를 정하는 미리 만든 규칙 묶음이다.",
+    "parent": "ax.coding.gemini-sandbox",
+    "aliases": [
+      "SEATBELT_PROFILE",
+      "permissive-open",
+      "sandbox-exec 프로필",
+      "macOS Seatbelt"
+    ]
+  },
+  {
+    "id": "ax.coding.gemini-checkpointing",
+    "title": "Gemini CLI 체크포인트와 /restore",
+    "en": "Gemini CLI Checkpointing",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "파일을 고치는 도구가 돌기 전에 그림자 git 저장소에 프로젝트 상태와 대화를 저장해 두고 /restore로 그 시점으로 되돌리는 기능이다.",
+    "related": [
+      "ax.coding.checkpoints",
+      "ax.coding.rewind-menu"
+    ],
+    "aliases": [
+      "Gemini 체크포인트",
+      "Gemini /restore",
+      "Gemini checkpointing",
+      "그림자 git 저장소"
+    ],
+    "refs": [
+      "https://geminicli.com/docs/cli/checkpointing/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.coding.copilot-mcp-secret-prefix",
+    "title": "COPILOT_MCP_ 비밀값 접두사",
+    "en": "COPILOT_MCP_ Secret Prefix",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "AI 네이티브 개발",
+    "summary": "Copilot 클라우드 에이전트의 MCP 구성에서 참조할 수 있도록 Agents 비밀값과 변수 이름 앞에 붙이는 접두사이다.",
+    "parent": "ax.coding.copilot-cloud-agent-mcp",
+    "related": [
+      "ax.coding.cloud-network-secret"
+    ],
+    "aliases": [
+      "COPILOT_MCP_",
+      "Copilot MCP 비밀값",
+      "COPILOT_MCP 접두사"
+    ]
   },
   {
     "id": "ax.security.model-output-handling",

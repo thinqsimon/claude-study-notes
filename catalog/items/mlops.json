@@ -5974,6 +5974,153 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "mlops.track.wandb-artifacts",
+    "title": "W&B Artifacts로 데이터셋과 모델 버전 남기기",
+    "en": "Versioning Datasets and Models with W&B Artifacts",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "학습에 넣은 데이터셋과 학습이 만든 모델 파일을 W&B 아티팩트로 올려 버전을 매기고, 다른 run에서 이름과 별칭으로 꺼내 쓰는 방법이다.",
+    "objectives": [
+      "wandb.Artifact에 type을 정하고 add_file로 파일을 담아 run.log_artifact로 올릴 수 있다",
+      "run.use_artifact와 download로 이름:별칭 형식의 아티팩트를 내려받아 학습에 쓸 수 있다",
+      "내용을 바꿔 다시 올렸을 때 새 버전이 생기는 것을 화면에서 확인할 수 있다",
+      "run 안에서 쓰는 use_artifact와 run 없이 쓰는 Api().artifact의 차이를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.track.wandb-first-experiment"
+    ],
+    "related": [
+      "mlops.track.data-versioning",
+      "mlops.track.params-metrics-artifacts",
+      "mlops.track.model-registry"
+    ],
+    "aliases": [
+      "W&B 아티팩트",
+      "wandb artifact",
+      "wandb.Artifact",
+      "run.log_artifact",
+      "W&B 데이터셋 버전"
+    ],
+    "refs": [
+      "https://docs.coreweave.com/guides/artifacts/",
+      "https://docs.coreweave.com/products/wandb/artifacts/create-a-new-artifact-version",
+      "https://docs.coreweave.com/products/wandb/artifacts/download-and-use-an-artifact"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "mlops.track.wandb-sweeps",
+    "title": "W&B Sweeps로 하이퍼파라미터 탐색 돌리기",
+    "en": "Hyperparameter Search with W&B Sweeps",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "찾을 하이퍼파라미터 범위와 목표 지표를 스윕 설정에 적고 에이전트를 띄워 여러 조합을 자동으로 돌린 뒤 W&B 화면에서 결과를 비교하는 방법이다.",
+    "objectives": [
+      "method·metric·parameters를 넣은 스윕 설정을 YAML이나 딕셔너리로 쓸 수 있다",
+      "스윕을 만들어 받은 ID로 에이전트를 띄우고 count로 시도 횟수를 정할 수 있다",
+      "grid·random·bayes 탐색 방식의 차이를 알고 상황에 맞게 고를 수 있다",
+      "count를 빼먹어 random·bayes 스윕이 끝나지 않는 실수를 피할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.track.wandb-first-experiment"
+    ],
+    "related": [
+      "mlops.track.hyperparameter-tuning-runs",
+      "ml.supervised.hyperparameter-search"
+    ],
+    "aliases": [
+      "W&B 스윕",
+      "wandb sweep",
+      "wandb sweeps",
+      "W&B 하이퍼파라미터 튜닝",
+      "스윕 실행"
+    ],
+    "refs": [
+      "https://docs.coreweave.com/guides/sweeps/",
+      "https://docs.coreweave.com/products/wandb/sweeps/define-sweep-configuration",
+      "https://docs.coreweave.com/products/wandb/sweeps/start-sweep-agents",
+      "https://docs.coreweave.com/products/wandb/sweeps/sweep-config-keys"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "mlops.serve.custom-pyfunc-model",
+    "title": "PythonModel로 내 추론 코드를 MLflow 모델로 포장하기",
+    "en": "Custom Models with MLflow PythonModel",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "전처리·후처리나 LLM 호출이 섞인 추론 코드를 PythonModel의 predict로 감싸 기록하면 다른 MLflow 모델처럼 불러오고 서빙할 수 있다.",
+    "objectives": [
+      "PythonModel을 상속해 predict를 구현하고 pyfunc.log_model로 기록할 수 있다",
+      "load_context에서 파일이나 모델을 한 번만 불러 두고 predict에서 재사용할 수 있다",
+      "predict 입력에 list 타입 힌트를 달아 시그니처를 자동으로 만들고 입력 오류를 막을 수 있다",
+      "기록한 모델을 pyfunc.load_model로 불러와 서빙 전에 예측을 시험할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.track.experiment-tracking"
+    ],
+    "related": [
+      "mlops.track.model-flavor",
+      "mlops.track.models-from-code",
+      "mlops.serve.responses-agent",
+      "mlops.serve.local-model-serving"
+    ],
+    "aliases": [
+      "MLflow PythonModel",
+      "커스텀 pyfunc",
+      "custom pyfunc",
+      "mlflow.pyfunc.PythonModel",
+      "사용자 정의 MLflow 모델"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/ml/model/python_model/",
+      "https://mlflow.org/docs/latest/api_reference/python_api/mlflow.pyfunc.html"
+    ]
+  },
+  {
+    "id": "mlops.prompt.langfuse-prompt-management",
+    "title": "Langfuse 프롬프트 관리: 버전과 라벨로 불러오기",
+    "en": "Langfuse Prompt Management with Versions and Labels",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "프롬프트를 Langfuse에 만들어 버전을 쌓고 production 라벨이 붙은 버전을 코드에서 불러와 변수를 채워 쓰며, 그 호출을 트레이스와 묶어 버전별 성적을 보는 방법이다.",
+    "objectives": [
+      "create_prompt로 text·chat 프롬프트를 만들고 같은 이름으로 다시 만들어 새 버전을 쌓을 수 있다",
+      "get_prompt로 라벨이나 버전 번호를 골라 불러오고 compile로 변수를 채울 수 있다",
+      "production 라벨을 옮겨 배포하고 되돌릴 수 있다",
+      "불러온 프롬프트를 generation에 연결해 버전별 지연·비용·점수를 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.prompt.register-load",
+      "mlops.observe.langfuse-tracing-quickstart"
+    ],
+    "related": [
+      "mlops.prompt.registry",
+      "mlops.prompt.langfuse-prompt-cache"
+    ],
+    "aliases": [
+      "Langfuse 프롬프트 관리",
+      "Langfuse prompt management",
+      "langfuse get_prompt",
+      "langfuse create_prompt"
+    ],
+    "refs": [
+      "https://langfuse.com/docs/prompt-management/get-started",
+      "https://langfuse.com/docs/prompt-management/features/prompt-version-control",
+      "https://langfuse.com/docs/prompt-management/features/link-to-traces"
+    ]
+  },
+  {
     "id": "mlops.track.experiment-tracking",
     "title": "실험 추적: 파라미터·지표·모델 기록하기",
     "en": "Experiment Tracking with MLflow",
@@ -7761,6 +7908,177 @@
     ],
     "refs": [
       "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html"
+    ]
+  },
+  {
+    "id": "mlops.track.wandb-artifact-version-alias",
+    "title": "W&B 아티팩트 버전과 별칭(v0·latest)",
+    "en": "W&B Artifact Versions and Aliases",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "같은 이름의 아티팩트를 내용이 바뀐 채 다시 올리면 v0·v1처럼 버전이 늘고, latest 같은 별칭으로 원하는 버전을 가리켜 꺼낸다.",
+    "parent": "mlops.track.wandb-artifacts",
+    "related": [
+      "mlops.prompt.alias"
+    ],
+    "aliases": [
+      "아티팩트 별칭",
+      "artifact alias",
+      "아티팩트 버전",
+      ":latest 별칭"
+    ],
+    "refs": [
+      "https://docs.coreweave.com/products/wandb/artifacts/create-a-new-artifact-version"
+    ]
+  },
+  {
+    "id": "mlops.track.wandb-use-artifact-lineage",
+    "title": "use_artifact와 아티팩트 계보(lineage)",
+    "en": "use_artifact and Artifact Lineage",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "run 안에서 use_artifact로 아티팩트를 가져오면 그 run의 입력으로 기록되어 어떤 데이터로 어떤 모델이 나왔는지 이어진 계보가 남는다.",
+    "parent": "mlops.track.wandb-artifacts",
+    "aliases": [
+      "use_artifact",
+      "아티팩트 계보",
+      "artifact lineage",
+      "W&B lineage"
+    ],
+    "refs": [
+      "https://docs.coreweave.com/products/wandb/artifacts/download-and-use-an-artifact"
+    ]
+  },
+  {
+    "id": "mlops.track.wandb-sweep-config",
+    "title": "스윕 설정(method·metric·parameters)",
+    "en": "W&B Sweep Configuration",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "탐색 방식(method), 최적화할 지표와 방향(metric), 값 목록이나 분포·범위로 적는 하이퍼파라미터(parameters)를 담은 W&B 스윕의 설계도다.",
+    "parent": "mlops.track.wandb-sweeps",
+    "aliases": [
+      "sweep configuration",
+      "스윕 config",
+      "sweep.yaml",
+      "스윕 설정 파일"
+    ],
+    "refs": [
+      "https://docs.coreweave.com/products/wandb/sweeps/define-sweep-configuration"
+    ]
+  },
+  {
+    "id": "mlops.track.wandb-sweep-agent-count",
+    "title": "스윕 에이전트와 count(시도 횟수 상한)",
+    "en": "W&B Sweep Agent and count",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "스윕 ID로 띄운 에이전트가 설정 조합을 받아 학습 함수를 차례로 실행하며, count를 주지 않으면 random·bayes 탐색은 멈추지 않는다.",
+    "parent": "mlops.track.wandb-sweeps",
+    "aliases": [
+      "wandb agent",
+      "wandb.agent",
+      "스윕 에이전트",
+      "sweep agent"
+    ],
+    "refs": [
+      "https://docs.coreweave.com/products/wandb/sweeps/start-sweep-agents"
+    ]
+  },
+  {
+    "id": "mlops.serve.pyfunc-load-context",
+    "title": "load_context와 context.artifacts",
+    "en": "PythonModel load_context and Context Artifacts",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "log_model의 artifacts 딕셔너리로 함께 담은 파일을 모델을 불러올 때 load_context에서 context.artifacts[이름] 경로로 한 번만 읽어 두는 방법이다.",
+    "parent": "mlops.serve.custom-pyfunc-model",
+    "aliases": [
+      "load_context",
+      "context.artifacts",
+      "PythonModelContext",
+      "pyfunc artifacts"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/api_reference/python_api/mlflow.pyfunc.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.pyfunc-type-hints",
+    "title": "PythonModel 타입 힌트 시그니처",
+    "en": "Type Hint-Based Signatures for PythonModel",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "predict 입력에 list[...] 같은 타입 힌트를 달면 MLflow가 시그니처를 만들고 들어온 입력을 검사하며, 서빙 요청은 inputs 키로 보내야 한다.",
+    "parent": "mlops.serve.custom-pyfunc-model",
+    "related": [
+      "mlops.track.model-signature"
+    ],
+    "aliases": [
+      "pyfunc 타입 힌트",
+      "type hint signature",
+      "TypeFromExample",
+      "타입 힌트 시그니처"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/ml/model/python_model/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "mlops.prompt.langfuse-prompt-label",
+    "title": "Langfuse 프롬프트 라벨(production·latest)",
+    "en": "Langfuse Prompt Labels",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "Langfuse는 라벨 없이 부르면 production 버전을 주고 latest는 가장 최근 버전을 자동으로 가리키며, 없는 라벨을 부르면 다른 라벨로 대신하지 않고 실패한다.",
+    "parent": "mlops.prompt.langfuse-prompt-management",
+    "related": [
+      "mlops.prompt.alias"
+    ],
+    "aliases": [
+      "Langfuse 라벨",
+      "prompt label",
+      "production 라벨",
+      "프롬프트 라벨"
+    ],
+    "refs": [
+      "https://langfuse.com/docs/prompt-management/features/prompt-version-control"
+    ]
+  },
+  {
+    "id": "mlops.prompt.langfuse-prompt-trace-link",
+    "title": "프롬프트와 generation 연결하기(prompt 인자)",
+    "en": "Linking Langfuse Prompts to Generations",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "불러온 프롬프트 객체를 generation 기록에 prompt로 넘기면 Langfuse가 프롬프트 버전마다 지연·토큰·비용·점수를 모아 보여 준다.",
+    "parent": "mlops.prompt.langfuse-prompt-management",
+    "aliases": [
+      "프롬프트 트레이스 연결",
+      "link prompt to trace",
+      "update_current_generation",
+      "프롬프트 버전별 지표"
+    ],
+    "refs": [
+      "https://langfuse.com/docs/prompt-management/features/link-to-traces"
     ]
   },
   {

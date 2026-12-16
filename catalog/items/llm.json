@@ -5954,6 +5954,73 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "llm.prompt.frontend-design-prompt",
+    "title": "뻔한 AI 디자인 벗어나는 프런트엔드 프롬프트",
+    "en": "Prompting for Distinctive Frontend Design",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "글꼴·색·움직임·배경을 콕 집어 지시하고 흔한 선택을 피하라고 적어, LLM이 만든 화면이 다 비슷해 보이는 문제를 줄이는 작성법이다.",
+    "objectives": [
+      "글꼴·색 테마·애니메이션·배경을 항목별로 나눈 디자인 지시를 시스템 프롬프트에 넣을 수 있다",
+      "피해야 할 흔한 글꼴과 색 조합을 적어 결과가 한쪽으로 몰리지 않게 할 수 있다",
+      "생성된 화면이 밋밋할 때 어느 디자인 항목의 지시를 보강할지 골라 다시 요청할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.prompt.prompt-structure",
+      "llm.prompt.first-good-prompt"
+    ],
+    "related": [
+      "llm.prompt.output-format-control"
+    ],
+    "aliases": [
+      "프런트엔드 디자인 프롬프트",
+      "frontend aesthetics prompt",
+      "UI 생성 프롬프트",
+      "디자인 지시 프롬프트"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#frontend-design"
+    ]
+  },
+  {
+    "id": "llm.prompt.reasoning-model-prompting",
+    "title": "추론 모델 프롬프트 쓰기: 단계 지시 대신 목표 주기",
+    "en": "Prompting Reasoning Models",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "스스로 생각하는 모델에는 단계별로 생각하라는 지시를 빼고, 짧은 지시와 분명한 목표·제약만 주며 예시는 필요할 때만 더한다.",
+    "objectives": [
+      "일반 모델용 프롬프트에서 '단계별로 생각하라' 같은 지시를 빼고 목표와 성공 기준 중심으로 고칠 수 있다",
+      "제로샷으로 먼저 시험하고 결과가 모자랄 때만 지시와 맞는 예시를 더할 수 있다",
+      "추론 모델이 생각을 지나치게 길게 할 때 지시나 effort로 줄일 수 있다",
+      "OpenAI 추론 모델이 기본으로 마크다운을 쓰지 않는 점을 알고 다시 켜는 지시를 넣을 수 있다"
+    ],
+    "prerequisites": [
+      "llm.api.thinking-effort",
+      "llm.prompt.first-good-prompt"
+    ],
+    "related": [
+      "llm.prompt.chain-of-thought",
+      "llm.basics.planner-executor-split"
+    ],
+    "aliases": [
+      "추론 모델 프롬프팅",
+      "reasoning model prompting",
+      "reasoning best practices",
+      "o-series 프롬프트"
+    ],
+    "refs": [
+      "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#overthinking-and-excessive-thoroughness"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "llm.api.image-generation-api",
     "title": "이미지 생성 API로 그림 만들고 고치기",
     "en": "Generating and Editing Images with an API",
@@ -6287,6 +6354,74 @@
     ],
     "refs": [
       "https://huggingface.co/learn/llm-course/chapter7/3"
+    ]
+  },
+  {
+    "id": "llm.basics.causal-lm-from-scratch",
+    "title": "작은 GPT-2를 처음부터 학습해 코드 자동 완성 만들기",
+    "en": "Training a Causal Language Model from Scratch",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "코드 말뭉치를 일정 길이 조각으로 자르고 설정만으로 만든 빈 GPT-2를 학습시켜, 한 줄 코드를 이어 쓰는 작은 생성 모델을 만든다.",
+    "objectives": [
+      "긴 파일을 정해진 토큰 길이 조각으로 자르고 짧은 자투리를 버려 학습 데이터를 만들 수 있다",
+      "토크나이저 어휘 크기와 문맥 길이에 맞춘 설정으로 가중치 없는 새 모델을 만들 수 있다",
+      "mlm=False 데이터 콜레이터로 다음 토큰 맞히기 학습을 Trainer로 돌릴 수 있다",
+      "학습한 모델을 text-generation 파이프라인에 넣어 이어 쓰기 결과를 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.basics.trainer-fine-tune",
+      "llm.basics.datasets-library"
+    ],
+    "related": [
+      "llm.basics.mlm-domain-adaptation",
+      "llm.basics.causal-language-modeling"
+    ],
+    "aliases": [
+      "인과 언어 모델 처음부터 학습",
+      "GPT-2 처음부터 학습",
+      "GPT-2 from scratch",
+      "코드 생성 모델 처음부터 학습"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/6"
+    ]
+  },
+  {
+    "id": "llm.basics.accelerate-training-loop",
+    "title": "Trainer 없이 학습 루프 짜고 Accelerate로 옮기기",
+    "en": "Custom Training Loop with Hugging Face Accelerate",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "Trainer가 해 주던 옵티마이저·스케줄러·평가를 직접 쓴 루프로 옮긴 뒤, 몇 줄만 바꿔 Accelerate로 GPU 여러 장에서도 돌게 만든다.",
+    "objectives": [
+      "Transformers 모델을 AdamW와 get_scheduler로 직접 짠 학습·평가 루프에서 미세 조정할 수 있다",
+      "Accelerator를 만들고 prepare와 accelerator.backward로 기존 루프를 바꿔 장치 이동 코드를 없앨 수 있다",
+      "accelerate config로 환경을 저장하고 accelerate launch로 같은 스크립트를 실행할 수 있다",
+      "검증 데이터로더도 prepare에 넘기고 gather_for_metrics로 여러 장치의 예측을 모아 평가할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.basics.trainer-fine-tune",
+      "ml.nn.training-loop"
+    ],
+    "related": [
+      "llm.basics.trainer-fine-tune",
+      "ml.nn.training-loop"
+    ],
+    "aliases": [
+      "HF Accelerate",
+      "Accelerate 학습 루프",
+      "직접 짠 학습 루프",
+      "custom training loop",
+      "🤗 Accelerate"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter3/4",
+      "https://huggingface.co/docs/accelerate/quicktour"
     ]
   },
   {
@@ -7033,6 +7168,56 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-15"
+  },
+  {
+    "id": "llm.basics.gradient-accumulation",
+    "title": "기울기 누적(gradient accumulation)",
+    "en": "Gradient Accumulation",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 기초",
+    "summary": "메모리에 다 못 올리는 큰 배치 대신 작은 배치 여러 번의 기울기를 모았다가 한 번에 가중치를 고쳐 큰 배치처럼 학습하는 방법이다.",
+    "parent": "llm.basics.accelerate-training-loop",
+    "related": [
+      "llm.internals.token-normalized-grad-accum"
+    ],
+    "aliases": [
+      "기울기 누적",
+      "gradient_accumulation_steps",
+      "그래디언트 누적",
+      "accelerator.accumulate"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/accelerate/usage_guides/gradient_accumulation",
+      "https://huggingface.co/learn/llm-course/chapter7/6"
+    ]
+  },
+  {
+    "id": "llm.prompt.overthinking",
+    "title": "과잉 사고(overthinking)",
+    "en": "Overthinking",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "생각하는 모델이 묻지 않은 조사까지 벌이거나 결정을 거듭 뒤집어 생각 토큰과 응답 시간이 불필요하게 늘어나는 현상이다.",
+    "parent": "llm.prompt.reasoning-model-prompting",
+    "related": [
+      "llm.api.effort",
+      "llm.api.reasoning-tokens"
+    ],
+    "aliases": [
+      "과잉 사고",
+      "overthinking",
+      "excessive thoroughness",
+      "생각 과다"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#overthinking-and-excessive-thoroughness"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "llm.api.files-api",
@@ -7890,6 +8075,130 @@
       "https://huggingface.co/learn/llm-course/chapter7/3",
       "https://huggingface.co/docs/transformers/main_classes/data_collator"
     ]
+  },
+  {
+    "id": "llm.basics.from-config-init",
+    "title": "설정으로 빈 모델 만들기(from_config)",
+    "en": "Initializing a Model from Config",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "체크포인트의 학습된 가중치 없이 구조 설정만으로 무작위 가중치 모델을 만드는 방법으로, 처음부터 학습할 때 쓴다.",
+    "parent": "llm.basics.causal-lm-from-scratch",
+    "related": [
+      "llm.basics.model-checkpoint"
+    ],
+    "aliases": [
+      "AutoModel.from_config",
+      "무작위 초기화 모델",
+      "random init model",
+      "from_config 초기화"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter7/6",
+      "https://huggingface.co/docs/transformers/model_doc/auto"
+    ]
+  },
+  {
+    "id": "llm.basics.accelerator-prepare",
+    "title": "accelerator.prepare(학습 객체 감싸기)",
+    "en": "Accelerator.prepare",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "모델·옵티마이저·데이터로더·스케줄러를 넘기면 실행 환경에 맞게 장치에 올리고 데이터를 나눠 주도록 감싸 돌려주는 Accelerate 메서드다.",
+    "parent": "llm.basics.accelerate-training-loop",
+    "aliases": [
+      "accelerator.prepare",
+      "Accelerate prepare"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/accelerate/quicktour"
+    ]
+  },
+  {
+    "id": "llm.basics.accelerate-launch",
+    "title": "accelerate config와 accelerate launch",
+    "en": "accelerate config and accelerate launch",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "accelerate config로 GPU 수·혼합 정밀도 같은 실행 환경을 파일에 저장해 두고, accelerate launch로 그 설정대로 학습 스크립트를 띄우는 명령이다.",
+    "parent": "llm.basics.accelerate-training-loop",
+    "aliases": [
+      "accelerate launch",
+      "accelerate config",
+      "default_config.yaml"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/accelerate/basic_tutorials/launch"
+    ]
+  },
+  {
+    "id": "llm.prompt.ai-slop-aesthetic",
+    "title": "AI 슬롭 디자인(AI slop aesthetic)",
+    "en": "AI Slop Aesthetic",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "프롬프트",
+    "summary": "지시 없이 생성한 화면이 흔한 글꼴·보라색 그라데이션·뻔한 배치로 몰려 누가 봐도 AI가 만든 듯 비슷해지는 현상이다.",
+    "parent": "llm.prompt.frontend-design-prompt",
+    "aliases": [
+      "AI slop 디자인",
+      "AI 슬롭 디자인",
+      "AI 티 나는 디자인",
+      "generic AI design"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#frontend-design"
+    ]
+  },
+  {
+    "id": "llm.prompt.latex-output",
+    "title": "LaTeX 수식 출력과 일반 글자 수식",
+    "en": "LaTeX Output in Responses",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "프롬프트",
+    "summary": "최신 모델이 수식을 LaTeX로 쓰는 기본 동작 때문에 렌더링하지 않는 화면에 기호가 깨져 보일 때, 일반 글자로 쓰라고 지시해 고친다.",
+    "parent": "llm.prompt.output-format-control",
+    "aliases": [
+      "LaTeX 출력",
+      "MathJax 출력",
+      "plain text math",
+      "LaTeX 수식 깨짐"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#latex-output"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.prompt.formatting-reenabled",
+    "title": "Formatting re-enabled(추론 모델 마크다운 다시 켜기)",
+    "en": "Formatting re-enabled",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "프롬프트",
+    "summary": "기본으로 마크다운을 쓰지 않는 OpenAI 추론 모델에게 developer 메시지 첫 줄에 이 문구를 넣어 마크다운 서식을 다시 쓰게 하는 지시다.",
+    "parent": "llm.prompt.reasoning-model-prompting",
+    "aliases": [
+      "Formatting re-enabled",
+      "추론 모델 마크다운",
+      "마크다운 다시 켜기"
+    ],
+    "refs": [
+      "https://developers.openai.com/api/docs/guides/reasoning-best-practices"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "llm.security.prompt-injection",
