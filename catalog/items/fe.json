@@ -11044,6 +11044,35 @@
     ]
   },
   {
+    "id": "fe.internals.intersection-observer-model",
+    "title": "IntersectionObserver 처리 모델과 교차 계산",
+    "en": "Intersection Observer Processing Model",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "프론트엔드 내부",
+    "summary": "교차 관찰이 렌더링 갱신 단계에서 계산되고 임계값 구간이 바뀔 때만 항목을 모아 작업 하나로 콜백에 전달되는 과정과, 스크롤 핸들러 방식과의 비용 차이다.",
+    "objectives": [
+      "교차 계산이 이벤트 루프의 렌더링 갱신 단계에서 일어나고 콜백이 별도 작업으로 늦게 오는 이유를 설명할 수 있다",
+      "임계값 인덱스와 isIntersecting이 바뀔 때만 항목이 생기는 규칙으로 콜백이 오지 않는 원인을 찾을 수 있다",
+      "scroll 이벤트와 getBoundingClientRect 방식과 비교해 메인 스레드 비용과 정확도의 손익을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.internals.update-the-rendering"
+    ],
+    "aliases": [
+      "IntersectionObserver",
+      "교차 관찰자",
+      "intersection observer",
+      "intersectionRatio",
+      "교차 관찰"
+    ],
+    "refs": [
+      "https://www.w3.org/TR/intersection-observer/#update-intersection-observations-algo",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+    ]
+  },
+  {
     "id": "fe.internals.web-vitals",
     "title": "Core Web Vitals 분석과 최적화",
     "en": "Core Web Vitals Optimization",
@@ -11697,6 +11726,99 @@
     "refs": [
       "https://www.w3.org/TR/CSS2/visudet.html#line-height",
       "https://www.w3.org/TR/css-inline-3/"
+    ]
+  },
+  {
+    "id": "fe.html.slot-assignment-flattening",
+    "title": "섀도 DOM 슬롯 할당과 평탄화",
+    "en": "Shadow DOM Slot Assignment and Flattening",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "HTML",
+    "summary": "호스트의 자식이 어느 slot에 들어갈지 정하는 할당 알고리즘과, 중첩된 slot을 펼쳐 실제 렌더링될 노드 목록을 만드는 평탄화 과정이다.",
+    "objectives": [
+      "named 모드와 manual 모드에서 slot을 찾는 규칙의 차이를 설명할 수 있다",
+      "중첩된 slot이 평탄화되어 assignedNodes({flatten: true}) 결과가 정해지는 과정을 추적할 수 있다",
+      "삽입·제거·name 변경 중 어떤 DOM 변경이 재할당을 일으키는지 근거로 성능 영향을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.internals.event-dispatch"
+    ],
+    "aliases": [
+      "슬롯 할당",
+      "slot assignment",
+      "flattened slottables",
+      "assignedNodes",
+      "slot 평탄화"
+    ],
+    "refs": [
+      "https://dom.spec.whatwg.org/#finding-slots-and-slotables",
+      "https://dom.spec.whatwg.org/#assigning-slotables-and-slots",
+      "https://developer.mozilla.org/en-US/docs/Web/API/HTMLSlotElement/assign"
+    ]
+  },
+  {
+    "id": "fe.css.anchor-position-fallback",
+    "title": "앵커 위치 지정의 앵커 결정과 위치 대체",
+    "en": "Anchor Resolution and Position Fallback in CSS Anchor Positioning",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "CSS",
+    "summary": "같은 이름의 앵커 중 어느 요소에 붙을지 정하는 규칙과, 넘침이 생길 때 대체 위치 후보를 차례로 시험해 고르고 기억하는 과정이다.",
+    "objectives": [
+      "같은 anchor-name이 여럿일 때 붙을 앵커가 정해지는 규칙과 anchor-scope의 효과를 설명할 수 있다",
+      "position-try-fallbacks 후보를 시험하고 마지막 성공 후보를 유지하는 과정으로 툴팁이 엉뚱한 위치에 남는 원인을 분석할 수 있다",
+      "position-try-order와 position-visibility를 써서 공간·가시성 손익을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.css.top-layer-rendering"
+    ],
+    "aliases": [
+      "앵커 포지셔닝",
+      "anchor positioning",
+      "anchor-name",
+      "position-anchor",
+      "anchor-scope"
+    ],
+    "refs": [
+      "https://drafts.csswg.org/css-anchor-position-1/#fallback-apply",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning/Using",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning/Try_options_hiding"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "fe.js.generator-iterator-closing",
+    "title": "제너레이터 재개와 이터레이터 닫기",
+    "en": "Generator Resumption and Iterator Closing",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "JavaScript",
+    "summary": "제너레이터가 멈춘 자리에서 next·return·throw로 다시 시작되는 방식과, 반복을 일찍 끝낼 때 언어가 return()을 불러 정리하게 하는 이터레이터 닫기 규칙이다.",
+    "objectives": [
+      "시작 전·yield에서 멈춤·실행 중·완료 상태에서 next·return·throw가 각각 어떻게 동작하는지 설명할 수 있다",
+      "for...of의 break, 구조 분해, 예외가 return()을 부르는 경우와 부르지 않는 경우를 구분할 수 있다",
+      "try...finally 안의 yield나 return이 정리 결과를 바꾸는 경우를 분석해 자원 누수 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "fe.js.execution-contexts"
+    ],
+    "aliases": [
+      "이터레이터 닫기",
+      "iterator close",
+      "generator return",
+      "제너레이터 재개",
+      "IteratorClose"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator/return",
+      "https://tc39.es/ecma262/#sec-iteratorclose",
+      "https://tc39.es/ecma262/#sec-generator-abstract-operations"
     ]
   },
   {
@@ -12905,6 +13027,129 @@
     ],
     "refs": [
       "https://www.w3.org/TR/CSS2/visudet.html#strut"
+    ]
+  },
+  {
+    "id": "fe.html.manual-slot-assignment",
+    "title": "수동 슬롯 할당(slotAssignment: manual)",
+    "en": "Manual Slot Assignment",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "HTML",
+    "summary": "섀도 루트를 manual 모드로 만들면 slot 속성 대신 assign()으로 넘긴 호스트 자식만 그 slot에 들어가며, named 모드에서는 assign()을 불러도 표시되는 할당이 바뀌지 않는다.",
+    "parent": "fe.html.slot-assignment-flattening",
+    "aliases": [
+      "slotAssignment manual",
+      "HTMLSlotElement.assign",
+      "수동 슬롯",
+      "slot assign()"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/HTMLSlotElement/assign",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Element/attachShadow"
+    ]
+  },
+  {
+    "id": "fe.html.slotchange-event",
+    "title": "slotchange 이벤트",
+    "en": "slotchange Event",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "HTML",
+    "summary": "slot에 할당된 노드 목록이 바뀔 때 마이크로태스크로 모아 발생하는 이벤트로, 할당된 노드의 자식이나 내용이 바뀔 때는 발생하지 않는다.",
+    "parent": "fe.html.slot-assignment-flattening",
+    "aliases": [
+      "slotchange",
+      "슬롯 변경 이벤트",
+      "signal a slot change"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/HTMLSlotElement/slotchange_event",
+      "https://dom.spec.whatwg.org/#signaling-slot-change"
+    ]
+  },
+  {
+    "id": "fe.html.declarative-shadow-dom",
+    "title": "선언적 섀도 DOM(shadowrootmode)",
+    "en": "Declarative Shadow DOM",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "HTML",
+    "summary": "template 요소에 shadowrootmode 속성을 달면 HTML 파서가 그 내용을 섀도 루트로 바꿔 부모 요소에 붙이는 방식으로, 한 부모에서는 첫 template만 섀도 루트가 된다.",
+    "aliases": [
+      "declarative shadow DOM",
+      "shadowrootmode",
+      "선언형 섀도 DOM",
+      "template shadowrootmode"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template"
+    ]
+  },
+  {
+    "id": "fe.css.position-try-fallbacks",
+    "title": "position-try-fallbacks 대체 위치 목록",
+    "en": "position-try-fallbacks",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "CSS",
+    "summary": "앵커에 붙은 요소가 넘칠 때 차례로 시험할 flip-block·position-area·@position-try 후보 목록으로, 맞는 후보가 없으면 원래 스타일을 유지한다.",
+    "parent": "fe.css.anchor-position-fallback",
+    "aliases": [
+      "position-try",
+      "@position-try",
+      "flip-block",
+      "위치 대체 후보"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning/Try_options_hiding",
+      "https://drafts.csswg.org/css-anchor-position-1/#position-try-fallbacks"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "fe.js.iterator-return-method",
+    "title": "이터레이터 return() 메서드",
+    "en": "Iterator return() Method",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "JavaScript",
+    "summary": "반복이 끝나기 전에 그만둘 때 언어가 불러 주는 이터레이터의 선택 메서드로, 객체를 돌려줘야 하며 next()가 done을 알렸거나 예외를 던졌을 때는 불리지 않는다.",
+    "parent": "fe.js.generator-iterator-closing",
+    "aliases": [
+      "iterator.return",
+      "이터레이터 return",
+      "return() 정리"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols"
+    ]
+  },
+  {
+    "id": "fe.internals.intersection-root-margin",
+    "title": "rootMargin과 scrollMargin",
+    "en": "rootMargin and scrollMargin",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "프론트엔드 내부",
+    "summary": "교차 계산 전에 루트 영역과 중간 스크롤 영역을 늘리거나 줄이는 IntersectionObserver 옵션으로, 교차 출처 iframe 안의 대상에는 적용되지 않는다.",
+    "parent": "fe.internals.intersection-observer-model",
+    "aliases": [
+      "rootMargin",
+      "scrollMargin",
+      "루트 마진",
+      "IntersectionObserver rootMargin"
+    ],
+    "refs": [
+      "https://www.w3.org/TR/intersection-observer/#dom-intersectionobserverinit-rootmargin",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
     ]
   }
 ]

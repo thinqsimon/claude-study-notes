@@ -11047,6 +11047,112 @@
     ]
   },
   {
+    "id": "ops.k8s.cni-plugin-chain",
+    "title": "CNI 플러그인 체인과 파드 네트워크 구성",
+    "en": "CNI Plugin Chaining and Pod Network Setup",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "컨테이너 런타임이 CNI 설정 목록의 플러그인을 차례로 불러 파드의 인터페이스·IP·경로를 만들고 지우는 과정과 그 실패 지점을 분석한다.",
+    "objectives": [
+      "ADD·CHECK는 목록 순서대로, DEL은 거꾸로 실행되고 앞 플러그인의 결과가 prevResult로 넘어가는 흐름으로 파드 네트워크 구성 순서를 설명할 수 있다",
+      "DEL이 여러 번 불려도 성공해야 하고 GC가 남은 IPAM 예약을 정리하는 규칙으로 IP 고갈·샌드박스 생성 실패의 원인을 분석할 수 있다",
+      "IPAM 플러그인을 위임해 쓰는 구조와 portmap·bandwidth 같은 연결 플러그인을 덧붙이는 구성의 손익을 판단할 수 있다",
+      "kubelet이 아니라 컨테이너 런타임이 CNI를 불러온다는 점으로 노드의 CNI 설치·버전 문제를 점검할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.container.cri-shim-runtime"
+    ],
+    "related": [
+      "ops.k8s.kube-proxy-modes",
+      "ops.k8s.network-policy"
+    ],
+    "aliases": [
+      "CNI 플러그인",
+      "CNI plugin",
+      "Container Network Interface",
+      "CNI 체인",
+      "CNI chaining"
+    ],
+    "refs": [
+      "https://www.cni.dev/docs/spec/",
+      "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ops.k8s.kubelet-image-gc",
+    "title": "kubelet 이미지·컨테이너 가비지 수집",
+    "en": "kubelet Image and Container Garbage Collection",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "kubelet이 디스크 사용률 임계값과 미사용 기간으로 노드의 이미지와 죽은 컨테이너를 지우는 규칙과 그 손익을 분석한다.",
+    "objectives": [
+      "디스크 사용률이 높은 임계값을 넘으면 오래 안 쓴 이미지부터 낮은 임계값까지 지우는 동작으로 노드 디스크 사용 그래프를 해석할 수 있다",
+      "imageMaximumGCAge가 kubelet 재시작 때 나이를 다시 세는 한계를 알고 미사용 이미지 정리 주기를 정할 수 있다",
+      "MinAge·MaxPerPodContainer·MaxContainers가 부딪칠 때 kubelet이 파드당 보존 수를 줄이는 규칙으로 죽은 컨테이너 기록이 사라진 이유를 설명할 수 있다",
+      "임계값을 낮출 때 디스크 여유와 이미지 재다운로드 비용의 손익을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.node-pressure-eviction"
+    ],
+    "related": [
+      "ops.k8s.owner-gc-cascading-deletion",
+      "ops.k8s.imagepullbackoff"
+    ],
+    "aliases": [
+      "이미지 가비지 수집",
+      "image garbage collection",
+      "kubelet image GC",
+      "컨테이너 가비지 수집",
+      "container garbage collection"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/architecture/garbage-collection/",
+      "https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/"
+    ]
+  },
+  {
+    "id": "ops.ci.cache-scope-poisoning",
+    "title": "GitHub Actions 캐시 접근 범위와 캐시 오염",
+    "en": "GitHub Actions Cache Scope and Cache Poisoning",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "CI/CD",
+    "summary": "Actions 캐시가 브랜치·병합 ref 단위로 격리되는 규칙과 서명 없는 캐시를 낮은 신뢰 트리거가 오염시키는 위험을 분석한다.",
+    "objectives": [
+      "실행이 자기 브랜치·기본 브랜치·PR 기준 브랜치의 캐시만 복원하고 형제 브랜치 캐시는 못 쓰는 규칙으로 캐시 미스 원인을 분석할 수 있다",
+      "캐시 내용이 서명·검증되지 않아 기본 브랜치 캐시를 쓸 수 있는 워크플로가 이후 모든 실행에 코드를 심을 수 있는 경로를 설명할 수 있다",
+      "pull_request_target·workflow_run 같은 트리거에서 캐시를 읽기 전용으로 두는 기본값과 쓰기를 허용할 때의 손익을 판단할 수 있다",
+      "저장소 용량 한도와 오래된 접근 순 축출이 일으키는 캐시 스래싱을 진단할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.ci.workflow-injection-defense"
+    ],
+    "related": [
+      "ops.ci.cache-and-artifacts",
+      "ops.ci.pull-request-target",
+      "be.security.cache-poisoning"
+    ],
+    "aliases": [
+      "Actions 캐시 오염",
+      "GitHub Actions cache poisoning",
+      "Actions 캐시 범위",
+      "Actions cache scope",
+      "Actions 캐시 스래싱"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "ops.observe.incident-analysis",
     "title": "장애 분석과 회고",
     "en": "Incident Analysis and Postmortems",
@@ -11615,6 +11721,38 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "ops.k8s.cluster-ip-allocation",
+    "title": "Service ClusterIP 할당과 정적·동적 대역",
+    "en": "Service ClusterIP Allocation",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "API 서버가 Service 대역을 정적·동적 구간으로 나눠 ClusterIP를 고르는 방식과 고정 주소가 충돌하는 원인을 분석한다.",
+    "objectives": [
+      "대역 크기에 따라 16에서 256 사이로 정해지는 구간 경계와 동적 할당이 위쪽 구간을 먼저 쓰는 규칙을 설명할 수 있다",
+      "DNS 같은 고정 ClusterIP를 아래쪽 구간에 두어야 하는 이유로 Service 생성 충돌 오류를 진단할 수 있다",
+      "Pod·Service·Node 주소 대역이 서로 겹치면 안 되는 이유와 주소를 누가 할당하는지 구분할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.kube-proxy-modes"
+    ],
+    "related": [
+      "ops.k8s.service-dns-name"
+    ],
+    "aliases": [
+      "ClusterIP 할당",
+      "ClusterIP allocation",
+      "Service IP 대역",
+      "고정 ClusterIP",
+      "ClusterIP 충돌"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/services-networking/cluster-ip-allocation/",
+      "https://kubernetes.io/docs/concepts/cluster-administration/networking/"
+    ]
+  },
+  {
     "id": "ops.k8s.resource-version-410-gone",
     "title": "resourceVersion 만료와 410 Gone",
     "en": "Expired resourceVersion and 410 Gone",
@@ -11958,6 +12096,48 @@
     "refs": [
       "https://kubernetes.io/docs/concepts/resource-management/effective-pod-requests-limits/"
     ]
+  },
+  {
+    "id": "ops.k8s.image-gc-thresholds",
+    "title": "이미지 GC 임계값",
+    "en": "Image GC Threshold Percent",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "디스크 사용률이 imageGCHighThresholdPercent를 넘으면 kubelet이 이미지를 지우기 시작해 imageGCLowThresholdPercent까지 낮추는 두 기준값이다.",
+    "parent": "ops.k8s.kubelet-image-gc",
+    "aliases": [
+      "imageGCHighThresholdPercent",
+      "imageGCLowThresholdPercent",
+      "이미지 GC 기준"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/architecture/garbage-collection/",
+      "https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/"
+    ]
+  },
+  {
+    "id": "ops.ci.cache-read-only-low-trust",
+    "title": "낮은 신뢰 트리거의 읽기 전용 캐시",
+    "en": "Read-only Cache for Low-trust Triggers",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "CI/CD",
+    "summary": "pull_request_target·issue_comment·workflow_run 같은 트리거는 기본 브랜치 캐시를 읽기만 하게 해 캐시 오염을 막는 기본값이다.",
+    "parent": "ops.ci.cache-scope-poisoning",
+    "aliases": [
+      "Actions 읽기 전용 캐시",
+      "Actions read-only cache",
+      "Actions cache-mode",
+      "cache-mode: write"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "ops.observe.slo",
@@ -12757,6 +12937,63 @@
     ],
     "refs": [
       "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+    ]
+  },
+  {
+    "id": "ops.k8s.cni-prev-result",
+    "title": "CNI prevResult",
+    "en": "CNI prevResult",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "CNI 체인에서 런타임이 앞 플러그인의 결과를 다음 플러그인 설정에 넣어 주는 값으로, DEL·CHECK에서는 마지막 ADD 결과가 된다.",
+    "parent": "ops.k8s.cni-plugin-chain",
+    "aliases": [
+      "prevResult",
+      "CNI 이전 결과"
+    ],
+    "refs": [
+      "https://www.cni.dev/docs/spec/"
+    ]
+  },
+  {
+    "id": "ops.k8s.cni-portmap-hostport",
+    "title": "portmap 플러그인과 hostPort",
+    "en": "CNI portmap Plugin and hostPort",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "파드의 hostPort를 쓰려면 CNI 설정 목록에 portMappings 기능을 켠 portmap 플러그인이나 같은 기능을 가진 플러그인을 넣어야 한다.",
+    "parent": "ops.k8s.cni-plugin-chain",
+    "aliases": [
+      "portmap 플러그인",
+      "portmap plugin",
+      "portMappings",
+      "파드 hostPort"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/"
+    ]
+  },
+  {
+    "id": "ops.k8s.service-ip-static-band",
+    "title": "Service IP 정적 대역과 구간 경계",
+    "en": "Service IP Static Band Offset",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "Service 대역 앞쪽의 16~256개 주소를 고정 ClusterIP용으로 남기고 동적 할당은 그 위부터 쓰게 하는 경계다.",
+    "parent": "ops.k8s.cluster-ip-allocation",
+    "aliases": [
+      "ClusterIP 정적 대역",
+      "static band",
+      "band offset"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/services-networking/cluster-ip-allocation/"
     ]
   }
 ]

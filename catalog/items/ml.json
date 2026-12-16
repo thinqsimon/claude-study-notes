@@ -10636,6 +10636,43 @@
     ]
   },
   {
+    "id": "ml.nn.pipeline-parallel-schedules",
+    "title": "파이프라인 병렬 학습 스케줄: GPipe·1F1B·제로 버블의 손익",
+    "en": "Pipeline Parallel Training Schedules: GPipe, 1F1B and Zero Bubble",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "모델을 층 단위 스테이지로 나눠 여러 GPU에 놓고 마이크로배치 순서를 정해 유휴 시간과 활성값 메모리를 맞바꾸는 분산 학습 방식이다.",
+    "objectives": [
+      "모델을 스테이지로 나누고 배치를 마이크로배치로 쪼개는 이유를 GPU 유휴 시간으로 설명할 수 있다",
+      "활성값이 순전파(F)에서 살아나 전체 역전파에서 풀리고 입력 기울기 역전파(I)만으로는 풀리지 않는 규칙으로 스케줄별 활성값 메모리를 분석할 수 있다",
+      "인터리브 1F1B와 제로 버블 스케줄이 랭크당 여러 스테이지와 가중치 기울기 분리로 버블을 줄이는 원리를 비교할 수 있다",
+      "파이프라인 병렬을 데이터 병렬·FSDP와 함께 쓸 때 통신과 메모리의 손익을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.distributed-data-parallel",
+      "ml.nn.fsdp-sharding"
+    ],
+    "related": [
+      "mlops.serve.pipeline-parallelism",
+      "llm.internals.transformers-tensor-parallel"
+    ],
+    "aliases": [
+      "파이프라인 병렬 학습",
+      "pipeline parallel training",
+      "torch.distributed.pipelining",
+      "PipelineStage",
+      "GPipe",
+      "Interleaved1F1B"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/distributed.pipelining.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "ml.training.backprop",
     "title": "역전파와 경사 하강법",
     "en": "Backpropagation and Gradient Descent",
@@ -11551,6 +11588,106 @@
     ]
   },
   {
+    "id": "ml.unsupervised.kernel-pca-internals",
+    "title": "커널 PCA 내부: 그람 행렬 고윳값 솔버와 사전 이미지 근사",
+    "en": "Kernel PCA Internals: Gram Matrix Eigensolvers and Pre-image Approximation",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "커널 PCA가 표본 수 크기의 그람 행렬을 분해하는 비용과, 근사 솔버·역변환 근사가 속도와 정확도를 맞바꾸는 방식을 다룬다.",
+    "objectives": [
+      "커널 PCA의 성분 수와 계산량이 특성 수가 아니라 표본 수에 묶이는 이유를 설명할 수 있다",
+      "dense·arpack·randomized 고윳값 솔버의 시간·메모리 비용을 비교해 고를 수 있다",
+      "inverse_transform이 커널 릿지로 원래 공간을 근사하는 방식과 그 한계를 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.unsupervised.pca-svd-solvers"
+    ],
+    "related": [
+      "ml.supervised.kernel-approximation",
+      "ml.supervised.kernel-ridge-vs-svr"
+    ],
+    "aliases": [
+      "커널 PCA",
+      "kernel PCA",
+      "KernelPCA",
+      "kPCA",
+      "비선형 PCA"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/decomposition.html#kernel-principal-component-analysis-kpca",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.KernelPCA.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.discriminant-analysis-solvers",
+    "title": "판별 분석 내부: LDA·QDA 솔버와 공분산 수축의 손익",
+    "en": "Discriminant Analysis Internals: LDA/QDA Solvers and Covariance Shrinkage",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "클래스별 가우시안 가정으로 닫힌 해를 구하는 LDA·QDA가 svd·lsqr·eigen 솔버와 수축 추정에 따라 속도·안정성·쓸 수 있는 기능이 갈리는 주제다.",
+    "objectives": [
+      "LDA의 공유 공분산과 QDA의 클래스별 공분산이 결정 경계 모양을 어떻게 바꾸는지 설명할 수 있다",
+      "svd·lsqr·eigen 솔버가 공분산을 직접 계산하는지에 따라 차원 축소·수축 지원과 고차원 비용이 달라짐을 비교할 수 있다",
+      "표본이 특성보다 적을 때 Ledoit-Wolf·OAS 수축이나 사용자 공분산 추정기를 쓸지 판단할 수 있다",
+      "LDA 차원 축소의 출력 차원이 클래스 수 빼기 1로 묶이는 이유를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.unsupervised.covariance-estimation"
+    ],
+    "related": [
+      "ml.supervised.naive-bayes",
+      "ml.unsupervised.pca-svd-solvers"
+    ],
+    "aliases": [
+      "선형 판별 분석",
+      "LDA 분류기",
+      "LinearDiscriminantAnalysis",
+      "QDA",
+      "이차 판별 분석",
+      "quadratic discriminant analysis"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/lda_qda.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.pls-cross-decomposition",
+    "title": "PLS 교차 분해 내부: NIPALS·수축과 PCR과의 손익",
+    "en": "PLS Cross Decomposition Internals: NIPALS, Deflation and PCR Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "입력과 목표의 공분산이 가장 큰 잠재 방향을 하나씩 찾고 빼 나가는 PLS 계열이 변형마다 계산 방식과 예측 결과가 달라지는 원리를 다룬다.",
+    "objectives": [
+      "PLS가 성분마다 가중치·점수·적재량을 구하고 수축하는 반복 과정을 설명할 수 있다",
+      "PLSCanonical·PLSSVD·PLSRegression·CCA가 가중치 계산과 수축 방식에서 어떻게 다른지 비교할 수 있다",
+      "다중공선성이 크거나 특성이 표본보다 많을 때 PLS와 주성분 회귀 중 무엇을 쓸지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.unsupervised.pca-svd-solvers"
+    ],
+    "related": [
+      "ml.eval.multicollinearity",
+      "ml.supervised.ridge-solvers"
+    ],
+    "aliases": [
+      "부분 최소 제곱",
+      "partial least squares",
+      "PLSRegression",
+      "PLS 회귀",
+      "cross decomposition",
+      "정준 상관 분석"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/cross_decomposition.html"
+    ]
+  },
+  {
     "id": "ml.nn.activation-checkpointing",
     "title": "활성화 체크포인팅(torch.utils.checkpoint)",
     "en": "Activation Checkpointing",
@@ -11721,6 +11858,27 @@
     ],
     "refs": [
       "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html"
+    ]
+  },
+  {
+    "id": "ml.nn.pipeline-bubble",
+    "title": "파이프라인 버블",
+    "en": "Pipeline Bubble",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "파이프라인 병렬 학습에서 앞 스테이지의 결과를 기다리느라 뒤쪽 GPU가 놀고 있는 시작과 끝의 빈 시간이다.",
+    "parent": "ml.nn.pipeline-parallel-schedules",
+    "aliases": [
+      "pipeline bubble",
+      "버블 시간",
+      "zero bubble",
+      "제로 버블",
+      "파이프라인 유휴 시간"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/distributed.pipelining.html"
     ]
   },
   {
@@ -12785,6 +12943,93 @@
     "refs": [
       "https://scikit-learn.org/stable/modules/svm.html#regression",
       "https://scikit-learn.org/stable/modules/kernel_ridge.html"
+    ]
+  },
+  {
+    "id": "ml.nn.one-forward-one-backward",
+    "title": "1F1B 스케줄(한 번 순전파·한 번 역전파)",
+    "en": "1F1B Pipeline Schedule",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "딥러닝",
+    "summary": "랭크마다 스테이지 하나를 두고, 파이프라인이 찬 뒤로는 마이크로배치마다 순전파 하나와 역전파 하나를 번갈아 실행하는 파이프라인 스케줄이다.",
+    "parent": "ml.nn.pipeline-parallel-schedules",
+    "related": [
+      "ml.nn.pipeline-bubble"
+    ],
+    "aliases": [
+      "1F1B",
+      "one forward one backward",
+      "Schedule1F1B",
+      "원 포워드 원 백워드"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/2.15/distributed.pipelining.html"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.kernel-pca-preimage",
+    "title": "커널 PCA 사전 이미지(pre-image) 근사",
+    "en": "Kernel PCA Pre-image Approximation",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "커널 공간의 투영 결과에 정확히 대응하는 원래 입력이 없어서, 커널 릿지 회귀로 되돌림 사상을 학습해 원래 특성을 근사하는 방법이다.",
+    "parent": "ml.unsupervised.kernel-pca-internals",
+    "aliases": [
+      "pre-image",
+      "사전 이미지",
+      "fit_inverse_transform",
+      "커널 PCA 역변환"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/decomposition.html#kernel-principal-component-analysis-kpca"
+    ]
+  },
+  {
+    "id": "ml.supervised.nipals",
+    "title": "NIPALS(거듭제곱법 PLS 반복)",
+    "en": "NIPALS Algorithm",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "교차 공분산 행렬을 통째로 분해하지 않고 거듭제곱 반복으로 첫 특이 벡터만 구한 뒤 수축을 되풀이해 PLS 성분을 하나씩 얻는 알고리즘이다.",
+    "parent": "ml.supervised.pls-cross-decomposition",
+    "aliases": [
+      "NIPALS",
+      "algorithm='nipals'",
+      "PLS 거듭제곱법",
+      "nonlinear iterative partial least squares"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/cross_decomposition.html"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.oas-shrinkage",
+    "title": "OAS 수축 추정",
+    "en": "Oracle Approximating Shrinkage (OAS)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "데이터가 가우시안이라는 가정 아래 Ledoit-Wolf보다 평균 제곱 오차가 작아지도록 수축 계수를 정하는 공분산 추정법이다.",
+    "parent": "ml.unsupervised.covariance-estimation",
+    "related": [
+      "ml.unsupervised.ledoit-wolf-shrinkage",
+      "ml.supervised.discriminant-analysis-solvers"
+    ],
+    "aliases": [
+      "OAS 추정",
+      "Oracle Approximating Shrinkage",
+      "sklearn.covariance.OAS",
+      "OAS shrinkage"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/covariance.html"
     ]
   }
 ]

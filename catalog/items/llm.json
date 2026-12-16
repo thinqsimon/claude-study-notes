@@ -12189,6 +12189,143 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "llm.internals.online-dpo",
+    "title": "온라인 DPO의 내부와 손익: 현재 모델 생성과 보상 판정",
+    "en": "Online DPO Internals and Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "미리 모은 선호 쌍 대신 학습 중인 모델이 매 단계 두 답을 만들고 보상 모델이나 판정 모델이 승패를 정하는 온라인 DPO의 구조와 생성 비용·안정성의 손익을 분석한다.",
+    "objectives": [
+      "오프라인 DPO가 다른 모델이 만든 고정된 선호 쌍으로 학습해 정책과 데이터가 어긋나는 문제를 온라인 DPO가 어떻게 줄이는지 설명할 수 있다",
+      "프롬프트만 있는 데이터에서 매 단계 생성·채점·DPO 손실 계산이 이어지는 흐름과 생성이 학습 시간과 GPU 메모리를 차지하는 비용을 분석할 수 있다",
+      "objective/scores·objective/rlhf_reward·objective/kl·val/contain_eos_token 지표를 함께 읽어 보상 점수 상승이 참조 모델에서 멀어진 대가인지, EOS 없이 최대 길이까지 생성한 답이 늘었는지 판단할 수 있다",
+      "vLLM colocate와 server 모드, beta 값 선택이 생성 속도와 참조 모델 이탈에 주는 손익을 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.internals.preference-alignment"
+    ],
+    "related": [
+      "llm.internals.rloo-vs-grpo",
+      "llm.internals.rl-vllm-generation"
+    ],
+    "aliases": [
+      "Online DPO",
+      "온라인 DPO",
+      "OnlineDPOTrainer",
+      "OAIF",
+      "온라인 AI 피드백"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/online_dpo_trainer"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.internals.dpo-loss-variants",
+    "title": "DPO 손실 변형 비교: IPO·Robust·SimPO·APO",
+    "en": "DPO Loss Variants Compared",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "기본 시그모이드 DPO 손실이 과적합·길이 편향·잡음 라벨에 약한 점을 IPO·Robust·SimPO·APO 같은 변형이 각각 어떻게 고치는지와 그 대가를 비교한다.",
+    "objectives": [
+      "시그모이드 DPO 손실이 정책과 참조 모델의 로그 확률 비 차이로 암묵적 보상을 만드는 구조를 식으로 설명할 수 있다",
+      "IPO의 항등 변환이 로짓 변환의 과적합을 막고 SimPO식 길이 정규화가 긴 답 선호를 줄이는 원리를 비교할 수 있다",
+      "라벨이 뒤집힌 선호 쌍이 섞인 데이터에서 Robust·UDPO 손실과 label_smoothing 값을 고르는 근거를 판단할 수 있다",
+      "모델이 이미 선택된 답보다 나은지에 따라 apo_zero와 apo_down 중 무엇을 쓸지, 여러 손실을 가중합(MPO)할지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.internals.preference-alignment"
+    ],
+    "related": [
+      "llm.internals.kto-orpo-preference"
+    ],
+    "aliases": [
+      "DPO loss_type",
+      "IPO 손실",
+      "SimPO",
+      "apo_zero",
+      "DPO 손실 종류"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/dpo_trainer"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.internals.dpo-reference-model",
+    "title": "DPO 참조 모델 전략의 손익: 고정·사전 계산·TR-DPO·BEMA",
+    "en": "Reference Model Strategies in DPO",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "DPO에서 참조 모델을 처음 상태로 고정할지, 로그 확률을 미리 계산해 내려놓을지, 학습 중 정책 쪽으로 옮길지(TR-DPO·BEMA)에 따라 메모리·속도·이탈 제어가 어떻게 달라지는지 분석한다.",
+    "objectives": [
+      "참조 모델이 암묵적 보상의 기준점이자 원래 모델에서 벗어나는 정도를 묶는 역할을 한다는 점을 설명할 수 있다",
+      "참조 로그 확률을 학습 전에 한 번 계산하면 메모리를 아끼는 대신 스트리밍 데이터셋과 참조 동기화를 쓸 수 없는 손익을 판단할 수 있다",
+      "TR-DPO의 섞기 비율·동기화 주기와 BEMA의 편향 보정 이동 평균이 참조 모델을 움직이는 방식을 비교할 수 있다",
+      "PEFT 어댑터 학습에서 참조 모델을 따로 올리지 않는 구조가 동기화 선택지를 어떻게 제한하는지 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.internals.preference-alignment"
+    ],
+    "related": [
+      "llm.internals.dpo-loss-variants"
+    ],
+    "aliases": [
+      "DPO 참조 모델",
+      "DPO reference model",
+      "ref_model",
+      "참조 정책",
+      "BEMA"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/dpo_trainer",
+      "https://huggingface.co/docs/trl/main/bema_for_reference_model"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.internals.lora-vs-full-finetuning",
+    "title": "LoRA가 전체 미세 조정을 따라잡는 조건: 용량·학습률·배치 크기",
+    "en": "When LoRA Matches Full Fine-Tuning",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "LoRA가 전체 미세 조정과 같은 성능을 내려면 어느 층에 붙이고 랭크·학습률·배치 크기를 어떻게 잡아야 하는지와, SFT와 강화학습에서 필요한 용량이 다른 이유를 분석한다.",
+    "objectives": [
+      "어텐션 층에만 붙인 LoRA가 랭크를 키워도 모든 선형 층에 붙인 LoRA를 따라가지 못하는 결과를 근거로 대상 층을 정할 수 있다",
+      "데이터가 어댑터 용량을 넘으면 LoRA가 뒤처진다는 점과 강화학습은 에피소드당 정보량이 적어 매우 낮은 랭크로도 충분한 이유를 설명할 수 있다",
+      "LoRA 학습률을 전체 미세 조정보다 크게 잡는 근거와 1/r 배율로 최적 학습률이 랭크에 덜 민감해지는 원리를 설명할 수 있다",
+      "LoRA가 큰 배치 크기에 약한 점을 알고 실효 배치 크기와 메모리 절감 사이의 손익을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.finetune.lora-internals"
+    ],
+    "related": [
+      "mlops.finetune.lora-rank",
+      "llm.internals.lora-init-methods"
+    ],
+    "aliases": [
+      "LoRA Without Regret",
+      "LoRA 대 전체 미세 조정",
+      "LoRA vs full fine-tuning",
+      "LoRA 학습률",
+      "강화학습 LoRA 랭크"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/lora_without_regret"
+    ]
+  },
+  {
     "id": "llm.internals.kv-cache",
     "title": "KV 캐시",
     "en": "KV Cache",
@@ -13407,6 +13544,128 @@
     ],
     "refs": [
       "https://huggingface.co/docs/trl/main/en/rloo_trainer"
+    ]
+  },
+  {
+    "id": "llm.internals.missing-eos-penalty",
+    "title": "missing_eos_penalty(EOS 없는 답 감점)",
+    "en": "missing_eos_penalty",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "온라인 DPO에서 max_new_tokens까지 EOS 토큰을 내지 못한 답의 보상 점수를 깎아 최대 길이보다 짧은 답을 내도록 이끄는 설정이다.",
+    "parent": "llm.internals.online-dpo",
+    "aliases": [
+      "missing_eos_penalty",
+      "EOS 누락 벌점",
+      "EOS 감점"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/online_dpo_trainer"
+    ]
+  },
+  {
+    "id": "llm.internals.precompute-ref-log-probs",
+    "title": "precompute_ref_log_probs(참조 로그 확률 사전 계산)",
+    "en": "precompute_ref_log_probs",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "학습 전에 데이터셋 전체의 참조 모델 로그 확률을 한 번 계산해 두어 학습 중 참조 모델을 메모리에 올리지 않게 하는 DPO 설정이다.",
+    "parent": "llm.internals.dpo-reference-model",
+    "aliases": [
+      "precompute_ref_log_probs",
+      "참조 로그 확률 미리 계산",
+      "precompute_ref_batch_size",
+      "reference log probs"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/dpo_trainer"
+    ]
+  },
+  {
+    "id": "llm.internals.tr-dpo-ref-sync",
+    "title": "TR-DPO 참조 모델 동기화(sync_ref_model)",
+    "en": "TR-DPO Reference Model Sync",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "정해진 단계마다 참조 모델을 현재 정책과 일정 비율로 섞어 갱신해, 참조 모델이 학습을 지나치게 붙잡지 않게 하는 DPO 방식이다.",
+    "parent": "llm.internals.dpo-reference-model",
+    "aliases": [
+      "sync_ref_model",
+      "TR-DPO",
+      "ref_model_mixup_alpha",
+      "ref_model_sync_steps",
+      "참조 모델 갱신"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/dpo_trainer"
+    ]
+  },
+  {
+    "id": "llm.internals.robust-dpo-label-smoothing",
+    "title": "Robust DPO 라벨 뒤집힘 확률(label_smoothing)",
+    "en": "Robust DPO Label Flip Probability",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "선호 라벨이 일정 확률로 뒤바뀌어 있다고 보고 그 확률을 label_smoothing 값으로 넣어, 잡음 섞인 선호 데이터에서도 치우치지 않는 DPO 손실을 만드는 설정이다.",
+    "parent": "llm.internals.dpo-loss-variants",
+    "aliases": [
+      "Robust DPO",
+      "DPO label_smoothing",
+      "라벨 뒤집힘 확률",
+      "잡음 선호 라벨"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/dpo_trainer"
+    ]
+  },
+  {
+    "id": "llm.internals.wordpiece-pair-score",
+    "title": "WordPiece 쌍 점수와 최장 일치 토큰화",
+    "en": "WordPiece Pair Score and Longest-Match Tokenization",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "쌍의 빈도를 두 조각 각각의 빈도 곱으로 나눈 점수로 병합할 쌍을 고르고, 토큰화할 때는 어휘에서 가장 긴 조각부터 잘라 내며 못 찾으면 단어 전체를 [UNK]로 바꾸는 WordPiece의 방식이다.",
+    "parent": "llm.internals.tokenizer-pipeline",
+    "aliases": [
+      "WordPiece",
+      "WordPiece 점수",
+      "최장 일치 토큰화",
+      "WordPiece 토큰화",
+      "## 이어짐 접두사"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter6/6"
+    ]
+  },
+  {
+    "id": "llm.internals.unigram-vocab-pruning",
+    "title": "Unigram 어휘 가지치기와 비터비 분할",
+    "en": "Unigram Vocabulary Pruning and Viterbi Segmentation",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "큰 어휘에서 출발해 빼도 말뭉치 손실이 가장 적게 느는 토큰을 10~20%씩 덜어 내고, 토큰화할 때는 비터비 알고리즘으로 확률이 가장 높은 분할을 고르는 Unigram 방식이다.",
+    "parent": "llm.internals.tokenizer-pipeline",
+    "aliases": [
+      "Unigram 토큰화",
+      "Unigram LM",
+      "비터비 분할",
+      "Viterbi tokenization",
+      "SentencePiece Unigram"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter6/7"
     ]
   }
 ]

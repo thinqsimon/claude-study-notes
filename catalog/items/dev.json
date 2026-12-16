@@ -11299,6 +11299,139 @@
     ]
   },
   {
+    "id": "dev.debug.frame-locals-semantics",
+    "title": "프레임 지역 변수 보기의 의미: PEP 667",
+    "en": "Frame Locals Semantics in CPython (PEP 667)",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "디버깅",
+    "summary": "3.13부터 함수 안의 locals()는 매번 새 스냅샷을, frame.f_locals는 실제 변수에 바로 쓰는 프록시를 돌려주는 구조와 그 호환성 손익을 분석한다.",
+    "objectives": [
+      "최적화된 함수 범위에서 locals()의 스냅샷과 frame.f_locals의 쓰기 통과 프록시가 각각 무엇을 바꾸는지 구분해 설명할 수 있다",
+      "locals()에 써 넣거나 exec()가 함수 안에서 이름을 공유한다고 기대한 코드가 3.13에서 깨지는 원인을 찾아 명시적 사전으로 고칠 수 있다",
+      "디버거가 f_locals를 통해 지역 변수를 고칠 때 스레드·제너레이터에서도 반영되는 이유를 이전 FastToLocals 방식과 비교해 설명할 수 있다",
+      "PyEval_GetLocals 같은 빌린 참조 C API가 폐지 예정인 이유와 대체 함수를 근거로 확장 모듈의 이전 계획을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "dev.debug.pdb"
+    ],
+    "related": [
+      "dev.debug.trace-monitoring"
+    ],
+    "aliases": [
+      "PEP 667",
+      "f_locals 프록시",
+      "frame.f_locals",
+      "locals() 스냅샷",
+      "locals() 동작 변경"
+    ],
+    "refs": [
+      "https://peps.python.org/pep-0667/",
+      "https://docs.python.org/3/library/functions.html#locals",
+      "https://docs.python.org/3/reference/datamodel.html#frame.f_locals"
+    ]
+  },
+  {
+    "id": "dev.debug.compact-unicode",
+    "title": "CPython 문자열의 내부: 유연한 표현과 인터닝",
+    "en": "CPython String Internals: Flexible Representation and Interning",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "디버깅",
+    "summary": "가장 큰 코드 포인트에 따라 글자당 1·2·4바이트를 고르는 PEP 393 문자열 표현과 UTF-8 캐시, 인터닝이 메모리와 속도에 주는 손익을 분석한다.",
+    "objectives": [
+      "문자열에 이모지 한 글자가 섞이면 전체가 글자당 4바이트로 저장되는 이유를 저장 폭 선택 규칙으로 설명하고 메모리 증가를 진단할 수 있다",
+      "글자당 1·2·4바이트 고정 폭 저장이 비BMP 글자가 섞인 문자열에서도 인덱싱을 효율적으로 하게 하는 대신 모든 문자열이 가장 큰 코드 포인트의 폭을 따르는 손익을 따질 수 있다",
+      "C 확장이 UTF-8 버퍼를 요청하면 그 사본이 객체가 해제될 때까지 남는다는 점을 근거로 메모리 사용을 판단할 수 있다",
+      "sys.intern이 사전 조회를 포인터 비교로 줄이는 조건과 인터닝된 문자열도 참조를 잃으면 해제된다는 점을 근거로 인터닝을 쓸지 고를 수 있다"
+    ],
+    "prerequisites": [
+      "be.python.unicode"
+    ],
+    "related": [
+      "dev.debug.cpython-allocator"
+    ],
+    "aliases": [
+      "PEP 393",
+      "flexible string representation",
+      "유연한 문자열 표현",
+      "파이썬 문자열 메모리",
+      "compact ASCII 문자열"
+    ],
+    "refs": [
+      "https://peps.python.org/pep-0393/",
+      "https://docs.python.org/3/c-api/unicode.html",
+      "https://docs.python.org/3/library/sys.html#sys.intern"
+    ]
+  },
+  {
+    "id": "dev.git.alternates",
+    "title": "객체 빌려 쓰기의 손익: alternates",
+    "en": "Borrowing Objects via Alternates and Its Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "Git",
+    "summary": "objects/info/alternates로 다른 저장소의 객체를 빌려 디스크와 전송량을 줄이는 구조와, 원본 정리로 빌린 쪽이 깨지는 위험을 분석한다.",
+    "objectives": [
+      "alternates 파일이 객체 저장소를 어떻게 이어 붙이고 왜 빌린 저장소를 불완전한 저장소로 만드는지 설명할 수 있다",
+      "원본에서 브랜치를 지우거나 되감은 뒤 자동 maintenance가 객체를 지워 빌린 클론이 깨지는 과정을 분석할 수 있다",
+      "clone --shared·--reference·--dissociate와 repack -a를 비교해 CI 캐시나 미러에서 디스크 절약과 독립성 중 무엇을 택할지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "dev.git.internals"
+    ],
+    "related": [
+      "dev.git.partial-clone-internals",
+      "dev.git.worktree-internals"
+    ],
+    "aliases": [
+      "objects/info/alternates",
+      "Git alternates",
+      "대체 객체 저장소",
+      "alternate object store",
+      "GIT_ALTERNATE_OBJECT_DIRECTORIES"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/gitrepository-layout",
+      "https://git-scm.com/docs/git-clone"
+    ]
+  },
+  {
+    "id": "dev.git.trace2",
+    "title": "Trace2로 Git 명령의 시간 나눠 보기",
+    "en": "Analyzing Git Performance with Trace2",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "Git",
+    "summary": "Git 내부 구간·스레드·자식 프로세스의 시간을 기록하는 Trace2의 세 출력 대상을 써서 느린 fetch·status가 어느 단계에서 시간을 쓰는지 분석한다.",
+    "objectives": [
+      "normal·perf·event 세 대상의 출력 형식과 쓰임을 비교해 진단 목적에 맞는 대상을 고를 수 있다",
+      "perf 출력의 region_enter·region_leave 쌍과 중첩 깊이로 느린 내부 단계를 좁혀 갈 수 있다",
+      "child_start·child_exit 기록으로 시간이 ssh 같은 자식 프로세스와 Git 자체 중 어디에 쓰였는지 가를 수 있다",
+      "Trace2가 저장소 설정과 -c를 읽지 않는다는 점을 알고 전역 설정이나 환경 변수로 수집을 켤 수 있다"
+    ],
+    "prerequisites": [
+      "dev.git.repo-performance"
+    ],
+    "related": [
+      "dev.git.large-repo-clone"
+    ],
+    "aliases": [
+      "Git Trace2",
+      "GIT_TRACE2",
+      "trace2.perfTarget",
+      "Git 성능 추적",
+      "느린 git fetch 원인"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/api-trace2"
+    ]
+  },
+  {
     "id": "dev.git.reflog",
     "title": "reflog",
     "en": "Reflog",
@@ -12532,6 +12665,123 @@
     "refs": [
       "https://git-scm.com/book/en/v2/Git-Tools-Replace",
       "https://git-scm.com/docs/git-replace"
+    ]
+  },
+  {
+    "id": "dev.debug.write-through-proxy",
+    "title": "f_locals 쓰기 통과 프록시",
+    "en": "Write-Through f_locals Proxy (FrameLocalsProxy)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "디버깅",
+    "summary": "함수 프레임의 지역 변수와 셀에 바로 읽고 쓰는 매핑 객체로, 접근할 때마다 새로 만들어지고 실제 지역 변수 키는 지울 수 없다.",
+    "parent": "dev.debug.frame-locals-semantics",
+    "aliases": [
+      "FrameLocalsProxy",
+      "f_locals proxy",
+      "프레임 지역 변수 프록시"
+    ],
+    "refs": [
+      "https://peps.python.org/pep-0667/"
+    ]
+  },
+  {
+    "id": "dev.debug.unicode-kind",
+    "title": "문자열 저장 폭(PyUnicode_KIND)",
+    "en": "Unicode Storage Kind (PyUnicode_KIND)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "디버깅",
+    "summary": "CPython 문자열이 글자 하나를 1·2·4바이트 중 몇 바이트로 저장하는지 나타내는 값으로, 문자열의 가장 큰 코드 포인트가 정한다.",
+    "parent": "dev.debug.compact-unicode",
+    "aliases": [
+      "PyUnicode_1BYTE_KIND",
+      "PyUnicode_4BYTE_KIND",
+      "unicode kind",
+      "문자열 kind"
+    ],
+    "refs": [
+      "https://docs.python.org/3/c-api/unicode.html#c.PyUnicode_KIND"
+    ]
+  },
+  {
+    "id": "dev.debug.string-interning",
+    "title": "문자열 인터닝(sys.intern)",
+    "en": "String Interning (sys.intern)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "디버깅",
+    "summary": "같은 내용의 문자열을 표 하나에 모아 한 객체를 함께 쓰게 해 사전 키 비교를 포인터 비교로 줄이는 장치로, 참조를 잃으면 함께 해제된다.",
+    "parent": "dev.debug.compact-unicode",
+    "aliases": [
+      "sys.intern",
+      "string interning",
+      "인터닝된 문자열",
+      "PyUnicode_InternInPlace"
+    ],
+    "refs": [
+      "https://docs.python.org/3/library/sys.html#sys.intern"
+    ]
+  },
+  {
+    "id": "dev.git.clone-reference-dissociate",
+    "title": "git clone --reference와 --dissociate",
+    "en": "git clone --reference and --dissociate",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Git",
+    "summary": "로컬 참조 저장소의 객체를 빌려 클론 전송량을 줄이고, --dissociate를 함께 주면 클론 뒤 빌린 객체를 복사해 의존을 끊는 옵션이다.",
+    "parent": "dev.git.alternates",
+    "aliases": [
+      "clone --reference",
+      "--reference-if-able",
+      "--dissociate",
+      "참조 저장소 클론"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/git-clone"
+    ]
+  },
+  {
+    "id": "dev.git.trace2-perf-target",
+    "title": "Trace2 perf 대상(GIT_TRACE2_PERF)",
+    "en": "Trace2 Performance Target (GIT_TRACE2_PERF)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Git",
+    "summary": "깊이·스레드·경과 시간을 열로 찍어 Git 내부 구간별 시간을 사람이 읽게 하는 Trace2 출력 대상이다.",
+    "parent": "dev.git.trace2",
+    "aliases": [
+      "GIT_TRACE2_PERF",
+      "GIT_TRACE2_PERF_BRIEF",
+      "trace2 perf 로그"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/api-trace2"
+    ]
+  },
+  {
+    "id": "dev.git.trace2-event-target",
+    "title": "Trace2 이벤트 대상(GIT_TRACE2_EVENT)",
+    "en": "Trace2 Event Target (GIT_TRACE2_EVENT)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Git",
+    "summary": "이벤트마다 JSON 한 줄을 남기고 세션 id로 부모·자식 프로세스를 이어 Git 원격 측정과 자동 분석에 쓰는 Trace2 출력 대상이다.",
+    "parent": "dev.git.trace2",
+    "aliases": [
+      "GIT_TRACE2_EVENT",
+      "trace2.eventTarget",
+      "Trace2 JSON 이벤트"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/api-trace2"
     ]
   }
 ]
