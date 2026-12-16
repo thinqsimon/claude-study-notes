@@ -1,5 +1,5 @@
 {
- "version": "0.117.0",
+ "version": "0.118.0",
  "domains": [
   {
    "prefix": "dev",
@@ -10825,6 +10825,70 @@
    "domain": "dev"
   },
   {
+   "id": "dev.robust.python-signal-internals",
+   "title": "파이썬 시그널 처리의 내부: 지연 실행과 메인 스레드",
+   "en": "Python Signal Handling Internals: Deferred Execution and the Main Thread",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "견고한 스크립트",
+   "summary": "C 수준 핸들러는 표시만 남기고 파이썬 핸들러는 나중에 메인 스레드에서 도는 구조 때문에 생기는 지연·교착·스레드 제약을 분석한다.",
+   "objectives": [
+    "긴 C 연산 중에 Ctrl+C나 SIGTERM이 바로 처리되지 않는 원인을 핸들러 실행 시점으로 설명할 수 있다",
+    "핸들러가 메인 스레드에서만 돈다는 제약 때문에 스레드 간 통신에 시그널을 쓰면 안 되는 이유를 설명할 수 있다",
+    "핸들러 안에서 잠금을 잡거나 SIGSEGV를 잡으려 할 때 생기는 위험을 판단할 수 있다",
+    "select·poll 루프에서 시그널을 바로 깨우는 방법으로 set_wakeup_fd를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "cs.os.signals"
+   ],
+   "related": [
+    "ops.linux.process-signals",
+    "dev.robust.subprocess-timeout"
+   ],
+   "aliases": [
+    "파이썬 시그널 핸들러",
+    "python signal handler",
+    "파이썬 시그널 처리",
+    "SIGTERM 처리 지연"
+   ],
+   "refs": [
+    "https://docs.python.org/3/library/signal.html"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.reproducible-builds",
+   "title": "재현 가능한 빌드: 결정적 산출물의 조건",
+   "en": "Reproducible Builds",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "개발 환경",
+   "summary": "같은 소스·빌드 환경·빌드 절차로 누가 빌드해도 비트 단위로 같은 산출물이 나오게 하는 조건과, 내장 시각·로캘·빌드 호스트 정보 같은 비결정 요인을 없애는 방법이다.",
+   "objectives": [
+    "빌드 산출물이 매번 달라지는 원인을 시각·환경 변수·빌드 호스트 정보로 나눠 찾을 수 있다",
+    "SOURCE_DATE_EPOCH로 내장 시각을 고정할 때 값을 어떻게 정해야 하는지 판단할 수 있다",
+    "재현 여부를 지정한 산출물의 암호 해시 비교로 검증한다는 정의를 근거로 재현 대상 산출물과 빌드 환경의 범위를 정할 수 있다"
+   ],
+   "related": [
+    "dev.basics.pip-hash-checking",
+    "dev.debug.pyc-invalidation",
+    "dev.basics.wheel-compat-tags"
+   ],
+   "aliases": [
+    "재현 빌드",
+    "reproducible build",
+    "결정적 빌드",
+    "deterministic build"
+   ],
+   "refs": [
+    "https://reproducible-builds.org/docs/definition/",
+    "https://reproducible-builds.org/specs/source-date-epoch/"
+   ],
+   "domain": "dev"
+  },
+  {
    "id": "dev.robust.crash-consistency",
    "title": "크래시 일관성: 쓰기 순서와 커밋 지점",
    "en": "Crash Consistency: Write Ordering and the Commit Point",
@@ -11877,6 +11941,71 @@
    "refs": [
     "https://git-scm.com/docs/git-worktree",
     "https://git-scm.com/docs/gitrepository-layout"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.submodule-internals",
+   "title": "서브모듈의 내부: gitlink와 modules 디렉터리",
+   "en": "Submodule Internals: Gitlinks and the Modules Directory",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "상위 저장소가 서브모듈을 트리의 커밋 포인터와 별도 Git 디렉터리로 나눠 저장하는 구조와, 활성 여부를 정하는 설정의 우선순위를 다룬다.",
+   "objectives": [
+    "트리의 gitlink 엔트리와 .gitmodules, $GIT_DIR/modules가 각각 무엇을 기록하는지 구분할 수 있다",
+    "서브모듈을 지우거나 deinit한 뒤에도 남는 데이터와 그 이유를 설명할 수 있다",
+    "submodule.<name>.active·submodule.active·url 설정의 평가 순서로 서브모듈이 활성인지 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.git.submodules",
+    "dev.git.internals"
+   ],
+   "related": [
+    "dev.git.subtree-merge"
+   ],
+   "aliases": [
+    "서브모듈 내부 구조",
+    "submodule internals",
+    "gitsubmodules"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/gitsubmodules",
+    "https://git-scm.com/book/en/v2/Git-Tools-Submodules",
+    "https://git-scm.com/docs/git-submodule"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.test.branch-coverage-arcs",
+   "title": "분기 커버리지의 내부: 아크 측정과 부분 분기",
+   "en": "Branch Coverage Internals: Arcs and Partial Branches",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "테스트",
+   "summary": "coverage.py가 정적 분석으로 가능한 줄 이동을 구하고 실행된 이동과 비교해 부분 분기를 찾는 방식과, 그 측정이 틀리게 보이는 경우를 다룬다.",
+   "objectives": [
+    "가능한 아크와 실행된 아크의 비교로 부분 분기가 보고되는 원리를 설명할 수 있다",
+    "while True나 제너레이터 식처럼 의도된 부분 분기를 구분하고 pragma no branch를 쓸지 판단할 수 있다",
+    "문장 커버리지와 분기 커버리지 수치가 다르게 나오는 이유를 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.test.coverage-meaning"
+   ],
+   "related": [
+    "dev.debug.coverage-core"
+   ],
+   "aliases": [
+    "coverage --branch",
+    "부분 분기",
+    "partial branch",
+    "branch coverage measurement",
+    "pragma: no branch"
+   ],
+   "refs": [
+    "https://coverage.readthedocs.io/en/latest/branch.html"
    ],
    "domain": "dev"
   },
@@ -13066,6 +13195,113 @@
    ],
    "refs": [
     "https://git-scm.com/docs/git-config"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.gitlink",
+   "title": "gitlink 엔트리",
+   "en": "Gitlink Entry",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "상위 저장소의 트리에 서브모듈 경로를 파일 대신 기대하는 커밋의 이름으로 기록하는 특수 엔트리이다.",
+   "parent": "dev.git.submodule-internals",
+   "aliases": [
+    "gitlink",
+    "깃링크",
+    "160000 모드"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/gitsubmodules"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.submodule-absorbgitdirs",
+   "title": "git submodule absorbgitdirs",
+   "en": "git submodule absorbgitdirs",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "서브모듈 작업 트리 안에 있던 Git 디렉터리를 상위 저장소의 modules 아래로 옮기고 .git 파일로 연결하는 명령이다.",
+   "parent": "dev.git.submodule-internals",
+   "aliases": [
+    "absorbgitdirs",
+    "서브모듈 git 디렉터리 옮기기"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/git-submodule",
+    "https://git-scm.com/docs/gitsubmodules"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.robust.signal-wakeup-fd",
+   "title": "signal.set_wakeup_fd",
+   "en": "signal.set_wakeup_fd",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "견고한 스크립트",
+   "summary": "시그널이 오면 그 번호를 한 바이트로 파일 디스크립터에 써서, 막혀 있던 select·poll 루프가 곧바로 깨어나게 하는 함수이다.",
+   "parent": "dev.robust.python-signal-internals",
+   "aliases": [
+    "set_wakeup_fd",
+    "wakeup fd",
+    "시그널 깨우기 fd"
+   ],
+   "refs": [
+    "https://docs.python.org/3/library/signal.html#signal.set_wakeup_fd"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.source-date-epoch",
+   "title": "SOURCE_DATE_EPOCH",
+   "en": "SOURCE_DATE_EPOCH",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "개발 환경",
+   "summary": "빌드 도구가 현재 시각 대신 산출물에 넣도록 약속한 유닉스 초 단위 환경 변수로, 파이썬 py_compile은 이 값이 있으면 해시 기반 pyc를 기본으로 만든다.",
+   "parent": "dev.basics.reproducible-builds",
+   "related": [
+    "dev.debug.hash-based-pyc"
+   ],
+   "aliases": [
+    "source date epoch",
+    "빌드 시각 고정"
+   ],
+   "refs": [
+    "https://reproducible-builds.org/specs/source-date-epoch/",
+    "https://docs.python.org/3/library/py_compile.html"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.replace-refs",
+   "title": "git replace와 대체 참조",
+   "en": "git replace and Replace Refs",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Git",
+   "summary": "refs/replace/ 아래 참조로 한 객체를 다른 객체로 바꿔 읽게 해, 해시를 바꾸지 않고 기록을 이어 붙이거나 고친 것처럼 보이게 하는 기능이다.",
+   "related": [
+    "dev.git.filter-repo"
+   ],
+   "aliases": [
+    "git replace",
+    "refs/replace",
+    "replace ref",
+    "대체 참조"
+   ],
+   "refs": [
+    "https://git-scm.com/book/en/v2/Git-Tools-Replace",
+    "https://git-scm.com/docs/git-replace"
    ],
    "domain": "dev"
   },
@@ -76508,6 +76744,43 @@
    "domain": "fe"
   },
   {
+   "id": "fe.js.execution-contexts",
+   "title": "실행 맥락과 환경 레코드",
+   "en": "Execution Contexts and Environment Records",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "JavaScript",
+   "summary": "엔진이 코드를 실행할 때 쌓는 실행 맥락 스택과 식별자를 묶는 환경 레코드의 사슬로 스코프·클로저·호이스팅이 정해지는 원리다.",
+   "objectives": [
+    "실행 맥락 스택에 맥락이 쌓이고 빠지는 시점을 함수 호출·제너레이터 재개와 함께 설명할 수 있다",
+    "LexicalEnvironment와 VariableEnvironment가 let·const와 var 바인딩을 어떻게 나눠 담는지 설명할 수 있다",
+    "환경 레코드 사슬을 따라 식별자를 찾는 과정으로 클로저가 값을 붙잡는 이유를 분석할 수 있다",
+    "호이스팅과 초기화 전 접근 오류를 바인딩 생성과 초기화 단계의 차이로 진단할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.js.variables",
+    "fe.js.functions-first"
+   ],
+   "related": [
+    "fe.js.closures",
+    "fe.js.function-scope",
+    "fe.internals.event-loop"
+   ],
+   "aliases": [
+    "실행 컨텍스트",
+    "execution context",
+    "렉시컬 환경",
+    "lexical environment",
+    "환경 레코드"
+   ],
+   "refs": [
+    "https://tc39.es/ecma262/multipage/executable-code-and-execution-contexts.html#sec-execution-contexts",
+    "https://tc39.es/ecma262/multipage/executable-code-and-execution-contexts.html#sec-environment-records"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.internals.web-vitals",
    "title": "Core Web Vitals 분석과 최적화",
    "en": "Core Web Vitals Optimization",
@@ -77079,6 +77352,111 @@
    "domain": "fe"
   },
   {
+   "id": "fe.js.realms",
+   "title": "렐름과 교차 렐름 객체",
+   "en": "Realms and Cross-Realm Objects",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "JavaScript",
+   "summary": "창·iframe·워커마다 내장 객체와 전역 환경을 따로 갖는 렐름이 있어서, 다른 렐름에서 온 값은 instanceof 같은 판별이 어긋날 수 있다.",
+   "objectives": [
+    "렐름 레코드가 내장 객체·전역 객체·전역 환경을 묶는 방식을 설명할 수 있다",
+    "iframe에서 온 배열이 instanceof Array에서 false가 되는 원인을 프로토타입 사슬로 분석할 수 있다",
+    "Array.isArray·Symbol.hasInstance·대상 렐름의 생성자 가운데 상황에 맞는 판별법을 고르고 손익을 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.js.objects-first",
+    "fe.js.classes"
+   ],
+   "related": [
+    "fe.js.execution-contexts",
+    "fe.internals.structured-clone"
+   ],
+   "aliases": [
+    "렐름",
+    "JavaScript realm",
+    "교차 렐름",
+    "cross-realm",
+    "iframe instanceof"
+   ],
+   "refs": [
+    "https://tc39.es/ecma262/multipage/executable-code-and-execution-contexts.html#sec-code-realms",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/instanceof"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.css.animation-effect-stack",
+   "title": "애니메이션 효과 스택과 합성 순서",
+   "en": "Animation Effect Stack and Composite Order",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "CSS",
+   "summary": "한 속성에 걸린 여러 애니메이션이 합성 순서대로 쌓이고 각 효과의 합성 연산으로 밑값과 섞여 최종 값이 나오는 Web Animations의 규칙이다.",
+   "objectives": [
+    "클래스 간 순서·클래스 안 순서·전역 애니메이션 목록 순서로 효과 스택이 정렬되는 방식을 설명할 수 있다",
+    "replace·add·accumulate 합성 연산이 밑값과 섞이는 결과를 예측할 수 있다",
+    "fill로 남은 애니메이션이 자동 제거되거나 persist로 유지되는 조건을 따져 메모리와 동작의 손익을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.basics.web-animation-idea"
+   ],
+   "related": [
+    "fe.css.keyframes",
+    "fe.css.transitions",
+    "fe.css.cascade-sorting-order"
+   ],
+   "aliases": [
+    "효과 스택",
+    "effect stack",
+    "애니메이션 합성 순서",
+    "composite order"
+   ],
+   "refs": [
+    "https://www.w3.org/TR/web-animations-1/#the-effect-stack",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API/Using_the_Web_Animations_API"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.css.line-box-height",
+   "title": "줄 상자 높이 계산과 행간",
+   "en": "Line Box Height Calculation and Leading",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "CSS",
+   "summary": "인라인 상자마다 line-height와 글꼴 지표로 높이를 정하고 vertical-align으로 맞춘 뒤 가장 높고 낮은 끝으로 줄 상자 높이가 정해지는 인라인 레이아웃 규칙이다.",
+   "objectives": [
+    "글꼴의 ascent·descent와 line-height로 인라인 상자 높이를 계산할 수 있다",
+    "섞인 글꼴 크기나 vertical-align 때문에 줄 간격이 벌어지는 원인을 분석할 수 있다",
+    "인라인 요소의 패딩·테두리가 줄 높이에 들어가지 않아 생기는 겹침을 설명할 수 있다",
+    "text-box-trim과 text-box-edge로 첫 줄과 끝 줄의 반행간을 깎아 블록 가장자리를 보이는 글자에 맞추는 방식을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.css.normal-flow",
+    "fe.css.text-styling"
+   ],
+   "related": [
+    "fe.css.value-processing",
+    "fe.css.font-display-timeline-tradeoffs"
+   ],
+   "aliases": [
+    "줄 상자",
+    "line box",
+    "인라인 서식 맥락",
+    "inline formatting context",
+    "줄 높이 계산"
+   ],
+   "refs": [
+    "https://www.w3.org/TR/CSS2/visudet.html#line-height",
+    "https://www.w3.org/TR/css-inline-3/"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.internals.top-level-await",
    "title": "최상위 await",
    "en": "Top-level await",
@@ -77203,6 +77581,27 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-15",
+   "domain": "fe"
+  },
+  {
+   "id": "fe.js.temporal-dead-zone",
+   "title": "일시적 사각지대(TDZ)",
+   "en": "Temporal Dead Zone",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "JavaScript",
+   "summary": "let·const·class 바인딩이 만들어진 뒤 선언문이 실행되어 초기화되기 전까지 접근하면 ReferenceError가 나는 구간이다.",
+   "parent": "fe.js.execution-contexts",
+   "aliases": [
+    "TDZ",
+    "temporal dead zone",
+    "Cannot access before initialization",
+    "초기화 전 접근 오류"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let#temporal_dead_zone_tdz"
+   ],
    "domain": "fe"
   },
   {
@@ -78238,6 +78637,88 @@
    ],
    "refs": [
     "https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/durability"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.css.composite-operation",
+   "title": "애니메이션 합성 연산(replace·add·accumulate)",
+   "en": "Animation Composite Operation",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "CSS",
+   "summary": "키프레임 효과의 값을 밑값에 덮어쓸지, 덧붙일지, 누적해 합칠지 정하는 composite 설정이다.",
+   "parent": "fe.css.animation-effect-stack",
+   "aliases": [
+    "composite 연산",
+    "KeyframeEffect.composite",
+    "composite: accumulate",
+    "animation-composition"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/composite"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.css.replaced-animation-removal",
+   "title": "대체된 애니메이션 자동 제거",
+   "en": "Removing Replaced Animations",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "CSS",
+   "summary": "끝난 채 fill로 남은 스크립트 애니메이션이 같은 속성을 덮는 더 나중 애니메이션에 완전히 가려지면 브라우저가 지우고 remove 이벤트를 보내는 동작이다.",
+   "parent": "fe.css.animation-effect-stack",
+   "aliases": [
+    "Animation.replaceState",
+    "Animation.persist",
+    "애니메이션 remove 이벤트",
+    "fill 애니메이션 누적"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Animation/replaceState"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.css.half-leading",
+   "title": "반행간(half-leading)",
+   "en": "Half-Leading",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "CSS",
+   "summary": "line-height에서 글꼴의 ascent와 descent 합을 뺀 행간을 반씩 나눠 글자 위아래에 더하는 방식이다.",
+   "parent": "fe.css.line-box-height",
+   "aliases": [
+    "half leading",
+    "행간 반분",
+    "음수 행간"
+   ],
+   "refs": [
+    "https://www.w3.org/TR/CSS2/visudet.html#leading"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.css.strut",
+   "title": "줄 상자의 스트럿",
+   "en": "Strut",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "CSS",
+   "summary": "블록 컨테이너의 글꼴과 line-height를 가진 너비 0의 보이지 않는 인라인 상자로, 각 줄 상자의 최소 높이를 정한다.",
+   "parent": "fe.css.line-box-height",
+   "aliases": [
+    "strut",
+    "CSS 스트럿",
+    "줄 최소 높이"
+   ],
+   "refs": [
+    "https://www.w3.org/TR/CSS2/visudet.html#strut"
    ],
    "domain": "fe"
   },
@@ -90765,6 +91246,114 @@
    "domain": "llm"
   },
   {
+   "id": "llm.internals.kto-orpo-preference",
+   "title": "짝 없는·참조 모델 없는 선호 학습: KTO와 ORPO",
+   "en": "Unpaired and Reference-Free Preference Optimization: KTO and ORPO",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "좋음·나쁨 표시만 있는 데이터로 배우는 KTO와 참조 모델 없이 SFT와 선호 학습을 한 단계로 합친 ORPO가 데이터 형태·메모리·안정성에서 DPO와 어떻게 갈리는지 분석한다.",
+   "objectives": [
+    "KTO가 선호 쌍 대신 답마다 붙은 바람직함 표시와 배치 안의 엇갈린 짝으로 추정한 KL 기준점을 써서 손실을 만드는 원리를 설명할 수 있다",
+    "KTO의 KL 추정이 기기당 배치 크기와 순차 표본 추출에 기대는 이유를 알고, 배치가 작을 때 학습이 흔들리는 원인을 분석할 수 있다",
+    "ORPO가 선택 답의 음의 로그 가능도에 로그 오즈비 항을 더해 참조 모델과 별도 정렬 단계 없이 계산과 메모리를 아끼는 구조를 DPO와 비교할 수 있다",
+    "가진 피드백이 쌍인지 단일 표시인지, 참조 모델을 올릴 메모리가 있는지를 근거로 DPO·KTO·ORPO 중 하나를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "llm.internals.preference-alignment"
+   ],
+   "related": [
+    "llm.internals.preference-alignment"
+   ],
+   "aliases": [
+    "KTO",
+    "Kahneman-Tversky Optimization",
+    "ORPO",
+    "Odds Ratio Preference Optimization",
+    "짝 없는 선호 데이터",
+    "unpaired preference"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/trl/main/en/kto_trainer",
+    "https://huggingface.co/docs/trl/main/en/orpo_trainer"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.async-grpo",
+   "title": "비동기 GRPO의 내부: 생성·학습 겹치기와 낡은 표본 제어",
+   "en": "Asynchronous GRPO Internals: Overlapping Generation and Training with Staleness Control",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "생성 서버가 답을 계속 만들고 학습 루프가 그것을 받아 쓰는 비동기 GRPO가 처리량을 얻는 대신 오래된 정책의 표본을 어떻게 제한하고 보정하는지 분석한다.",
+   "objectives": [
+    "롤아웃 작업자·외부 vLLM 서버·학습 루프·NCCL 가중치 동기화가 나눠 맡는 일과, 번갈아 돌던 동기식 GRPO보다 GPU를 덜 놀리는 이유를 설명할 수 있다",
+    "생성이 학습보다 몇 단계 앞서도 되는지 정하는 한도와 동기화 주기가 처리량과 표본 신선도 사이에서 갈리는 손익을 분석할 수 있다",
+    "생성 정책과 학습 정책의 확률 비율이 범위를 벗어난 토큰을 손실에서 빼는 방식과 점수 중심화가 남은 치우침을 줄이는 방식을 설명할 수 있다",
+    "생성 대기 시간과 역압 지표로 병목이 생성 쪽인지 학습 쪽인지 판단하고 설정을 고칠 수 있다"
+   ],
+   "prerequisites": [
+    "llm.internals.rl-vllm-generation",
+    "llm.internals.preference-alignment"
+   ],
+   "related": [
+    "llm.internals.rl-vllm-generation"
+   ],
+   "aliases": [
+    "AsyncGRPOTrainer",
+    "비동기 GRPO",
+    "asynchronous GRPO",
+    "async RL 롤아웃",
+    "오프정책 지연 표본"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/trl/main/en/async_grpo_trainer"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.rloo-vs-grpo",
+   "title": "RLOO와 GRPO 비교: 기준선과 KL 처리의 차이",
+   "en": "RLOO vs GRPO: Baselines and KL Handling",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "같은 프롬프트의 여러 답으로 이점을 매기는 두 온라인 학습법이 기준선을 만드는 방식과 KL 벌점을 보상에 섞는지 손실에 넣는지에 따라 분산·메모리·안정성이 어떻게 달라지는지 분석한다.",
+   "objectives": [
+    "RLOO가 자기 답을 뺀 나머지 답의 평균 보상을 기준선으로 써서 정책 기울기의 분산을 줄이는 원리를 설명할 수 있다",
+    "RLOO는 KL을 기울기 없이 보상에 섞고 GRPO는 미분되는 KL 항을 손실에 더하는 차이가 학습 신호에 주는 영향을 비교할 수 있다",
+    "beta를 0으로 두면 참조 모델을 올리지 않아 메모리와 속도를 얻는 대신 원래 모델에서 멀어질 위험이 커지는 손익을 판단할 수 있다",
+    "num_generations와 normalize_advantages가 기준선을 만드는 표본 수와 이점의 크기 조정에 주는 영향을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "llm.internals.preference-alignment"
+   ],
+   "related": [
+    "llm.internals.preference-alignment"
+   ],
+   "aliases": [
+    "RLOO",
+    "REINFORCE Leave-One-Out",
+    "RLOOTrainer",
+    "RLOO 학습"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/trl/main/en/rloo_trainer",
+    "https://huggingface.co/docs/trl/main/en/grpo_trainer"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
    "id": "llm.internals.kv-cache",
    "title": "KV 캐시",
    "en": "KV Cache",
@@ -91934,6 +92523,114 @@
    ],
    "refs": [
     "https://huggingface.co/docs/transformers/main/en/model_doc/llava_next"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.kto-desirable-weight",
+   "title": "KTO 바람직·비바람직 손실 가중치",
+   "en": "KTO desirable_weight and undesirable_weight",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "좋은 답과 나쁜 답의 수가 다를 때 적은 쪽의 손실을 키워 두 쪽의 영향이 비슷해지도록 맞추는 KTO 설정값이다.",
+   "parent": "llm.internals.kto-orpo-preference",
+   "aliases": [
+    "desirable_weight",
+    "undesirable_weight",
+    "KTO 불균형 가중치"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/trl/main/en/kto_trainer"
+   ],
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.orpo-odds-ratio-loss",
+   "title": "오즈비 선호 손실(ORPO)",
+   "en": "Odds Ratio Preference Loss",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "선택 답과 거절 답이 나올 오즈의 비를 로그로 비교해 SFT 손실에 더하는 항으로, 참조 모델 없이 거절 답 쪽을 약하게 누른다.",
+   "parent": "llm.internals.kto-orpo-preference",
+   "aliases": [
+    "odds ratio loss",
+    "ORPO 손실",
+    "ORPO 오즈비 항",
+    "log_odds_ratio"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/trl/main/en/orpo_trainer"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.async-grpo-max-staleness",
+   "title": "max_staleness(비동기 GRPO 표본 낡음 한도)",
+   "en": "max_staleness in Asynchronous GRPO",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "생성이 학습보다 몇 번의 가중치 갱신만큼 앞서도 되는지 정하는 한도로, 넘은 표본은 학습에 쓰지 않고 버린다.",
+   "parent": "llm.internals.async-grpo",
+   "aliases": [
+    "max_staleness",
+    "표본 낡음 한도",
+    "dropped_stale_count",
+    "비동기 GRPO staleness"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/trl/main/en/async_grpo_trainer"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.score-centering",
+   "title": "점수 중심화(비동기 GRPO score_centering)",
+   "en": "Score Centering",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "생성 정책의 상위 후보 토큰들로 구한 기대 점수를 손실에서 빼서, 오래된 정책으로 뽑은 토큰 쪽으로 학습이 끌려가는 치우침을 줄이는 보정이다.",
+   "parent": "llm.internals.async-grpo",
+   "aliases": [
+    "score_centering",
+    "점수 중심화",
+    "num_sampler_logprobs"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/trl/main/en/async_grpo_trainer"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.internals.leave-one-out-baseline",
+   "title": "남은 표본 평균 기준선(leave-one-out baseline)",
+   "en": "Leave-One-Out Baseline",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 내부",
+   "summary": "같은 프롬프트로 만든 여러 답 가운데 자기 답만 빼고 나머지 보상의 평균을 기준으로 삼아 이점을 매기는 방식이다.",
+   "parent": "llm.internals.rloo-vs-grpo",
+   "aliases": [
+    "leave-one-out baseline",
+    "RLOO 기준선",
+    "남은 표본 평균"
+   ],
+   "refs": [
+    "https://huggingface.co/docs/trl/main/en/rloo_trainer"
    ],
    "domain": "llm"
   },
@@ -130996,6 +131693,147 @@
    "domain": "ops"
   },
   {
+   "id": "ops.k8s.validating-admission-policy",
+   "title": "검증 어드미션 정책(CEL)과 웹훅 비교",
+   "en": "ValidatingAdmissionPolicy with CEL",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "API 서버 안에서 CEL 식으로 요청을 검사하는 정책·바인딩·매개변수 구조를 익히고, 외부 검증 웹훅과 가용성·표현력·운영 부담을 비교한다.",
+   "objectives": [
+    "정책·바인딩·매개변수 자원이 나뉜 이유와, paramRef로 찾는 매개변수가 없을 때 parameterNotFoundAction(Allow·Deny)이 결과를 바꾸는 방식을 설명할 수 있다",
+    "failurePolicy와 matchConditions 오류 처리 규칙을 근거로 식 평가 오류가 요청 거부로 이어지는 경우를 분석할 수 있다",
+    "네트워크 호출이 없는 프로세스 내 평가와 외부 웹훅의 가용성·지연·표현력 손익을 비교해 어느 쪽에 정책을 둘지 고를 수 있다",
+    "type checking 경고와 그 한계(와일드카드·CRD 미검사)를 근거로 배포 전 정책 오류를 찾을 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.admission-webhook-chain"
+   ],
+   "related": [
+    "ops.k8s.pod-security-admission-modes",
+    "ops.k8s.webhook-failure-policy"
+   ],
+   "aliases": [
+    "ValidatingAdmissionPolicy",
+    "검증 어드미션 정책",
+    "CEL 어드미션 정책",
+    "ValidatingAdmissionPolicyBinding",
+    "VAP 정책"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.in-place-pod-resize",
+   "title": "파드 자원 제자리 변경의 동작",
+   "en": "In-place Pod Resource Resize",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "재시작 없이 실행 중인 컨테이너의 CPU·메모리를 바꾸는 resize 하위 자원의 흐름과 kubelet이 승인·보류·적용하는 과정, 메모리 축소의 위험을 분석한다.",
+   "objectives": [
+    "spec의 원하는 값, allocatedResources, status의 실제 값이 어떻게 다르고 스케줄러가 변경 중에 어느 값을 쓰는지 설명할 수 있다",
+    "API 서버 단계 거부와 kubelet의 Infeasible·Deferred 보류를 구분해 변경이 적용되지 않는 원인을 찾을 수 있다",
+    "QoS 클래스 고정, 자원 종류 제한, 정적 CPU 관리자와 스왑 같은 제약을 근거로 변경 가능 여부를 판단할 수 있다",
+    "메모리 한도를 줄일 때 현재 사용량 검사가 경쟁 상태에 놓여 OOM을 막지 못할 수 있다는 점을 근거로 resizePolicy를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.scheduling",
+    "ops.container.cgroup-v2-memory-controller"
+   ],
+   "related": [
+    "ops.k8s.hpa-tuning",
+    "ops.k8s.cpu-topology-manager"
+   ],
+   "aliases": [
+    "in-place pod resize",
+    "InPlacePodVerticalScaling",
+    "파드 제자리 리사이즈",
+    "resize 하위 자원",
+    "--subresource=resize"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.node-autoscaling",
+   "title": "노드 자동 확장: 프로비저닝과 통합",
+   "en": "Node Autoscaling: Provisioning and Consolidation",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "대기 파드를 보고 노드를 늘리는 프로비저닝과 덜 쓰는 노드를 비우는 통합이 요청량 예측에 기대는 방식을 익히고, Cluster Autoscaler와 Karpenter를 비교한다.",
+   "objectives": [
+    "노드 자동 확장이 실제 사용량이 아니라 파드 요청량과 스케줄링 제약으로 판단한다는 점을 근거로 확장 실패와 비용 낭비의 원인을 분석할 수 있다",
+    "통합이 스케줄링을 예측만 할 뿐 통제하지 못해 파드가 잠시 대기할 수 있는 이유와 비용·중단의 손익을 설명할 수 있다",
+    "노드 그룹을 늘리는 Cluster Autoscaler와 NodePool 제약으로 노드를 직접 고르는 Karpenter의 범위·프로비저닝 모델을 비교할 수 있다",
+    "HPA·VPA와 함께 쓸 때 요청량이 너무 작거나 클 때 생기는 문제와 DaemonSet에 VPA를 피하는 이유를 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.hpa-tuning",
+    "ops.k8s.disruption-budget"
+   ],
+   "related": [
+    "ops.k8s.scheduling",
+    "ops.k8s.pod-priority-preemption"
+   ],
+   "aliases": [
+    "Cluster Autoscaler",
+    "Karpenter",
+    "노드 오토스케일링",
+    "node autoscaling",
+    "노드 통합",
+    "node consolidation"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.audit-logging",
+   "title": "Kubernetes 감사 로그 정책과 백엔드",
+   "en": "Kubernetes Audit Logging",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "API 서버가 요청 단계마다 감사 이벤트를 만들고 정책 규칙으로 기록 수준을 고른 뒤 로그·웹훅 백엔드로 내보내는 흐름과 그 비용을 분석한다.",
+   "objectives": [
+    "단계(RequestReceived·ResponseStarted·ResponseComplete·Panic)와 수준(None·Metadata·Request·RequestResponse)을 구분하고 첫 일치 규칙이 수준을 정한다는 점으로 정책을 설계할 수 있다",
+    "본문까지 남기는 수준이 API 서버 메모리와 저장 비용, Secret 노출 위험에 주는 영향을 따져 자원별 수준을 고를 수 있다",
+    "blocking·batch·blocking-strict 모드와 버퍼·스로틀 설정이 지연·유실·가용성에 주는 손익을 비교할 수 있다",
+    "apiserver_audit_error_total 같은 지표로 감사 이벤트 유실을 찾아 원인을 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.basics",
+    "ops.k8s.rbac-least-privilege"
+   ],
+   "related": [
+    "be.security.audit-trail"
+   ],
+   "aliases": [
+    "Kubernetes audit log",
+    "쿠버네티스 감사 로그",
+    "Kubernetes audit policy",
+    "쿠버네티스 감사 정책",
+    "--audit-policy-file"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+   ],
+   "domain": "ops"
+  },
+  {
    "id": "ops.observe.incident-analysis",
    "title": "장애 분석과 회고",
    "en": "Incident Analysis and Postmortems",
@@ -132673,6 +133511,114 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-15",
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.validation-actions",
+   "title": "바인딩 validationActions: Deny·Warn·Audit",
+   "en": "ValidatingAdmissionPolicyBinding validationActions",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "정책 검사가 실패했을 때 요청을 거부할지, 경고로 돌려줄지, 감사 기록에만 남길지를 바인딩마다 정하는 필드로 Deny와 Warn은 함께 쓸 수 없다.",
+   "parent": "ops.k8s.validating-admission-policy",
+   "aliases": [
+    "validationActions",
+    "검증 동작 Deny Warn Audit",
+    "어드미션 정책 경고 모드"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.resize-policy",
+   "title": "컨테이너 resizePolicy",
+   "en": "Container resizePolicy",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "CPU·메모리마다 값이 바뀔 때 컨테이너를 그대로 둘지(NotRequired) 다시 시작할지(RestartContainer)를 정하는 컨테이너 필드다.",
+   "parent": "ops.k8s.in-place-pod-resize",
+   "aliases": [
+    "resizePolicy",
+    "RestartContainer",
+    "리사이즈 재시작 정책"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.pod-resize-pending",
+   "title": "PodResizePending: Infeasible과 Deferred",
+   "en": "PodResizePending Condition",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "kubelet이 자원 변경을 지금 줄 수 없을 때 파드에 붙는 조건으로, 이 노드에서 불가능하면 Infeasible, 나중에 자리가 나면 가능하면 Deferred다.",
+   "parent": "ops.k8s.in-place-pod-resize",
+   "related": [
+    "ops.k8s.pod-priority-preemption"
+   ],
+   "aliases": [
+    "PodResizePending",
+    "파드 리사이즈 보류",
+    "리사이즈 Deferred"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.scheduling-gates",
+   "title": "파드 스케줄링 게이트(schedulingGates)",
+   "en": "Pod Scheduling Gates",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "외부 조건이 갖춰질 때까지 파드를 스케줄 대상에서 빼 두어 스케줄러와 노드 자동 확장이 헛되이 도는 것을 막는 필드로, 만들 때만 넣고 뺄 수만 있다.",
+   "related": [
+    "ops.k8s.node-autoscaling",
+    "ops.k8s.scheduling-framework"
+   ],
+   "aliases": [
+    "schedulingGates",
+    "SchedulingGated",
+    "스케줄링 게이트",
+    "pod scheduling readiness"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.audit-buffering-modes",
+   "title": "감사 백엔드 버퍼링 모드",
+   "en": "Audit Backend Buffering Modes",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "감사 이벤트를 모아 비동기로 보낼지, 응답을 막고 하나씩 쓸지, 기록 실패 시 요청까지 실패시킬지를 정하는 로그·웹훅 백엔드 공통 설정이다.",
+   "parent": "ops.k8s.audit-logging",
+   "aliases": [
+    "--audit-webhook-mode",
+    "--audit-log-mode",
+    "blocking-strict",
+    "감사 배치 모드"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+   ],
    "domain": "ops"
   },
   {
@@ -158052,6 +158998,103 @@
    "domain": "mlops"
   },
   {
+   "id": "mlops.serve.triton-shared-memory",
+   "title": "Triton 공유 메모리 입출력: 시스템 메모리와 CUDA 메모리",
+   "en": "Triton Shared Memory I/O: System and CUDA Shared Memory",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "텐서를 HTTP·gRPC 본문에 싣지 않고 등록한 공유 메모리 영역으로 주고받아 복사와 직렬화 비용을 줄이는 Triton 확장이다.",
+   "objectives": [
+    "시스템 공유 메모리와 CUDA 공유 메모리가 영역 등록에 쓰는 식별자(메모리 키·오프셋과 cudaIPC 핸들·장치 번호)와 지원 환경에서 어떻게 다른지 설명할 수 있다",
+    "영역 등록·참조·해제 순서와 오프셋·바이트 크기 지정이 틀렸을 때 생기는 오류를 분석할 수 있다",
+    "--allow-client-shm이 기본으로 꺼져 있고 백엔드 내부 공유 메모리에는 영향이 없다는 점을 근거로 클라이언트 공유 메모리를 켤지 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.serve.triton-model-repository"
+   ],
+   "related": [
+    "mlops.serve.triton-ensemble-vs-bls"
+   ],
+   "aliases": [
+    "Triton shared memory",
+    "트리톤 공유 메모리",
+    "Triton CUDA shared memory",
+    "Triton system shared memory"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/protocol/extension_shared_memory.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.finetune.distributed-checkpoint",
+   "title": "PyTorch 분산 체크포인트(DCP): 샤드 저장과 재분할 불러오기",
+   "en": "PyTorch Distributed Checkpoint: Sharded Save and Load-time Resharding",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "여러 랭크가 자기 샤드를 나란히 저장하고 다른 병렬 구성에서도 다시 나누어 불러오게 하는 PyTorch 체크포인트 방식이다.",
+   "objectives": [
+    "torch.save와 DCP가 파일 구성·메모리 사용·병렬 구성 변경 대응에서 어떻게 다른지 설명할 수 있다",
+    "저장 계획(SavePlanner)과 저장소 작성기(StorageWriter)가 나누어 맡는 일을 구분할 수 있다",
+    "async_save의 스테이징 방식이 학습 중단 시간과 호스트 메모리 사용에 주는 손익을 판단할 수 있다",
+    "랭크마다 키가 다르거나 텐서를 미리 할당하지 않아 불러오기가 멈추는 원인을 찾을 수 있다"
+   ],
+   "prerequisites": [
+    "ml.nn.fsdp-sharding"
+   ],
+   "related": [
+    "llm.internals.fsdp-vs-deepspeed"
+   ],
+   "aliases": [
+    "torch.distributed.checkpoint",
+    "PyTorch DCP",
+    "PyTorch 분산 체크포인트",
+    "DCP 체크포인트",
+    "load-time resharding"
+   ],
+   "refs": [
+    "https://docs.pytorch.org/docs/stable/distributed.checkpoint.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.feature.feast-odfv-write-vs-read",
+   "title": "Feast 요청 시 변환의 손익: 읽을 때 계산과 쓸 때 계산",
+   "en": "Feast On-Demand Feature Views: Read-time vs Write-time Transformation",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "Feast 요청 시 피처 뷰의 변환을 조회 때 돌릴지 적재 때 돌려 온라인 저장소에 넣을지에 따라 지연과 신선도가 갈린다.",
+   "objectives": [
+    "읽을 때 변환과 쓸 때 변환이 조회 지연·저장 공간·값의 신선도에 주는 차이를 설명할 수 있다",
+    "pandas 모드와 python 모드(singleton 포함)가 변환 함수에 넘기는 데이터 단위에서 어떻게 다른지 비교할 수 있다",
+    "transform_on_write를 꺼서 외부 배치 작업이 미리 변환한 값을 그대로 온라인 저장소에 넣는 경우를 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.feature.feast-point-in-time-join"
+   ],
+   "related": [
+    "ml.data.training-serving-skew"
+   ],
+   "aliases": [
+    "on demand feature view",
+    "ODFV",
+    "요청 시 피처 뷰",
+    "Feast 요청 시 변환"
+   ],
+   "refs": [
+    "https://docs.feast.dev/reference/beta-on-demand-feature-view"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "mlops"
+  },
+  {
    "id": "mlops.guardrail.torch-load-weights-only",
    "title": "torch.load weights_only(제한된 언피클링)",
    "en": "torch.load weights_only",
@@ -159215,6 +160258,95 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-15",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.triton-allow-client-shm",
+   "title": "--allow-client-shm(Triton 공유 메모리 허용)",
+   "en": "Triton --allow-client-shm Flag",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "클라이언트가 공유 메모리 영역을 등록·사용하도록 허용하는 Triton 서버 옵션으로, 기본은 꺼져 있다.",
+   "parent": "mlops.serve.triton-shared-memory",
+   "aliases": [
+    "allow-client-shm",
+    "allow_client_shm",
+    "클라이언트 공유 메모리 허용"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/protocol/extension_shared_memory.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.finetune.dcp-async-save-staging",
+   "title": "DCP 비동기 저장과 스테이징(async_save)",
+   "en": "DCP Asynchronous Save and Staging",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "상태를 먼저 CPU 메모리로 옮겨 둔 뒤 뒤쪽 스레드나 프로세스가 저장해 학습을 덜 멈추게 하는 DCP 저장 방식이다.",
+   "parent": "mlops.finetune.distributed-checkpoint",
+   "aliases": [
+    "async_save",
+    "DCP async_save",
+    "DCP 비동기 저장",
+    "DefaultStager",
+    "고정 메모리 스테이징"
+   ],
+   "refs": [
+    "https://docs.pytorch.org/docs/stable/distributed.checkpoint.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.observe.mlflow-trace-queue-size",
+   "title": "MLflow 트레이스 큐 크기와 작업자 수",
+   "en": "MLflow Async Trace Queue Size and Workers",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "비동기 트레이스 업로드의 대기열 용량과 업로드 스레드 수를 정하는 MLflow 환경 변수로, 큐가 차면 새 트레이스는 버려진다.",
+   "related": [
+    "mlops.observe.trace-sampling",
+    "mlops.observe.otel-collector-resiliency"
+   ],
+   "aliases": [
+    "MLFLOW_ASYNC_TRACE_LOGGING_MAX_QUEUE_SIZE",
+    "MLFLOW_ASYNC_TRACE_LOGGING_MAX_WORKERS",
+    "트레이스 큐 크기"
+   ],
+   "refs": [
+    "https://mlflow.org/docs/latest/genai/tracing/prod-tracing/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.feature.feast-write-to-online-store",
+   "title": "write_to_online_store(Feast 쓸 때 변환)",
+   "en": "Feast write_to_online_store",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "요청 시 피처 뷰의 변환을 적재 때 미리 돌려 결과를 온라인 저장소에 넣게 하는 Feast 설정이다.",
+   "parent": "mlops.feature.feast-odfv-write-vs-read",
+   "aliases": [
+    "write_to_online_store",
+    "transform_on_write",
+    "쓸 때 변환"
+   ],
+   "refs": [
+    "https://docs.feast.dev/reference/beta-on-demand-feature-view"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "mlops"
   }
  ]

@@ -11641,6 +11641,100 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "mlops.serve.triton-shared-memory",
+    "title": "Triton 공유 메모리 입출력: 시스템 메모리와 CUDA 메모리",
+    "en": "Triton Shared Memory I/O: System and CUDA Shared Memory",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "텐서를 HTTP·gRPC 본문에 싣지 않고 등록한 공유 메모리 영역으로 주고받아 복사와 직렬화 비용을 줄이는 Triton 확장이다.",
+    "objectives": [
+      "시스템 공유 메모리와 CUDA 공유 메모리가 영역 등록에 쓰는 식별자(메모리 키·오프셋과 cudaIPC 핸들·장치 번호)와 지원 환경에서 어떻게 다른지 설명할 수 있다",
+      "영역 등록·참조·해제 순서와 오프셋·바이트 크기 지정이 틀렸을 때 생기는 오류를 분석할 수 있다",
+      "--allow-client-shm이 기본으로 꺼져 있고 백엔드 내부 공유 메모리에는 영향이 없다는 점을 근거로 클라이언트 공유 메모리를 켤지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.triton-model-repository"
+    ],
+    "related": [
+      "mlops.serve.triton-ensemble-vs-bls"
+    ],
+    "aliases": [
+      "Triton shared memory",
+      "트리톤 공유 메모리",
+      "Triton CUDA shared memory",
+      "Triton system shared memory"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/protocol/extension_shared_memory.html"
+    ]
+  },
+  {
+    "id": "mlops.finetune.distributed-checkpoint",
+    "title": "PyTorch 분산 체크포인트(DCP): 샤드 저장과 재분할 불러오기",
+    "en": "PyTorch Distributed Checkpoint: Sharded Save and Load-time Resharding",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "여러 랭크가 자기 샤드를 나란히 저장하고 다른 병렬 구성에서도 다시 나누어 불러오게 하는 PyTorch 체크포인트 방식이다.",
+    "objectives": [
+      "torch.save와 DCP가 파일 구성·메모리 사용·병렬 구성 변경 대응에서 어떻게 다른지 설명할 수 있다",
+      "저장 계획(SavePlanner)과 저장소 작성기(StorageWriter)가 나누어 맡는 일을 구분할 수 있다",
+      "async_save의 스테이징 방식이 학습 중단 시간과 호스트 메모리 사용에 주는 손익을 판단할 수 있다",
+      "랭크마다 키가 다르거나 텐서를 미리 할당하지 않아 불러오기가 멈추는 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.fsdp-sharding"
+    ],
+    "related": [
+      "llm.internals.fsdp-vs-deepspeed"
+    ],
+    "aliases": [
+      "torch.distributed.checkpoint",
+      "PyTorch DCP",
+      "PyTorch 분산 체크포인트",
+      "DCP 체크포인트",
+      "load-time resharding"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/stable/distributed.checkpoint.html"
+    ]
+  },
+  {
+    "id": "mlops.feature.feast-odfv-write-vs-read",
+    "title": "Feast 요청 시 변환의 손익: 읽을 때 계산과 쓸 때 계산",
+    "en": "Feast On-Demand Feature Views: Read-time vs Write-time Transformation",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "Feast 요청 시 피처 뷰의 변환을 조회 때 돌릴지 적재 때 돌려 온라인 저장소에 넣을지에 따라 지연과 신선도가 갈린다.",
+    "objectives": [
+      "읽을 때 변환과 쓸 때 변환이 조회 지연·저장 공간·값의 신선도에 주는 차이를 설명할 수 있다",
+      "pandas 모드와 python 모드(singleton 포함)가 변환 함수에 넘기는 데이터 단위에서 어떻게 다른지 비교할 수 있다",
+      "transform_on_write를 꺼서 외부 배치 작업이 미리 변환한 값을 그대로 온라인 저장소에 넣는 경우를 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.feature.feast-point-in-time-join"
+    ],
+    "related": [
+      "ml.data.training-serving-skew"
+    ],
+    "aliases": [
+      "on demand feature view",
+      "ODFV",
+      "요청 시 피처 뷰",
+      "Feast 요청 시 변환"
+    ],
+    "refs": [
+      "https://docs.feast.dev/reference/beta-on-demand-feature-view"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "mlops.guardrail.torch-load-weights-only",
     "title": "torch.load weights_only(제한된 언피클링)",
     "en": "torch.load weights_only",
@@ -12750,5 +12844,90 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-15"
+  },
+  {
+    "id": "mlops.serve.triton-allow-client-shm",
+    "title": "--allow-client-shm(Triton 공유 메모리 허용)",
+    "en": "Triton --allow-client-shm Flag",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "클라이언트가 공유 메모리 영역을 등록·사용하도록 허용하는 Triton 서버 옵션으로, 기본은 꺼져 있다.",
+    "parent": "mlops.serve.triton-shared-memory",
+    "aliases": [
+      "allow-client-shm",
+      "allow_client_shm",
+      "클라이언트 공유 메모리 허용"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/protocol/extension_shared_memory.html"
+    ]
+  },
+  {
+    "id": "mlops.finetune.dcp-async-save-staging",
+    "title": "DCP 비동기 저장과 스테이징(async_save)",
+    "en": "DCP Asynchronous Save and Staging",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "상태를 먼저 CPU 메모리로 옮겨 둔 뒤 뒤쪽 스레드나 프로세스가 저장해 학습을 덜 멈추게 하는 DCP 저장 방식이다.",
+    "parent": "mlops.finetune.distributed-checkpoint",
+    "aliases": [
+      "async_save",
+      "DCP async_save",
+      "DCP 비동기 저장",
+      "DefaultStager",
+      "고정 메모리 스테이징"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/stable/distributed.checkpoint.html"
+    ]
+  },
+  {
+    "id": "mlops.observe.mlflow-trace-queue-size",
+    "title": "MLflow 트레이스 큐 크기와 작업자 수",
+    "en": "MLflow Async Trace Queue Size and Workers",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "비동기 트레이스 업로드의 대기열 용량과 업로드 스레드 수를 정하는 MLflow 환경 변수로, 큐가 차면 새 트레이스는 버려진다.",
+    "related": [
+      "mlops.observe.trace-sampling",
+      "mlops.observe.otel-collector-resiliency"
+    ],
+    "aliases": [
+      "MLFLOW_ASYNC_TRACE_LOGGING_MAX_QUEUE_SIZE",
+      "MLFLOW_ASYNC_TRACE_LOGGING_MAX_WORKERS",
+      "트레이스 큐 크기"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/genai/tracing/prod-tracing/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "mlops.feature.feast-write-to-online-store",
+    "title": "write_to_online_store(Feast 쓸 때 변환)",
+    "en": "Feast write_to_online_store",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "요청 시 피처 뷰의 변환을 적재 때 미리 돌려 결과를 온라인 저장소에 넣게 하는 Feast 설정이다.",
+    "parent": "mlops.feature.feast-odfv-write-vs-read",
+    "aliases": [
+      "write_to_online_store",
+      "transform_on_write",
+      "쓸 때 변환"
+    ],
+    "refs": [
+      "https://docs.feast.dev/reference/beta-on-demand-feature-view"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   }
 ]

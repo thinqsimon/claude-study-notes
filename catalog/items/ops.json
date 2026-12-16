@@ -10910,6 +10910,143 @@
     ]
   },
   {
+    "id": "ops.k8s.validating-admission-policy",
+    "title": "검증 어드미션 정책(CEL)과 웹훅 비교",
+    "en": "ValidatingAdmissionPolicy with CEL",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "API 서버 안에서 CEL 식으로 요청을 검사하는 정책·바인딩·매개변수 구조를 익히고, 외부 검증 웹훅과 가용성·표현력·운영 부담을 비교한다.",
+    "objectives": [
+      "정책·바인딩·매개변수 자원이 나뉜 이유와, paramRef로 찾는 매개변수가 없을 때 parameterNotFoundAction(Allow·Deny)이 결과를 바꾸는 방식을 설명할 수 있다",
+      "failurePolicy와 matchConditions 오류 처리 규칙을 근거로 식 평가 오류가 요청 거부로 이어지는 경우를 분석할 수 있다",
+      "네트워크 호출이 없는 프로세스 내 평가와 외부 웹훅의 가용성·지연·표현력 손익을 비교해 어느 쪽에 정책을 둘지 고를 수 있다",
+      "type checking 경고와 그 한계(와일드카드·CRD 미검사)를 근거로 배포 전 정책 오류를 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.admission-webhook-chain"
+    ],
+    "related": [
+      "ops.k8s.pod-security-admission-modes",
+      "ops.k8s.webhook-failure-policy"
+    ],
+    "aliases": [
+      "ValidatingAdmissionPolicy",
+      "검증 어드미션 정책",
+      "CEL 어드미션 정책",
+      "ValidatingAdmissionPolicyBinding",
+      "VAP 정책"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/"
+    ]
+  },
+  {
+    "id": "ops.k8s.in-place-pod-resize",
+    "title": "파드 자원 제자리 변경의 동작",
+    "en": "In-place Pod Resource Resize",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "재시작 없이 실행 중인 컨테이너의 CPU·메모리를 바꾸는 resize 하위 자원의 흐름과 kubelet이 승인·보류·적용하는 과정, 메모리 축소의 위험을 분석한다.",
+    "objectives": [
+      "spec의 원하는 값, allocatedResources, status의 실제 값이 어떻게 다르고 스케줄러가 변경 중에 어느 값을 쓰는지 설명할 수 있다",
+      "API 서버 단계 거부와 kubelet의 Infeasible·Deferred 보류를 구분해 변경이 적용되지 않는 원인을 찾을 수 있다",
+      "QoS 클래스 고정, 자원 종류 제한, 정적 CPU 관리자와 스왑 같은 제약을 근거로 변경 가능 여부를 판단할 수 있다",
+      "메모리 한도를 줄일 때 현재 사용량 검사가 경쟁 상태에 놓여 OOM을 막지 못할 수 있다는 점을 근거로 resizePolicy를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.scheduling",
+      "ops.container.cgroup-v2-memory-controller"
+    ],
+    "related": [
+      "ops.k8s.hpa-tuning",
+      "ops.k8s.cpu-topology-manager"
+    ],
+    "aliases": [
+      "in-place pod resize",
+      "InPlacePodVerticalScaling",
+      "파드 제자리 리사이즈",
+      "resize 하위 자원",
+      "--subresource=resize"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ops.k8s.node-autoscaling",
+    "title": "노드 자동 확장: 프로비저닝과 통합",
+    "en": "Node Autoscaling: Provisioning and Consolidation",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "대기 파드를 보고 노드를 늘리는 프로비저닝과 덜 쓰는 노드를 비우는 통합이 요청량 예측에 기대는 방식을 익히고, Cluster Autoscaler와 Karpenter를 비교한다.",
+    "objectives": [
+      "노드 자동 확장이 실제 사용량이 아니라 파드 요청량과 스케줄링 제약으로 판단한다는 점을 근거로 확장 실패와 비용 낭비의 원인을 분석할 수 있다",
+      "통합이 스케줄링을 예측만 할 뿐 통제하지 못해 파드가 잠시 대기할 수 있는 이유와 비용·중단의 손익을 설명할 수 있다",
+      "노드 그룹을 늘리는 Cluster Autoscaler와 NodePool 제약으로 노드를 직접 고르는 Karpenter의 범위·프로비저닝 모델을 비교할 수 있다",
+      "HPA·VPA와 함께 쓸 때 요청량이 너무 작거나 클 때 생기는 문제와 DaemonSet에 VPA를 피하는 이유를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.hpa-tuning",
+      "ops.k8s.disruption-budget"
+    ],
+    "related": [
+      "ops.k8s.scheduling",
+      "ops.k8s.pod-priority-preemption"
+    ],
+    "aliases": [
+      "Cluster Autoscaler",
+      "Karpenter",
+      "노드 오토스케일링",
+      "node autoscaling",
+      "노드 통합",
+      "node consolidation"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/"
+    ]
+  },
+  {
+    "id": "ops.k8s.audit-logging",
+    "title": "Kubernetes 감사 로그 정책과 백엔드",
+    "en": "Kubernetes Audit Logging",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "API 서버가 요청 단계마다 감사 이벤트를 만들고 정책 규칙으로 기록 수준을 고른 뒤 로그·웹훅 백엔드로 내보내는 흐름과 그 비용을 분석한다.",
+    "objectives": [
+      "단계(RequestReceived·ResponseStarted·ResponseComplete·Panic)와 수준(None·Metadata·Request·RequestResponse)을 구분하고 첫 일치 규칙이 수준을 정한다는 점으로 정책을 설계할 수 있다",
+      "본문까지 남기는 수준이 API 서버 메모리와 저장 비용, Secret 노출 위험에 주는 영향을 따져 자원별 수준을 고를 수 있다",
+      "blocking·batch·blocking-strict 모드와 버퍼·스로틀 설정이 지연·유실·가용성에 주는 손익을 비교할 수 있다",
+      "apiserver_audit_error_total 같은 지표로 감사 이벤트 유실을 찾아 원인을 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.basics",
+      "ops.k8s.rbac-least-privilege"
+    ],
+    "related": [
+      "be.security.audit-trail"
+    ],
+    "aliases": [
+      "Kubernetes audit log",
+      "쿠버네티스 감사 로그",
+      "Kubernetes audit policy",
+      "쿠버네티스 감사 정책",
+      "--audit-policy-file"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+    ]
+  },
+  {
     "id": "ops.observe.incident-analysis",
     "title": "장애 분석과 회고",
     "en": "Incident Analysis and Postmortems",
@@ -12518,5 +12655,108 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-15"
+  },
+  {
+    "id": "ops.k8s.validation-actions",
+    "title": "바인딩 validationActions: Deny·Warn·Audit",
+    "en": "ValidatingAdmissionPolicyBinding validationActions",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "정책 검사가 실패했을 때 요청을 거부할지, 경고로 돌려줄지, 감사 기록에만 남길지를 바인딩마다 정하는 필드로 Deny와 Warn은 함께 쓸 수 없다.",
+    "parent": "ops.k8s.validating-admission-policy",
+    "aliases": [
+      "validationActions",
+      "검증 동작 Deny Warn Audit",
+      "어드미션 정책 경고 모드"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/"
+    ]
+  },
+  {
+    "id": "ops.k8s.resize-policy",
+    "title": "컨테이너 resizePolicy",
+    "en": "Container resizePolicy",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "CPU·메모리마다 값이 바뀔 때 컨테이너를 그대로 둘지(NotRequired) 다시 시작할지(RestartContainer)를 정하는 컨테이너 필드다.",
+    "parent": "ops.k8s.in-place-pod-resize",
+    "aliases": [
+      "resizePolicy",
+      "RestartContainer",
+      "리사이즈 재시작 정책"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/"
+    ]
+  },
+  {
+    "id": "ops.k8s.pod-resize-pending",
+    "title": "PodResizePending: Infeasible과 Deferred",
+    "en": "PodResizePending Condition",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "kubelet이 자원 변경을 지금 줄 수 없을 때 파드에 붙는 조건으로, 이 노드에서 불가능하면 Infeasible, 나중에 자리가 나면 가능하면 Deferred다.",
+    "parent": "ops.k8s.in-place-pod-resize",
+    "related": [
+      "ops.k8s.pod-priority-preemption"
+    ],
+    "aliases": [
+      "PodResizePending",
+      "파드 리사이즈 보류",
+      "리사이즈 Deferred"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/"
+    ]
+  },
+  {
+    "id": "ops.k8s.scheduling-gates",
+    "title": "파드 스케줄링 게이트(schedulingGates)",
+    "en": "Pod Scheduling Gates",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "외부 조건이 갖춰질 때까지 파드를 스케줄 대상에서 빼 두어 스케줄러와 노드 자동 확장이 헛되이 도는 것을 막는 필드로, 만들 때만 넣고 뺄 수만 있다.",
+    "related": [
+      "ops.k8s.node-autoscaling",
+      "ops.k8s.scheduling-framework"
+    ],
+    "aliases": [
+      "schedulingGates",
+      "SchedulingGated",
+      "스케줄링 게이트",
+      "pod scheduling readiness"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/"
+    ]
+  },
+  {
+    "id": "ops.k8s.audit-buffering-modes",
+    "title": "감사 백엔드 버퍼링 모드",
+    "en": "Audit Backend Buffering Modes",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "감사 이벤트를 모아 비동기로 보낼지, 응답을 막고 하나씩 쓸지, 기록 실패 시 요청까지 실패시킬지를 정하는 로그·웹훅 백엔드 공통 설정이다.",
+    "parent": "ops.k8s.audit-logging",
+    "aliases": [
+      "--audit-webhook-mode",
+      "--audit-log-mode",
+      "blocking-strict",
+      "감사 배치 모드"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+    ]
   }
 ]

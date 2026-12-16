@@ -12084,6 +12084,111 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "llm.internals.kto-orpo-preference",
+    "title": "짝 없는·참조 모델 없는 선호 학습: KTO와 ORPO",
+    "en": "Unpaired and Reference-Free Preference Optimization: KTO and ORPO",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "좋음·나쁨 표시만 있는 데이터로 배우는 KTO와 참조 모델 없이 SFT와 선호 학습을 한 단계로 합친 ORPO가 데이터 형태·메모리·안정성에서 DPO와 어떻게 갈리는지 분석한다.",
+    "objectives": [
+      "KTO가 선호 쌍 대신 답마다 붙은 바람직함 표시와 배치 안의 엇갈린 짝으로 추정한 KL 기준점을 써서 손실을 만드는 원리를 설명할 수 있다",
+      "KTO의 KL 추정이 기기당 배치 크기와 순차 표본 추출에 기대는 이유를 알고, 배치가 작을 때 학습이 흔들리는 원인을 분석할 수 있다",
+      "ORPO가 선택 답의 음의 로그 가능도에 로그 오즈비 항을 더해 참조 모델과 별도 정렬 단계 없이 계산과 메모리를 아끼는 구조를 DPO와 비교할 수 있다",
+      "가진 피드백이 쌍인지 단일 표시인지, 참조 모델을 올릴 메모리가 있는지를 근거로 DPO·KTO·ORPO 중 하나를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "llm.internals.preference-alignment"
+    ],
+    "related": [
+      "llm.internals.preference-alignment"
+    ],
+    "aliases": [
+      "KTO",
+      "Kahneman-Tversky Optimization",
+      "ORPO",
+      "Odds Ratio Preference Optimization",
+      "짝 없는 선호 데이터",
+      "unpaired preference"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/en/kto_trainer",
+      "https://huggingface.co/docs/trl/main/en/orpo_trainer"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.internals.async-grpo",
+    "title": "비동기 GRPO의 내부: 생성·학습 겹치기와 낡은 표본 제어",
+    "en": "Asynchronous GRPO Internals: Overlapping Generation and Training with Staleness Control",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "생성 서버가 답을 계속 만들고 학습 루프가 그것을 받아 쓰는 비동기 GRPO가 처리량을 얻는 대신 오래된 정책의 표본을 어떻게 제한하고 보정하는지 분석한다.",
+    "objectives": [
+      "롤아웃 작업자·외부 vLLM 서버·학습 루프·NCCL 가중치 동기화가 나눠 맡는 일과, 번갈아 돌던 동기식 GRPO보다 GPU를 덜 놀리는 이유를 설명할 수 있다",
+      "생성이 학습보다 몇 단계 앞서도 되는지 정하는 한도와 동기화 주기가 처리량과 표본 신선도 사이에서 갈리는 손익을 분석할 수 있다",
+      "생성 정책과 학습 정책의 확률 비율이 범위를 벗어난 토큰을 손실에서 빼는 방식과 점수 중심화가 남은 치우침을 줄이는 방식을 설명할 수 있다",
+      "생성 대기 시간과 역압 지표로 병목이 생성 쪽인지 학습 쪽인지 판단하고 설정을 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "llm.internals.rl-vllm-generation",
+      "llm.internals.preference-alignment"
+    ],
+    "related": [
+      "llm.internals.rl-vllm-generation"
+    ],
+    "aliases": [
+      "AsyncGRPOTrainer",
+      "비동기 GRPO",
+      "asynchronous GRPO",
+      "async RL 롤아웃",
+      "오프정책 지연 표본"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/en/async_grpo_trainer"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.internals.rloo-vs-grpo",
+    "title": "RLOO와 GRPO 비교: 기준선과 KL 처리의 차이",
+    "en": "RLOO vs GRPO: Baselines and KL Handling",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "같은 프롬프트의 여러 답으로 이점을 매기는 두 온라인 학습법이 기준선을 만드는 방식과 KL 벌점을 보상에 섞는지 손실에 넣는지에 따라 분산·메모리·안정성이 어떻게 달라지는지 분석한다.",
+    "objectives": [
+      "RLOO가 자기 답을 뺀 나머지 답의 평균 보상을 기준선으로 써서 정책 기울기의 분산을 줄이는 원리를 설명할 수 있다",
+      "RLOO는 KL을 기울기 없이 보상에 섞고 GRPO는 미분되는 KL 항을 손실에 더하는 차이가 학습 신호에 주는 영향을 비교할 수 있다",
+      "beta를 0으로 두면 참조 모델을 올리지 않아 메모리와 속도를 얻는 대신 원래 모델에서 멀어질 위험이 커지는 손익을 판단할 수 있다",
+      "num_generations와 normalize_advantages가 기준선을 만드는 표본 수와 이점의 크기 조정에 주는 영향을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.internals.preference-alignment"
+    ],
+    "related": [
+      "llm.internals.preference-alignment"
+    ],
+    "aliases": [
+      "RLOO",
+      "REINFORCE Leave-One-Out",
+      "RLOOTrainer",
+      "RLOO 학습"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/en/rloo_trainer",
+      "https://huggingface.co/docs/trl/main/en/grpo_trainer"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "llm.internals.kv-cache",
     "title": "KV 캐시",
     "en": "KV Cache",
@@ -13199,6 +13304,109 @@
     ],
     "refs": [
       "https://huggingface.co/docs/transformers/main/en/model_doc/llava_next"
+    ]
+  },
+  {
+    "id": "llm.internals.kto-desirable-weight",
+    "title": "KTO 바람직·비바람직 손실 가중치",
+    "en": "KTO desirable_weight and undesirable_weight",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "좋은 답과 나쁜 답의 수가 다를 때 적은 쪽의 손실을 키워 두 쪽의 영향이 비슷해지도록 맞추는 KTO 설정값이다.",
+    "parent": "llm.internals.kto-orpo-preference",
+    "aliases": [
+      "desirable_weight",
+      "undesirable_weight",
+      "KTO 불균형 가중치"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/en/kto_trainer"
+    ]
+  },
+  {
+    "id": "llm.internals.orpo-odds-ratio-loss",
+    "title": "오즈비 선호 손실(ORPO)",
+    "en": "Odds Ratio Preference Loss",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "선택 답과 거절 답이 나올 오즈의 비를 로그로 비교해 SFT 손실에 더하는 항으로, 참조 모델 없이 거절 답 쪽을 약하게 누른다.",
+    "parent": "llm.internals.kto-orpo-preference",
+    "aliases": [
+      "odds ratio loss",
+      "ORPO 손실",
+      "ORPO 오즈비 항",
+      "log_odds_ratio"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/en/orpo_trainer"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.internals.async-grpo-max-staleness",
+    "title": "max_staleness(비동기 GRPO 표본 낡음 한도)",
+    "en": "max_staleness in Asynchronous GRPO",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "생성이 학습보다 몇 번의 가중치 갱신만큼 앞서도 되는지 정하는 한도로, 넘은 표본은 학습에 쓰지 않고 버린다.",
+    "parent": "llm.internals.async-grpo",
+    "aliases": [
+      "max_staleness",
+      "표본 낡음 한도",
+      "dropped_stale_count",
+      "비동기 GRPO staleness"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/en/async_grpo_trainer"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.internals.score-centering",
+    "title": "점수 중심화(비동기 GRPO score_centering)",
+    "en": "Score Centering",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "생성 정책의 상위 후보 토큰들로 구한 기대 점수를 손실에서 빼서, 오래된 정책으로 뽑은 토큰 쪽으로 학습이 끌려가는 치우침을 줄이는 보정이다.",
+    "parent": "llm.internals.async-grpo",
+    "aliases": [
+      "score_centering",
+      "점수 중심화",
+      "num_sampler_logprobs"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/en/async_grpo_trainer"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.internals.leave-one-out-baseline",
+    "title": "남은 표본 평균 기준선(leave-one-out baseline)",
+    "en": "Leave-One-Out Baseline",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 내부",
+    "summary": "같은 프롬프트로 만든 여러 답 가운데 자기 답만 빼고 나머지 보상의 평균을 기준으로 삼아 이점을 매기는 방식이다.",
+    "parent": "llm.internals.rloo-vs-grpo",
+    "aliases": [
+      "leave-one-out baseline",
+      "RLOO 기준선",
+      "남은 표본 평균"
+    ],
+    "refs": [
+      "https://huggingface.co/docs/trl/main/en/rloo_trainer"
     ]
   }
 ]

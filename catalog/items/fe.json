@@ -11008,6 +11008,42 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "fe.js.execution-contexts",
+    "title": "실행 맥락과 환경 레코드",
+    "en": "Execution Contexts and Environment Records",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "JavaScript",
+    "summary": "엔진이 코드를 실행할 때 쌓는 실행 맥락 스택과 식별자를 묶는 환경 레코드의 사슬로 스코프·클로저·호이스팅이 정해지는 원리다.",
+    "objectives": [
+      "실행 맥락 스택에 맥락이 쌓이고 빠지는 시점을 함수 호출·제너레이터 재개와 함께 설명할 수 있다",
+      "LexicalEnvironment와 VariableEnvironment가 let·const와 var 바인딩을 어떻게 나눠 담는지 설명할 수 있다",
+      "환경 레코드 사슬을 따라 식별자를 찾는 과정으로 클로저가 값을 붙잡는 이유를 분석할 수 있다",
+      "호이스팅과 초기화 전 접근 오류를 바인딩 생성과 초기화 단계의 차이로 진단할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.js.variables",
+      "fe.js.functions-first"
+    ],
+    "related": [
+      "fe.js.closures",
+      "fe.js.function-scope",
+      "fe.internals.event-loop"
+    ],
+    "aliases": [
+      "실행 컨텍스트",
+      "execution context",
+      "렉시컬 환경",
+      "lexical environment",
+      "환경 레코드"
+    ],
+    "refs": [
+      "https://tc39.es/ecma262/multipage/executable-code-and-execution-contexts.html#sec-execution-contexts",
+      "https://tc39.es/ecma262/multipage/executable-code-and-execution-contexts.html#sec-environment-records"
+    ]
+  },
+  {
     "id": "fe.internals.web-vitals",
     "title": "Core Web Vitals 분석과 최적화",
     "en": "Core Web Vitals Optimization",
@@ -11562,6 +11598,108 @@
     ]
   },
   {
+    "id": "fe.js.realms",
+    "title": "렐름과 교차 렐름 객체",
+    "en": "Realms and Cross-Realm Objects",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "JavaScript",
+    "summary": "창·iframe·워커마다 내장 객체와 전역 환경을 따로 갖는 렐름이 있어서, 다른 렐름에서 온 값은 instanceof 같은 판별이 어긋날 수 있다.",
+    "objectives": [
+      "렐름 레코드가 내장 객체·전역 객체·전역 환경을 묶는 방식을 설명할 수 있다",
+      "iframe에서 온 배열이 instanceof Array에서 false가 되는 원인을 프로토타입 사슬로 분석할 수 있다",
+      "Array.isArray·Symbol.hasInstance·대상 렐름의 생성자 가운데 상황에 맞는 판별법을 고르고 손익을 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.js.objects-first",
+      "fe.js.classes"
+    ],
+    "related": [
+      "fe.js.execution-contexts",
+      "fe.internals.structured-clone"
+    ],
+    "aliases": [
+      "렐름",
+      "JavaScript realm",
+      "교차 렐름",
+      "cross-realm",
+      "iframe instanceof"
+    ],
+    "refs": [
+      "https://tc39.es/ecma262/multipage/executable-code-and-execution-contexts.html#sec-code-realms",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/instanceof"
+    ]
+  },
+  {
+    "id": "fe.css.animation-effect-stack",
+    "title": "애니메이션 효과 스택과 합성 순서",
+    "en": "Animation Effect Stack and Composite Order",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "CSS",
+    "summary": "한 속성에 걸린 여러 애니메이션이 합성 순서대로 쌓이고 각 효과의 합성 연산으로 밑값과 섞여 최종 값이 나오는 Web Animations의 규칙이다.",
+    "objectives": [
+      "클래스 간 순서·클래스 안 순서·전역 애니메이션 목록 순서로 효과 스택이 정렬되는 방식을 설명할 수 있다",
+      "replace·add·accumulate 합성 연산이 밑값과 섞이는 결과를 예측할 수 있다",
+      "fill로 남은 애니메이션이 자동 제거되거나 persist로 유지되는 조건을 따져 메모리와 동작의 손익을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.basics.web-animation-idea"
+    ],
+    "related": [
+      "fe.css.keyframes",
+      "fe.css.transitions",
+      "fe.css.cascade-sorting-order"
+    ],
+    "aliases": [
+      "효과 스택",
+      "effect stack",
+      "애니메이션 합성 순서",
+      "composite order"
+    ],
+    "refs": [
+      "https://www.w3.org/TR/web-animations-1/#the-effect-stack",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API/Using_the_Web_Animations_API"
+    ]
+  },
+  {
+    "id": "fe.css.line-box-height",
+    "title": "줄 상자 높이 계산과 행간",
+    "en": "Line Box Height Calculation and Leading",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "CSS",
+    "summary": "인라인 상자마다 line-height와 글꼴 지표로 높이를 정하고 vertical-align으로 맞춘 뒤 가장 높고 낮은 끝으로 줄 상자 높이가 정해지는 인라인 레이아웃 규칙이다.",
+    "objectives": [
+      "글꼴의 ascent·descent와 line-height로 인라인 상자 높이를 계산할 수 있다",
+      "섞인 글꼴 크기나 vertical-align 때문에 줄 간격이 벌어지는 원인을 분석할 수 있다",
+      "인라인 요소의 패딩·테두리가 줄 높이에 들어가지 않아 생기는 겹침을 설명할 수 있다",
+      "text-box-trim과 text-box-edge로 첫 줄과 끝 줄의 반행간을 깎아 블록 가장자리를 보이는 글자에 맞추는 방식을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.css.normal-flow",
+      "fe.css.text-styling"
+    ],
+    "related": [
+      "fe.css.value-processing",
+      "fe.css.font-display-timeline-tradeoffs"
+    ],
+    "aliases": [
+      "줄 상자",
+      "line box",
+      "인라인 서식 맥락",
+      "inline formatting context",
+      "줄 높이 계산"
+    ],
+    "refs": [
+      "https://www.w3.org/TR/CSS2/visudet.html#line-height",
+      "https://www.w3.org/TR/css-inline-3/"
+    ]
+  },
+  {
     "id": "fe.internals.top-level-await",
     "title": "최상위 await",
     "en": "Top-level await",
@@ -11681,6 +11819,26 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-15"
+  },
+  {
+    "id": "fe.js.temporal-dead-zone",
+    "title": "일시적 사각지대(TDZ)",
+    "en": "Temporal Dead Zone",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "JavaScript",
+    "summary": "let·const·class 바인딩이 만들어진 뒤 선언문이 실행되어 초기화되기 전까지 접근하면 ReferenceError가 나는 구간이다.",
+    "parent": "fe.js.execution-contexts",
+    "aliases": [
+      "TDZ",
+      "temporal dead zone",
+      "Cannot access before initialization",
+      "초기화 전 접근 오류"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let#temporal_dead_zone_tdz"
+    ]
   },
   {
     "id": "fe.internals.css-containment",
@@ -12669,6 +12827,84 @@
     ],
     "refs": [
       "https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/durability"
+    ]
+  },
+  {
+    "id": "fe.css.composite-operation",
+    "title": "애니메이션 합성 연산(replace·add·accumulate)",
+    "en": "Animation Composite Operation",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "CSS",
+    "summary": "키프레임 효과의 값을 밑값에 덮어쓸지, 덧붙일지, 누적해 합칠지 정하는 composite 설정이다.",
+    "parent": "fe.css.animation-effect-stack",
+    "aliases": [
+      "composite 연산",
+      "KeyframeEffect.composite",
+      "composite: accumulate",
+      "animation-composition"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/composite"
+    ]
+  },
+  {
+    "id": "fe.css.replaced-animation-removal",
+    "title": "대체된 애니메이션 자동 제거",
+    "en": "Removing Replaced Animations",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "CSS",
+    "summary": "끝난 채 fill로 남은 스크립트 애니메이션이 같은 속성을 덮는 더 나중 애니메이션에 완전히 가려지면 브라우저가 지우고 remove 이벤트를 보내는 동작이다.",
+    "parent": "fe.css.animation-effect-stack",
+    "aliases": [
+      "Animation.replaceState",
+      "Animation.persist",
+      "애니메이션 remove 이벤트",
+      "fill 애니메이션 누적"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Animation/replaceState"
+    ]
+  },
+  {
+    "id": "fe.css.half-leading",
+    "title": "반행간(half-leading)",
+    "en": "Half-Leading",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "CSS",
+    "summary": "line-height에서 글꼴의 ascent와 descent 합을 뺀 행간을 반씩 나눠 글자 위아래에 더하는 방식이다.",
+    "parent": "fe.css.line-box-height",
+    "aliases": [
+      "half leading",
+      "행간 반분",
+      "음수 행간"
+    ],
+    "refs": [
+      "https://www.w3.org/TR/CSS2/visudet.html#leading"
+    ]
+  },
+  {
+    "id": "fe.css.strut",
+    "title": "줄 상자의 스트럿",
+    "en": "Strut",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "CSS",
+    "summary": "블록 컨테이너의 글꼴과 line-height를 가진 너비 0의 보이지 않는 인라인 상자로, 각 줄 상자의 최소 높이를 정한다.",
+    "parent": "fe.css.line-box-height",
+    "aliases": [
+      "strut",
+      "CSS 스트럿",
+      "줄 최소 높이"
+    ],
+    "refs": [
+      "https://www.w3.org/TR/CSS2/visudet.html#strut"
     ]
   }
 ]

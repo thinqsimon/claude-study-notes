@@ -10148,6 +10148,68 @@
     ]
   },
   {
+    "id": "dev.robust.python-signal-internals",
+    "title": "파이썬 시그널 처리의 내부: 지연 실행과 메인 스레드",
+    "en": "Python Signal Handling Internals: Deferred Execution and the Main Thread",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "견고한 스크립트",
+    "summary": "C 수준 핸들러는 표시만 남기고 파이썬 핸들러는 나중에 메인 스레드에서 도는 구조 때문에 생기는 지연·교착·스레드 제약을 분석한다.",
+    "objectives": [
+      "긴 C 연산 중에 Ctrl+C나 SIGTERM이 바로 처리되지 않는 원인을 핸들러 실행 시점으로 설명할 수 있다",
+      "핸들러가 메인 스레드에서만 돈다는 제약 때문에 스레드 간 통신에 시그널을 쓰면 안 되는 이유를 설명할 수 있다",
+      "핸들러 안에서 잠금을 잡거나 SIGSEGV를 잡으려 할 때 생기는 위험을 판단할 수 있다",
+      "select·poll 루프에서 시그널을 바로 깨우는 방법으로 set_wakeup_fd를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "cs.os.signals"
+    ],
+    "related": [
+      "ops.linux.process-signals",
+      "dev.robust.subprocess-timeout"
+    ],
+    "aliases": [
+      "파이썬 시그널 핸들러",
+      "python signal handler",
+      "파이썬 시그널 처리",
+      "SIGTERM 처리 지연"
+    ],
+    "refs": [
+      "https://docs.python.org/3/library/signal.html"
+    ]
+  },
+  {
+    "id": "dev.basics.reproducible-builds",
+    "title": "재현 가능한 빌드: 결정적 산출물의 조건",
+    "en": "Reproducible Builds",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "개발 환경",
+    "summary": "같은 소스·빌드 환경·빌드 절차로 누가 빌드해도 비트 단위로 같은 산출물이 나오게 하는 조건과, 내장 시각·로캘·빌드 호스트 정보 같은 비결정 요인을 없애는 방법이다.",
+    "objectives": [
+      "빌드 산출물이 매번 달라지는 원인을 시각·환경 변수·빌드 호스트 정보로 나눠 찾을 수 있다",
+      "SOURCE_DATE_EPOCH로 내장 시각을 고정할 때 값을 어떻게 정해야 하는지 판단할 수 있다",
+      "재현 여부를 지정한 산출물의 암호 해시 비교로 검증한다는 정의를 근거로 재현 대상 산출물과 빌드 환경의 범위를 정할 수 있다"
+    ],
+    "related": [
+      "dev.basics.pip-hash-checking",
+      "dev.debug.pyc-invalidation",
+      "dev.basics.wheel-compat-tags"
+    ],
+    "aliases": [
+      "재현 빌드",
+      "reproducible build",
+      "결정적 빌드",
+      "deterministic build"
+    ],
+    "refs": [
+      "https://reproducible-builds.org/docs/definition/",
+      "https://reproducible-builds.org/specs/source-date-epoch/"
+    ]
+  },
+  {
     "id": "dev.robust.crash-consistency",
     "title": "크래시 일관성: 쓰기 순서와 커밋 지점",
     "en": "Crash Consistency: Write Ordering and the Commit Point",
@@ -11171,6 +11233,69 @@
     "refs": [
       "https://git-scm.com/docs/git-worktree",
       "https://git-scm.com/docs/gitrepository-layout"
+    ]
+  },
+  {
+    "id": "dev.git.submodule-internals",
+    "title": "서브모듈의 내부: gitlink와 modules 디렉터리",
+    "en": "Submodule Internals: Gitlinks and the Modules Directory",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "Git",
+    "summary": "상위 저장소가 서브모듈을 트리의 커밋 포인터와 별도 Git 디렉터리로 나눠 저장하는 구조와, 활성 여부를 정하는 설정의 우선순위를 다룬다.",
+    "objectives": [
+      "트리의 gitlink 엔트리와 .gitmodules, $GIT_DIR/modules가 각각 무엇을 기록하는지 구분할 수 있다",
+      "서브모듈을 지우거나 deinit한 뒤에도 남는 데이터와 그 이유를 설명할 수 있다",
+      "submodule.<name>.active·submodule.active·url 설정의 평가 순서로 서브모듈이 활성인지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "dev.git.submodules",
+      "dev.git.internals"
+    ],
+    "related": [
+      "dev.git.subtree-merge"
+    ],
+    "aliases": [
+      "서브모듈 내부 구조",
+      "submodule internals",
+      "gitsubmodules"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/gitsubmodules",
+      "https://git-scm.com/book/en/v2/Git-Tools-Submodules",
+      "https://git-scm.com/docs/git-submodule"
+    ]
+  },
+  {
+    "id": "dev.test.branch-coverage-arcs",
+    "title": "분기 커버리지의 내부: 아크 측정과 부분 분기",
+    "en": "Branch Coverage Internals: Arcs and Partial Branches",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "테스트",
+    "summary": "coverage.py가 정적 분석으로 가능한 줄 이동을 구하고 실행된 이동과 비교해 부분 분기를 찾는 방식과, 그 측정이 틀리게 보이는 경우를 다룬다.",
+    "objectives": [
+      "가능한 아크와 실행된 아크의 비교로 부분 분기가 보고되는 원리를 설명할 수 있다",
+      "while True나 제너레이터 식처럼 의도된 부분 분기를 구분하고 pragma no branch를 쓸지 판단할 수 있다",
+      "문장 커버리지와 분기 커버리지 수치가 다르게 나오는 이유를 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "dev.test.coverage-meaning"
+    ],
+    "related": [
+      "dev.debug.coverage-core"
+    ],
+    "aliases": [
+      "coverage --branch",
+      "부분 분기",
+      "partial branch",
+      "branch coverage measurement",
+      "pragma: no branch"
+    ],
+    "refs": [
+      "https://coverage.readthedocs.io/en/latest/branch.html"
     ]
   },
   {
@@ -12305,6 +12430,108 @@
     ],
     "refs": [
       "https://git-scm.com/docs/git-config"
+    ]
+  },
+  {
+    "id": "dev.git.gitlink",
+    "title": "gitlink 엔트리",
+    "en": "Gitlink Entry",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Git",
+    "summary": "상위 저장소의 트리에 서브모듈 경로를 파일 대신 기대하는 커밋의 이름으로 기록하는 특수 엔트리이다.",
+    "parent": "dev.git.submodule-internals",
+    "aliases": [
+      "gitlink",
+      "깃링크",
+      "160000 모드"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/gitsubmodules"
+    ]
+  },
+  {
+    "id": "dev.git.submodule-absorbgitdirs",
+    "title": "git submodule absorbgitdirs",
+    "en": "git submodule absorbgitdirs",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Git",
+    "summary": "서브모듈 작업 트리 안에 있던 Git 디렉터리를 상위 저장소의 modules 아래로 옮기고 .git 파일로 연결하는 명령이다.",
+    "parent": "dev.git.submodule-internals",
+    "aliases": [
+      "absorbgitdirs",
+      "서브모듈 git 디렉터리 옮기기"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/git-submodule",
+      "https://git-scm.com/docs/gitsubmodules"
+    ]
+  },
+  {
+    "id": "dev.robust.signal-wakeup-fd",
+    "title": "signal.set_wakeup_fd",
+    "en": "signal.set_wakeup_fd",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "견고한 스크립트",
+    "summary": "시그널이 오면 그 번호를 한 바이트로 파일 디스크립터에 써서, 막혀 있던 select·poll 루프가 곧바로 깨어나게 하는 함수이다.",
+    "parent": "dev.robust.python-signal-internals",
+    "aliases": [
+      "set_wakeup_fd",
+      "wakeup fd",
+      "시그널 깨우기 fd"
+    ],
+    "refs": [
+      "https://docs.python.org/3/library/signal.html#signal.set_wakeup_fd"
+    ]
+  },
+  {
+    "id": "dev.basics.source-date-epoch",
+    "title": "SOURCE_DATE_EPOCH",
+    "en": "SOURCE_DATE_EPOCH",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "개발 환경",
+    "summary": "빌드 도구가 현재 시각 대신 산출물에 넣도록 약속한 유닉스 초 단위 환경 변수로, 파이썬 py_compile은 이 값이 있으면 해시 기반 pyc를 기본으로 만든다.",
+    "parent": "dev.basics.reproducible-builds",
+    "related": [
+      "dev.debug.hash-based-pyc"
+    ],
+    "aliases": [
+      "source date epoch",
+      "빌드 시각 고정"
+    ],
+    "refs": [
+      "https://reproducible-builds.org/specs/source-date-epoch/",
+      "https://docs.python.org/3/library/py_compile.html"
+    ]
+  },
+  {
+    "id": "dev.git.replace-refs",
+    "title": "git replace와 대체 참조",
+    "en": "git replace and Replace Refs",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Git",
+    "summary": "refs/replace/ 아래 참조로 한 객체를 다른 객체로 바꿔 읽게 해, 해시를 바꾸지 않고 기록을 이어 붙이거나 고친 것처럼 보이게 하는 기능이다.",
+    "related": [
+      "dev.git.filter-repo"
+    ],
+    "aliases": [
+      "git replace",
+      "refs/replace",
+      "replace ref",
+      "대체 참조"
+    ],
+    "refs": [
+      "https://git-scm.com/book/en/v2/Git-Tools-Replace",
+      "https://git-scm.com/docs/git-replace"
     ]
   }
 ]
