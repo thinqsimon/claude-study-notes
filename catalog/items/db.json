@@ -5191,6 +5191,40 @@
     ]
   },
   {
+    "id": "db.sql.node-postgres-basics",
+    "title": "node-postgres로 Node.js에서 PostgreSQL 쓰기",
+    "en": "Using PostgreSQL from Node.js with node-postgres",
+    "kind": "topic",
+    "level": 3,
+    "importance": 1,
+    "group": "SQL",
+    "summary": "pg 패키지의 Pool로 접속하고 $1 자리표시자에 값을 따로 넘겨 Node.js 코드에서 PostgreSQL을 읽고 쓰는 방법이다.",
+    "objectives": [
+      "Pool을 만들고 pool.query로 조회 결과의 rows를 꺼내 쓸 수 있다",
+      "$1·$2 자리표시자와 값 배열로 사용자 입력을 안전하게 넘길 수 있다",
+      "트랜잭션이 필요할 때 pool.connect로 클라이언트를 빌리고 finally에서 release할 수 있다"
+    ],
+    "prerequisites": [
+      "db.sql.select-first",
+      "db.postgres.connection-string"
+    ],
+    "related": [
+      "db.sql.psycopg-basics",
+      "be.security.sql-injection"
+    ],
+    "aliases": [
+      "node-postgres",
+      "pg 패키지",
+      "node pg",
+      "pg.Pool"
+    ],
+    "refs": [
+      "https://node-postgres.com/features/queries",
+      "https://node-postgres.com/features/pooling",
+      "https://node-postgres.com/features/transactions"
+    ]
+  },
+  {
     "id": "db.sql.subquery-cte",
     "title": "서브쿼리와 WITH 절로 조회 나누기",
     "en": "Subqueries and WITH Queries (CTE)",
@@ -5998,6 +6032,102 @@
     ]
   },
   {
+    "id": "db.orm.prisma-relations",
+    "title": "Prisma 관계 정의: 일대일·일대다·다대다",
+    "en": "Prisma Relations",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "schema.prisma에서 관계 필드와 @relation으로 모델 사이의 일대일·일대다·다대다 관계를 선언하는 방법이다.",
+    "objectives": [
+      "관계 필드와 외래 키가 되는 관계 스칼라 필드를 구분해 쓸 수 있다",
+      "@relation의 fields와 references로 일대다 관계를 선언할 수 있다",
+      "추가 정보가 필요한지에 따라 암시적 다대다와 명시적 다대다 중 하나를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "db.orm.prisma-quickstart"
+    ],
+    "related": [
+      "db.orm.relationship-patterns",
+      "db.orm.prisma-nested-write"
+    ],
+    "aliases": [
+      "Prisma 관계",
+      "prisma relations",
+      "Prisma 일대다",
+      "Prisma 다대다"
+    ],
+    "refs": [
+      "https://www.prisma.io/docs/orm/prisma-schema/data-model/relations",
+      "https://www.prisma.io/docs/orm/prisma-schema/data-model/relations/many-to-many-relations"
+    ]
+  },
+  {
+    "id": "db.nosql.mongoose-schema-model",
+    "title": "Mongoose 스키마와 모델로 MongoDB 다루기",
+    "en": "Mongoose Schemas and Models",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "Mongoose로 문서의 모양을 스키마로 정하고 모델로 컴파일해 Node.js에서 MongoDB 문서를 넣고 찾는 방법이다.",
+    "objectives": [
+      "SchemaType으로 필드 자료형을 정한 스키마를 만들고 mongoose.model로 모델을 만들 수 있다",
+      "timestamps 옵션으로 createdAt·updatedAt을 자동으로 채울 수 있다",
+      "모델의 create와 find로 문서를 만들고 조건에 맞는 문서를 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "db.nosql.mongodb-crud"
+    ],
+    "related": [
+      "db.orm.prisma-client-crud"
+    ],
+    "aliases": [
+      "Mongoose",
+      "몽구스",
+      "mongoose schema",
+      "mongoose model"
+    ],
+    "refs": [
+      "https://mongoosejs.com/docs/guide.html",
+      "https://mongoosejs.com/docs/models.html"
+    ]
+  },
+  {
+    "id": "db.orm.drizzle-relational-queries",
+    "title": "Drizzle 관계형 쿼리로 관계 데이터 함께 읽기",
+    "en": "Drizzle Relational Queries",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "Drizzle에서 관계를 선언한 뒤 db.query의 findMany·findFirst와 with로 관련 행을 중첩된 객체로 한 번에 읽는 방법이다.",
+    "objectives": [
+      "defineRelations로 표 사이 관계를 선언하고 drizzle()에 넘길 수 있다",
+      "findMany와 with로 글과 작성자처럼 관련 데이터를 함께 읽을 수 있다",
+      "columns와 where로 받을 필드와 조건을 좁힐 수 있다"
+    ],
+    "prerequisites": [
+      "db.orm.drizzle-quickstart"
+    ],
+    "related": [
+      "db.orm.prisma-select-include"
+    ],
+    "aliases": [
+      "drizzle rqb",
+      "Drizzle db.query",
+      "드리즐 관계 쿼리",
+      "drizzle findMany"
+    ],
+    "refs": [
+      "https://orm.drizzle.team/docs/rqb",
+      "https://orm.drizzle.team/docs/relations-v2"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
     "id": "db.sql.join",
     "title": "JOIN: 두 표 이어 붙이기",
     "en": "JOIN",
@@ -6134,6 +6264,30 @@
     ],
     "refs": [
       "https://www.postgresql.org/docs/current/datatype-numeric.html"
+    ]
+  },
+  {
+    "id": "db.sql.node-postgres-parameterized",
+    "title": "node-postgres 자리표시자: $1과 values 배열",
+    "en": "node-postgres Parameterized Queries",
+    "kind": "term",
+    "level": 3,
+    "importance": 1,
+    "group": "SQL",
+    "summary": "쿼리 글에는 $1·$2만 쓰고 값은 배열로 따로 넘겨 서버가 끼워 넣게 하는 node-postgres의 쿼리 방식이다.",
+    "parent": "db.sql.node-postgres-basics",
+    "related": [
+      "be.security.sql-injection",
+      "db.sql.d1-prepare-bind"
+    ],
+    "aliases": [
+      "$1 자리표시자",
+      "node-postgres 자리표시자",
+      "pg parameterized query",
+      "node-postgres values 배열"
+    ],
+    "refs": [
+      "https://node-postgres.com/features/queries"
     ]
   },
   {
@@ -7210,6 +7364,145 @@
     "refs": [
       "https://www.postgresql.org/docs/current/queries-with.html"
     ]
+  },
+  {
+    "id": "db.sql.node-postgres-pool-release",
+    "title": "pool.query와 pool.connect·release",
+    "en": "node-postgres pool.query vs pool.connect",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "한 문장은 pool.query로 보내고 트랜잭션은 pool.connect로 빌린 클라이언트에서 한 뒤 반드시 release로 돌려주는 규칙이다.",
+    "parent": "db.sql.node-postgres-basics",
+    "related": [
+      "db.orm.connection-pool"
+    ],
+    "aliases": [
+      "client.release",
+      "pool.connect",
+      "클라이언트 반납"
+    ],
+    "refs": [
+      "https://node-postgres.com/features/pooling",
+      "https://node-postgres.com/features/transactions"
+    ]
+  },
+  {
+    "id": "db.orm.prisma-relation-attribute",
+    "title": "@relation과 관계 스칼라 필드",
+    "en": "Prisma @relation and Relation Scalar Fields",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "authorId 같은 관계 스칼라 필드가 DB의 외래 키가 되고 @relation(fields, references)가 그것을 상대 모델의 키와 잇는 Prisma 문법이다.",
+    "parent": "db.orm.prisma-relations",
+    "related": [
+      "db.sql.foreign-key"
+    ],
+    "aliases": [
+      "@relation",
+      "relation scalar field",
+      "관계 스칼라 필드",
+      "Prisma 외래 키 필드"
+    ],
+    "refs": [
+      "https://www.prisma.io/docs/orm/prisma-schema/data-model/relations"
+    ]
+  },
+  {
+    "id": "db.orm.prisma-implicit-many-to-many",
+    "title": "Prisma 암시적 다대다 관계",
+    "en": "Prisma Implicit Many-to-Many Relations",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "두 모델이 서로의 목록 필드만 가지면 Prisma가 _CategoryToPost 같은 연결 표를 대신 만들어 관리하는 다대다 관계다.",
+    "parent": "db.orm.prisma-relations",
+    "related": [
+      "db.orm.association-table"
+    ],
+    "aliases": [
+      "implicit many-to-many",
+      "암시적 m-n",
+      "Prisma 암시적 다대다",
+      "Prisma 연결 표 자동 생성"
+    ],
+    "refs": [
+      "https://www.prisma.io/docs/orm/prisma-schema/data-model/relations/many-to-many-relations"
+    ]
+  },
+  {
+    "id": "db.nosql.mongoose-validation",
+    "title": "Mongoose 검사기와 runValidators",
+    "en": "Mongoose Validation",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "스키마의 required·min·enum 같은 검사기가 save 때 자동으로 돌고 updateOne 같은 갱신에는 runValidators를 켜야 도는 Mongoose 검사 규칙이다.",
+    "parent": "db.nosql.mongoose-schema-model",
+    "related": [
+      "db.sql.constraints"
+    ],
+    "aliases": [
+      "mongoose validator",
+      "runValidators",
+      "ValidationError",
+      "몽구스 유효성 검사"
+    ],
+    "refs": [
+      "https://mongoosejs.com/docs/validation.html"
+    ]
+  },
+  {
+    "id": "db.nosql.mongoose-populate",
+    "title": "Mongoose populate: ref로 다른 문서 채우기",
+    "en": "Mongoose populate()",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "ref를 단 ObjectId 필드를 populate()로 부르면 별도 쿼리로 참조된 문서를 가져와 그 자리에 채워 주는 기능이다.",
+    "parent": "db.nosql.mongoose-schema-model",
+    "related": [
+      "db.nosql.mongodb-lookup"
+    ],
+    "aliases": [
+      "populate()",
+      "mongoose ref",
+      "몽구스 populate"
+    ],
+    "refs": [
+      "https://mongoosejs.com/docs/populate.html"
+    ]
+  },
+  {
+    "id": "db.orm.drizzle-define-relations",
+    "title": "Drizzle defineRelations: r.one과 r.many",
+    "en": "Drizzle defineRelations",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "from과 to 열로 표 사이의 하나·여럿 관계를 적어 관계형 쿼리의 with를 쓸 수 있게 하는 Drizzle 선언으로, DB에 외래 키를 만들지는 않는다.",
+    "parent": "db.orm.drizzle-relational-queries",
+    "related": [
+      "db.sql.foreign-key"
+    ],
+    "aliases": [
+      "defineRelations",
+      "r.one",
+      "r.many",
+      "drizzle relations"
+    ],
+    "refs": [
+      "https://orm.drizzle.team/docs/relations-v2"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "db.sql.view",

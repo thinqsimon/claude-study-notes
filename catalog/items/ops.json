@@ -5982,6 +5982,140 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "ops.k8s.ingress-routing",
+    "title": "Ingress로 호스트·경로별 트래픽 나누기",
+    "en": "Routing HTTP Traffic with Kubernetes Ingress",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "Ingress 규칙에 호스트 이름과 경로를 적어 바깥 HTTP 요청을 여러 Service로 나눠 보내고, 컨트롤러가 있어야 규칙이 동작함을 아는 Kubernetes 사용법이다.",
+    "objectives": [
+      "host와 path 규칙을 적어 한 주소로 들어온 요청을 서로 다른 Service로 보내는 Ingress를 만들 수 있다",
+      "Ingress 컨트롤러가 없으면 Ingress 오브젝트를 만들어도 아무 일이 일어나지 않는 이유를 설명할 수 있다",
+      "tls 항목에 인증서 Secret을 연결해 HTTPS로 받게 할 수 있다",
+      "새로 시작한다면 동결된 Ingress 대신 Gateway API를 검토해야 하는 이유를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.expose-service",
+      "ops.k8s.apply-manifest"
+    ],
+    "related": [
+      "ops.k8s.gateway-api",
+      "ops.network.nginx-server-blocks"
+    ],
+    "aliases": [
+      "쿠버네티스 인그레스",
+      "Kubernetes Ingress",
+      "k8s ingress",
+      "인그레스 규칙",
+      "ingress rules"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+    ]
+  },
+  {
+    "id": "ops.k8s.hpa-walkthrough",
+    "title": "HPA로 파드 수 자동 조절해 보기",
+    "en": "HorizontalPodAutoscaler Walkthrough",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "CPU requests를 정한 Deployment에 kubectl autoscale로 HPA를 붙이고 부하를 주어 파드 수가 늘었다 줄어드는 것을 확인하는 실습이다.",
+    "objectives": [
+      "Metrics Server를 켜고 CPU requests를 지정한 Deployment에 kubectl autoscale로 HPA를 만들 수 있다",
+      "kubectl get hpa의 TARGETS 값이 requests 대비 비율이라는 점을 읽고 목표 사용률과 비교할 수 있다",
+      "같은 설정을 autoscaling/v2 매니페스트의 minReplicas·maxReplicas·averageUtilization으로 적을 수 있다",
+      "부하를 멈춘 뒤 CPU 사용률이 내려가고 몇 분에 걸쳐 파드 수가 다시 줄어드는 과정을 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.apply-manifest",
+      "ops.k8s.kubectl-inspect"
+    ],
+    "related": [
+      "ops.k8s.hpa-tuning",
+      "ops.k8s.horizontal-pod-autoscaler",
+      "ops.k8s.kubectl-scale"
+    ],
+    "aliases": [
+      "kubectl autoscale",
+      "HPA 실습",
+      "HPA 만들기",
+      "파드 자동 확장 설정",
+      "autoscaling/v2"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/"
+    ]
+  },
+  {
+    "id": "ops.network.nginx-server-blocks",
+    "title": "Nginx 서버 블록으로 여러 도메인 받기",
+    "en": "Nginx Server Blocks and Request Matching",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "네트워크와 앞단",
+    "summary": "listen과 server_name으로 요청을 받을 server 블록을 고르고, 그 안에서 location 규칙으로 경로별 처리를 정해 한 서버에서 여러 도메인을 운영하는 nginx 설정이다.",
+    "objectives": [
+      "server_name이 다른 server 블록을 여럿 두어 도메인마다 다른 사이트나 프록시로 보낼 수 있다",
+      "어느 server_name과도 맞지 않는 요청이 기본 서버로 가는 규칙을 알고 default_server를 직접 정할 수 있다",
+      "접두어·정확 일치·정규식 location 중 어느 것이 고르는지 순서를 따져 원하지 않는 블록이 잡히는 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "ops.network.nginx-first-config"
+    ],
+    "related": [
+      "ops.k8s.ingress-routing",
+      "be.http.reverse-proxy"
+    ],
+    "aliases": [
+      "nginx server 블록",
+      "nginx server block",
+      "server_name",
+      "nginx 가상 호스트",
+      "nginx virtual host"
+    ],
+    "refs": [
+      "https://nginx.org/en/docs/http/request_processing.html",
+      "https://nginx.org/en/docs/http/server_names.html"
+    ]
+  },
+  {
+    "id": "ops.ci.job-container",
+    "title": "GitHub Actions 잡을 컨테이너 안에서 실행하기",
+    "en": "Running GitHub Actions Jobs in a Container",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "CI/CD",
+    "summary": "jobs.<id>.container에 이미지를 지정해 러너 위에서 그 컨테이너 안으로 스텝을 돌려, 필요한 도구가 든 같은 환경에서 빌드와 테스트를 하는 방법이다.",
+    "objectives": [
+      "container 키에 이미지와 env·volumes를 적어 잡의 스텝을 지정한 컨테이너 안에서 돌릴 수 있다",
+      "비공개 레지스트리 이미지를 credentials와 시크릿으로 받아 쓸 수 있다",
+      "컨테이너 잡에서 bash 문법이 실패하는 이유를 기본 셸 차이로 찾고 shell 설정으로 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "ops.ci.workflow-basics"
+    ],
+    "related": [
+      "ops.ci.service-containers",
+      "ops.ci.runner"
+    ],
+    "aliases": [
+      "jobs.<job_id>.container",
+      "잡 컨테이너",
+      "컨테이너 잡",
+      "job container",
+      "GitHub Actions container"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/run-jobs-in-a-container"
+    ]
+  },
+  {
     "id": "ops.docker.compose",
     "title": "Docker Compose",
     "en": "Docker Compose",
@@ -7278,6 +7412,159 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "ops.k8s.ingress-path-type",
+    "title": "Ingress 경로 종류(pathType: Exact·Prefix)",
+    "en": "Ingress pathType",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "Ingress 경로마다 붙이는 일치 방식으로, Exact는 경로 전체가 같아야 하고 Prefix는 슬래시로 나눈 마디 단위로 앞부분이 같으면 맞는다.",
+    "parent": "ops.k8s.ingress-routing",
+    "aliases": [
+      "pathType",
+      "pathType Prefix",
+      "pathType Exact",
+      "ImplementationSpecific",
+      "인그레스 경로 매칭"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/services-networking/ingress/#path-types"
+    ]
+  },
+  {
+    "id": "ops.k8s.ingress-class",
+    "title": "IngressClass와 ingressClassName",
+    "en": "IngressClass and ingressClassName",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "어느 Ingress 컨트롤러가 그 Ingress를 맡을지 정하는 이름으로, 생략하면 기본으로 표시된 IngressClass가 쓰인다.",
+    "parent": "ops.k8s.ingress-routing",
+    "aliases": [
+      "IngressClass",
+      "ingressClassName",
+      "인그레스 클래스",
+      "is-default-class",
+      "기본 IngressClass"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/services-networking/ingress/#ingress-class"
+    ]
+  },
+  {
+    "id": "ops.k8s.ingress-tls",
+    "title": "Ingress TLS와 인증서 Secret",
+    "en": "Ingress TLS",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "tls.crt와 tls.key를 담은 kubernetes.io/tls 형식 Secret을 Ingress의 tls 항목에 연결해 그 호스트를 HTTPS로 받게 하는 설정이다.",
+    "parent": "ops.k8s.ingress-routing",
+    "related": [
+      "ops.network.https-certificate"
+    ],
+    "aliases": [
+      "인그레스 TLS",
+      "ingress tls",
+      "kubernetes.io/tls",
+      "TLS 시크릿",
+      "tls secretName"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/services-networking/ingress/#tls"
+    ]
+  },
+  {
+    "id": "ops.k8s.metrics-server",
+    "title": "Metrics Server와 리소스 지표 API",
+    "en": "Metrics Server",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "각 노드의 kubelet에서 CPU·메모리 사용량을 모아 metrics.k8s.io API로 내주는 추가 구성 요소로, HPA와 kubectl top이 이 값을 읽는다.",
+    "parent": "ops.k8s.hpa-walkthrough",
+    "aliases": [
+      "metrics-server",
+      "메트릭 서버",
+      "metrics.k8s.io",
+      "Kubernetes Metrics API",
+      "리소스 지표 파이프라인"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/"
+    ]
+  },
+  {
+    "id": "ops.k8s.kubectl-top",
+    "title": "kubectl top으로 파드·노드 사용량 보기",
+    "en": "kubectl top",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "Metrics Server가 모은 최근 CPU·메모리 사용량을 파드나 노드별로 보여 주는 명령으로, 정밀한 모니터링이 아니라 빠른 확인용이다.",
+    "parent": "ops.k8s.hpa-walkthrough",
+    "related": [
+      "ops.linux.top-monitor"
+    ],
+    "aliases": [
+      "kubectl top pod",
+      "kubectl top node",
+      "파드 사용량 확인",
+      "노드 사용량 확인"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/"
+    ]
+  },
+  {
+    "id": "ops.network.nginx-default-server",
+    "title": "nginx 기본 서버(listen default_server)",
+    "en": "nginx default_server",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "네트워크와 앞단",
+    "summary": "주소·포트마다 하나씩 있는 기본 server 블록으로, 따로 정하지 않으면 그 포트의 첫 블록이 되어 이름이 맞지 않는 요청을 모두 받는다.",
+    "parent": "ops.network.nginx-server-blocks",
+    "aliases": [
+      "default_server",
+      "nginx 기본 서버",
+      "catch-all server",
+      "return 444",
+      "server_name _"
+    ],
+    "refs": [
+      "https://nginx.org/en/docs/http/request_processing.html",
+      "https://nginx.org/en/docs/http/ngx_http_core_module.html#listen"
+    ]
+  },
+  {
+    "id": "ops.network.nginx-location-matching",
+    "title": "nginx location 선택 순서(=·^~·~·~*)",
+    "en": "nginx location Matching Order",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "네트워크와 앞단",
+    "summary": "정확 일치를 먼저 보고, 가장 긴 접두어를 기억한 뒤 정규식을 적힌 순서로 검사해 처음 맞는 것을 쓰는 nginx의 location 고르기 규칙이다.",
+    "parent": "ops.network.nginx-server-blocks",
+    "aliases": [
+      "nginx location",
+      "location 우선순위",
+      "location 매칭",
+      "location ^~",
+      "location ~*"
+    ],
+    "refs": [
+      "https://nginx.org/en/docs/http/ngx_http_core_module.html#location"
+    ]
+  },
+  {
     "id": "ops.deploy.rolling-update",
     "title": "롤링 업데이트",
     "en": "Rolling Update",
@@ -7666,6 +7953,26 @@
     ],
     "refs": [
       "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/"
+    ]
+  },
+  {
+    "id": "ops.ci.container-default-shell",
+    "title": "컨테이너 잡의 기본 셸(sh)",
+    "en": "Default Shell in Container Jobs",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "CI/CD",
+    "summary": "컨테이너 안에서 도는 run 스텝은 bash가 아니라 sh로 실행되므로, bash 문법을 쓰려면 defaults.run이나 스텝의 shell로 바꿔야 한다.",
+    "parent": "ops.ci.job-container",
+    "aliases": [
+      "컨테이너 잡 기본 셸",
+      "defaults.run.shell",
+      "shell: bash",
+      "run 스텝 셸"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/run-jobs-in-a-container"
     ]
   },
   {

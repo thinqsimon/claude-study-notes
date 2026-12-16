@@ -6021,6 +6021,115 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "llm.prompt.advanced-prompt-techniques",
+    "title": "고급 프롬프트 기법: 생성 지식·최소-최대·자기 개선",
+    "en": "Advanced Prompting Techniques",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "배경 사실을 먼저 넣거나, 큰 문제를 작은 단계로 쪼개거나, 모델이 자기 답을 비평하고 고치게 해서 한 번짜리 프롬프트보다 나은 답을 끌어내는 기법들이다.",
+    "objectives": [
+      "회사 자료 같은 배경 사실을 프롬프트에 먼저 넣어 답의 근거를 채울 수 있다",
+      "큰 요청을 작은 하위 문제로 나눠 차례로 풀게 하는 프롬프트를 쓸 수 있다",
+      "모델에게 자기 답을 비평하고 고친 답을 다시 내게 하는 두 단계 호출을 짤 수 있다",
+      "답의 부분마다 설명을 요구해 앞뒤가 맞지 않는 부분을 걸러 낼 수 있다"
+    ],
+    "prerequisites": [
+      "llm.prompt.prompt-structure",
+      "llm.api.first-call"
+    ],
+    "related": [
+      "llm.prompt.chain-of-thought",
+      "llm.prompt.few-shot",
+      "llm.prompt.prompt-chaining"
+    ],
+    "aliases": [
+      "고급 프롬프트",
+      "advanced prompts",
+      "고급 프롬프트 기법",
+      "advanced prompting techniques"
+    ],
+    "refs": [
+      "https://github.com/microsoft/generative-ai-for-beginners/blob/main/05-advanced-prompts/README.md"
+    ]
+  },
+  {
+    "id": "llm.tools.file-edit-tool",
+    "title": "파일 편집 도구: 텍스트 편집기와 apply_patch",
+    "en": "File Editing Tools: Claude Text Editor and OpenAI apply_patch",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "도구 호출",
+    "summary": "모델이 보기·바꾸기·만들기·끼워 넣기 같은 파일 편집을 요청하면 내 코드가 실제 파일에 적용하고 결과나 오류를 돌려주게 만드는 방법이다.",
+    "objectives": [
+      "Claude 텍스트 편집기 도구를 요청에 넣고 view·str_replace·create·insert 명령을 처리하는 함수를 짤 수 있다",
+      "일치하는 곳이 없거나 여러 곳인 교체, 없는 파일 같은 실패를 is_error 결과로 돌려줄 수 있다",
+      "OpenAI apply_patch 호출의 만들기·고치기·지우기 작업을 적용하고 호출마다 성공·실패 결과를 돌려줄 수 있다",
+      "편집 전에 백업을 남기고 편집할 수 있는 경로를 정해 둘 수 있다"
+    ],
+    "prerequisites": [
+      "llm.tools.function-calling"
+    ],
+    "related": [
+      "llm.tools.shell-tool",
+      "llm.tools.code-execution-tool",
+      "llm.tools.tool-result-errors"
+    ],
+    "aliases": [
+      "text editor tool",
+      "텍스트 편집기 도구",
+      "str_replace_based_edit_tool",
+      "apply_patch",
+      "apply_patch 도구",
+      "파일 편집 도구"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool",
+      "https://developers.openai.com/api/docs/guides/tools-apply-patch"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "llm.tools.shell-tool",
+    "title": "셸 도구로 모델이 고른 명령 실행하기: bash와 shell",
+    "en": "Shell Tools: Claude bash and OpenAI shell",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "도구 호출",
+    "summary": "모델이 실행할 명령을 고르면 내 앱이 살아 있는 셸에서 돌려 출력과 오류를 돌려주는 도구로, 시간 제한과 격리 없이 쓰면 위험하다.",
+    "objectives": [
+      "Claude bash 도구 요청을 받아 같은 셸 세션에서 명령을 돌리고 출력을 tool_result로 돌려줄 수 있다",
+      "restart 요청이나 멈춘 명령에 세션을 새로 띄우고 시간 제한을 걸 수 있다",
+      "OpenAI shell 도구의 호스팅 방식과 로컬 방식 차이를 알고 로컬 실행 결과를 돌려줄 수 있다",
+      "명령 허용 목록·컨테이너 격리·출력 자르기로 흔한 사고를 막을 수 있다"
+    ],
+    "prerequisites": [
+      "llm.tools.function-calling"
+    ],
+    "related": [
+      "llm.tools.file-edit-tool",
+      "llm.tools.code-execution-tool"
+    ],
+    "aliases": [
+      "bash tool",
+      "bash 도구",
+      "shell tool",
+      "셸 도구",
+      "bash_20250124",
+      "shell_call"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool",
+      "https://developers.openai.com/api/docs/guides/tools-shell"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
     "id": "llm.api.image-generation-api",
     "title": "이미지 생성 API로 그림 만들고 고치기",
     "en": "Generating and Editing Images with an API",
@@ -6423,6 +6532,40 @@
       "https://huggingface.co/learn/llm-course/chapter3/4",
       "https://huggingface.co/docs/accelerate/quicktour"
     ]
+  },
+  {
+    "id": "llm.tools.computer-use",
+    "title": "컴퓨터 사용 도구로 화면 조작 루프 만들기",
+    "en": "Computer Use Tool Agent Loop",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "도구 호출",
+    "summary": "모델이 스크린숏을 보고 클릭·입력·스크롤 동작을 요청하면 내 앱이 가상 화면에서 실행하고 새 스크린숏을 돌려주는 반복을 만드는 방법이다.",
+    "objectives": [
+      "컴퓨터 사용 도구를 요청에 넣고 동작별로 실행해 결과를 돌려주는 반복문을 짤 수 있다",
+      "스크린숏을 이미지 한도에 맞게 줄이고 모델이 준 좌표를 실제 화면 좌표로 되돌릴 수 있다",
+      "가상 머신 격리·도메인 허용 목록·중요한 동작 전 사람 확인을 넣어 안전하게 돌릴 수 있다"
+    ],
+    "prerequisites": [
+      "llm.tools.function-calling",
+      "llm.api.vision-input"
+    ],
+    "related": [
+      "llm.api.vision-resize-coordinates",
+      "llm.tools.shell-tool"
+    ],
+    "aliases": [
+      "computer use tool",
+      "컴퓨터 사용 도구",
+      "computer_toolset",
+      "화면 조작 에이전트 루프"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "llm.tools.tool-schema",
@@ -7218,6 +7361,48 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.prompt.self-refine",
+    "title": "자기 개선 프롬프팅(self-refine)",
+    "en": "Self-Refine Prompting",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "모델이 낸 답을 다시 보여 주며 문제점을 짚게 하고 그 비평대로 고친 답을 내게 하는 반복 기법이다.",
+    "parent": "llm.prompt.advanced-prompt-techniques",
+    "related": [
+      "llm.prompt.prompt-chaining"
+    ],
+    "aliases": [
+      "self-refine",
+      "자기 비평 프롬프트",
+      "self-critique",
+      "셀프 리파인"
+    ],
+    "refs": [
+      "https://github.com/microsoft/generative-ai-for-beginners/blob/main/05-advanced-prompts/README.md"
+    ]
+  },
+  {
+    "id": "llm.tools.str-replace-command",
+    "title": "str_replace 명령(고유 문자열 교체)",
+    "en": "str_replace Command",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "도구 호출",
+    "summary": "파일 안에서 딱 한 곳과 일치하는 옛 문자열을 새 문자열로 바꾸는 편집 명령으로, 일치가 없거나 여럿이면 오류로 알려 다시 고르게 한다.",
+    "parent": "llm.tools.file-edit-tool",
+    "aliases": [
+      "str_replace",
+      "old_str new_str",
+      "문자열 교체 편집"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool"
+    ]
   },
   {
     "id": "llm.api.files-api",
@@ -8199,6 +8384,142 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.prompt.generated-knowledge",
+    "title": "생성 지식 프롬프팅(generated knowledge)",
+    "en": "Generated Knowledge Prompting",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "프롬프트",
+    "summary": "답에 필요한 사실이나 배경 자료를 먼저 프롬프트에 넣어 두고 그 위에서 답하게 하는 기법이다.",
+    "parent": "llm.prompt.advanced-prompt-techniques",
+    "related": [
+      "llm.prompt.grounded-answers"
+    ],
+    "aliases": [
+      "생성 지식",
+      "generated knowledge prompting",
+      "지식 생성 프롬프트"
+    ],
+    "refs": [
+      "https://github.com/microsoft/generative-ai-for-beginners/blob/main/05-advanced-prompts/README.md"
+    ]
+  },
+  {
+    "id": "llm.prompt.least-to-most",
+    "title": "최소-최대 프롬프팅(least-to-most)",
+    "en": "Least-to-Most Prompting",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "프롬프트",
+    "summary": "큰 문제를 작은 하위 문제로 나눈 뒤 쉬운 것부터 차례로 풀게 해 최종 답에 이르게 하는 기법이다.",
+    "parent": "llm.prompt.advanced-prompt-techniques",
+    "related": [
+      "llm.prompt.chain-of-thought",
+      "llm.prompt.prompt-chaining"
+    ],
+    "aliases": [
+      "least-to-most prompting",
+      "최소에서 최대로",
+      "하위 문제 분해 프롬프트"
+    ],
+    "refs": [
+      "https://github.com/microsoft/generative-ai-for-beginners/blob/main/05-advanced-prompts/README.md"
+    ]
+  },
+  {
+    "id": "llm.prompt.maieutic-prompting",
+    "title": "산파술 프롬프팅(maieutic prompting)",
+    "en": "Maieutic Prompting",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "프롬프트",
+    "summary": "답의 각 부분을 더 자세히 설명하게 해서 서로 어긋나는 설명을 버리고 일관된 답만 남기는 기법이다.",
+    "parent": "llm.prompt.advanced-prompt-techniques",
+    "related": [
+      "llm.prompt.grounded-answers"
+    ],
+    "aliases": [
+      "maieutic",
+      "마이유틱 프롬프팅",
+      "산파술 프롬프트"
+    ],
+    "refs": [
+      "https://github.com/microsoft/generative-ai-for-beginners/blob/main/05-advanced-prompts/README.md"
+    ]
+  },
+  {
+    "id": "llm.tools.schema-less-tool",
+    "title": "스키마 없는 제공 도구(Anthropic 정의 도구)",
+    "en": "Schema-less Anthropic-defined Tool",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "도구 호출",
+    "summary": "입력 형식이 모델 안에 이미 들어 있어 type과 name만 적어 넘기고 실행은 내 앱이 맡는 Claude 제공 도구로, 텍스트 편집기·bash·컴퓨터 사용 도구가 여기에 든다.",
+    "parent": "llm.tools.file-edit-tool",
+    "related": [
+      "llm.tools.tool-schema",
+      "rag.basics.client-server-tools"
+    ],
+    "aliases": [
+      "schema-less tool",
+      "Anthropic-defined tool",
+      "Anthropic 제공 도구",
+      "input_schema 없는 도구"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool",
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool"
+    ]
+  },
+  {
+    "id": "llm.tools.persistent-bash-session",
+    "title": "유지되는 bash 세션과 restart",
+    "en": "Persistent Bash Session and Restart",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "도구 호출",
+    "summary": "여러 번의 bash 도구 호출이 한 셸 프로세스를 이어 써서 작업 폴더와 환경 변수가 남고, restart 요청이 오면 그 셸을 끝내고 깨끗한 새 셸로 바꾸는 방식이다.",
+    "parent": "llm.tools.shell-tool",
+    "aliases": [
+      "bash 도구 세션",
+      "bash 세션 유지",
+      "restart: true",
+      "bash tool restart"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool"
+    ]
+  },
+  {
+    "id": "llm.tools.computer-batch-actions",
+    "title": "컴퓨터 사용 일괄 동작과 건너뛴 동작 처리",
+    "en": "Computer Use Batch Actions",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "도구 호출",
+    "summary": "한 응답에 여러 화면 동작이 오면 차례로 실행하다 첫 실패에서 멈추고, 남은 동작마다 실행하지 않았다는 오류 결과를 붙여 돌려주는 규칙이다.",
+    "parent": "llm.tools.computer-use",
+    "related": [
+      "llm.tools.parallel-tool-calls"
+    ],
+    "aliases": [
+      "computer use batch actions",
+      "일괄 화면 동작",
+      "computer use 여러 동작"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "llm.security.prompt-injection",

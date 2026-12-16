@@ -6061,6 +6061,40 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "rag.retrieval.llamaindex-ingestion-pipeline",
+    "title": "LlamaIndex 수집 파이프라인 만들기: 변환·캐시·중복 관리",
+    "en": "LlamaIndex Ingestion Pipeline",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "RAG",
+    "summary": "문서를 나누고 메타데이터를 붙이고 임베딩하는 변환 단계를 한 줄로 묶어 벡터 저장소에 넣고, 캐시와 문서 저장소로 바뀐 문서만 다시 처리하는 LlamaIndex 구성이다.",
+    "objectives": [
+      "스플리터·추출기·임베딩 모델을 transformations로 묶어 노드를 만들 수 있다",
+      "파이프라인에 벡터 저장소를 연결하고 그 저장소로 인덱스를 만들 수 있다",
+      "캐시를 저장했다 불러와 같은 변환을 다시 계산하지 않게 할 수 있다",
+      "문서 저장소를 붙여 바뀐 문서만 다시 넣고 같은 문서는 건너뛰게 할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.retrieval.llamaindex-starter"
+    ],
+    "related": [
+      "rag.retrieval.load-split",
+      "rag.retrieval.llamaindex-persist"
+    ],
+    "aliases": [
+      "IngestionPipeline",
+      "LlamaIndex 수집 파이프라인",
+      "LlamaIndex ingestion",
+      "인제스천 파이프라인"
+    ],
+    "refs": [
+      "https://developers.llamaindex.ai/python/framework/module_guides/loading/ingestion_pipeline/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
     "id": "rag.agent.node-config",
     "title": "LangGraph 노드 설정: 시간 제한·오류 처리·캐시",
     "en": "Configuring LangGraph Nodes: Timeouts, Error Handlers and Caching",
@@ -6194,6 +6228,106 @@
       "https://docs.haystack.deepset.ai/docs/custom-components",
       "https://docs.haystack.deepset.ai/docs/components"
     ]
+  },
+  {
+    "id": "rag.agent.crewai-flows",
+    "title": "CrewAI 플로로 작업 흐름 짜기: start·listen·router",
+    "en": "Building CrewAI Flows",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "데코레이터로 메서드 사이의 실행 순서와 갈래를 정하고 공유 상태에 값을 쌓아 크루와 LLM 호출을 이어 붙이는 CrewAI의 이벤트 기반 흐름이다.",
+    "objectives": [
+      "@start와 @listen으로 앞 메서드의 출력을 받아 다음 단계를 잇는 플로를 만들 수 있다",
+      "@router가 돌려준 값에 따라 다른 메서드가 실행되게 갈래를 나눌 수 있다",
+      "or_와 and_로 여러 메서드 중 하나 또는 모두가 끝났을 때 실행되게 할 수 있다",
+      "kickoff로 플로를 돌리고 마지막 출력과 상태 값을 읽을 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.crewai-first-crew"
+    ],
+    "related": [
+      "rag.agent.workflow-patterns",
+      "rag.agent.llamaindex-workflows"
+    ],
+    "aliases": [
+      "CrewAI Flows",
+      "CrewAI 플로",
+      "crewai flow",
+      "@listen 데코레이터"
+    ],
+    "refs": [
+      "https://docs.crewai.com/en/concepts/flows"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "rag.agent.pydantic-ai-tool-retries",
+    "title": "Pydantic AI 도구 재시도와 실패 처리",
+    "en": "Tool Retries and Failures in Pydantic AI",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "도구가 잘못된 인자나 일시적 문제를 만났을 때 모델에게 고쳐 다시 부르라고 알리거나, 실패로 끝내거나, 재시도 횟수를 제한하는 Pydantic AI의 방법이다.",
+    "objectives": [
+      "도구 안에서 ModelRetry를 일으켜 모델이 인자를 고쳐 다시 호출하게 할 수 있다",
+      "도구·에이전트 수준에서 재시도 한도를 정하고 어느 값이 먼저 쓰이는지 말할 수 있다",
+      "재시도가 바닥났을 때 나는 예외를 잡고, 다시 시도할 일이 아니면 ToolFailed로 끝낼 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.pydantic-ai-first-agent"
+    ],
+    "related": [
+      "rag.agent.tool-retry-middleware",
+      "rag.agent.tool-error-middleware"
+    ],
+    "aliases": [
+      "Pydantic AI 도구 재시도",
+      "Pydantic AI tool retry",
+      "ToolFailed"
+    ],
+    "refs": [
+      "https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/",
+      "https://pydantic.dev/docs/ai/tools-toolsets/tools/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "rag.vector-db.weaviate-quickstart",
+    "title": "Weaviate로 컬렉션 만들고 의미 검색·생성 질의하기",
+    "en": "Weaviate Collections, Semantic Search and Generative Queries",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "Weaviate에 벡터화 모듈을 정한 컬렉션을 만들어 객체를 한꺼번에 넣고, 글이나 벡터로 가까운 객체를 찾은 뒤 결과로 LLM 답까지 만드는 실습이다.",
+    "objectives": [
+      "Weaviate에 연결해 벡터화 설정을 정한 컬렉션을 만들고 객체를 한꺼번에 넣을 수 있다",
+      "near_text와 near_vector로 가까운 객체를 원하는 개수만큼 찾을 수 있다",
+      "generate 질의로 검색 결과를 넣은 LLM 답을 받을 수 있다"
+    ],
+    "prerequisites": [
+      "rag.embedding.similarity-search"
+    ],
+    "related": [
+      "rag.vector-db.chroma-collections",
+      "rag.vector-db.qdrant-quickstart"
+    ],
+    "aliases": [
+      "Weaviate",
+      "위비에이트",
+      "weaviate-client",
+      "Weaviate 컬렉션"
+    ],
+    "refs": [
+      "https://docs.weaviate.io/weaviate/quickstart"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "rag.vector-db.chunk",
@@ -7943,6 +8077,151 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.agent.crewai-flow-state",
+    "title": "CrewAI 플로 상태: 비구조·구조 상태",
+    "en": "CrewAI Flow State Management",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "플로의 메서드들이 함께 읽고 쓰는 self.state로, 키를 자유롭게 넣는 딕셔너리 방식과 Pydantic 모델로 모양을 정하는 방식이 있다.",
+    "parent": "rag.agent.crewai-flows",
+    "related": [
+      "rag.agent.state-reducer"
+    ],
+    "aliases": [
+      "CrewAI 플로 상태",
+      "Flow[BaseModel]",
+      "crewai flow state"
+    ],
+    "refs": [
+      "https://docs.crewai.com/en/concepts/flows"
+    ]
+  },
+  {
+    "id": "rag.agent.crewai-flow-router",
+    "title": "CrewAI 플로 라우터(@router)",
+    "en": "CrewAI Flow Router",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "메서드가 돌려준 이름표 문자열에 따라 그 이름표를 듣는 메서드만 이어서 실행되게 하는 CrewAI 플로의 갈래 데코레이터다.",
+    "parent": "rag.agent.crewai-flows",
+    "related": [
+      "rag.agent.conditional-edge",
+      "rag.agent.routing"
+    ],
+    "aliases": [
+      "@router 데코레이터",
+      "CrewAI router",
+      "CrewAI 라우터"
+    ],
+    "refs": [
+      "https://docs.crewai.com/en/concepts/flows"
+    ]
+  },
+  {
+    "id": "rag.agent.pydantic-ai-model-retry",
+    "title": "ModelRetry 예외",
+    "en": "ModelRetry",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "도구 안에서 일으키면 그 메시지가 모델에게 돌아가 인자를 고치거나 다른 도구를 고르게 하는 Pydantic AI의 재시도 요청 예외다.",
+    "parent": "rag.agent.pydantic-ai-tool-retries",
+    "aliases": [
+      "ModelRetry",
+      "raise ModelRetry",
+      "모델 재시도 요청"
+    ],
+    "refs": [
+      "https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/"
+    ]
+  },
+  {
+    "id": "rag.retrieval.ingestion-cache",
+    "title": "수집 파이프라인 캐시(IngestionCache)",
+    "en": "Ingestion Pipeline Cache",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "노드와 변환 조합마다 해시를 만들어 결과를 저장해 두고, 같은 입력이 다시 오면 계산을 건너뛰게 하는 LlamaIndex 수집 파이프라인의 캐시다.",
+    "parent": "rag.retrieval.llamaindex-ingestion-pipeline",
+    "aliases": [
+      "IngestionCache",
+      "LlamaIndex 수집 캐시",
+      "pipeline.persist"
+    ],
+    "refs": [
+      "https://developers.llamaindex.ai/python/framework/module_guides/loading/ingestion_pipeline/"
+    ]
+  },
+  {
+    "id": "rag.retrieval.ingestion-docstore-dedup",
+    "title": "문서 저장소로 바뀐 문서만 다시 넣기",
+    "en": "Docstore-based Document Deduplication",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "수집 파이프라인에 문서 저장소를 붙여 문서 id별 내용 해시를 기억하고, 바뀐 문서는 다시 처리해 벡터 저장소에 덮어쓰며 그대로인 문서는 건너뛰는 방법이다.",
+    "parent": "rag.retrieval.llamaindex-ingestion-pipeline",
+    "aliases": [
+      "LlamaIndex docstore 중복 제거",
+      "LlamaIndex document management",
+      "IngestionPipeline docstore",
+      "LlamaIndex 문서 업서트"
+    ],
+    "refs": [
+      "https://developers.llamaindex.ai/python/framework/module_guides/loading/ingestion_pipeline/"
+    ]
+  },
+  {
+    "id": "rag.vector-db.weaviate-vectorizer",
+    "title": "Weaviate 벡터화 설정(vector_config)",
+    "en": "Weaviate Vectorizer Configuration",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "컬렉션을 만들 때 Weaviate가 임베딩 모델로 직접 벡터를 만들게 할지, 미리 계산한 벡터를 객체와 함께 넣을지 정하는 설정이다.",
+    "parent": "rag.vector-db.weaviate-quickstart",
+    "related": [
+      "rag.vector-db.pinecone-integrated-embedding"
+    ],
+    "aliases": [
+      "Weaviate vectorizer",
+      "text2vec_weaviate",
+      "self_provided",
+      "Weaviate 벡터화 모듈"
+    ],
+    "refs": [
+      "https://docs.weaviate.io/weaviate/quickstart"
+    ]
+  },
+  {
+    "id": "rag.vector-db.weaviate-near-text-vector",
+    "title": "Weaviate near_text와 near_vector",
+    "en": "Weaviate near_text and near_vector",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "질문 글을 Weaviate가 벡터로 바꿔 찾는 near_text와, 직접 만든 질문 벡터로 찾는 near_vector의 두 의미 검색 질의다.",
+    "parent": "rag.vector-db.weaviate-quickstart",
+    "aliases": [
+      "near_text",
+      "near_vector",
+      "Weaviate 의미 검색"
+    ],
+    "refs": [
+      "https://docs.weaviate.io/weaviate/quickstart"
+    ]
   },
   {
     "id": "rag.retrieval.quality",
