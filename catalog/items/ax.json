@@ -11806,6 +11806,151 @@
     ]
   },
   {
+    "id": "ax.governance.xai-method-tradeoffs",
+    "title": "설명 가능 AI 방법의 손익: 자체 해석 모델과 사후 설명",
+    "en": "Explainable AI Methods: Self-Interpretable Models vs Post-Hoc Explanations",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "모델 자체가 설명이 되는 방식과 LIME·SHAP 같은 사후 설명 도구의 차이를 설명의 정확성·적용 범위·공격 위험으로 견주어 고른다.",
+    "objectives": [
+      "설명·의미 있음·설명 정확도·지식 한계라는 네 원칙이 각각 무엇을 요구하는지 구분하고, 결정 정확도와 설명 정확도가 따로 움직이는 사례를 분석할 수 있다",
+      "결정 트리·회귀 같은 자체 해석 모델과 질의만으로 만드는 사후 설명을 설명 범위(전역·지역)와 내부 접근 필요 여부로 비교해 용도에 맞는 쪽을 고를 수 있다",
+      "설명 정확도가 완전하지 않은 사후 설명을 공격자가 악용해 모델의 편향을 숨길 수 있는 경로를 설명하고 검증 방법을 정할 수 있다",
+      "설명을 제공하는 일 자체가 새 위험을 만든다는 점을 위험 관리 절차에 반영할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.governance.ai-risk-measurement"
+    ],
+    "related": [
+      "ax.governance.explainability",
+      "ml.eval.linear-coefficient-interpretation",
+      "plan.ai-ux.explanation-confidence-tradeoffs"
+    ],
+    "aliases": [
+      "설명 가능 AI 네 원칙",
+      "four principles of explainable AI",
+      "NISTIR 8312",
+      "사후 설명",
+      "post-hoc explanation",
+      "LIME SHAP 비교"
+    ],
+    "refs": [
+      "https://www.nist.gov/publications/four-principles-explainable-artificial-intelligence",
+      "https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8312.pdf"
+    ]
+  },
+  {
+    "id": "ax.governance.ai-model-anonymity",
+    "title": "AI 모델은 익명인가: 학습된 개인정보의 추출 가능성 판단",
+    "en": "Anonymity of AI Models Trained on Personal Data",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "개인정보로 학습한 모델을 익명으로 볼 수 있는지 가중치 추출과 질의 결과 두 경로의 가능성으로 따지고, 그 주장을 뒷받침할 시험과 문서를 설계한다.",
+    "objectives": [
+      "모델 매개변수에서 직접 추출될 가능성과 질의로 학습 데이터 속 개인정보를 얻을 가능성이 모두 미미해야 익명으로 본다는 기준을 근거로 모델 공개 범위를 판단할 수 있다",
+      "학습 데이터 수집 축소·필터링, 정규화·차분 프라이버시 같은 학습 방법, 출력 단계 조치가 각각 어느 추출 경로를 줄이는지 구분할 수 있다",
+      "소속·속성 추론, 되뱉기, 모델 역추론, 복원 공격 시험이 알려진 공격에 대한 내성만 증명한다는 한계를 고려해 시험 범위와 문서를 정할 수 있다",
+      "개발 단계의 위법 처리가 같은 회사·다른 회사의 배포와 익명화 뒤 배포에서 각각 어떻게 이어지는지 세 경우로 나눠 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.security.training-data-privacy-attacks",
+      "ax.governance.genai-privacy-lifecycle"
+    ],
+    "related": [
+      "ax.governance.deidentification-reidentification-risk",
+      "ax.governance.public-data-legitimate-interest",
+      "ax.security.membership-inference"
+    ],
+    "aliases": [
+      "AI 모델 익명성",
+      "AI model anonymity",
+      "EDPB Opinion 28/2024",
+      "EDPB 의견 28/2024",
+      "모델 속 개인정보"
+    ],
+    "refs": [
+      "https://www.edpb.europa.eu/our-work-tools/our-documents/opinion-board-art-64/opinion-282024-certain-data-protection-aspects_en",
+      "https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.security.atlas-threat-modeling",
+    "title": "MITRE ATLAS로 AI 공격 경로 모델링하기",
+    "en": "Threat Modeling AI Systems with MITRE ATLAS",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "ATT&CK와 같은 꼴의 전술·기법·완화책·사례 지식 기반인 ATLAS로 AI 시스템의 공격 경로를 엮고, 기법 성숙도와 사례 근거로 방어 우선순위를 정한다.",
+    "objectives": [
+      "전술(목적)·기법·하위 기법·완화책·사례의 관계를 써서 한 AI 기능의 공격 경로를 단계별로 그릴 수 있다",
+      "기법의 성숙도(가능·시연됨·실제 발생)와 사례 유형(사고·연습·연구)을 근거로 대응 우선순위를 정할 수 있다",
+      "목표·능력·지식으로 공격을 나누는 NIST 분류와 공격자 행동 순서로 엮는 ATLAS의 쓰임새를 비교해 위협 모델링 산출물에 맞게 고를 수 있다",
+      "ATLAS 데이터를 STIX·Navigator 층으로 바꿔 기존 ATT&CK 기반 탐지·보고 체계와 잇는 손익을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.security.aml-attack-taxonomy"
+    ],
+    "related": [
+      "ax.governance.cyber-ai-profile",
+      "ax.governance.ai-red-teaming"
+    ],
+    "aliases": [
+      "MITRE ATLAS",
+      "ATLAS 매트릭스",
+      "ATLAS matrix",
+      "AI 공격 전술 기법",
+      "Adversarial Threat Landscape for AI Systems"
+    ],
+    "refs": [
+      "https://atlas.mitre.org/",
+      "https://github.com/mitre-atlas/atlas-data"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.governance.high-risk-conformity-assessment",
+    "title": "고위험 AI 적합성 평가 경로 고르기(EU AI법 제43조)",
+    "en": "Conformity Assessment of High-Risk AI Systems",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "고위험 AI를 시장에 내기 전 받는 적합성 평가에서 내부 통제와 인증기관 평가 중 어느 경로가 열리는지 따지고, 변경이 재평가를 부르는 조건을 설계에 반영한다.",
+    "objectives": [
+      "생체 인식, 부속서 III의 나머지 분야, 부속서 I 제품 규제에 속하는 시스템이 각각 어떤 평가 경로를 따르는지 구분할 수 있다",
+      "조화 표준이나 공통 사양을 전부 적용했는지가 내부 통제를 고를 수 있는지를 가르는 이유를 들어 표준 적용 범위를 정할 수 있다",
+      "중대한 변경이 새 평가를 부른다는 규정과, 지속 학습 시스템이 처음 평가 때 미리 정해 기술 문서에 적은 변경은 예외라는 점을 근거로 모델 갱신 계획을 세울 수 있다"
+    ],
+    "prerequisites": [
+      "ax.governance.ai-act-risk-levels",
+      "ax.governance.high-risk-deployer-duties"
+    ],
+    "related": [
+      "ax.governance.high-risk-ai",
+      "ax.governance.high-risk-robustness-cybersecurity"
+    ],
+    "aliases": [
+      "AI Act Article 43",
+      "AI법 제43조",
+      "고위험 AI 적합성 평가",
+      "conformity assessment",
+      "AI 적합성 평가"
+    ],
+    "refs": [
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "ax.security.evasion-defense-tradeoffs",
     "title": "회피 공격 방어의 손익: 적대적 학습·무작위 평활화·형식 검증",
     "en": "Trade-offs of Evasion Attack Mitigations",
@@ -12304,6 +12449,42 @@
     ]
   },
   {
+    "id": "ax.governance.ailuminate-benchmark-design",
+    "title": "AILuminate 안전 벤치마크의 설계와 한계",
+    "en": "AI Safety Benchmark Design: AILuminate",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "위험 범주별 질문으로 모델 응답의 위험을 재는 MLCommons AILuminate의 구성을 보고, 숨긴 공식 문항·LLM을 쓰지 않는 전용 평가기·0~100 백분위 점수가 무엇을 보장하고 무엇을 놓치는지 따진다.",
+    "objectives": [
+      "열두 위험 범주와 위험을 정당화하는지·가능하게 하는지를 따로 채점하는 평가 기준이 결과 해석에 주는 영향을 설명할 수 있다",
+      "공식용 숨긴 문항과 연습용 문항을 나눈 까닭을 벤치마크 오염과 연결해 설명하고, 연습 결과로 공개 주장을 할 수 없는 이유를 들 수 있다",
+      "LLM 심판 대신 직접 학습시킨 전용 자동 평가기를 둔 선택이 같은 회사 모델 판정을 피하고 점수를 시간에 걸쳐 견줄 수 있게 하는 이점과 만들기 어려운 대가를 분석할 수 있다",
+      "Safety가 단일 턴·영어·텍스트 대 텍스트만 다룬다는 범위를 근거로 좋은 점수가 위험 없음을 뜻하지 않는 이유를 들어 결과로 할 수 있는 주장의 범위를 정할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.governance.benchmark-validity-threats"
+    ],
+    "related": [
+      "ax.governance.benchmark-uncertainty-claims",
+      "ax.governance.ai-red-teaming"
+    ],
+    "aliases": [
+      "AILuminate",
+      "MLCommons AILuminate",
+      "AI 안전 벤치마크",
+      "AI safety benchmark",
+      "AILuminate Jailbreak"
+    ],
+    "refs": [
+      "https://mlcommons.org/ailuminate/",
+      "https://arxiv.org/abs/2503.05731"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "ax.security.model-provenance",
     "title": "모델 출처 검증",
     "en": "Model Provenance",
@@ -12758,6 +12939,28 @@
     ],
     "refs": [
       "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+    ]
+  },
+  {
+    "id": "ax.governance.explanation-accuracy",
+    "title": "설명 정확도(explanation accuracy)",
+    "en": "Explanation Accuracy",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "설명이 시스템이 실제로 출력을 만든 과정을 얼마나 바르게 반영하는지를 뜻하며, 판단이 맞았는지를 보는 결정 정확도와는 다른 척도다.",
+    "parent": "ax.governance.xai-method-tradeoffs",
+    "related": [
+      "ax.governance.explainability"
+    ],
+    "aliases": [
+      "설명의 정확성",
+      "설명 정확성 원칙",
+      "explanation accuracy principle"
+    ],
+    "refs": [
+      "https://www.nist.gov/publications/four-principles-explainable-artificial-intelligence"
     ]
   },
   {
@@ -13541,5 +13744,107 @@
     "refs": [
       "https://www.nist.gov/blogs/cybersecurity-insights/privacy-attacks-federated-learning"
     ]
+  },
+  {
+    "id": "ax.governance.knowledge-limits",
+    "title": "지식 한계(knowledge limits) 원칙",
+    "en": "Knowledge Limits Principle",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "시스템이 설계된 조건 안에서, 출력에 충분한 확신이 있을 때만 답하고 그 밖에서는 한계를 알리게 하는 설명 가능 AI의 원칙이다.",
+    "parent": "ax.governance.xai-method-tradeoffs",
+    "aliases": [
+      "설계 범위 밖 입력 알리기",
+      "AI 지식 한계",
+      "out-of-scope 응답 거부"
+    ],
+    "refs": [
+      "https://www.nist.gov/publications/four-principles-explainable-artificial-intelligence"
+    ]
+  },
+  {
+    "id": "ax.governance.model-anonymity-conditions",
+    "title": "AI 모델 익명성의 두 조건",
+    "en": "Two Conditions for AI Model Anonymity",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "학습에 쓰인 개인정보가 모델에서 직접 추출될 가능성과 질의로 얻어질 가능성이 합리적 수단을 다 고려해도 미미해야 모델을 익명으로 본다는 EDPB 기준이다.",
+    "parent": "ax.governance.ai-model-anonymity",
+    "aliases": [
+      "모델 익명성 조건",
+      "anonymous AI model test",
+      "추출 가능성 미미"
+    ],
+    "refs": [
+      "https://www.edpb.europa.eu/our-work-tools/our-documents/opinion-board-art-64/opinion-282024-certain-data-protection-aspects_en"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.security.atlas-technique-maturity",
+    "title": "ATLAS 기법 성숙도(technique maturity)",
+    "en": "ATLAS Technique Maturity",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "ATLAS가 각 공격 기법에 붙이는 등급으로, 이론상 가능한지, 연구에서 시연됐는지, 실제 사고로 쓰였는지를 나타낸다.",
+    "parent": "ax.security.atlas-threat-modeling",
+    "aliases": [
+      "기법 성숙도",
+      "technique maturity",
+      "ATLAS maturity"
+    ],
+    "refs": [
+      "https://github.com/mitre-atlas/atlas-data"
+    ]
+  },
+  {
+    "id": "ax.governance.notified-body",
+    "title": "인증기관(notified body)",
+    "en": "Notified Body",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "EU 회원국이 지정해 고위험 AI의 품질 관리 체계와 기술 문서를 제3자로 평가하는 기관으로, 조화 표준을 다 적용하지 못한 생체 인식 시스템 등은 이 평가를 받아야 한다.",
+    "parent": "ax.governance.high-risk-conformity-assessment",
+    "aliases": [
+      "지정 인증기관",
+      "적합성 평가 기관",
+      "제3자 적합성 평가"
+    ],
+    "refs": [
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.governance.predetermined-changes",
+    "title": "미리 정한 변경(지속 학습 AI의 재평가 예외)",
+    "en": "Predetermined Changes for Continuously Learning AI",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "배포 뒤에도 학습하는 고위험 AI에서 처음 적합성 평가 때 미리 정해 기술 문서에 적어 둔 변경은 중대한 변경으로 보지 않아 재평가를 피하게 하는 규정이다.",
+    "parent": "ax.governance.high-risk-conformity-assessment",
+    "aliases": [
+      "사전 결정된 변경",
+      "predetermined changes",
+      "중대한 변경 예외",
+      "지속 학습 AI 재평가 예외"
+    ],
+    "refs": [
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   }
 ]

@@ -10931,6 +10931,39 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "mlops.observe.collector-load-balancing",
+    "title": "상태 있는 Collector 확장: 부하 분산 익스포터",
+    "en": "Scaling Stateful Collectors with the Load-Balancing Exporter",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "테일 샘플링처럼 한 트레이스의 스팬을 한곳에 모아야 하는 Collector를 늘릴 때, 앞단에서 트레이스 ID 해시로 보낼 곳을 고정하는 설계와 그 한계를 다룬다.",
+    "objectives": [
+      "복제본을 그냥 늘리면 테일 샘플링 결정이 갈라지고 트레이스가 끊기는 까닭을 설명할 수 있다",
+      "라우팅 키와 리졸버(static·dns·k8s)를 데이터 종류와 확장 빈도에 맞게 고를 수 있다",
+      "백엔드 수가 바뀔 때 일관 해싱으로 옮겨 가는 경로와 전파 지연이 만드는 유실 위험을 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.observe.head-tail-sampling",
+      "mlops.observe.otel-collector-resiliency"
+    ],
+    "related": [
+      "mlops.observe.tail-sampling-processor"
+    ],
+    "aliases": [
+      "loadbalancing exporter",
+      "load-balancing exporter",
+      "loadbalancingexporter",
+      "부하 분산 익스포터",
+      "상태 있는 Collector 확장"
+    ],
+    "refs": [
+      "https://opentelemetry.io/docs/collector/scaling/",
+      "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md"
+    ]
+  },
+  {
     "id": "mlops.serve.inference-optimization",
     "title": "모델 서빙과 양자화",
     "en": "Model Serving and Quantization",
@@ -11730,6 +11763,142 @@
     ],
     "refs": [
       "https://docs.feast.dev/reference/beta-on-demand-feature-view"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "mlops.serve.triton-decoupled-models",
+    "title": "Triton 분리형 모델: 요청 하나에 응답 여러 개",
+    "en": "Triton Decoupled Models",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "요청과 응답 수를 떼어 놓아 토큰 스트리밍을 가능하게 하는 Triton의 방식과, 그 대가로 생기는 프로토콜·배처·앙상블의 제약을 다룬다.",
+    "objectives": [
+      "분리형 모델에서 요청 완료를 최종 응답 플래그로 판단하는 흐름을 설명할 수 있다",
+      "HTTP와 일반 gRPC 추론이 분리형 모델을 받지 못하는 까닭을 응답 수의 약속으로 설명할 수 있다",
+      "실행 함수가 일찍 돌아올 때 생기는 과다 구독이 동적 배처와 앙상블 메모리에 주는 영향을 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.triton-batcher-design",
+      "mlops.serve.triton-ensemble-vs-bls"
+    ],
+    "related": [
+      "mlops.serve.triton-ensemble-max-inflight"
+    ],
+    "aliases": [
+      "Triton decoupled",
+      "Triton 분리 모델",
+      "decoupled model",
+      "Triton 스트리밍 응답",
+      "Triton gRPC streaming"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/decoupled_models.html",
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.kserve-local-model-cache",
+    "title": "KServe 로컬 모델 캐시: 노드 디스크에 모델 미리 받기",
+    "en": "KServe Local Model Cache",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "큰 모델을 노드의 로컬 디스크에 미리 받아 두어 파드 시작 시간을 줄이는 KServe 기능과, 노드 고정·다중 테넌트·디스크 용량의 손익을 다룬다.",
+    "objectives": [
+      "LocalModelCache·LocalModelNodeGroup·LocalModelNode가 다운로드 작업과 노드 에이전트로 캐시를 채우는 과정을 설명할 수 있다",
+      "storageUri 일치와 네임스페이스 우선 규칙으로 InferenceService가 캐시를 고르는 방식을 설명할 수 있다",
+      "스토리지 이니셜라이저·Modelcar·로컬 캐시를 시작 시간·노드 배치·격리 기준으로 비교해 고를 수 있다",
+      "경로 불일치로 다운로드가 되풀이되는 장애의 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.kserve-modelcar"
+    ],
+    "related": [
+      "mlops.serve.kserve-storage-initializer",
+      "mlops.serve.model-cold-start"
+    ],
+    "aliases": [
+      "LocalModelCache",
+      "KServe 모델 캐시",
+      "KServe local model cache",
+      "KServe 로컬 캐시",
+      "LocalModelNamespaceCache"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/model-serving/generative-inference/modelcache/localmodel"
+    ]
+  },
+  {
+    "id": "mlops.serve.dynamo-planner",
+    "title": "Dynamo 플래너: 프리필·디코드 워커 따로 늘리기",
+    "en": "NVIDIA Dynamo Planner",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "분리 서빙에서 TTFT·ITL 목표에 맞춰 프리필과 디코드 워커 수를 따로 정하는 Dynamo 자동 확장기의 예측·반응 두 고리와 한계를 다룬다.",
+    "objectives": [
+      "처리량 기반 예측 고리와 부하 기반 반응 고리가 하한과 추가분으로 함께 움직이는 방식을 설명할 수 있다",
+      "프리필은 TTFT, 디코드는 ITL을 기준으로 따로 확장하는 까닭을 분리 서빙 구조로 설명할 수 있다",
+      "조정 간격이 확장 소요 시간보다 짧거나 트래픽 분포가 치우칠 때 생기는 오판을 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.vllm-disagg-prefill"
+    ],
+    "related": [
+      "mlops.serve.ray-serve-autoscaling-pipeline",
+      "mlops.serve.kserve-autoscaling"
+    ],
+    "aliases": [
+      "Dynamo Planner",
+      "Dynamo 플래너",
+      "SLA planner",
+      "Dynamo SLA 플래너",
+      "Dynamo autoscaling"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/dynamo/latest/knowledge-base/modular-components/planner/planner-design.md",
+      "https://docs.nvidia.com/dynamo/latest/knowledge-base/modular-components/planner/overview.md"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "mlops.serve.vllm-kv-offloading",
+    "title": "vLLM KV 캐시 오프로딩: CPU·파일 계층의 손익",
+    "en": "vLLM KV Cache Offloading",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "GPU에서 밀려날 KV 블록을 호스트 메모리나 파일로 옮겨 두었다가 접두사가 맞으면 다시 올리는 vLLM 계층 캐시의 동작과 메모리·지연 손익을 다룬다.",
+    "objectives": [
+      "완료된 블록을 계층으로 저장하고 접두사 적중 때 GPU로 되올리는 흐름을 설명할 수 있다",
+      "CPU 계층 크기를 GPU KV 캐시 총량과 견주어 정해야 하는 까닭을 설명할 수 있다",
+      "청크 크기·축출 정책·요청별 적재 상한을 적중률과 프리필 지연의 손익으로 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.vllm-prefix-cache-internals"
+    ],
+    "related": [
+      "mlops.serve.sglang-hicache",
+      "mlops.serve.vllm-kv-connector",
+      "llm.internals.cache-offloading"
+    ],
+    "aliases": [
+      "vLLM KV offloading",
+      "OffloadingConnector",
+      "vLLM KV CPU 오프로드",
+      "KV offload tier"
+    ],
+    "refs": [
+      "https://docs.vllm.ai/en/latest/features/kv_offloading_usage/",
+      "https://docs.vllm.ai/en/latest/features/disagg_prefill.html"
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
@@ -12926,6 +13095,151 @@
     ],
     "refs": [
       "https://docs.feast.dev/reference/beta-on-demand-feature-view"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "mlops.serve.triton-decoupled-policy",
+    "title": "Triton decoupled 트랜잭션 정책",
+    "en": "Triton Decoupled Transaction Policy",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "모델 구성에서 켜면 요청마다 응답을 정확히 하나 내야 한다는 기본 약속을 풀어 주는 Triton 설정이다.",
+    "parent": "mlops.serve.triton-decoupled-models",
+    "aliases": [
+      "model_transaction_policy",
+      "Triton decoupled 설정",
+      "decoupled: true"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.triton-final-response-flag",
+    "title": "Triton 최종 응답 플래그",
+    "en": "Triton Final Response Flag",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "분리형 모델에서 한 요청의 응답이 모두 끝났음을 알리는 표시로, 응답이 없을 때는 빈 최종 응답으로만 받을 수 있다.",
+    "parent": "mlops.serve.triton-decoupled-models",
+    "aliases": [
+      "triton_final_response",
+      "TRITONSERVER_RESPONSE_COMPLETE_FINAL",
+      "enable_empty_final_response",
+      "Triton 최종 응답"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/decoupled_models.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.localmodel-node-group",
+    "title": "LocalModelNodeGroup(KServe 캐시 노드 묶음)",
+    "en": "LocalModelNodeGroup",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "모델을 캐시할 노드들과 그 노드의 로컬 영구 볼륨을 정하는 KServe 자원으로, 볼륨 경로가 노드 에이전트 경로와 맞아야 한다.",
+    "parent": "mlops.serve.kserve-local-model-cache",
+    "aliases": [
+      "LocalModelNodeGroup",
+      "KServe 캐시 노드 그룹",
+      "kserve-localmodelnode-agent"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/model-serving/generative-inference/modelcache/localmodel"
+    ]
+  },
+  {
+    "id": "mlops.observe.loadbalancing-routing-key",
+    "title": "routing_key(부하 분산 익스포터 라우팅 키)",
+    "en": "Load-Balancing Exporter routing_key",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "트레이스 ID·서비스 이름·지표 이름 가운데 무엇을 해시해 같은 Collector로 보낼지 정하는 값으로, 기본은 트레이스는 traceID, 로그·지표는 service다.",
+    "parent": "mlops.observe.collector-load-balancing",
+    "aliases": [
+      "Collector 라우팅 키",
+      "traceID 라우팅",
+      "loadbalancing routing key"
+    ],
+    "refs": [
+      "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md"
+    ]
+  },
+  {
+    "id": "mlops.serve.dynamo-load-throughput-scaling",
+    "title": "부하 기반·처리량 기반 확장(Dynamo 플래너 모드)",
+    "en": "Load-based and Throughput-based Scaling",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "트래픽 예측과 성능 측정으로 워커 하한을 정하는 느린 고리와, 엔진 지표로 지연 목표 위반을 보고 한 대씩 더하고 빼는 빠른 고리다.",
+    "parent": "mlops.serve.dynamo-planner",
+    "aliases": [
+      "load_adjustment_interval_seconds",
+      "throughput_adjustment_interval_seconds",
+      "Dynamo load-based scaling",
+      "Dynamo throughput-based scaling"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/dynamo/latest/knowledge-base/modular-components/planner/planner-design.md"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "mlops.serve.vllm-offload-cpu-bytes",
+    "title": "cpu_bytes_to_use(vLLM CPU 오프로드 계층 크기)",
+    "en": "vLLM cpu_bytes_to_use",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "모든 워커가 함께 쓰는 CPU 오프로드 계층의 호스트 메모리 크기로, GPU KV 캐시보다 작으면 같은 블록을 겹쳐 담는 데 그친다.",
+    "parent": "mlops.serve.vllm-kv-offloading",
+    "aliases": [
+      "cpu_bytes_to_use",
+      "vLLM 오프로드 메모리 예산",
+      "KV 오프로드 크기"
+    ],
+    "refs": [
+      "https://docs.vllm.ai/en/latest/features/kv_offloading_usage/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "mlops.serve.vllm-offload-store-trigger",
+    "title": "store_trigger(on_compute·on_preemption)",
+    "en": "vLLM Offload store_trigger",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "KV 블록을 계산이 끝나자마자 오프로드 계층에 저장할지, 선점으로 밀려날 때만 저장할지 정하는 vLLM 오프로딩 설정이다.",
+    "parent": "mlops.serve.vllm-kv-offloading",
+    "related": [
+      "mlops.serve.vllm-preemption"
+    ],
+    "aliases": [
+      "store_trigger",
+      "on_compute",
+      "on_preemption",
+      "vLLM 오프로드 저장 시점"
+    ],
+    "refs": [
+      "https://docs.vllm.ai/en/latest/features/kv_offloading_usage/"
     ],
     "volatile": true,
     "checked_at": "2026-12-16"

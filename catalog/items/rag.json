@@ -11288,6 +11288,112 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "rag.agent.mcp-cancellation-timeout",
+    "title": "MCP 요청 취소·시간 제한과 경합 처리",
+    "en": "MCP Request Cancellation, Timeouts and Race Handling",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "전송 방식마다 다른 MCP 취소 신호와 진행 알림에 기댄 시간 제한이, 취소가 응답보다 늦게 도착하는 경합 속에서 어떻게 맞물리는지 분석한다.",
+    "objectives": [
+      "Streamable HTTP에서는 응답 스트림을 닫는 것이, stdio에서는 notifications/cancelled를 보내는 것이 취소가 되는 까닭을 전송 구조로 설명할 수 있다",
+      "취소 알림이 처리 완료나 응답 전송 뒤에 도착하는 경합에서 서버와 클라이언트가 각각 무엇을 무시해야 하는지 판단하고, 부작용이 두 번 나거나 남는 장애의 원인을 찾을 수 있다",
+      "진행 알림을 받을 때마다 시간 제한을 늘리는 방식과 최대 시간 제한을 따로 두는 방식의 손익을 오작동하는 서버를 기준으로 따질 수 있다",
+      "서버가 보내는 취소 알림이 구독 스트림 종료에만 쓰인다는 규칙을 근거로 예상 밖 취소 알림을 진단할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.mcp-protocol",
+      "rag.agent.mcp-connect"
+    ],
+    "related": [
+      "rag.agent.mcp-tasks-design",
+      "rag.agent.mcp-subscriptions-design",
+      "be.async.stream-failure"
+    ],
+    "aliases": [
+      "MCP 취소",
+      "MCP cancellation",
+      "MCP 요청 시간 제한",
+      "MCP request timeout",
+      "MCP 취소 경합"
+    ],
+    "refs": [
+      "https://modelcontextprotocol.io/specification/2026-07-28/basic/utilities/cancellation",
+      "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/progress"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.embedding.matryoshka-truncation",
+    "title": "마트료시카 임베딩: 차원 자르기의 손익",
+    "en": "Matryoshka Embeddings and Dimension Truncation Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "검색 내부",
+    "summary": "여러 길이의 앞부분 차원에 같은 손실을 함께 걸어 학습한 임베딩을 짧게 잘라 쓸 때 얻는 저장·검색 이득과 잃는 품질, 그리고 얻지 못하는 것을 따진다.",
+    "objectives": [
+      "여러 차원에서 손실을 더해 학습하는 방식이 잘린 앞부분 차원에 정보를 몰아 두는 이유를 설명할 수 있다",
+      "차원을 줄였을 때의 품질 하락을 일반 모델과 마트료시카 모델 사이에서 비교해 목표 차원을 정할 수 있다",
+      "짧은 벡터로 후보를 고르고 전체 벡터로 다시 매기는 2단계 검색이 저장량·지연에 주는 손익을 따질 수 있다",
+      "차원을 잘라도 모델 추론 속도와 메모리는 줄지 않는다는 점을 근거로 병목이 어디인지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.embedding.model-tradeoffs"
+    ],
+    "related": [
+      "rag.embedding.quantization",
+      "rag.embedding.embedding-dimension"
+    ],
+    "aliases": [
+      "마트료시카 임베딩",
+      "Matryoshka embedding",
+      "MRL",
+      "Matryoshka Representation Learning",
+      "임베딩 차원 자르기"
+    ],
+    "refs": [
+      "https://sbert.net/examples/sentence_transformer/training/matryoshka/README.html"
+    ]
+  },
+  {
+    "id": "rag.embedding.inference-acceleration",
+    "title": "임베딩 추론 가속의 손익: 반정밀·ONNX·OpenVINO·int8",
+    "en": "Embedding Inference Acceleration Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "검색 내부",
+    "summary": "임베딩 모델을 반정밀도·Flash Attention·ONNX·OpenVINO·int8 양자화로 빠르게 돌릴 때 장비별 처리량 이득과 품질 손실을 재서 백엔드를 고르는 판단이다.",
+    "objectives": [
+      "GPU에서 fp16·bf16과 Flash Attention 패딩 제거가 처리량을 올리는 원리와 품질 영향을 설명할 수 있다",
+      "CPU에서 ONNX 그래프 최적화, 보정 데이터가 필요 없는 동적 int8 양자화, 보정 데이터가 필요한 OpenVINO 정적 양자화의 손익을 비교할 수 있다",
+      "같은 백엔드라도 CPU 종류에 따라 순위가 바뀐다는 점을 근거로 자기 장비·모델·입력으로 속도와 과제 품질을 함께 재는 비교 실험을 설계할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.embedding.sentence-transformers",
+      "rag.embedding.model-tradeoffs"
+    ],
+    "related": [
+      "ml.nn.onnx",
+      "rag.embedding.quantization"
+    ],
+    "aliases": [
+      "임베딩 추론 가속",
+      "embedding inference speedup",
+      "Sentence Transformers ONNX",
+      "Sentence Transformers OpenVINO",
+      "임베딩 int8 양자화 모델"
+    ],
+    "refs": [
+      "https://sbert.net/docs/sentence_transformer/usage/efficiency.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "rag.vector-db.qdrant-segment-optimizer",
     "title": "Qdrant 세그먼트와 최적화기: 색인·삭제 정리·읽기 쓰기 경합",
     "en": "Qdrant Segments and Optimizers",
@@ -12010,6 +12116,80 @@
       "https://agentclientprotocol.com/protocol/overview",
       "https://agentclientprotocol.com/protocol/v1/prompt-turn",
       "https://agentclientprotocol.com/protocol/v1/security"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.vector-db.alloydb-scann-internals",
+    "title": "AlloyDB ScaNN 색인: 트리 분할과 조정의 손익",
+    "en": "AlloyDB ScaNN Index: Tree Partitioning and Tuning Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "벡터를 여러 단의 트리로 나눠 일부 잎만 훑고 양자화 점수로 고른 후보를 다시 정렬하는 ScaNN 색인에서 잎 수·단 수·양자화가 재현율·QPS·빌드에 주는 손익을 다룬다.",
+    "objectives": [
+      "num_leaves와 max_num_levels를 행 수에 맞춰 정할 때 빌드 시간과 검색 품질 사이의 손익을 설명할 수 있다",
+      "검색할 잎 수와 재정렬 전 후보 수를 바꿔 재빌드 없이 재현율과 QPS를 맞출 수 있다",
+      "SQ8·AH·FLAT 양자화를 압축률과 재현율로 비교하고 HNSW보다 빌드 메모리가 작은 대신 데이터 분포가 바뀌면 재색인이 필요한 까닭을 판단할 수 있다",
+      "필터 검색에서 LIMIT를 못 채우는 원인을 잎 탐색 확장 상한과 함께 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.vector-index.internals",
+      "rag.vector-db.pgvector-index-build"
+    ],
+    "related": [
+      "rag.vector-db.product-quantization-internals",
+      "rag.vector-db.ivfflat-lists-probes",
+      "rag.vector-db.filtered-hnsw-internals"
+    ],
+    "aliases": [
+      "ScaNN 색인",
+      "ScaNN index",
+      "AlloyDB ScaNN",
+      "alloydb_scann",
+      "ScaNN 튜닝"
+    ],
+    "refs": [
+      "https://docs.cloud.google.com/alloydb/docs/ai/create-scann-index",
+      "https://docs.cloud.google.com/alloydb/docs/ai/best-practices-tuning-scann"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.agent.agent-server-run-resilience",
+    "title": "Agent Server 실행 보장의 내부: 한 번 할당·하트비트·재배치",
+    "en": "Agent Server Run Resilience Internals: Single Claim, Heartbeats and Sweeps",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "Agent Server가 PostgreSQL MVCC로 실행을 한 인스턴스에만 넘기고, Redis 하트비트와 주기적 스위퍼로 멈춘 실행을 다시 큐에 넣는 구조와 그 한계를 분석한다.",
+    "objectives": [
+      "긴 트랜잭션과 잠금 없이 PostgreSQL MVCC로 실행 시도를 한 인스턴스에만 넘기는 방식과 일시적 DB 오류 재시도의 의미를 설명할 수 있다",
+      "Redis에는 휘발성 메타데이터와 인스턴스 간 PubSub만 두고 지속 데이터는 PostgreSQL에 두는 설계가 장애 때 주는 손익을 따질 수 있다",
+      "정상 종료 시 끝나지 못한 실행과 강제 종료 뒤 하트비트가 끊긴 실행이 각각 어떻게 다시 큐에 들어가는지 근거로, 실행이 몇 분 뒤 처음부터 다시 도는 장애를 분석할 수 있다",
+      "실행 재배치가 노드 재실행을 부르므로 그래프 쪽 멱등성과 내구성 모드를 함께 설계해야 하는 까닭을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.agent-server-deploy",
+      "rag.agent.fault-tolerance-design"
+    ],
+    "related": [
+      "rag.agent.durability-mode",
+      "rag.agent.queue-worker-concurrency"
+    ],
+    "aliases": [
+      "Agent Server 복원력",
+      "Agent Server resilience",
+      "LangGraph 실행 재배치",
+      "Agent Server 하트비트",
+      "LangSmith Deployment 장애 복구"
+    ],
+    "refs": [
+      "https://docs.langchain.com/langsmith/scalability-and-resilience"
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
@@ -13199,6 +13379,133 @@
     ],
     "refs": [
       "https://agentclientprotocol.com/protocol/v1/prompt-turn"
+    ]
+  },
+  {
+    "id": "rag.agent.mcp-cancelled-notification",
+    "title": "MCP 취소 알림(notifications/cancelled)",
+    "en": "MCP notifications/cancelled",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "진행 중인 요청의 id와 이유를 담아 보내는 응답 없는 MCP 알림으로, stdio에서 요청을 멈추는 유일한 방법이며 이미 끝난 요청을 가리키면 조용히 무시된다.",
+    "parent": "rag.agent.mcp-cancellation-timeout",
+    "aliases": [
+      "notifications/cancelled",
+      "MCP 취소 알림",
+      "MCP cancel notification"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.agent.mcp-progress-token",
+    "title": "MCP 진행 토큰과 진행 알림(progressToken)",
+    "en": "MCP progressToken and notifications/progress",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "클라이언트가 요청 _meta에 넣는 고유한 progressToken에 맞춰 서버가 늘어나기만 하는 progress 값을 보내는 MCP 알림으로, 시간 제한 연장의 근거가 되기도 한다.",
+    "parent": "rag.agent.mcp-cancellation-timeout",
+    "aliases": [
+      "progressToken",
+      "notifications/progress",
+      "MCP 진행 알림",
+      "MCP progress notification"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.embedding.matryoshka-loss",
+    "title": "MatryoshkaLoss와 truncate_dim",
+    "en": "MatryoshkaLoss and truncate_dim",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "검색 내부",
+    "summary": "기존 손실을 감싸 matryoshka_dims에 적은 차원마다 손실을 더하는 학습 손실과, 불러온 모델이 그 길이로 잘린 임베딩을 돌려주게 하는 추론 설정이다.",
+    "parent": "rag.embedding.matryoshka-truncation",
+    "aliases": [
+      "MatryoshkaLoss",
+      "matryoshka_dims",
+      "truncate_dim",
+      "Matryoshka2dLoss"
+    ]
+  },
+  {
+    "id": "rag.vector-db.scann-leaves-to-search",
+    "title": "ScaNN 잎 수와 탐색 잎 수(num_leaves)",
+    "en": "ScaNN num_leaves and num_leaves_to_search",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "빌드 때 정하는 ScaNN 분할 수와 질의 때 훑을 분할 수로, 둘의 비율을 지키며 늘려야 데이터가 커져도 재현율과 QPS가 유지된다.",
+    "parent": "rag.vector-db.alloydb-scann-internals",
+    "aliases": [
+      "num_leaves",
+      "scann.num_leaves_to_search",
+      "ScaNN 잎 수",
+      "ScaNN 탐색 잎 수"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.vector-db.scann-pre-reordering",
+    "title": "ScaNN 재정렬 전 후보 수",
+    "en": "ScaNN pre_reordering_num_neighbors",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "양자화 점수로 먼저 고른 뒤 다시 정렬할 후보 수로, 기본은 LIMIT의 50배이며 차원이 높은 벡터에서 올리면 재현율이 오르는 대신 질의가 느려진다.",
+    "parent": "rag.vector-db.alloydb-scann-internals",
+    "aliases": [
+      "scann.pre_reordering_num_neighbors",
+      "pre_reordering_num_neighbors",
+      "ScaNN 재정렬 후보"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.agent.run-heartbeat-sweeper",
+    "title": "실행 하트비트와 스위퍼(멈춘 실행 재배치)",
+    "en": "Run Heartbeat and Sweeper",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "큐 워커가 실행 중에 Redis에 남기는 하트비트 시각을 2분마다 도는 스위퍼가 살펴, 기한이 지난 실행을 다른 인스턴스가 가져가도록 큐에 되돌리는 장치다.",
+    "parent": "rag.agent.agent-server-run-resilience",
+    "aliases": [
+      "Agent Server 스위퍼",
+      "Agent Server sweeper",
+      "실행 하트비트",
+      "run heartbeat"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.embedding.dynamic-quantized-onnx",
+    "title": "동적 양자화 ONNX 임베딩 모델(qint8)",
+    "en": "Dynamically Quantized ONNX Embedding Model",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "검색 내부",
+    "summary": "보정 데이터 없이 가중치를 int8로 바꿔 CPU 추론을 빠르게 하는 ONNX 내보내기로, arm64·avx2·avx512·avx512_vnni 가운데 CPU 명령어에 맞는 설정을 고른다.",
+    "parent": "rag.embedding.inference-acceleration",
+    "aliases": [
+      "export_dynamic_quantized_onnx_model",
+      "qint8 ONNX",
+      "ONNX 동적 양자화",
+      "dynamic quantization ONNX"
     ]
   }
 ]

@@ -1,5 +1,5 @@
 {
- "version": "0.120.0",
+ "version": "0.121.0",
  "domains": [
   {
    "prefix": "dev",
@@ -37545,6 +37545,42 @@
    "domain": "plan"
   },
   {
+   "id": "plan.basics.time-zone-scheduling-design",
+   "title": "시간대를 고려한 일정 데이터 설계",
+   "en": "Designing Date and Time Values with Time Zones",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "기획 기초",
+   "summary": "생일·영업시간·미래 회의처럼 성격이 다른 시각 값을 부동 시간과 시간대 ID 붙은 시각 중 무엇으로 저장할지 정하는 설계다.",
+   "objectives": [
+    "증분 시간·부동 시간·시간대 붙은 시각의 차이를 근거로 기능별 저장 방식을 고를 수 있다",
+    "미래 일정에 오프셋만 저장하면 규칙 변경 때 시각이 어긋나는 원인을 설명할 수 있다",
+    "서머타임 전환일의 없는 시각과 하루 더하기 계산 오류를 일정 요구사항에서 미리 짚을 수 있다"
+   ],
+   "prerequisites": [
+    "cs.data.utc-time-zones"
+   ],
+   "related": [
+    "cs.data.tz-database",
+    "cs.data.rfc3339-timestamp"
+   ],
+   "aliases": [
+    "시간대 설계",
+    "time zone design",
+    "미래 일정 저장",
+    "벽시계 시각",
+    "zoned time"
+   ],
+   "refs": [
+    "https://www.w3.org/TR/timezone/",
+    "https://www.iana.org/time-zones"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "plan"
+  },
+  {
    "id": "plan.basics.wcag2ict",
    "title": "WCAG2ICT로 앱·문서에 WCAG 적용하기",
    "en": "Applying WCAG to Non-Web ICT with WCAG2ICT",
@@ -38104,6 +38140,38 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-16",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.cldr-person-name-formatting",
+   "title": "CLDR 사람 이름 형식: 순서·길이·격식·용도",
+   "en": "CLDR Person Name Formatting",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "이름 필드와 로캘 규칙으로 성·이름 순서, 길이, 격식, 부르는 용도에 맞는 표시 형식을 고르는 CLDR 알고리즘이다.",
+   "objectives": [
+    "이름 순서가 요청 값·이름 데이터·로캘 목록 순으로 정해지는 과정을 설명할 수 있다",
+    "길이·격식·용도 조합으로 고른 패턴이 화면별로 어떻게 달라지는지 비교할 수 있다",
+    "외국 이름과 빈 필드가 표시 결과를 바꾸는 경우를 분석해 입력 양식 설계에 반영할 수 있다"
+   ],
+   "prerequisites": [
+    "plan.basics.cldr-locale-inheritance"
+   ],
+   "related": [
+    "plan.basics.bcp47-language-tags"
+   ],
+   "aliases": [
+    "사람 이름 형식",
+    "person name format",
+    "personNames",
+    "이름 표시 순서",
+    "성명 표기"
+   ],
+   "refs": [
+    "https://www.unicode.org/reports/tr35/tr35-personNames.html"
+   ],
    "domain": "plan"
   },
   {
@@ -39379,6 +39447,69 @@
    ],
    "refs": [
     "https://www.w3.org/TR/klreq/#line-head-rest"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.name-order-determination",
+   "title": "이름 순서 결정(givenFirst·surnameFirst)",
+   "en": "Name Order Determination",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "이름을 이름 먼저 쓸지 성 먼저 쓸지를 요청 값, 이름의 선호 순서, 로캘 목록 차례로 정하는 규칙이다.",
+   "parent": "plan.basics.cldr-person-name-formatting",
+   "aliases": [
+    "이름 순서",
+    "name order",
+    "nameOrderLocales",
+    "성 먼저 표기"
+   ],
+   "refs": [
+    "https://www.unicode.org/reports/tr35/tr35-personNames.html"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.floating-time",
+   "title": "부동 시간(floating time)",
+   "en": "Floating Time",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "시간대나 오프셋 없이 어디서든 같은 벽시계 값으로 읽히는 날짜·시각이다.",
+   "parent": "plan.basics.time-zone-scheduling-design",
+   "aliases": [
+    "플로팅 시간",
+    "floating time",
+    "local date-time",
+    "시간대 없는 시각"
+   ],
+   "refs": [
+    "https://www.w3.org/TR/timezone/"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.skipped-local-time",
+   "title": "서머타임 전환으로 없는 시각",
+   "en": "Nonexistent Local Time at a DST Transition",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "서머타임이 시작되는 날 시계가 건너뛰어 그 지역에서는 실제로 오지 않는 벽시계 시각이다.",
+   "parent": "plan.basics.time-zone-scheduling-design",
+   "aliases": [
+    "ghost time",
+    "skipped time",
+    "서머타임 공백 시각",
+    "DST 건너뛴 시각"
+   ],
+   "refs": [
+    "https://www.w3.org/TR/timezone/"
    ],
    "domain": "plan"
   },
@@ -50283,6 +50414,134 @@
    "domain": "be"
   },
   {
+   "id": "be.http.idle-connection-race",
+   "title": "지속 연결의 유휴 종료와 프록시 502",
+   "en": "Persistent Connection Idle Timeout Races",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "HTTP",
+   "summary": "서버가 유휴 연결을 닫는 순간 프록시나 클라이언트가 같은 연결에 새 요청을 보내는 경쟁 때문에 요청이 실패하는 원리와 타임아웃을 맞추는 법을 분석한다.",
+   "objectives": [
+    "HTTP/1.1 지속 연결에서 서버가 유휴 연결을 닫는 순간 클라이언트가 요청을 보내는 경쟁을 순서대로 설명할 수 있다",
+    "프록시의 업스트림 유휴 타임아웃과 앱 서버의 keep-alive 타임아웃을 어떤 크기 관계로 맞춰야 하는지 근거를 들어 정할 수 있다",
+    "연결이 끊긴 요청을 다시 보내도 되는 경우를 메서드의 멱등성으로 따질 수 있다",
+    "연결이 닫힌 직후 실패한 요청이 이 경쟁 때문인지 서버의 유휴 타임아웃과 요청 시각을 견주어 가려낼 수 있다"
+   ],
+   "prerequisites": [
+    "be.http.proxy-headers",
+    "be.run.workers"
+   ],
+   "aliases": [
+    "keep-alive 타임아웃 불일치",
+    "유휴 연결 경쟁",
+    "idle connection race",
+    "업스트림 연결 재사용 오류"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9112.html#section-9",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Keep-Alive",
+    "https://uvicorn.dev/settings/"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.intermediary-status",
+   "title": "Cache-Status와 Proxy-Status로 중개자 장애 읽기",
+   "en": "Diagnosing Intermediaries with Cache-Status and Proxy-Status",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "HTTP",
+   "summary": "CDN·캐시·프록시가 응답을 어떻게 다뤘는지 표준 헤더로 남겨 오류가 어느 구간에서 났는지 가려낸다.",
+   "objectives": [
+    "Cache-Status의 hit·fwd·ttl·stored 값을 읽어 캐시가 응답을 내준 이유나 원 서버로 넘긴 이유를 설명할 수 있다",
+    "Proxy-Status의 error 종류와 received-status로 502·504가 중개자 자신의 오류인지 다음 홉의 응답인지 구분할 수 있다",
+    "여러 중개자가 쌓은 목록의 순서를 따라 장애 구간을 좁힐 수 있다",
+    "캐시 키 같은 내부 정보를 외부에 드러낼 때의 보안 손익을 따질 수 있다"
+   ],
+   "prerequisites": [
+    "be.http.caching",
+    "be.http.proxy-headers"
+   ],
+   "aliases": [
+    "Cache-Status",
+    "Proxy-Status",
+    "RFC 9211",
+    "RFC 9209",
+    "중개자 상태 헤더"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9211.html",
+    "https://www.rfc-editor.org/rfc/rfc9209.html"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.pydantic.validation-performance",
+   "title": "Pydantic 검증 성능의 내부와 손익",
+   "en": "Pydantic Validation Performance Internals",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "데이터 검증",
+   "summary": "클래스 정의 때 만든 코어 스키마를 Rust 검증기가 실행하는 구조를 알고 타입 선택과 검증 방식에 따른 속도 차이를 판단한다.",
+   "objectives": [
+    "모델 정의 때 코어 스키마가 만들어지고 pydantic-core가 이를 실행하는 흐름을 설명할 수 있다",
+    "json.loads 뒤 model_validate와 model_validate_json 한 번의 차이를 근거를 들어 비교할 수 있다",
+    "TypeAdapter를 요청마다 만들면 느려지는 이유를 설명하고 고칠 수 있다",
+    "판별 유니온·구체 타입·wrap 검증기 회피가 속도와 오류 정보에 주는 손익을 따질 수 있다"
+   ],
+   "prerequisites": [
+    "be.pydantic.validators",
+    "be.run.performance"
+   ],
+   "aliases": [
+    "pydantic-core",
+    "Pydantic 성능",
+    "Pydantic performance",
+    "model_validate_json",
+    "Pydantic 코어 스키마",
+    "Pydantic core schema"
+   ],
+   "refs": [
+    "https://pydantic.dev/docs/validation/latest/concepts/performance/",
+    "https://pydantic.dev/docs/validation/latest/internals/architecture/"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.async.asgi-middleware",
+   "title": "순수 ASGI 미들웨어와 BaseHTTPMiddleware",
+   "en": "Pure ASGI Middleware versus BaseHTTPMiddleware",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "비동기·실시간",
+   "summary": "요청·응답을 감싸는 편한 미들웨어와 receive·send를 직접 감싸는 미들웨어가 문맥 전파와 제어 범위에서 어떻게 다른지 따진다.",
+   "objectives": [
+    "BaseHTTPMiddleware를 거치면 엔드포인트에서 바꾼 컨텍스트 변수가 바깥에 보이지 않는 현상을 설명할 수 있다",
+    "scope·receive·send를 감싸 응답 메시지를 고치는 순수 ASGI 미들웨어를 작성할 수 있다",
+    "동시 요청에서 미들웨어 인스턴스에 요청별 상태를 두면 생기는 문제를 찾아 고칠 수 있다",
+    "미들웨어 순서와 방식이 오류 처리·성능에 주는 손익을 근거를 들어 고를 수 있다"
+   ],
+   "prerequisites": [
+    "be.async.asgi",
+    "be.async.contextvars"
+   ],
+   "aliases": [
+    "BaseHTTPMiddleware",
+    "BaseHTTPMiddleware 한계",
+    "ASGI 미들웨어 방식 비교",
+    "BaseHTTPMiddleware contextvars"
+   ],
+   "refs": [
+    "https://starlette.dev/middleware/",
+    "https://fastapi.tiangolo.com/advanced/middleware/"
+   ],
+   "domain": "be"
+  },
+  {
    "id": "be.async.asgi",
    "title": "ASGI: 파이썬 비동기 서버의 약속",
    "en": "ASGI Specification",
@@ -50987,6 +51246,37 @@
    "domain": "be"
   },
   {
+   "id": "be.http.early-hints",
+   "title": "103 Early Hints와 서버 푸시의 손익",
+   "en": "103 Early Hints versus Server Push",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "HTTP",
+   "summary": "최종 응답 전에 힌트만 보내는 103과 자원을 직접 밀어 넣는 HTTP/2 서버 푸시를 성능과 안전성으로 비교한다.",
+   "objectives": [
+    "103 응답의 Link 헤더가 최종 응답을 구속하지 않고 브라우저의 선택에 맡겨지는 이유를 설명할 수 있다",
+    "HTTP/1.1에서 1xx를 잘못 처리하는 클라이언트 때문에 103을 HTTP/2 이상으로 제한하는 근거를 설명할 수 있다",
+    "서버 푸시는 예측이 틀리면 필요 없는 데이터가 더 중요한 응답과 대역폭을 다퉈 성능을 떨어뜨리는 반면 103은 힌트만 보내 받을지를 브라우저에 맡긴다는 차이를 따질 수 있다",
+    "응답 생성이 느린 엔드포인트에서 103을 보낼지 손익을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "be.http.versions"
+   ],
+   "aliases": [
+    "Early Hints",
+    "103 응답",
+    "얼리 힌트",
+    "103 Early Hint"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/103",
+    "https://www.rfc-editor.org/rfc/rfc8297.html",
+    "https://www.rfc-editor.org/rfc/rfc9113.html#section-8.4"
+   ],
+   "domain": "be"
+  },
+  {
    "id": "be.http.tls-term",
    "title": "TLS",
    "en": "Transport Layer Security",
@@ -51253,6 +51543,129 @@
    ],
    "refs": [
     "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.idle-timeout",
+   "title": "keep-alive 유휴 타임아웃",
+   "en": "Keep-Alive Idle Timeout",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "HTTP",
+   "summary": "지속 연결에서 아무 데이터도 오가지 않을 때 서버나 프록시가 연결을 닫기까지 기다리는 시간이다.",
+   "parent": "be.http.idle-connection-race",
+   "aliases": [
+    "timeout_keep_alive",
+    "--timeout-keep-alive",
+    "keep-alive timeout",
+    "keep-alive 유휴 시간"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Keep-Alive"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.cache-status",
+   "title": "Cache-Status 헤더",
+   "en": "Cache-Status Header",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "HTTP",
+   "summary": "경로 위의 캐시마다 적중 여부와 원 서버로 넘긴 이유를 응답에 덧붙이는 표준 헤더다.",
+   "parent": "be.http.intermediary-status",
+   "aliases": [
+    "캐시 상태 헤더",
+    "Cache-Status hit",
+    "fwd=uri-miss"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9211.html"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.proxy-status",
+   "title": "Proxy-Status 헤더",
+   "en": "Proxy-Status Header",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "HTTP",
+   "summary": "프록시나 CDN이 응답을 얻다 겪은 오류 종류와 다음 홉 정보를 알려 주는 표준 헤더다.",
+   "parent": "be.http.intermediary-status",
+   "aliases": [
+    "프록시 상태 헤더",
+    "proxy error type",
+    "received-status",
+    "Proxy-Status error"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9209.html"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.pydantic.type-adapter",
+   "title": "TypeAdapter",
+   "en": "TypeAdapter",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "데이터 검증",
+   "summary": "BaseModel이 아닌 list·TypedDict 같은 타입도 검증·직렬화하게 해 주는 Pydantic 객체로, 만들 때 스키마를 짓는 비용이 든다.",
+   "parent": "be.pydantic.validation-performance",
+   "aliases": [
+    "타입 어댑터",
+    "Pydantic TypeAdapter",
+    "TypeAdapter 재사용"
+   ],
+   "refs": [
+    "https://pydantic.dev/docs/validation/latest/concepts/type_adapter/"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.pydantic.discriminated-union",
+   "title": "Pydantic 판별 유니온",
+   "en": "Pydantic Discriminated Union",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "데이터 검증",
+   "summary": "공통 Literal 필드나 Discriminator로 유니온 멤버 하나만 골라 검증해 속도와 오류 메시지를 줄이는 Pydantic 방식이다.",
+   "parent": "be.pydantic.validation-performance",
+   "aliases": [
+    "Field(discriminator)",
+    "Pydantic Discriminator",
+    "Pydantic tagged union",
+    "Pydantic 태그 유니온"
+   ],
+   "refs": [
+    "https://pydantic.dev/docs/validation/latest/concepts/unions/"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.async.pure-asgi-middleware",
+   "title": "순수 ASGI 미들웨어",
+   "en": "Pure ASGI Middleware",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "비동기·실시간",
+   "summary": "앱을 받아 scope·receive·send로 직접 호출하며 그 사이에 끼어드는 미들웨어 작성 방식이다.",
+   "parent": "be.async.asgi-middleware",
+   "aliases": [
+    "raw ASGI middleware",
+    "ASGI 미들웨어 클래스",
+    "send 래핑"
+   ],
+   "refs": [
+    "https://starlette.dev/middleware/"
    ],
    "domain": "be"
   },
@@ -52063,6 +52476,27 @@
    ],
    "refs": [
     "https://www.rfc-editor.org/rfc/rfc9470.html"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.server-push",
+   "title": "HTTP/2 서버 푸시",
+   "en": "HTTP/2 Server Push",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "HTTP",
+   "summary": "서버가 PUSH_PROMISE로 요청을 대신 만들어 클라이언트가 묻기 전에 응답을 보내는 HTTP/2 기능이다.",
+   "parent": "be.http.early-hints",
+   "aliases": [
+    "서버 푸시",
+    "PUSH_PROMISE",
+    "SETTINGS_ENABLE_PUSH",
+    "h2 push"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9113.html#section-8.4"
    ],
    "domain": "be"
   },
@@ -104409,6 +104843,115 @@
    "domain": "rag"
   },
   {
+   "id": "rag.agent.mcp-cancellation-timeout",
+   "title": "MCP 요청 취소·시간 제한과 경합 처리",
+   "en": "MCP Request Cancellation, Timeouts and Race Handling",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "에이전트",
+   "summary": "전송 방식마다 다른 MCP 취소 신호와 진행 알림에 기댄 시간 제한이, 취소가 응답보다 늦게 도착하는 경합 속에서 어떻게 맞물리는지 분석한다.",
+   "objectives": [
+    "Streamable HTTP에서는 응답 스트림을 닫는 것이, stdio에서는 notifications/cancelled를 보내는 것이 취소가 되는 까닭을 전송 구조로 설명할 수 있다",
+    "취소 알림이 처리 완료나 응답 전송 뒤에 도착하는 경합에서 서버와 클라이언트가 각각 무엇을 무시해야 하는지 판단하고, 부작용이 두 번 나거나 남는 장애의 원인을 찾을 수 있다",
+    "진행 알림을 받을 때마다 시간 제한을 늘리는 방식과 최대 시간 제한을 따로 두는 방식의 손익을 오작동하는 서버를 기준으로 따질 수 있다",
+    "서버가 보내는 취소 알림이 구독 스트림 종료에만 쓰인다는 규칙을 근거로 예상 밖 취소 알림을 진단할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.agent.mcp-protocol",
+    "rag.agent.mcp-connect"
+   ],
+   "related": [
+    "rag.agent.mcp-tasks-design",
+    "rag.agent.mcp-subscriptions-design",
+    "be.async.stream-failure"
+   ],
+   "aliases": [
+    "MCP 취소",
+    "MCP cancellation",
+    "MCP 요청 시간 제한",
+    "MCP request timeout",
+    "MCP 취소 경합"
+   ],
+   "refs": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/utilities/cancellation",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/progress"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.embedding.matryoshka-truncation",
+   "title": "마트료시카 임베딩: 차원 자르기의 손익",
+   "en": "Matryoshka Embeddings and Dimension Truncation Trade-offs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "검색 내부",
+   "summary": "여러 길이의 앞부분 차원에 같은 손실을 함께 걸어 학습한 임베딩을 짧게 잘라 쓸 때 얻는 저장·검색 이득과 잃는 품질, 그리고 얻지 못하는 것을 따진다.",
+   "objectives": [
+    "여러 차원에서 손실을 더해 학습하는 방식이 잘린 앞부분 차원에 정보를 몰아 두는 이유를 설명할 수 있다",
+    "차원을 줄였을 때의 품질 하락을 일반 모델과 마트료시카 모델 사이에서 비교해 목표 차원을 정할 수 있다",
+    "짧은 벡터로 후보를 고르고 전체 벡터로 다시 매기는 2단계 검색이 저장량·지연에 주는 손익을 따질 수 있다",
+    "차원을 잘라도 모델 추론 속도와 메모리는 줄지 않는다는 점을 근거로 병목이 어디인지 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.embedding.model-tradeoffs"
+   ],
+   "related": [
+    "rag.embedding.quantization",
+    "rag.embedding.embedding-dimension"
+   ],
+   "aliases": [
+    "마트료시카 임베딩",
+    "Matryoshka embedding",
+    "MRL",
+    "Matryoshka Representation Learning",
+    "임베딩 차원 자르기"
+   ],
+   "refs": [
+    "https://sbert.net/examples/sentence_transformer/training/matryoshka/README.html"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.embedding.inference-acceleration",
+   "title": "임베딩 추론 가속의 손익: 반정밀·ONNX·OpenVINO·int8",
+   "en": "Embedding Inference Acceleration Trade-offs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "검색 내부",
+   "summary": "임베딩 모델을 반정밀도·Flash Attention·ONNX·OpenVINO·int8 양자화로 빠르게 돌릴 때 장비별 처리량 이득과 품질 손실을 재서 백엔드를 고르는 판단이다.",
+   "objectives": [
+    "GPU에서 fp16·bf16과 Flash Attention 패딩 제거가 처리량을 올리는 원리와 품질 영향을 설명할 수 있다",
+    "CPU에서 ONNX 그래프 최적화, 보정 데이터가 필요 없는 동적 int8 양자화, 보정 데이터가 필요한 OpenVINO 정적 양자화의 손익을 비교할 수 있다",
+    "같은 백엔드라도 CPU 종류에 따라 순위가 바뀐다는 점을 근거로 자기 장비·모델·입력으로 속도와 과제 품질을 함께 재는 비교 실험을 설계할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.embedding.sentence-transformers",
+    "rag.embedding.model-tradeoffs"
+   ],
+   "related": [
+    "ml.nn.onnx",
+    "rag.embedding.quantization"
+   ],
+   "aliases": [
+    "임베딩 추론 가속",
+    "embedding inference speedup",
+    "Sentence Transformers ONNX",
+    "Sentence Transformers OpenVINO",
+    "임베딩 int8 양자화 모델"
+   ],
+   "refs": [
+    "https://sbert.net/docs/sentence_transformer/usage/efficiency.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
    "id": "rag.vector-db.qdrant-segment-optimizer",
    "title": "Qdrant 세그먼트와 최적화기: 색인·삭제 정리·읽기 쓰기 경합",
    "en": "Qdrant Segments and Optimizers",
@@ -105151,6 +105694,82 @@
     "https://agentclientprotocol.com/protocol/overview",
     "https://agentclientprotocol.com/protocol/v1/prompt-turn",
     "https://agentclientprotocol.com/protocol/v1/security"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.alloydb-scann-internals",
+   "title": "AlloyDB ScaNN 색인: 트리 분할과 조정의 손익",
+   "en": "AlloyDB ScaNN Index: Tree Partitioning and Tuning Trade-offs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "벡터 DB",
+   "summary": "벡터를 여러 단의 트리로 나눠 일부 잎만 훑고 양자화 점수로 고른 후보를 다시 정렬하는 ScaNN 색인에서 잎 수·단 수·양자화가 재현율·QPS·빌드에 주는 손익을 다룬다.",
+   "objectives": [
+    "num_leaves와 max_num_levels를 행 수에 맞춰 정할 때 빌드 시간과 검색 품질 사이의 손익을 설명할 수 있다",
+    "검색할 잎 수와 재정렬 전 후보 수를 바꿔 재빌드 없이 재현율과 QPS를 맞출 수 있다",
+    "SQ8·AH·FLAT 양자화를 압축률과 재현율로 비교하고 HNSW보다 빌드 메모리가 작은 대신 데이터 분포가 바뀌면 재색인이 필요한 까닭을 판단할 수 있다",
+    "필터 검색에서 LIMIT를 못 채우는 원인을 잎 탐색 확장 상한과 함께 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.vector-index.internals",
+    "rag.vector-db.pgvector-index-build"
+   ],
+   "related": [
+    "rag.vector-db.product-quantization-internals",
+    "rag.vector-db.ivfflat-lists-probes",
+    "rag.vector-db.filtered-hnsw-internals"
+   ],
+   "aliases": [
+    "ScaNN 색인",
+    "ScaNN index",
+    "AlloyDB ScaNN",
+    "alloydb_scann",
+    "ScaNN 튜닝"
+   ],
+   "refs": [
+    "https://docs.cloud.google.com/alloydb/docs/ai/create-scann-index",
+    "https://docs.cloud.google.com/alloydb/docs/ai/best-practices-tuning-scann"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.agent-server-run-resilience",
+   "title": "Agent Server 실행 보장의 내부: 한 번 할당·하트비트·재배치",
+   "en": "Agent Server Run Resilience Internals: Single Claim, Heartbeats and Sweeps",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "Agent Server가 PostgreSQL MVCC로 실행을 한 인스턴스에만 넘기고, Redis 하트비트와 주기적 스위퍼로 멈춘 실행을 다시 큐에 넣는 구조와 그 한계를 분석한다.",
+   "objectives": [
+    "긴 트랜잭션과 잠금 없이 PostgreSQL MVCC로 실행 시도를 한 인스턴스에만 넘기는 방식과 일시적 DB 오류 재시도의 의미를 설명할 수 있다",
+    "Redis에는 휘발성 메타데이터와 인스턴스 간 PubSub만 두고 지속 데이터는 PostgreSQL에 두는 설계가 장애 때 주는 손익을 따질 수 있다",
+    "정상 종료 시 끝나지 못한 실행과 강제 종료 뒤 하트비트가 끊긴 실행이 각각 어떻게 다시 큐에 들어가는지 근거로, 실행이 몇 분 뒤 처음부터 다시 도는 장애를 분석할 수 있다",
+    "실행 재배치가 노드 재실행을 부르므로 그래프 쪽 멱등성과 내구성 모드를 함께 설계해야 하는 까닭을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.agent.agent-server-deploy",
+    "rag.agent.fault-tolerance-design"
+   ],
+   "related": [
+    "rag.agent.durability-mode",
+    "rag.agent.queue-worker-concurrency"
+   ],
+   "aliases": [
+    "Agent Server 복원력",
+    "Agent Server resilience",
+    "LangGraph 실행 재배치",
+    "Agent Server 하트비트",
+    "LangSmith Deployment 장애 복구"
+   ],
+   "refs": [
+    "https://docs.langchain.com/langsmith/scalability-and-resilience"
    ],
    "volatile": true,
    "checked_at": "2026-12-16",
@@ -106395,6 +107014,140 @@
    ],
    "refs": [
     "https://agentclientprotocol.com/protocol/v1/prompt-turn"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.mcp-cancelled-notification",
+   "title": "MCP 취소 알림(notifications/cancelled)",
+   "en": "MCP notifications/cancelled",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "진행 중인 요청의 id와 이유를 담아 보내는 응답 없는 MCP 알림으로, stdio에서 요청을 멈추는 유일한 방법이며 이미 끝난 요청을 가리키면 조용히 무시된다.",
+   "parent": "rag.agent.mcp-cancellation-timeout",
+   "aliases": [
+    "notifications/cancelled",
+    "MCP 취소 알림",
+    "MCP cancel notification"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.mcp-progress-token",
+   "title": "MCP 진행 토큰과 진행 알림(progressToken)",
+   "en": "MCP progressToken and notifications/progress",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "클라이언트가 요청 _meta에 넣는 고유한 progressToken에 맞춰 서버가 늘어나기만 하는 progress 값을 보내는 MCP 알림으로, 시간 제한 연장의 근거가 되기도 한다.",
+   "parent": "rag.agent.mcp-cancellation-timeout",
+   "aliases": [
+    "progressToken",
+    "notifications/progress",
+    "MCP 진행 알림",
+    "MCP progress notification"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.embedding.matryoshka-loss",
+   "title": "MatryoshkaLoss와 truncate_dim",
+   "en": "MatryoshkaLoss and truncate_dim",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "검색 내부",
+   "summary": "기존 손실을 감싸 matryoshka_dims에 적은 차원마다 손실을 더하는 학습 손실과, 불러온 모델이 그 길이로 잘린 임베딩을 돌려주게 하는 추론 설정이다.",
+   "parent": "rag.embedding.matryoshka-truncation",
+   "aliases": [
+    "MatryoshkaLoss",
+    "matryoshka_dims",
+    "truncate_dim",
+    "Matryoshka2dLoss"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.scann-leaves-to-search",
+   "title": "ScaNN 잎 수와 탐색 잎 수(num_leaves)",
+   "en": "ScaNN num_leaves and num_leaves_to_search",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "벡터 DB",
+   "summary": "빌드 때 정하는 ScaNN 분할 수와 질의 때 훑을 분할 수로, 둘의 비율을 지키며 늘려야 데이터가 커져도 재현율과 QPS가 유지된다.",
+   "parent": "rag.vector-db.alloydb-scann-internals",
+   "aliases": [
+    "num_leaves",
+    "scann.num_leaves_to_search",
+    "ScaNN 잎 수",
+    "ScaNN 탐색 잎 수"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.scann-pre-reordering",
+   "title": "ScaNN 재정렬 전 후보 수",
+   "en": "ScaNN pre_reordering_num_neighbors",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "벡터 DB",
+   "summary": "양자화 점수로 먼저 고른 뒤 다시 정렬할 후보 수로, 기본은 LIMIT의 50배이며 차원이 높은 벡터에서 올리면 재현율이 오르는 대신 질의가 느려진다.",
+   "parent": "rag.vector-db.alloydb-scann-internals",
+   "aliases": [
+    "scann.pre_reordering_num_neighbors",
+    "pre_reordering_num_neighbors",
+    "ScaNN 재정렬 후보"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.run-heartbeat-sweeper",
+   "title": "실행 하트비트와 스위퍼(멈춘 실행 재배치)",
+   "en": "Run Heartbeat and Sweeper",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "큐 워커가 실행 중에 Redis에 남기는 하트비트 시각을 2분마다 도는 스위퍼가 살펴, 기한이 지난 실행을 다른 인스턴스가 가져가도록 큐에 되돌리는 장치다.",
+   "parent": "rag.agent.agent-server-run-resilience",
+   "aliases": [
+    "Agent Server 스위퍼",
+    "Agent Server sweeper",
+    "실행 하트비트",
+    "run heartbeat"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.embedding.dynamic-quantized-onnx",
+   "title": "동적 양자화 ONNX 임베딩 모델(qint8)",
+   "en": "Dynamically Quantized ONNX Embedding Model",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "검색 내부",
+   "summary": "보정 데이터 없이 가중치를 int8로 바꿔 CPU 추론을 빠르게 하는 ONNX 내보내기로, arm64·avx2·avx512·avx512_vnni 가운데 CPU 명령어에 맞는 설정을 고른다.",
+   "parent": "rag.embedding.inference-acceleration",
+   "aliases": [
+    "export_dynamic_quantized_onnx_model",
+    "qint8 ONNX",
+    "ONNX 동적 양자화",
+    "dynamic quantization ONNX"
    ],
    "domain": "rag"
   },
@@ -118642,6 +119395,155 @@
    "domain": "ax"
   },
   {
+   "id": "ax.governance.xai-method-tradeoffs",
+   "title": "설명 가능 AI 방법의 손익: 자체 해석 모델과 사후 설명",
+   "en": "Explainable AI Methods: Self-Interpretable Models vs Post-Hoc Explanations",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "모델 자체가 설명이 되는 방식과 LIME·SHAP 같은 사후 설명 도구의 차이를 설명의 정확성·적용 범위·공격 위험으로 견주어 고른다.",
+   "objectives": [
+    "설명·의미 있음·설명 정확도·지식 한계라는 네 원칙이 각각 무엇을 요구하는지 구분하고, 결정 정확도와 설명 정확도가 따로 움직이는 사례를 분석할 수 있다",
+    "결정 트리·회귀 같은 자체 해석 모델과 질의만으로 만드는 사후 설명을 설명 범위(전역·지역)와 내부 접근 필요 여부로 비교해 용도에 맞는 쪽을 고를 수 있다",
+    "설명 정확도가 완전하지 않은 사후 설명을 공격자가 악용해 모델의 편향을 숨길 수 있는 경로를 설명하고 검증 방법을 정할 수 있다",
+    "설명을 제공하는 일 자체가 새 위험을 만든다는 점을 위험 관리 절차에 반영할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.governance.ai-risk-measurement"
+   ],
+   "related": [
+    "ax.governance.explainability",
+    "ml.eval.linear-coefficient-interpretation",
+    "plan.ai-ux.explanation-confidence-tradeoffs"
+   ],
+   "aliases": [
+    "설명 가능 AI 네 원칙",
+    "four principles of explainable AI",
+    "NISTIR 8312",
+    "사후 설명",
+    "post-hoc explanation",
+    "LIME SHAP 비교"
+   ],
+   "refs": [
+    "https://www.nist.gov/publications/four-principles-explainable-artificial-intelligence",
+    "https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8312.pdf"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.ai-model-anonymity",
+   "title": "AI 모델은 익명인가: 학습된 개인정보의 추출 가능성 판단",
+   "en": "Anonymity of AI Models Trained on Personal Data",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "개인정보로 학습한 모델을 익명으로 볼 수 있는지 가중치 추출과 질의 결과 두 경로의 가능성으로 따지고, 그 주장을 뒷받침할 시험과 문서를 설계한다.",
+   "objectives": [
+    "모델 매개변수에서 직접 추출될 가능성과 질의로 학습 데이터 속 개인정보를 얻을 가능성이 모두 미미해야 익명으로 본다는 기준을 근거로 모델 공개 범위를 판단할 수 있다",
+    "학습 데이터 수집 축소·필터링, 정규화·차분 프라이버시 같은 학습 방법, 출력 단계 조치가 각각 어느 추출 경로를 줄이는지 구분할 수 있다",
+    "소속·속성 추론, 되뱉기, 모델 역추론, 복원 공격 시험이 알려진 공격에 대한 내성만 증명한다는 한계를 고려해 시험 범위와 문서를 정할 수 있다",
+    "개발 단계의 위법 처리가 같은 회사·다른 회사의 배포와 익명화 뒤 배포에서 각각 어떻게 이어지는지 세 경우로 나눠 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.security.training-data-privacy-attacks",
+    "ax.governance.genai-privacy-lifecycle"
+   ],
+   "related": [
+    "ax.governance.deidentification-reidentification-risk",
+    "ax.governance.public-data-legitimate-interest",
+    "ax.security.membership-inference"
+   ],
+   "aliases": [
+    "AI 모델 익명성",
+    "AI model anonymity",
+    "EDPB Opinion 28/2024",
+    "EDPB 의견 28/2024",
+    "모델 속 개인정보"
+   ],
+   "refs": [
+    "https://www.edpb.europa.eu/our-work-tools/our-documents/opinion-board-art-64/opinion-282024-certain-data-protection-aspects_en",
+    "https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.atlas-threat-modeling",
+   "title": "MITRE ATLAS로 AI 공격 경로 모델링하기",
+   "en": "Threat Modeling AI Systems with MITRE ATLAS",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "ATT&CK와 같은 꼴의 전술·기법·완화책·사례 지식 기반인 ATLAS로 AI 시스템의 공격 경로를 엮고, 기법 성숙도와 사례 근거로 방어 우선순위를 정한다.",
+   "objectives": [
+    "전술(목적)·기법·하위 기법·완화책·사례의 관계를 써서 한 AI 기능의 공격 경로를 단계별로 그릴 수 있다",
+    "기법의 성숙도(가능·시연됨·실제 발생)와 사례 유형(사고·연습·연구)을 근거로 대응 우선순위를 정할 수 있다",
+    "목표·능력·지식으로 공격을 나누는 NIST 분류와 공격자 행동 순서로 엮는 ATLAS의 쓰임새를 비교해 위협 모델링 산출물에 맞게 고를 수 있다",
+    "ATLAS 데이터를 STIX·Navigator 층으로 바꿔 기존 ATT&CK 기반 탐지·보고 체계와 잇는 손익을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.security.aml-attack-taxonomy"
+   ],
+   "related": [
+    "ax.governance.cyber-ai-profile",
+    "ax.governance.ai-red-teaming"
+   ],
+   "aliases": [
+    "MITRE ATLAS",
+    "ATLAS 매트릭스",
+    "ATLAS matrix",
+    "AI 공격 전술 기법",
+    "Adversarial Threat Landscape for AI Systems"
+   ],
+   "refs": [
+    "https://atlas.mitre.org/",
+    "https://github.com/mitre-atlas/atlas-data"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.high-risk-conformity-assessment",
+   "title": "고위험 AI 적합성 평가 경로 고르기(EU AI법 제43조)",
+   "en": "Conformity Assessment of High-Risk AI Systems",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "고위험 AI를 시장에 내기 전 받는 적합성 평가에서 내부 통제와 인증기관 평가 중 어느 경로가 열리는지 따지고, 변경이 재평가를 부르는 조건을 설계에 반영한다.",
+   "objectives": [
+    "생체 인식, 부속서 III의 나머지 분야, 부속서 I 제품 규제에 속하는 시스템이 각각 어떤 평가 경로를 따르는지 구분할 수 있다",
+    "조화 표준이나 공통 사양을 전부 적용했는지가 내부 통제를 고를 수 있는지를 가르는 이유를 들어 표준 적용 범위를 정할 수 있다",
+    "중대한 변경이 새 평가를 부른다는 규정과, 지속 학습 시스템이 처음 평가 때 미리 정해 기술 문서에 적은 변경은 예외라는 점을 근거로 모델 갱신 계획을 세울 수 있다"
+   ],
+   "prerequisites": [
+    "ax.governance.ai-act-risk-levels",
+    "ax.governance.high-risk-deployer-duties"
+   ],
+   "related": [
+    "ax.governance.high-risk-ai",
+    "ax.governance.high-risk-robustness-cybersecurity"
+   ],
+   "aliases": [
+    "AI Act Article 43",
+    "AI법 제43조",
+    "고위험 AI 적합성 평가",
+    "conformity assessment",
+    "AI 적합성 평가"
+   ],
+   "refs": [
+    "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
    "id": "ax.security.evasion-defense-tradeoffs",
    "title": "회피 공격 방어의 손익: 적대적 학습·무작위 평활화·형식 검증",
    "en": "Trade-offs of Evasion Attack Mitigations",
@@ -119154,6 +120056,43 @@
    "domain": "ax"
   },
   {
+   "id": "ax.governance.ailuminate-benchmark-design",
+   "title": "AILuminate 안전 벤치마크의 설계와 한계",
+   "en": "AI Safety Benchmark Design: AILuminate",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "위험 범주별 질문으로 모델 응답의 위험을 재는 MLCommons AILuminate의 구성을 보고, 숨긴 공식 문항·LLM을 쓰지 않는 전용 평가기·0~100 백분위 점수가 무엇을 보장하고 무엇을 놓치는지 따진다.",
+   "objectives": [
+    "열두 위험 범주와 위험을 정당화하는지·가능하게 하는지를 따로 채점하는 평가 기준이 결과 해석에 주는 영향을 설명할 수 있다",
+    "공식용 숨긴 문항과 연습용 문항을 나눈 까닭을 벤치마크 오염과 연결해 설명하고, 연습 결과로 공개 주장을 할 수 없는 이유를 들 수 있다",
+    "LLM 심판 대신 직접 학습시킨 전용 자동 평가기를 둔 선택이 같은 회사 모델 판정을 피하고 점수를 시간에 걸쳐 견줄 수 있게 하는 이점과 만들기 어려운 대가를 분석할 수 있다",
+    "Safety가 단일 턴·영어·텍스트 대 텍스트만 다룬다는 범위를 근거로 좋은 점수가 위험 없음을 뜻하지 않는 이유를 들어 결과로 할 수 있는 주장의 범위를 정할 수 있다"
+   ],
+   "prerequisites": [
+    "ax.governance.benchmark-validity-threats"
+   ],
+   "related": [
+    "ax.governance.benchmark-uncertainty-claims",
+    "ax.governance.ai-red-teaming"
+   ],
+   "aliases": [
+    "AILuminate",
+    "MLCommons AILuminate",
+    "AI 안전 벤치마크",
+    "AI safety benchmark",
+    "AILuminate Jailbreak"
+   ],
+   "refs": [
+    "https://mlcommons.org/ailuminate/",
+    "https://arxiv.org/abs/2503.05731"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
    "id": "ax.security.model-provenance",
    "title": "모델 출처 검증",
    "en": "Model Provenance",
@@ -119628,6 +120567,29 @@
    ],
    "refs": [
     "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.explanation-accuracy",
+   "title": "설명 정확도(explanation accuracy)",
+   "en": "Explanation Accuracy",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "설명이 시스템이 실제로 출력을 만든 과정을 얼마나 바르게 반영하는지를 뜻하며, 판단이 맞았는지를 보는 결정 정확도와는 다른 척도다.",
+   "parent": "ax.governance.xai-method-tradeoffs",
+   "related": [
+    "ax.governance.explainability"
+   ],
+   "aliases": [
+    "설명의 정확성",
+    "설명 정확성 원칙",
+    "explanation accuracy principle"
+   ],
+   "refs": [
+    "https://www.nist.gov/publications/four-principles-explainable-artificial-intelligence"
    ],
    "domain": "ax"
   },
@@ -120449,6 +121411,113 @@
    "refs": [
     "https://www.nist.gov/blogs/cybersecurity-insights/privacy-attacks-federated-learning"
    ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.knowledge-limits",
+   "title": "지식 한계(knowledge limits) 원칙",
+   "en": "Knowledge Limits Principle",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "시스템이 설계된 조건 안에서, 출력에 충분한 확신이 있을 때만 답하고 그 밖에서는 한계를 알리게 하는 설명 가능 AI의 원칙이다.",
+   "parent": "ax.governance.xai-method-tradeoffs",
+   "aliases": [
+    "설계 범위 밖 입력 알리기",
+    "AI 지식 한계",
+    "out-of-scope 응답 거부"
+   ],
+   "refs": [
+    "https://www.nist.gov/publications/four-principles-explainable-artificial-intelligence"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.model-anonymity-conditions",
+   "title": "AI 모델 익명성의 두 조건",
+   "en": "Two Conditions for AI Model Anonymity",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "학습에 쓰인 개인정보가 모델에서 직접 추출될 가능성과 질의로 얻어질 가능성이 합리적 수단을 다 고려해도 미미해야 모델을 익명으로 본다는 EDPB 기준이다.",
+   "parent": "ax.governance.ai-model-anonymity",
+   "aliases": [
+    "모델 익명성 조건",
+    "anonymous AI model test",
+    "추출 가능성 미미"
+   ],
+   "refs": [
+    "https://www.edpb.europa.eu/our-work-tools/our-documents/opinion-board-art-64/opinion-282024-certain-data-protection-aspects_en"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.atlas-technique-maturity",
+   "title": "ATLAS 기법 성숙도(technique maturity)",
+   "en": "ATLAS Technique Maturity",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "ATLAS가 각 공격 기법에 붙이는 등급으로, 이론상 가능한지, 연구에서 시연됐는지, 실제 사고로 쓰였는지를 나타낸다.",
+   "parent": "ax.security.atlas-threat-modeling",
+   "aliases": [
+    "기법 성숙도",
+    "technique maturity",
+    "ATLAS maturity"
+   ],
+   "refs": [
+    "https://github.com/mitre-atlas/atlas-data"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.notified-body",
+   "title": "인증기관(notified body)",
+   "en": "Notified Body",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "EU 회원국이 지정해 고위험 AI의 품질 관리 체계와 기술 문서를 제3자로 평가하는 기관으로, 조화 표준을 다 적용하지 못한 생체 인식 시스템 등은 이 평가를 받아야 한다.",
+   "parent": "ax.governance.high-risk-conformity-assessment",
+   "aliases": [
+    "지정 인증기관",
+    "적합성 평가 기관",
+    "제3자 적합성 평가"
+   ],
+   "refs": [
+    "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.predetermined-changes",
+   "title": "미리 정한 변경(지속 학습 AI의 재평가 예외)",
+   "en": "Predetermined Changes for Continuously Learning AI",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "배포 뒤에도 학습하는 고위험 AI에서 처음 적합성 평가 때 미리 정해 기술 문서에 적어 둔 변경은 중대한 변경으로 보지 않아 재평가를 피하게 하는 규정이다.",
+   "parent": "ax.governance.high-risk-conformity-assessment",
+   "aliases": [
+    "사전 결정된 변경",
+    "predetermined changes",
+    "중대한 변경 예외",
+    "지속 학습 AI 재평가 예외"
+   ],
+   "refs": [
+    "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "ax"
   },
   {
@@ -158364,6 +159433,40 @@
    "domain": "mlops"
   },
   {
+   "id": "mlops.observe.collector-load-balancing",
+   "title": "상태 있는 Collector 확장: 부하 분산 익스포터",
+   "en": "Scaling Stateful Collectors with the Load-Balancing Exporter",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "테일 샘플링처럼 한 트레이스의 스팬을 한곳에 모아야 하는 Collector를 늘릴 때, 앞단에서 트레이스 ID 해시로 보낼 곳을 고정하는 설계와 그 한계를 다룬다.",
+   "objectives": [
+    "복제본을 그냥 늘리면 테일 샘플링 결정이 갈라지고 트레이스가 끊기는 까닭을 설명할 수 있다",
+    "라우팅 키와 리졸버(static·dns·k8s)를 데이터 종류와 확장 빈도에 맞게 고를 수 있다",
+    "백엔드 수가 바뀔 때 일관 해싱으로 옮겨 가는 경로와 전파 지연이 만드는 유실 위험을 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.observe.head-tail-sampling",
+    "mlops.observe.otel-collector-resiliency"
+   ],
+   "related": [
+    "mlops.observe.tail-sampling-processor"
+   ],
+   "aliases": [
+    "loadbalancing exporter",
+    "load-balancing exporter",
+    "loadbalancingexporter",
+    "부하 분산 익스포터",
+    "상태 있는 Collector 확장"
+   ],
+   "refs": [
+    "https://opentelemetry.io/docs/collector/scaling/",
+    "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md"
+   ],
+   "domain": "mlops"
+  },
+  {
    "id": "mlops.serve.inference-optimization",
    "title": "모델 서빙과 양자화",
    "en": "Model Serving and Quantization",
@@ -159187,6 +160290,146 @@
    ],
    "refs": [
     "https://docs.feast.dev/reference/beta-on-demand-feature-view"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.triton-decoupled-models",
+   "title": "Triton 분리형 모델: 요청 하나에 응답 여러 개",
+   "en": "Triton Decoupled Models",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "요청과 응답 수를 떼어 놓아 토큰 스트리밍을 가능하게 하는 Triton의 방식과, 그 대가로 생기는 프로토콜·배처·앙상블의 제약을 다룬다.",
+   "objectives": [
+    "분리형 모델에서 요청 완료를 최종 응답 플래그로 판단하는 흐름을 설명할 수 있다",
+    "HTTP와 일반 gRPC 추론이 분리형 모델을 받지 못하는 까닭을 응답 수의 약속으로 설명할 수 있다",
+    "실행 함수가 일찍 돌아올 때 생기는 과다 구독이 동적 배처와 앙상블 메모리에 주는 영향을 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.serve.triton-batcher-design",
+    "mlops.serve.triton-ensemble-vs-bls"
+   ],
+   "related": [
+    "mlops.serve.triton-ensemble-max-inflight"
+   ],
+   "aliases": [
+    "Triton decoupled",
+    "Triton 분리 모델",
+    "decoupled model",
+    "Triton 스트리밍 응답",
+    "Triton gRPC streaming"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/decoupled_models.html",
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.kserve-local-model-cache",
+   "title": "KServe 로컬 모델 캐시: 노드 디스크에 모델 미리 받기",
+   "en": "KServe Local Model Cache",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "큰 모델을 노드의 로컬 디스크에 미리 받아 두어 파드 시작 시간을 줄이는 KServe 기능과, 노드 고정·다중 테넌트·디스크 용량의 손익을 다룬다.",
+   "objectives": [
+    "LocalModelCache·LocalModelNodeGroup·LocalModelNode가 다운로드 작업과 노드 에이전트로 캐시를 채우는 과정을 설명할 수 있다",
+    "storageUri 일치와 네임스페이스 우선 규칙으로 InferenceService가 캐시를 고르는 방식을 설명할 수 있다",
+    "스토리지 이니셜라이저·Modelcar·로컬 캐시를 시작 시간·노드 배치·격리 기준으로 비교해 고를 수 있다",
+    "경로 불일치로 다운로드가 되풀이되는 장애의 원인을 찾을 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.serve.kserve-modelcar"
+   ],
+   "related": [
+    "mlops.serve.kserve-storage-initializer",
+    "mlops.serve.model-cold-start"
+   ],
+   "aliases": [
+    "LocalModelCache",
+    "KServe 모델 캐시",
+    "KServe local model cache",
+    "KServe 로컬 캐시",
+    "LocalModelNamespaceCache"
+   ],
+   "refs": [
+    "https://kserve.github.io/website/docs/model-serving/generative-inference/modelcache/localmodel"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.dynamo-planner",
+   "title": "Dynamo 플래너: 프리필·디코드 워커 따로 늘리기",
+   "en": "NVIDIA Dynamo Planner",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "분리 서빙에서 TTFT·ITL 목표에 맞춰 프리필과 디코드 워커 수를 따로 정하는 Dynamo 자동 확장기의 예측·반응 두 고리와 한계를 다룬다.",
+   "objectives": [
+    "처리량 기반 예측 고리와 부하 기반 반응 고리가 하한과 추가분으로 함께 움직이는 방식을 설명할 수 있다",
+    "프리필은 TTFT, 디코드는 ITL을 기준으로 따로 확장하는 까닭을 분리 서빙 구조로 설명할 수 있다",
+    "조정 간격이 확장 소요 시간보다 짧거나 트래픽 분포가 치우칠 때 생기는 오판을 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.serve.vllm-disagg-prefill"
+   ],
+   "related": [
+    "mlops.serve.ray-serve-autoscaling-pipeline",
+    "mlops.serve.kserve-autoscaling"
+   ],
+   "aliases": [
+    "Dynamo Planner",
+    "Dynamo 플래너",
+    "SLA planner",
+    "Dynamo SLA 플래너",
+    "Dynamo autoscaling"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/dynamo/latest/knowledge-base/modular-components/planner/planner-design.md",
+    "https://docs.nvidia.com/dynamo/latest/knowledge-base/modular-components/planner/overview.md"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.vllm-kv-offloading",
+   "title": "vLLM KV 캐시 오프로딩: CPU·파일 계층의 손익",
+   "en": "vLLM KV Cache Offloading",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "GPU에서 밀려날 KV 블록을 호스트 메모리나 파일로 옮겨 두었다가 접두사가 맞으면 다시 올리는 vLLM 계층 캐시의 동작과 메모리·지연 손익을 다룬다.",
+   "objectives": [
+    "완료된 블록을 계층으로 저장하고 접두사 적중 때 GPU로 되올리는 흐름을 설명할 수 있다",
+    "CPU 계층 크기를 GPU KV 캐시 총량과 견주어 정해야 하는 까닭을 설명할 수 있다",
+    "청크 크기·축출 정책·요청별 적재 상한을 적중률과 프리필 지연의 손익으로 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.serve.vllm-prefix-cache-internals"
+   ],
+   "related": [
+    "mlops.serve.sglang-hicache",
+    "mlops.serve.vllm-kv-connector",
+    "llm.internals.cache-offloading"
+   ],
+   "aliases": [
+    "vLLM KV offloading",
+    "OffloadingConnector",
+    "vLLM KV CPU 오프로드",
+    "KV offload tier"
+   ],
+   "refs": [
+    "https://docs.vllm.ai/en/latest/features/kv_offloading_usage/",
+    "https://docs.vllm.ai/en/latest/features/disagg_prefill.html"
    ],
    "volatile": true,
    "checked_at": "2026-12-16",
@@ -160442,6 +161685,158 @@
    ],
    "refs": [
     "https://docs.feast.dev/reference/beta-on-demand-feature-view"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.triton-decoupled-policy",
+   "title": "Triton decoupled 트랜잭션 정책",
+   "en": "Triton Decoupled Transaction Policy",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "모델 구성에서 켜면 요청마다 응답을 정확히 하나 내야 한다는 기본 약속을 풀어 주는 Triton 설정이다.",
+   "parent": "mlops.serve.triton-decoupled-models",
+   "aliases": [
+    "model_transaction_policy",
+    "Triton decoupled 설정",
+    "decoupled: true"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.triton-final-response-flag",
+   "title": "Triton 최종 응답 플래그",
+   "en": "Triton Final Response Flag",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "분리형 모델에서 한 요청의 응답이 모두 끝났음을 알리는 표시로, 응답이 없을 때는 빈 최종 응답으로만 받을 수 있다.",
+   "parent": "mlops.serve.triton-decoupled-models",
+   "aliases": [
+    "triton_final_response",
+    "TRITONSERVER_RESPONSE_COMPLETE_FINAL",
+    "enable_empty_final_response",
+    "Triton 최종 응답"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/decoupled_models.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.localmodel-node-group",
+   "title": "LocalModelNodeGroup(KServe 캐시 노드 묶음)",
+   "en": "LocalModelNodeGroup",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "모델을 캐시할 노드들과 그 노드의 로컬 영구 볼륨을 정하는 KServe 자원으로, 볼륨 경로가 노드 에이전트 경로와 맞아야 한다.",
+   "parent": "mlops.serve.kserve-local-model-cache",
+   "aliases": [
+    "LocalModelNodeGroup",
+    "KServe 캐시 노드 그룹",
+    "kserve-localmodelnode-agent"
+   ],
+   "refs": [
+    "https://kserve.github.io/website/docs/model-serving/generative-inference/modelcache/localmodel"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.observe.loadbalancing-routing-key",
+   "title": "routing_key(부하 분산 익스포터 라우팅 키)",
+   "en": "Load-Balancing Exporter routing_key",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "트레이스 ID·서비스 이름·지표 이름 가운데 무엇을 해시해 같은 Collector로 보낼지 정하는 값으로, 기본은 트레이스는 traceID, 로그·지표는 service다.",
+   "parent": "mlops.observe.collector-load-balancing",
+   "aliases": [
+    "Collector 라우팅 키",
+    "traceID 라우팅",
+    "loadbalancing routing key"
+   ],
+   "refs": [
+    "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.dynamo-load-throughput-scaling",
+   "title": "부하 기반·처리량 기반 확장(Dynamo 플래너 모드)",
+   "en": "Load-based and Throughput-based Scaling",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "트래픽 예측과 성능 측정으로 워커 하한을 정하는 느린 고리와, 엔진 지표로 지연 목표 위반을 보고 한 대씩 더하고 빼는 빠른 고리다.",
+   "parent": "mlops.serve.dynamo-planner",
+   "aliases": [
+    "load_adjustment_interval_seconds",
+    "throughput_adjustment_interval_seconds",
+    "Dynamo load-based scaling",
+    "Dynamo throughput-based scaling"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/dynamo/latest/knowledge-base/modular-components/planner/planner-design.md"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.vllm-offload-cpu-bytes",
+   "title": "cpu_bytes_to_use(vLLM CPU 오프로드 계층 크기)",
+   "en": "vLLM cpu_bytes_to_use",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "모든 워커가 함께 쓰는 CPU 오프로드 계층의 호스트 메모리 크기로, GPU KV 캐시보다 작으면 같은 블록을 겹쳐 담는 데 그친다.",
+   "parent": "mlops.serve.vllm-kv-offloading",
+   "aliases": [
+    "cpu_bytes_to_use",
+    "vLLM 오프로드 메모리 예산",
+    "KV 오프로드 크기"
+   ],
+   "refs": [
+    "https://docs.vllm.ai/en/latest/features/kv_offloading_usage/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.vllm-offload-store-trigger",
+   "title": "store_trigger(on_compute·on_preemption)",
+   "en": "vLLM Offload store_trigger",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "KV 블록을 계산이 끝나자마자 오프로드 계층에 저장할지, 선점으로 밀려날 때만 저장할지 정하는 vLLM 오프로딩 설정이다.",
+   "parent": "mlops.serve.vllm-kv-offloading",
+   "related": [
+    "mlops.serve.vllm-preemption"
+   ],
+   "aliases": [
+    "store_trigger",
+    "on_compute",
+    "on_preemption",
+    "vLLM 오프로드 저장 시점"
+   ],
+   "refs": [
+    "https://docs.vllm.ai/en/latest/features/kv_offloading_usage/"
    ],
    "volatile": true,
    "checked_at": "2026-12-16",
