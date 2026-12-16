@@ -1,5 +1,5 @@
 {
- "version": "0.124.0",
+ "version": "0.125.0",
  "domains": [
   {
    "prefix": "dev",
@@ -146929,6 +146929,43 @@
    "domain": "ml"
   },
   {
+   "id": "ml.data.cyclical-time-features",
+   "title": "시간 특성 인코딩 고르기: 원-핫·사인코사인·주기 스플라인",
+   "en": "Choosing Cyclical Time Feature Encodings",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "AI 기초",
+   "summary": "시각·요일·월처럼 한 바퀴 돌아 처음으로 오는 특성을 모델 종류에 맞게 인코딩하고 그 손익을 비교하는 일이다.",
+   "objectives": [
+    "시각을 그냥 숫자로 넣은 선형 모델이 자정 전후에서 예측이 튀는 원인을 설명할 수 있다",
+    "원-핫·사인코사인·주기 스플라인 인코딩의 특성 수와 표현력 차이를 근거로 하나를 고를 수 있다",
+    "트리 부스팅 모델에는 주기 인코딩이 꼭 필요하지 않은 이유를 말할 수 있다",
+    "시각과 근무일 같은 특성의 상호작용을 따로 넣어야 하는 경우를 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.data.numeric-categorical-preprocessing",
+    "ml.data.binning-feature-crosses"
+   ],
+   "related": [
+    "ml.data.one-hot-encoding",
+    "ml.data.feature-cross"
+   ],
+   "aliases": [
+    "주기 인코딩",
+    "cyclical encoding",
+    "시간 특성 공학",
+    "time feature engineering",
+    "사인 코사인 인코딩",
+    "sin cos encoding"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/auto_examples/applications/plot_cyclical_feature_engineering.html",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.SplineTransformer.html"
+   ],
+   "domain": "ml"
+  },
+  {
    "id": "ml.eval.partial-dependence-ice",
    "title": "부분 의존 그래프와 ICE로 모델 동작 점검",
    "en": "Partial Dependence and ICE Plots",
@@ -148718,6 +148755,27 @@
    ],
    "refs": [
     "https://scikit-learn.org/stable/modules/multiclass.html#classifierchain"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.data.periodic-spline-features",
+   "title": "주기 스플라인 특성(SplineTransformer periodic)",
+   "en": "Periodic Spline Features",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "SplineTransformer에 extrapolation='periodic'을 주어 주기의 끝과 처음이 매끄럽게 이어지는 여러 개의 스플라인 특성으로 바꾸는 방법이다.",
+   "parent": "ml.data.cyclical-time-features",
+   "aliases": [
+    "주기 스플라인",
+    "periodic spline",
+    "주기 스플라인 특성",
+    "periodic SplineTransformer"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.SplineTransformer.html"
    ],
    "domain": "ml"
   },
