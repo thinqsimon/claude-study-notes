@@ -5901,6 +5901,73 @@
     ]
   },
   {
+    "id": "dev.debug.breakpoint-kinds",
+    "title": "중단점 골라 쓰기: 조건부·적중 횟수·함수·데이터 중단점",
+    "en": "Choosing Breakpoint Types in VS Code",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "디버깅",
+    "summary": "반복문 안이나 이름만 아는 함수처럼 보통 중단점으로는 멈추기 어려운 곳에서, 조건·횟수·값 변화에 맞춰 멈추게 하고 호출 스택과 감시식으로 상태를 살핀다.",
+    "objectives": [
+      "조건식이나 적중 횟수를 단 중단점으로 반복문의 원하는 차례에서만 멈출 수 있다",
+      "함수 중단점·데이터 중단점·트리거 중단점 가운데 상황에 맞는 것을 골라 걸 수 있다",
+      "호출 스택에서 프레임을 바꿔 가며 그 시점의 변수를 볼 수 있다",
+      "감시식(Watch)에 식을 등록해 멈출 때마다 값이 어떻게 바뀌는지 따라갈 수 있다"
+    ],
+    "prerequisites": [
+      "dev.debug.vscode-python"
+    ],
+    "related": [
+      "dev.debug.pdb",
+      "dev.debug.vscode-node"
+    ],
+    "aliases": [
+      "조건부 중단점",
+      "conditional breakpoint",
+      "함수 중단점",
+      "데이터 중단점",
+      "트리거 중단점",
+      "triggered breakpoint"
+    ],
+    "refs": [
+      "https://code.visualstudio.com/docs/debugtest/debugging"
+    ]
+  },
+  {
+    "id": "dev.test.playwright-assertions",
+    "title": "Playwright 단언과 자동 재시도: expect",
+    "en": "Playwright Assertions and Auto-Retrying",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "테스트",
+    "summary": "화면이 늦게 바뀌어도 기다렸다가 확인하는 재시도 단언과 한 번만 보는 단언을 구분해, 가끔씩만 실패하는 E2E 테스트를 줄인다.",
+    "objectives": [
+      "재시도하는 단언(toBeVisible·toHaveText)과 한 번만 확인하는 단언(toBe·toEqual)을 구분해 고를 수 있다",
+      "await를 빠뜨리거나 비동기로 바뀌는 화면을 toBe 같은 재시도 없는 단언으로 확인해 생기는 불안정한 테스트를 고칠 수 있다",
+      "단언 하나나 설정 파일 전체의 expect 제한 시간을 바꿀 수 있다",
+      "expect.soft와 사용자 메시지로 실패를 모아 보고 원인을 읽기 쉽게 만들 수 있다"
+    ],
+    "prerequisites": [
+      "dev.test.playwright-first"
+    ],
+    "related": [
+      "dev.test.flaky",
+      "dev.test.vitest-tobe-toequal"
+    ],
+    "aliases": [
+      "Playwright expect",
+      "Playwright 단언",
+      "Playwright assertion",
+      "toHaveText",
+      "expect.poll"
+    ],
+    "refs": [
+      "https://playwright.dev/docs/test-assertions"
+    ]
+  },
+  {
     "id": "dev.git.submodules",
     "title": "Git 서브모듈로 다른 저장소 담기",
     "en": "Git Submodules",
@@ -5959,6 +6026,40 @@
     "refs": [
       "https://docs.python.org/3/library/timeit.html",
       "https://docs.python.org/3/tutorial/stdlib.html#performance-measurement"
+    ]
+  },
+  {
+    "id": "dev.test.vitest-fake-timers",
+    "title": "Vitest 가짜 타이머로 시간에 기대는 코드 테스트하기",
+    "en": "Fake Timers in Vitest",
+    "kind": "topic",
+    "level": 3,
+    "importance": 3,
+    "group": "테스트",
+    "summary": "setTimeout이나 현재 날짜에 기대는 코드를 실제로 기다리지 않고, 가짜 시계를 앞으로 돌리거나 날짜를 고정해 빠르고 매번 같게 테스트한다.",
+    "objectives": [
+      "vi.useFakeTimers와 vi.useRealTimers로 테스트마다 가짜 타이머를 켜고 끌 수 있다",
+      "vi.advanceTimersByTime·runAllTimers·runOnlyPendingTimers의 차이를 알고 골라 쓸 수 있다",
+      "vi.setSystemTime으로 현재 날짜를 고정해 날짜 계산 코드를 테스트할 수 있다",
+      "시간을 앞당기지 않아 콜백이 돌지 않거나 끝없는 setInterval로 runAllTimers가 실패하는 실수를 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "dev.test.vitest-first"
+    ],
+    "related": [
+      "dev.test.vitest-mocking",
+      "fe.js.timers"
+    ],
+    "aliases": [
+      "Vitest 가짜 타이머",
+      "Vitest fake timers",
+      "vi.useFakeTimers",
+      "vi.advanceTimersByTime",
+      "vi.runAllTimers"
+    ],
+    "refs": [
+      "https://vitest.dev/guide/mocking/timers",
+      "https://vitest.dev/api/vi"
     ]
   },
   {
@@ -6986,6 +7087,46 @@
     ]
   },
   {
+    "id": "dev.debug.watch-expression",
+    "title": "감시식(Watch)",
+    "en": "Watch Expression",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "디버깅",
+    "summary": "디버거의 WATCH 칸에 적어 두면 프로그램이 멈출 때마다 다시 계산해 보여 주는 식이다.",
+    "parent": "dev.debug.breakpoint-kinds",
+    "aliases": [
+      "감시 식",
+      "watch expression",
+      "WATCH 섹션",
+      "디버거 Watch"
+    ],
+    "refs": [
+      "https://code.visualstudio.com/docs/debugtest/debugging"
+    ]
+  },
+  {
+    "id": "dev.test.playwright-auto-retrying-assertion",
+    "title": "Playwright 재시도 단언(web-first assertion)",
+    "en": "Auto-Retrying Assertion",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "테스트",
+    "summary": "조건이 맞을 때까지 요소나 페이지를 다시 확인하다가 제한 시간(기본 5초)이 지나면 실패하는 Playwright의 비동기 단언이다.",
+    "parent": "dev.test.playwright-assertions",
+    "aliases": [
+      "web-first assertion",
+      "웹 우선 단언",
+      "자동 재시도 단언",
+      "auto-retrying assertion"
+    ],
+    "refs": [
+      "https://playwright.dev/docs/test-assertions"
+    ]
+  },
+  {
     "id": "dev.git.upstream-remote",
     "title": "업스트림 원격",
     "en": "Upstream Remote",
@@ -7637,6 +7778,89 @@
     "refs": [
       "https://docs.python.org/3/library/bisect.html",
       "https://docs.python.org/3/tutorial/stdlib2.html#tools-for-working-with-lists"
+    ]
+  },
+  {
+    "id": "dev.debug.hit-count-breakpoint",
+    "title": "적중 횟수 중단점(hit count)",
+    "en": "Hit Count Breakpoint",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "디버깅",
+    "summary": "그 줄을 정한 횟수만큼 지났을 때만 멈추는 중단점으로, 반복문의 몇 번째 차례를 볼 때 쓴다.",
+    "parent": "dev.debug.breakpoint-kinds",
+    "aliases": [
+      "히트 카운트 중단점",
+      "hit count condition",
+      "적중 횟수 조건",
+      "hit count breakpoint 문법"
+    ],
+    "refs": [
+      "https://code.visualstudio.com/docs/debugtest/debugging",
+      "https://code.visualstudio.com/docs/nodejs/nodejs-debugging"
+    ]
+  },
+  {
+    "id": "dev.test.playwright-soft-assertion",
+    "title": "Playwright 소프트 단언(expect.soft)",
+    "en": "Playwright Soft Assertion",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "테스트",
+    "summary": "실패해도 테스트를 멈추지 않고 이어 가되 끝나면 실패로 표시해, 한 번 실행으로 여러 문제를 함께 보게 하는 단언이다.",
+    "parent": "dev.test.playwright-assertions",
+    "aliases": [
+      "expect.soft",
+      "Playwright 소프트 어서션",
+      "Playwright soft assertion"
+    ],
+    "refs": [
+      "https://playwright.dev/docs/test-assertions"
+    ]
+  },
+  {
+    "id": "dev.test.vi-set-system-time",
+    "title": "vi.setSystemTime으로 현재 시각 고정",
+    "en": "vi.setSystemTime",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "테스트",
+    "summary": "테스트 안에서 Date가 돌려주는 현재 시각을 원하는 값으로 바꾸는 Vitest 함수로, 예약된 타이머를 실행하지는 않는다.",
+    "parent": "dev.test.vitest-fake-timers",
+    "aliases": [
+      "setSystemTime",
+      "Vitest 날짜 고정",
+      "Vitest 시스템 시간 고정"
+    ],
+    "refs": [
+      "https://vitest.dev/api/vi"
+    ]
+  },
+  {
+    "id": "dev.git.check-ignore",
+    "title": "git check-ignore로 무시 규칙 찾기",
+    "en": "git check-ignore",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "Git",
+    "summary": "어떤 파일이 무시되는지, 무시된다면 어느 .gitignore의 몇째 줄 규칙 때문인지 -v로 알려 주는 Git 명령이다.",
+    "related": [
+      "dev.git.gitignore",
+      "dev.git.global-excludesfile",
+      "dev.git.rm-cached"
+    ],
+    "aliases": [
+      "check-ignore",
+      "git check-ignore -v",
+      "무시 규칙 확인",
+      "gitignore 디버깅"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/git-check-ignore"
     ]
   },
   {

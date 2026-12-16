@@ -6121,6 +6121,112 @@
     ]
   },
   {
+    "id": "mlops.eval.evidently-text-descriptors",
+    "title": "Evidently 디스크립터로 LLM 답 행마다 채점하기",
+    "en": "Scoring LLM Outputs Row by Row with Evidently Descriptors",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "질문과 답이 담긴 표에 길이·단어 포함·감성·LLM 심판 같은 디스크립터를 붙여 행마다 점수를 매기고 리포트로 모아 본다.",
+    "objectives": [
+      "Dataset을 만들 때나 add_descriptors로 TextLength·Contains 같은 디스크립터를 붙일 수 있다",
+      "alias로 디스크립터 열 이름을 읽기 쉽게 바꿀 수 있다",
+      "디스크립터에 tests 조건을 달아 행마다 통과·실패 열을 만들 수 있다",
+      "TextEvals 프리셋 리포트로 디스크립터 결과 분포를 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.eval.first-eval",
+      "mlops.observe.evidently-drift-report"
+    ],
+    "related": [
+      "mlops.eval.custom-scorer",
+      "mlops.eval.builtin-judges"
+    ],
+    "aliases": [
+      "Evidently 디스크립터",
+      "Evidently descriptors",
+      "Evidently LLM 평가",
+      "Evidently text evals"
+    ],
+    "refs": [
+      "https://docs.evidentlyai.com/docs/library/descriptors"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "mlops.eval.langfuse-datasets-experiments",
+    "title": "Langfuse 데이터셋으로 실험 돌리기",
+    "en": "Running Experiments on Langfuse Datasets",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "Langfuse에 입력과 기대 출력을 담은 데이터셋을 만들고, 앱 함수를 task로 넘겨 항목마다 실행·채점한 결과를 데이터셋 런으로 비교한다.",
+    "objectives": [
+      "create_dataset과 create_dataset_item으로 입력·기대 출력이 담긴 데이터셋을 만들 수 있다",
+      "앱 호출을 task 함수로 감싸 run_experiment로 데이터셋 전체를 실행할 수 있다",
+      "항목 평가기 함수가 Evaluation을 돌려주게 만들어 결과마다 점수를 남길 수 있다",
+      "데이터셋 런 화면에서 두 실행의 점수와 트레이스를 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.observe.langfuse-tracing-quickstart",
+      "mlops.eval.first-eval"
+    ],
+    "related": [
+      "mlops.eval.weave-evaluation",
+      "mlops.prompt.langfuse-prompt-management"
+    ],
+    "aliases": [
+      "Langfuse 데이터셋",
+      "Langfuse datasets",
+      "Langfuse 실험",
+      "Langfuse experiments",
+      "run_experiment"
+    ],
+    "refs": [
+      "https://langfuse.com/docs/evaluation/experiments/datasets",
+      "https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "mlops.serve.kserve-huggingface-runtime",
+    "title": "KServe Hugging Face 런타임으로 LLM 배포하기",
+    "en": "Deploying LLMs with the KServe Hugging Face Runtime",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "modelFormat을 huggingface로, storageUri를 hf:// 주소로 적은 InferenceService로 LLM을 띄우고 OpenAI 호환 경로로 채팅 요청을 보낸다.",
+    "objectives": [
+      "modelFormat huggingface와 hf:// storageUri로 LLM용 InferenceService를 작성할 수 있다",
+      "GPU 자원 요청 여부에 따라 CUDA 이미지와 CPU 이미지 중 무엇이 쓰이는지 설명할 수 있다",
+      "openai/v1/chat/completions 경로로 배포한 모델에 채팅 요청을 보낼 수 있다",
+      "생성 작업과 분류 작업에서 vLLM 백엔드와 Hugging Face 백엔드 중 무엇이 쓰이는지 구분할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.kserve-first-inference-service"
+    ],
+    "related": [
+      "mlops.serve.vllm-openai-server",
+      "mlops.serve.hf-inference-endpoints"
+    ],
+    "aliases": [
+      "KServe Hugging Face",
+      "KServe huggingface runtime",
+      "KServe LLM 배포",
+      "KServe 생성형 추론"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/model-serving/generative-inference/overview"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
     "id": "mlops.track.experiment-tracking",
     "title": "실험 추적: 파라미터·지표·모델 기록하기",
     "en": "Experiment Tracking with MLflow",
@@ -6936,6 +7042,29 @@
     ],
     "refs": [
       "https://kserve.github.io/website/docs/getting-started/predictive-first-isvc"
+    ]
+  },
+  {
+    "id": "mlops.eval.langfuse-item-run-evaluators",
+    "title": "항목 평가기와 런 평가기(Langfuse)",
+    "en": "Langfuse Item-level and Run-level Evaluators",
+    "kind": "term",
+    "level": 3,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "항목 평가기는 결과 하나마다 점수를 매겨 그 트레이스에 붙이고, 런 평가기는 모든 항목 결과를 받아 평균 같은 전체 점수를 데이터셋 런에 붙인다.",
+    "parent": "mlops.eval.langfuse-datasets-experiments",
+    "related": [
+      "mlops.eval.scorer"
+    ],
+    "aliases": [
+      "run_evaluators",
+      "Langfuse evaluator",
+      "Langfuse 평가기",
+      "run-level evaluator"
+    ],
+    "refs": [
+      "https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk"
     ]
   },
   {
@@ -8079,6 +8208,93 @@
     ],
     "refs": [
       "https://langfuse.com/docs/prompt-management/features/link-to-traces"
+    ]
+  },
+  {
+    "id": "mlops.eval.evidently-descriptor-tests",
+    "title": "디스크립터 테스트와 TestSummary(Evidently)",
+    "en": "Evidently Descriptor Tests and TestSummary",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "디스크립터 값에 gte·lte·eq 같은 조건을 달아 행마다 참·거짓 열을 만들고, TestSummary로 모두 통과 여부와 통과율을 한 열로 묶는 기능이다.",
+    "parent": "mlops.eval.evidently-text-descriptors",
+    "related": [
+      "mlops.observe.evidently-test-conditions"
+    ],
+    "aliases": [
+      "Evidently TestSummary",
+      "디스크립터 테스트",
+      "descriptor tests",
+      "success_rate 열"
+    ],
+    "refs": [
+      "https://docs.evidentlyai.com/docs/library/descriptors"
+    ]
+  },
+  {
+    "id": "mlops.eval.evidently-text-evals-preset",
+    "title": "TextEvals 프리셋(Evidently 디스크립터 요약 리포트)",
+    "en": "Evidently TextEvals Preset",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "데이터셋에 붙인 디스크립터 열들의 분포와 값을 한 리포트에 요약해 주는 Evidently 프리셋으로, 볼 열을 골라 좁힐 수 있다.",
+    "parent": "mlops.eval.evidently-text-descriptors",
+    "related": [
+      "mlops.observe.evidently-data-drift-preset"
+    ],
+    "aliases": [
+      "TextEvals",
+      "TextEvals preset",
+      "텍스트 평가 프리셋"
+    ],
+    "refs": [
+      "https://docs.evidentlyai.com/docs/library/descriptors"
+    ]
+  },
+  {
+    "id": "mlops.serve.kserve-hf-backend",
+    "title": "KServe HF 런타임 백엔드(--backend)",
+    "en": "KServe Hugging Face Runtime Backend",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "Hugging Face 런타임이 생성 작업은 vLLM 엔진으로, 분류 같은 예측 작업이나 vLLM이 못 다루는 모델은 Hugging Face 엔진으로 돌리게 고르는 인자다.",
+    "parent": "mlops.serve.kserve-huggingface-runtime",
+    "aliases": [
+      "KServe backend 인자",
+      "--backend vllm",
+      "KServe vLLM 백엔드"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/model-serving/generative-inference/overview"
+    ]
+  },
+  {
+    "id": "mlops.serve.kserve-openai-route-prefix",
+    "title": "KServe OpenAI 호환 경로와 접두사(openai/v1/...)",
+    "en": "KServe OpenAI-compatible Route Prefix",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "KServe 생성형 런타임은 chat/completions·embeddings 같은 경로 앞에 기본으로 openai 접두사를 붙이며, 환경 변수로 이 접두사를 바꾸거나 없앨 수 있다.",
+    "parent": "mlops.serve.kserve-huggingface-runtime",
+    "related": [
+      "mlops.serve.openai-compatible-endpoint",
+      "mlops.serve.kserve-v1-predict-protocol"
+    ],
+    "aliases": [
+      "KSERVE_OPENAI_ROUTE_PREFIX",
+      "openai/v1/chat/completions",
+      "KServe OpenAI 경로"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/model-serving/generative-inference/overview"
     ]
   },
   {

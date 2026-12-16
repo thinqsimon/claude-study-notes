@@ -5942,6 +5942,108 @@
     ]
   },
   {
+    "id": "cs.algo.backtracking",
+    "title": "백트래킹으로 가능한 경우 모두 찾기",
+    "en": "Backtracking",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "알고리즘과 복잡도",
+    "summary": "답을 한 칸씩 골라 채워 가다가 막히면 바로 전 선택으로 돌아가 다른 길을 시도하며 조건에 맞는 경우를 모두 찾는 방법이다.",
+    "objectives": [
+      "선택·재귀 호출·선택 되돌리기의 세 단계로 순열이나 부분 집합을 만드는 함수를 작성할 수 있다",
+      "되돌리기를 빠뜨려 이전 선택이 다음 경우에 섞여 들어가는 실수를 찾아 고칠 수 있다",
+      "조건을 어긴 부분 답에서 더 내려가지 않게 해 탐색할 경우의 수를 줄일 수 있다"
+    ],
+    "prerequisites": [
+      "cs.algo.recursion",
+      "cs.algo.graph-traversal"
+    ],
+    "related": [
+      "cs.algo.dfs",
+      "cs.algo.dynamic-programming"
+    ],
+    "aliases": [
+      "backtracking algorithm",
+      "되추적",
+      "8-queens 문제",
+      "백트래킹 탐색"
+    ],
+    "refs": [
+      "https://xlinux.nist.gov/dads/HTML/backtrack.html",
+      "https://xlinux.nist.gov/dads/HTML/recursion.html"
+    ]
+  },
+  {
+    "id": "cs.algo.tree-traversal",
+    "title": "트리 순회: 전위·후위·레벨 순서",
+    "en": "Tree Traversal Orders",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "알고리즘과 복잡도",
+    "summary": "트리의 모든 노드를 한 번씩 방문하되 부모를 먼저 볼지, 자식을 먼저 볼지, 깊이별로 볼지에 따라 순서를 골라 쓰는 방법이다.",
+    "objectives": [
+      "같은 트리를 전위·중위·후위·레벨 순서로 방문했을 때 나오는 순서를 손으로 적을 수 있다",
+      "전위·후위 순회는 재귀로, 레벨 순서 순회는 큐로 구현할 수 있다",
+      "폴더 크기 합산처럼 자식 결과가 먼저 필요하면 후위, 트리 복사처럼 부모가 먼저 필요하면 전위를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "cs.algo.recursion",
+      "cs.dsa.stack-queue"
+    ],
+    "related": [
+      "cs.algo.graph-traversal",
+      "cs.algo.inorder-traversal"
+    ],
+    "aliases": [
+      "트리 탐색 순서",
+      "tree traversal",
+      "이진 트리 순회",
+      "binary tree traversal"
+    ],
+    "refs": [
+      "https://xlinux.nist.gov/dads/HTML/preorderTraversal.html",
+      "https://xlinux.nist.gov/dads/HTML/postorderTraversal.html",
+      "https://xlinux.nist.gov/dads/HTML/levelOrderTraversal.html"
+    ]
+  },
+  {
+    "id": "cs.os.thread-start-join",
+    "title": "스레드 시작하고 끝나기를 기다리기: start와 join",
+    "en": "Starting and Joining Threads",
+    "kind": "topic",
+    "level": 3,
+    "importance": 2,
+    "group": "운영체제",
+    "summary": "실행할 함수와 인자를 넘겨 스레드를 시작하고, join으로 끝나기를 기다려 결과를 거두는 멀티스레드 프로그램의 기본 흐름이다.",
+    "objectives": [
+      "실행할 함수와 인자를 넘겨 스레드를 여러 개 시작하고 모두 join으로 기다릴 수 있다",
+      "join에 시간 제한을 건 뒤 스레드가 아직 살아 있는지 확인해 시간 초과를 가릴 수 있다",
+      "메인 흐름이 끝나면 남은 스레드가 어떻게 되는지 알고 join하지 않아 결과가 사라지는 실수를 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "cs.os.process-vs-thread"
+    ],
+    "related": [
+      "cs.os.fork-exec-wait",
+      "cs.os.mutex-lock"
+    ],
+    "aliases": [
+      "스레드 join",
+      "thread join",
+      "pthread_join",
+      "pthread_create",
+      "스레드 생성",
+      "Thread.start"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man3/pthread_create.3.html",
+      "https://man7.org/linux/man-pages/man3/pthread_join.3.html",
+      "https://docs.python.org/3/library/threading.html#thread-objects"
+    ]
+  },
+  {
     "id": "cs.dsa.trie",
     "title": "트라이로 접두사 검색하기",
     "en": "Prefix Search with Tries",
@@ -7648,6 +7750,76 @@
     ],
     "refs": [
       "https://xlinux.nist.gov/dads/HTML/connectedComponents.html"
+    ]
+  },
+  {
+    "id": "cs.algo.preorder-traversal",
+    "title": "전위 순회",
+    "en": "Preorder Traversal",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "알고리즘과 복잡도",
+    "summary": "노드 자신을 먼저 처리한 다음 각 부분 트리를 차례로 재귀 방문하는 트리 순회 방법이다.",
+    "parent": "cs.algo.tree-traversal",
+    "related": [
+      "cs.algo.postorder-traversal",
+      "cs.algo.dfs"
+    ],
+    "aliases": [
+      "preorder",
+      "pre-order traversal",
+      "전순위 순회",
+      "prefix traversal"
+    ],
+    "refs": [
+      "https://xlinux.nist.gov/dads/HTML/preorderTraversal.html"
+    ]
+  },
+  {
+    "id": "cs.algo.postorder-traversal",
+    "title": "후위 순회",
+    "en": "Postorder Traversal",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "알고리즘과 복잡도",
+    "summary": "모든 부분 트리를 먼저 재귀 방문한 뒤 마지막에 노드 자신을 처리하는 트리 순회 방법이다.",
+    "parent": "cs.algo.tree-traversal",
+    "related": [
+      "cs.algo.preorder-traversal"
+    ],
+    "aliases": [
+      "postorder",
+      "post-order traversal",
+      "후순위 순회",
+      "postfix traversal"
+    ],
+    "refs": [
+      "https://xlinux.nist.gov/dads/HTML/postorderTraversal.html"
+    ]
+  },
+  {
+    "id": "cs.algo.search-pruning",
+    "title": "탐색 가지치기",
+    "en": "Search Space Pruning",
+    "kind": "term",
+    "level": 3,
+    "importance": 3,
+    "group": "알고리즘과 복잡도",
+    "summary": "지금까지 찾은 가장 좋은 답보다 나아질 수 없는 부분 답은 더 펼치지 않고 버려 탐색할 양을 줄이는 기법이다.",
+    "parent": "cs.algo.backtracking",
+    "related": [
+      "cs.algo.greedy"
+    ],
+    "aliases": [
+      "백트래킹 가지치기",
+      "search pruning",
+      "탐색 공간 가지치기"
+    ],
+    "refs": [
+      "https://xlinux.nist.gov/dads/HTML/branchNbound.html",
+      "https://xlinux.nist.gov/dads/HTML/backtrack.html"
     ]
   },
   {
