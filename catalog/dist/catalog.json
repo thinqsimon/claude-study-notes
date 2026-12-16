@@ -1,5 +1,5 @@
 {
- "version": "0.127.0",
+ "version": "0.128.0",
  "domains": [
   {
    "prefix": "dev",
@@ -60838,6 +60838,43 @@
    "domain": "db"
   },
   {
+   "id": "db.sql.sql-functions",
+   "title": "CREATE FUNCTION으로 SQL 함수 만들기",
+   "en": "Writing SQL Functions with CREATE FUNCTION",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "자주 쓰는 쿼리에 이름과 인자를 붙여 PostgreSQL 안에 함수로 넣어 두고 다시 불러 쓰는 방법이다.",
+   "objectives": [
+    "LANGUAGE sql과 $$ 따옴표로 인자를 받아 값 하나를 돌려주는 함수를 만들 수 있다",
+    "RETURNS SETOF와 RETURNS TABLE로 여러 행을 돌려주는 함수를 만들어 FROM 절에서 부를 수 있다",
+    "인자 이름이 열 이름과 겹칠 때 함수 이름으로 인자를 한정하고, 마지막 문장을 SELECT나 RETURNING이 붙은 INSERT·UPDATE·DELETE로 써서 값을 돌려줄 수 있다",
+    "트랜잭션 제어가 필요할 때 함수 대신 CREATE PROCEDURE와 CALL을 골라 쓸 수 있다"
+   ],
+   "prerequisites": [
+    "db.sql.select-first",
+    "db.sql.write-rows",
+    "db.internals.transaction-basics"
+   ],
+   "related": [
+    "db.sql.trigger-function",
+    "db.sql.view"
+   ],
+   "aliases": [
+    "SQL 함수 정의",
+    "PostgreSQL 사용자 정의 함수",
+    "RETURNS TABLE",
+    "RETURNS SETOF",
+    "LANGUAGE sql"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/xfunc-sql.html",
+    "https://www.postgresql.org/docs/current/sql-createfunction.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.sql.join",
    "title": "JOIN: 두 표 이어 붙이기",
    "en": "JOIN",
@@ -62560,6 +62597,30 @@
    ],
    "refs": [
     "https://firebase.google.com/docs/firestore/query-data/query-cursors"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.rollup-grouping-sets",
+   "title": "ROLLUP과 GROUPING SETS: 소계와 총계 함께 구하기",
+   "en": "ROLLUP and GROUPING SETS",
+   "kind": "term",
+   "level": 3,
+   "importance": 3,
+   "group": "SQL",
+   "summary": "GROUP BY를 여러 묶음 기준으로 한 번에 돌려 항목별 합계와 소계·총계 행을 한 결과에 함께 내는 문법이다.",
+   "related": [
+    "db.sql.group-by"
+   ],
+   "aliases": [
+    "GROUP BY ROLLUP",
+    "GROUPING SETS",
+    "CUBE 집계",
+    "소계 총계 쿼리",
+    "그룹핑 세트"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS"
    ],
    "domain": "db"
   },
