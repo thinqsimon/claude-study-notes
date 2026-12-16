@@ -693,6 +693,43 @@
     ]
   },
   {
+    "id": "llm.basics.chat-file-creation",
+    "title": "챗봇에게 파일 만들기 맡기기: 문서·표·슬라이드 받기",
+    "en": "Having a Chatbot Create Files",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 기초",
+    "summary": "챗봇이 자기 전용 작업 컴퓨터에서 코드를 돌려 워드·엑셀·슬라이드·PDF 파일과 차트를 만들어 내려받게 해 주는 기능이다.",
+    "objectives": [
+      "챗봇의 파일 만들기 기능을 따로 마련된 작업실에서 대신 문서를 만들어 건네주는 비서에 빗대어 설명할 수 있다",
+      "설정에서 파일 만들기 기능을 켜고 만들어진 파일을 내려받을 수 있다",
+      "표 파일을 올려 요약과 차트를 부탁한 뒤 계산 결과를 그대로 믿지 않고 확인해야 하는 이유를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.basics.first-chat",
+      "llm.basics.chat-file-upload"
+    ],
+    "related": [
+      "llm.basics.chat-artifact",
+      "llm.tools.code-execution-tool",
+      "rag.basics.agent-sandbox-idea"
+    ],
+    "aliases": [
+      "챗봇 파일 만들기",
+      "AI 파일 생성",
+      "엑셀 파일 만들어 줘",
+      "create and edit files",
+      "챗봇 코드 실행 기능"
+    ],
+    "refs": [
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "llm.basics.image-generation",
     "title": "이미지 생성 AI: 글로 주문하는 그림",
     "en": "Image Generation from Text",
@@ -963,6 +1000,44 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-14"
+  },
+  {
+    "id": "llm.basics.chat-housekeeping",
+    "title": "대화 목록 정리하기: 이름 바꾸기·지우기·내보내기",
+    "en": "Managing Your Chat History",
+    "kind": "topic",
+    "level": 1,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "쌓인 대화는 이름을 바꾸거나 지워 정리하고, 필요하면 설정에서 내 대화 기록 전체를 파일로 내려받아 보관한다.",
+    "objectives": [
+      "대화 목록 정리를 서랍 속 서류에 이름표를 붙이고 버리는 일에 빗대어 설명할 수 있다",
+      "대화 하나의 이름을 바꾸거나 지울 수 있다",
+      "설정에서 내 데이터 내보내기를 요청하고 메일로 온 링크를 바로 내려받아야 하는 이유를 말할 수 있다",
+      "대화를 지워도 그 대화가 들어 있던 프로젝트는 따로 지우기 전까지 남는다는 점을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.basics.first-chat"
+    ],
+    "related": [
+      "llm.basics.chat-search",
+      "ax.basics.data-portability",
+      "llm.basics.incognito-chat"
+    ],
+    "aliases": [
+      "대화 삭제",
+      "채팅 기록 지우기",
+      "대화 이름 바꾸기",
+      "대화 내보내기",
+      "export chat history",
+      "delete conversation"
+    ],
+    "refs": [
+      "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation",
+      "https://support.claude.com/en/articles/9450526-export-your-claude-data"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "llm.basics.llm",
@@ -1608,6 +1683,55 @@
     ],
     "refs": [
       "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+    ]
+  },
+  {
+    "id": "llm.basics.transformer",
+    "title": "트랜스포머 구조",
+    "en": "Transformer Architecture",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 기초",
+    "summary": "2017년에 번역용으로 처음 나와 오늘날 대부분의 LLM이 뼈대로 쓰는 신경망 구조로, 문장 속 단어들이 서로를 살펴보게 한다.",
+    "parent": "llm.basics.genai-history",
+    "related": [
+      "llm.basics.transformer-families",
+      "llm.basics.attention"
+    ],
+    "aliases": [
+      "트랜스포머 모델",
+      "transformer model",
+      "트랜스포머 신경망",
+      "Attention Is All You Need"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter1/4"
+    ]
+  },
+  {
+    "id": "llm.basics.attention",
+    "title": "어텐션(attention)",
+    "en": "Attention Mechanism",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 기초",
+    "summary": "단어 하나를 이해할 때 문장 안에서 관계 깊은 다른 단어에 더 눈길을 주게 하는 트랜스포머의 핵심 장치이다.",
+    "parent": "llm.basics.genai-history",
+    "related": [
+      "llm.basics.transformer",
+      "llm.basics.attention-mask"
+    ],
+    "aliases": [
+      "어텐션 메커니즘",
+      "주의 메커니즘",
+      "attention layer",
+      "어텐션 층"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter1/4",
+      "https://huggingface.co/learn/llm-course/chapter1/8"
     ]
   },
   {
@@ -2444,6 +2568,57 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-14"
+  },
+  {
+    "id": "llm.basics.chat-data-analysis",
+    "title": "챗봇 데이터 분석(표 파일 분석)",
+    "en": "Data Analysis in a Chatbot",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "엑셀·CSV 같은 표 파일을 올리면 챗봇이 코드를 돌려 합계·추세를 계산하고 표와 차트로 보여 주는 기능이다.",
+    "parent": "llm.basics.chat-file-creation",
+    "related": [
+      "llm.basics.chat-visuals"
+    ],
+    "aliases": [
+      "ChatGPT 데이터 분석",
+      "data analysis ChatGPT",
+      "엑셀 분석 AI",
+      "챗봇 표 분석",
+      "Advanced Data Analysis"
+    ],
+    "refs": [
+      "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.basics.deleted-chat-retention",
+    "title": "지운 대화의 보관 기간",
+    "en": "Retention of Deleted Chats",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "대화를 지우면 목록에서는 바로 사라지지만 회사 서버에서는 정해진 기간이 지난 뒤에야 완전히 지워진다는 점이다.",
+    "parent": "llm.basics.chat-housekeeping",
+    "related": [
+      "ax.basics.data-subject-rights"
+    ],
+    "aliases": [
+      "삭제 대화 보관",
+      "대화 삭제 30일",
+      "deleted chat retention",
+      "지운 채팅 보관"
+    ],
+    "refs": [
+      "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "llm.basics.token-context",

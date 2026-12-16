@@ -673,6 +673,101 @@
     ]
   },
   {
+    "id": "rag.basics.rag-architectures-idea",
+    "title": "RAG 짜는 세 방식: 늘 찾기·AI가 정하기·섞기",
+    "en": "RAG Architectures at a Glance",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "RAG 기초",
+    "summary": "자료를 언제 찾을지를 미리 정해 두는지, AI에게 맡기는지, 둘을 섞고 검사 단계를 더하는지에 따라 RAG를 세 갈래로 나눠 보는 큰 그림이다.",
+    "objectives": [
+      "늘 찾아보고 답하는 방식과 필요할 때만 찾는 방식을 사서와 탐정에 빗대어 설명할 수 있다",
+      "세 방식이 예측 가능성과 유연성 중 무엇을 더 챙기는지 말할 수 있다",
+      "자주 묻는 질문 챗봇에는 늘 찾는 방식이, 여러 도구를 쓰는 조사 도우미에는 AI가 정하는 방식이 흔히 쓰인다는 예를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.basics.rag-big-picture",
+      "rag.basics.agent-big-picture"
+    ],
+    "related": [
+      "rag.retrieval.rag-architectures",
+      "rag.retrieval.agentic-rag"
+    ],
+    "aliases": [
+      "RAG 방식 비교",
+      "RAG 아키텍처 종류",
+      "RAG architectures",
+      "RAG 설계 방식"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/retrieval"
+    ]
+  },
+  {
+    "id": "rag.retrieval.hybrid-search-idea",
+    "title": "하이브리드 검색: 낱말과 뜻으로 함께 찾기",
+    "en": "Hybrid Search at a Glance",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "RAG",
+    "summary": "낱말이 맞는 자료를 찾는 키워드 검색과 뜻이 가까운 자료를 찾는 벡터 검색을 함께 돌려 결과를 하나로 합치는 검색 방식이다.",
+    "objectives": [
+      "키워드 검색과 벡터 검색을 색인 찾기와 사서에게 묻기에 빗대어 설명할 수 있다",
+      "제품 코드나 사람 이름 같은 질문에 낱말 검색이 필요한 이유를 말할 수 있다",
+      "두 검색 결과를 순위로 합친다는 큰 흐름을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.basics.rag-big-picture",
+      "rag.vector-db.vector-store-idea"
+    ],
+    "related": [
+      "rag.retrieval.keyword-vs-vector",
+      "rag.retrieval.hybrid-rerank"
+    ],
+    "aliases": [
+      "hybrid retrieval",
+      "키워드와 벡터 함께 검색",
+      "하이브리드 검색 개념",
+      "하이브리드 검색이란"
+    ],
+    "refs": [
+      "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview"
+    ]
+  },
+  {
+    "id": "rag.retrieval.document-parsing-idea",
+    "title": "문서 파싱: PDF와 표를 AI가 읽을 글로 바꾸기",
+    "en": "Document Parsing at a Glance",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "RAG",
+    "summary": "PDF·슬라이드·스캔 이미지처럼 사람이 보기 좋게 만든 문서에서 글·표·순서를 뽑아 AI가 읽기 좋은 글로 바꾸는 RAG의 첫 준비 단계다.",
+    "objectives": [
+      "문서 파싱을 종이 서류를 타자로 옮겨 적는 일에 빗대어 설명할 수 있다",
+      "스캔한 PDF와 글자가 들어 있는 PDF가 다르게 처리되는 이유를 말할 수 있다",
+      "파싱이 잘못되면 RAG 답도 틀어진다는 점을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.basics.rag-big-picture"
+    ],
+    "related": [
+      "rag.retrieval.chunking-idea",
+      "rag.retrieval.llamaparse"
+    ],
+    "aliases": [
+      "문서 파싱",
+      "document parsing",
+      "PDF 파싱",
+      "PDF parsing"
+    ],
+    "refs": [
+      "https://docling-project.github.io/docling/"
+    ]
+  },
+  {
     "id": "rag.agent.a2a-idea",
     "title": "A2A: 에이전트끼리 일을 맡기는 공용 규격",
     "en": "A2A at a Glance",
@@ -1363,6 +1458,49 @@
     ],
     "refs": [
       "https://docs.langchain.com/oss/python/langchain/chunking"
+    ]
+  },
+  {
+    "id": "rag.basics.two-step-rag",
+    "title": "2단계 RAG",
+    "en": "Two-Step RAG",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "RAG 기초",
+    "summary": "질문이 오면 언제나 먼저 자료를 찾고 그다음 답을 쓰는, 순서가 고정된 가장 단순한 RAG 방식이다.",
+    "parent": "rag.basics.rag-architectures-idea",
+    "related": [
+      "rag.basics.llm-workflow"
+    ],
+    "aliases": [
+      "two-step RAG",
+      "고정 순서 RAG",
+      "항상 검색하는 RAG"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langchain/retrieval"
+    ]
+  },
+  {
+    "id": "rag.retrieval.ocr",
+    "title": "OCR(광학 문자 인식)",
+    "en": "Optical Character Recognition (OCR)",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "RAG",
+    "summary": "스캔한 종이나 사진처럼 그림으로만 된 페이지에서 글자를 알아보고 컴퓨터가 다룰 수 있는 글로 바꾸는 기술이다.",
+    "parent": "rag.retrieval.document-parsing-idea",
+    "aliases": [
+      "OCR",
+      "광학 문자 인식",
+      "글자 인식",
+      "optical character recognition",
+      "스캔 문서 인식"
+    ],
+    "refs": [
+      "https://docling-project.github.io/docling/concepts/OCR/"
     ]
   },
   {
@@ -2387,6 +2525,70 @@
     ],
     "refs": [
       "https://docs.langchain.com/oss/python/deepagents/sandboxes"
+    ]
+  },
+  {
+    "id": "rag.retrieval.bm25",
+    "title": "BM25: 낱말 일치로 매기는 검색 점수",
+    "en": "BM25 Ranking Function",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "질문의 낱말이 문서에 자주 나오고 전체 자료에서는 드물수록 높은 점수를 주는, 키워드 검색의 대표 점수 방식이다.",
+    "parent": "rag.retrieval.hybrid-search-idea",
+    "related": [
+      "rag.retrieval.bm25-scoring-internals"
+    ],
+    "aliases": [
+      "BM25 점수",
+      "BM25 algorithm",
+      "Okapi BM25",
+      "BM25 랭킹"
+    ],
+    "refs": [
+      "https://learn.microsoft.com/en-us/azure/search/index-similarity-and-scoring"
+    ]
+  },
+  {
+    "id": "rag.retrieval.rrf",
+    "title": "RRF: 여러 순위표를 하나로 합치기",
+    "en": "Reciprocal Rank Fusion (RRF)",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "여러 검색이 낸 순위표에서 각 문서가 몇 등이었는지를 보고 여러 곳에서 위쪽에 오른 문서를 앞세워 한 줄로 합치는 방법이다.",
+    "parent": "rag.retrieval.hybrid-search-idea",
+    "aliases": [
+      "역순위 결합",
+      "reciprocal rank fusion",
+      "RRF 순위 결합",
+      "RRF 점수"
+    ],
+    "refs": [
+      "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking"
+    ]
+  },
+  {
+    "id": "rag.retrieval.layout-analysis",
+    "title": "레이아웃 분석: 제목·본문·표와 읽는 순서 알아내기",
+    "en": "Layout Analysis",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "RAG",
+    "summary": "문서 페이지에서 제목·본문·표·그림이 어디 있는지와 어떤 순서로 읽어야 하는지를 알아내는 파싱 단계다.",
+    "parent": "rag.retrieval.document-parsing-idea",
+    "aliases": [
+      "레이아웃 분석",
+      "layout analysis",
+      "읽기 순서 복원",
+      "reading order",
+      "문서 레이아웃 인식"
+    ],
+    "refs": [
+      "https://docling-project.github.io/docling/"
     ]
   },
   {

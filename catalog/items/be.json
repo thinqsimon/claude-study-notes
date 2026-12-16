@@ -778,6 +778,102 @@
     ]
   },
   {
+    "id": "be.integrate.webhook-idea",
+    "title": "웹훅의 큰 그림: 일이 생기면 먼저 알려 주기",
+    "en": "Webhooks: The Big Picture",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "외부 연동",
+    "summary": "택배가 오면 문자로 알려 주듯, 다른 서비스에 일이 생기면 그쪽이 내 서버 주소로 먼저 소식을 보내 주는 방식이다.",
+    "objectives": [
+      "웹훅을 택배 도착 문자에 빗대어 설명할 수 있다",
+      "계속 물어보는 방식과 알림을 받는 방식의 차이를 말할 수 있다",
+      "웹훅을 쓰려면 소식을 받을 내 서버 주소가 있어야 하는 이유를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "be.basics.what-is-api",
+      "be.http.web-conversation"
+    ],
+    "related": [
+      "be.integrate.webhook"
+    ],
+    "aliases": [
+      "웹훅 개념",
+      "웹훅이란",
+      "webhook 개념",
+      "이벤트 알림 호출"
+    ],
+    "refs": [
+      "https://docs.github.com/en/webhooks/about-webhooks"
+    ]
+  },
+  {
+    "id": "be.auth.social-login-idea",
+    "title": "소셜 로그인의 큰 그림: 이미 있는 계정으로 들어가기",
+    "en": "Social Login: The Big Picture",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "새 비밀번호를 만들지 않고 구글·깃허브처럼 이미 믿을 만한 곳의 계정으로 신원을 확인받아 다른 사이트에 들어가는 방식이다.",
+    "objectives": [
+      "소셜 로그인을 신분증을 대신 확인해 주는 안내 데스크에 빗대어 설명할 수 있다",
+      "로그인을 맡기는 사이트와 신원을 확인해 주는 곳의 역할을 구분해 말할 수 있다",
+      "동의 화면에서 무엇을 확인하고 허락하는지 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "be.auth.login-big-picture"
+    ],
+    "related": [
+      "be.auth.oauth2-social",
+      "rag.agent.mcp-authorization-idea"
+    ],
+    "aliases": [
+      "소셜 로그인 개념",
+      "social login",
+      "구글로 로그인",
+      "Sign in with Google",
+      "깃허브로 로그인"
+    ],
+    "refs": [
+      "https://developers.google.com/identity/gsi/web/guides/overview",
+      "https://developer.mozilla.org/en-US/docs/Web/API/FedCM_API"
+    ]
+  },
+  {
+    "id": "be.security.exceptional-conditions-idea",
+    "title": "예상 밖 상황 다루기: 고장 나도 잠기는 문",
+    "en": "Handling Exceptional Conditions: The Big Picture",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "정전이 나도 열리지 않는 금고처럼, 오류나 끊김 같은 뜻밖의 상황에서도 프로그램이 덜 안전한 상태로 넘어가지 않게 하는 생각이다.",
+    "objectives": [
+      "예상 밖 상황을 정전·통신 끊김 같은 일상 예로 들어 설명할 수 있다",
+      "고장 났을 때 잠기는 쪽과 열리는 쪽의 차이를 비유로 말할 수 있다",
+      "하다 만 일을 처음 상태로 되돌려야 하는 이유를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "be.security.web-security-idea"
+    ],
+    "related": [
+      "be.error.handling-design",
+      "be.security.verbose-error"
+    ],
+    "aliases": [
+      "예외 조건 처리 실패",
+      "A10:2025",
+      "OWASP 2025 A10",
+      "실패 시 안전하게 멈추기"
+    ],
+    "refs": [
+      "https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/",
+      "https://cwe.mitre.org/data/definitions/636.html"
+    ]
+  },
+  {
     "id": "be.security.malware-idea",
     "title": "악성 소프트웨어: 몰래 해를 끼치는 프로그램",
     "en": "Malware",
@@ -1895,6 +1991,115 @@
     ]
   },
   {
+    "id": "be.integrate.polling",
+    "title": "폴링(새 소식을 되풀이해 묻기)",
+    "en": "API Polling",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "외부 연동",
+    "summary": "새 소식이 있는지 정해진 간격으로 상대 API에 계속 물어보는 방식이다.",
+    "parent": "be.integrate.webhook-idea",
+    "related": [
+      "cs.arch.device-polling"
+    ],
+    "aliases": [
+      "API 폴링",
+      "HTTP 폴링",
+      "주기적 확인 요청"
+    ],
+    "refs": [
+      "https://docs.github.com/en/webhooks/about-webhooks"
+    ]
+  },
+  {
+    "id": "be.auth.identity-provider",
+    "title": "신원 제공자(IdP)",
+    "en": "Identity Provider",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "구글·깃허브처럼 사용자가 누구인지 확인해 주고 그 결과를 다른 사이트에 알려 주는 곳이다.",
+    "parent": "be.auth.social-login-idea",
+    "aliases": [
+      "IdP",
+      "아이디 제공자",
+      "identity provider",
+      "로그인 제공자"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/FedCM_API"
+    ]
+  },
+  {
+    "id": "be.auth.consent-screen",
+    "title": "동의 화면(OAuth consent screen)",
+    "en": "OAuth Consent Screen",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "앱이 내 계정의 어떤 정보와 권한을 쓰려는지 보여 주고 허락할지 묻는 화면이다.",
+    "parent": "be.auth.social-login-idea",
+    "aliases": [
+      "OAuth 동의 화면",
+      "권한 동의 화면",
+      "consent screen",
+      "접근 허용 화면"
+    ],
+    "refs": [
+      "https://developers.google.com/workspace/guides/configure-oauth-consent"
+    ]
+  },
+  {
+    "id": "be.security.fail-closed",
+    "title": "실패 시 닫힘(fail closed)",
+    "en": "Fail Closed",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "오류가 나면 허용하지 않고 막는 쪽으로 멈추게 하는 안전한 실패 방식이다.",
+    "parent": "be.security.exceptional-conditions-idea",
+    "related": [
+      "be.security.fail-open",
+      "be.auth.deny-by-default"
+    ],
+    "aliases": [
+      "fail-closed",
+      "fail secure",
+      "안전하게 실패하기",
+      "실패 시 차단"
+    ],
+    "refs": [
+      "https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/"
+    ]
+  },
+  {
+    "id": "be.security.fail-open",
+    "title": "실패 시 열림(fail open)",
+    "en": "Failing Open",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "오류가 났을 때 검사를 건너뛰고 통과시켜 버려 덜 안전해지는 실패 방식이다.",
+    "parent": "be.security.exceptional-conditions-idea",
+    "related": [
+      "be.security.fail-closed"
+    ],
+    "aliases": [
+      "실패 시 통과",
+      "Not Failing Securely",
+      "CWE-636",
+      "fail-open 보안 약점"
+    ],
+    "refs": [
+      "https://cwe.mitre.org/data/definitions/636.html"
+    ]
+  },
+  {
     "id": "be.run.capacity-buffer",
     "title": "여유 용량",
     "en": "Capacity Buffer (Headroom)",
@@ -2069,6 +2274,44 @@
     ],
     "refs": [
       "https://developer.mozilla.org/en-US/docs/Glossary/SOAP"
+    ]
+  },
+  {
+    "id": "be.integrate.webhook-event",
+    "title": "웹훅 이벤트",
+    "en": "Webhook Event",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "외부 연동",
+    "summary": "웹훅을 만들 때 고르는, 알림을 받고 싶은 일의 종류다.",
+    "parent": "be.integrate.webhook-idea",
+    "aliases": [
+      "webhook event",
+      "웹훅 이벤트 종류",
+      "웹훅 구독 이벤트"
+    ],
+    "refs": [
+      "https://docs.github.com/en/webhooks/about-webhooks"
+    ]
+  },
+  {
+    "id": "be.auth.relying-party",
+    "title": "신뢰 당사자(RP)",
+    "en": "Relying Party",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "인증·인가",
+    "summary": "사용자 확인을 신원 제공자에게 맡기고 그 결과를 믿고 받아들이는 쪽 사이트다.",
+    "parent": "be.auth.social-login-idea",
+    "aliases": [
+      "relying party",
+      "RP 사이트",
+      "로그인을 맡기는 사이트"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/FedCM_API"
     ]
   },
   {
