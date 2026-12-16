@@ -10910,6 +10910,108 @@
     ]
   },
   {
+    "id": "db.internals.multixact",
+    "title": "PostgreSQL 행 잠금의 저장과 MultiXact",
+    "en": "Row Lock Storage and MultiXact IDs in PostgreSQL",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "행 잠금을 메모리 대신 행 머리의 xmax에 적고 여러 트랜잭션이 함께 잠그면 MultiXact ID로 묶는 방식과 그 정리 비용을 다룬다.",
+    "objectives": [
+      "SELECT FOR UPDATE가 행 잠금을 디스크 쓰기로 남기고, 여러 트랜잭션이 함께 잠근 행은 행 머리의 xmax에 MultiXact ID만 적고 구성원은 pg_multixact에 따로 두는 구조를 설명할 수 있다",
+      "네 가지 행 잠금 모드의 충돌 관계를 근거로 외래 키가 있는 표의 UPDATE가 막히는지 판단할 수 있다",
+      "pg_get_multixact_stats와 relminmxid에 대한 mxid_age로 MultiXact 소모와 members 공간 증가를 진단하고, 공격적 VACUUM이 강제되는 조건을 설명할 수 있다",
+      "MultiXact 고갈이 XID 고갈과 달리 행 잠금이 필요한 쓰기만 막는다는 점을 들어 장애 영향 범위를 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.mvcc-vacuum",
+      "db.internals.locks"
+    ],
+    "related": [
+      "db.internals.xid-wraparound"
+    ],
+    "aliases": [
+      "MultiXact",
+      "멀티트랜잭션 ID",
+      "pg_multixact",
+      "MultiXactId",
+      "multixact wraparound",
+      "행 잠금 저장"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "https://www.postgresql.org/docs/current/routine-vacuuming.html"
+    ]
+  },
+  {
+    "id": "db.internals.data-checksums",
+    "title": "PostgreSQL 데이터 체크섬과 페이지 손상 탐지",
+    "en": "PostgreSQL Data Checksums",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "데이터 페이지마다 쓸 때 체크섬을 계산하고 읽을 때 확인해 저장 장치 손상을 잡아내는 구조와, 그 대가로 늘어나는 WAL 양을 다룬다.",
+    "objectives": [
+      "체크섬이 데이터 페이지만 덮고 내부 구조와 임시 파일은 덮지 않는다는 점을 근거로 탐지 범위를 설명할 수 있다",
+      "체크섬을 켜면 힌트 비트 변경도 전체 페이지 이미지로 WAL에 남는 이유를 설명하고 WAL 증가를 추정할 수 있다",
+      "pg_checksums로 오프라인 클러스터의 체크섬을 확인·켜기·끄기 할 때 복제본과 중지 시간을 고려한 절차를 세울 수 있다",
+      "체크섬 오류가 났을 때 ignore_checksum_failure를 복구 용도로만 써야 하는 이유를 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.heap-page-layout",
+      "db.internals.checkpoints"
+    ],
+    "related": [
+      "db.internals.full-page-writes"
+    ],
+    "aliases": [
+      "data checksums",
+      "데이터 체크섬",
+      "PostgreSQL 체크섬",
+      "페이지 체크섬",
+      "ignore_checksum_failure"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/checksums.html",
+      "https://www.postgresql.org/docs/current/runtime-config-wal.html"
+    ]
+  },
+  {
+    "id": "db.nosql.dynamodb-adaptive-capacity",
+    "title": "DynamoDB 파티션 처리량과 적응형 용량",
+    "en": "DynamoDB Partition Throughput and Adaptive Capacity",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "DynamoDB가 파티션별 처리량 한도를 버스트 용량과 적응형 용량으로 넘겨 쓰게 하는 방식과, 그래도 뜨거운 파티션이 스로틀되는 조건을 다룬다.",
+    "objectives": [
+      "파티션당 초당 읽기 3000·쓰기 1000 한도를 근거로 표 전체 용량이 남아도 스로틀이 나는 원인을 분석할 수 있다",
+      "적응형 용량이 자주 쓰는 항목을 다른 파티션으로 떼어 내는 동작과 그 한계(단일 항목 상한, LSI가 있는 표)를 설명할 수 있다",
+      "정렬 키가 한 방향으로만 늘어나는 접근이 항목 모음 분할의 효과를 없애는 이유를 들어 키 설계를 고칠지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "db.nosql.dynamodb-key-design"
+    ],
+    "related": [
+      "db.nosql.dynamodb-write-sharding"
+    ],
+    "aliases": [
+      "adaptive capacity",
+      "적응형 용량",
+      "DynamoDB adaptive capacity",
+      "DynamoDB 파티션 처리량 한도",
+      "DynamoDB 자주 쓰는 항목 격리"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "db.internals.wal-replication",
     "title": "WAL과 복제",
     "en": "WAL and Replication",
@@ -11448,6 +11550,73 @@
     ]
   },
   {
+    "id": "db.internals.rule-system",
+    "title": "PostgreSQL 규칙 시스템: 뷰를 펼치는 질의 재작성",
+    "en": "PostgreSQL Rule System and Query Rewriting",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "플래너보다 먼저 도는 재작성기가 뷰 참조를 정의 쿼리로 바꿔 끼우는 방식과, 뷰를 대상으로 한 쓰기를 규칙·INSTEAD OF 트리거·자동 갱신 중 무엇이 처리하는지를 다룬다.",
+    "objectives": [
+      "뷰가 ON SELECT 규칙으로 구현되어 범위 표의 부분 쿼리로 바뀐 뒤 플래너가 기본 표처럼 최적화한다는 점을 설명할 수 있다",
+      "뷰에 대한 INSERT·UPDATE·DELETE가 규칙, INSTEAD OF 트리거, 자동 갱신 가능 뷰 순서로 처리되는 우선순위를 근거로 동작을 예측할 수 있다",
+      "보안용 뷰에서 플래너가 사용자 함수를 먼저 평가해 숨긴 행이 새는 경로와 security_barrier의 성능 비용을 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.query-planner"
+    ],
+    "related": [
+      "db.sql.row-level-security"
+    ],
+    "aliases": [
+      "PostgreSQL rule system",
+      "PostgreSQL 규칙 시스템",
+      "PostgreSQL 쿼리 재작성기",
+      "CREATE RULE",
+      "뷰 재작성",
+      "ON SELECT 규칙"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/rules.html",
+      "https://www.postgresql.org/docs/current/rules-views.html",
+      "https://www.postgresql.org/docs/current/rules-privileges.html"
+    ]
+  },
+  {
+    "id": "db.internals.sqlite-file-format",
+    "title": "SQLite 파일 형식: 페이지·B-tree·freelist",
+    "en": "SQLite Database File Format",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "SQLite 파일 하나가 고정 크기 페이지로 나뉘어 표·인덱스 B-tree, 넘침 페이지, freelist를 담는 구조와 그 구조가 파일 크기와 성능에 주는 영향을 다룬다.",
+    "objectives": [
+      "rowid 표는 표 B-tree, 인덱스와 WITHOUT ROWID 표는 인덱스 B-tree에 저장된다는 점을 근거로 저장 방식의 차이를 설명할 수 있다",
+      "페이로드가 페이지 안 한도를 넘으면 넘침 페이지 사슬로 나가는 규칙을 들어 큰 BLOB·TEXT 열의 읽기 비용을 분석할 수 있다",
+      "삭제한 페이지가 freelist로 가서 파일이 줄지 않는 이유와 VACUUM·auto_vacuum의 손익을 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "db.sql.sqlite-wal-concurrency"
+    ],
+    "related": [
+      "db.internals.heap-page-layout",
+      "db.internals.btree"
+    ],
+    "aliases": [
+      "SQLite file format",
+      "SQLite 파일 구조",
+      "SQLite 페이지 크기",
+      "SQLite overflow page",
+      "SQLite 넘침 페이지",
+      "SQLite freelist"
+    ],
+    "refs": [
+      "https://www.sqlite.org/fileformat2.html"
+    ]
+  },
+  {
     "id": "db.internals.xid-wraparound",
     "title": "트랜잭션 ID 겹침과 동결(freeze)",
     "en": "Transaction ID Wraparound and Freezing",
@@ -11737,6 +11906,30 @@
     ],
     "refs": [
       "https://www.postgresql.org/docs/current/runtime-config-connection.html"
+    ]
+  },
+  {
+    "id": "db.internals.row-lock-modes",
+    "title": "PostgreSQL 행 잠금 모드 네 가지",
+    "en": "Row-Level Lock Modes",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "가장 약한 FOR KEY SHARE는 키 열을 바꾸지 않는 UPDATE가 거는 FOR NO KEY UPDATE와 충돌하지 않고, 키를 바꾸는 UPDATE·DELETE가 거는 FOR UPDATE와만 충돌한다.",
+    "parent": "db.internals.multixact",
+    "related": [
+      "db.sql.skip-locked"
+    ],
+    "aliases": [
+      "FOR KEY SHARE",
+      "FOR NO KEY UPDATE",
+      "FOR SHARE",
+      "행 잠금 모드",
+      "row lock modes"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/explicit-locking.html"
     ]
   },
   {
@@ -12458,6 +12651,134 @@
     ],
     "refs": [
       "https://www.postgresql.org/docs/current/runtime-config-resource.html"
+    ]
+  },
+  {
+    "id": "db.internals.autovacuum-multixact-freeze-max-age",
+    "title": "autovacuum_multixact_freeze_max_age",
+    "en": "autovacuum_multixact_freeze_max_age",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "표의 MultiXact 나이가 이 값을 넘으면 autovacuum을 꺼 두어도 공격적 VACUUM이 강제로 돌아 오래된 MultiXact를 정리하게 하는 안전 한도다.",
+    "parent": "db.internals.multixact",
+    "related": [
+      "db.internals.xid-wraparound"
+    ],
+    "aliases": [
+      "MultiXact 동결",
+      "multixact freeze",
+      "relminmxid",
+      "mxid_age"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/routine-vacuuming.html"
+    ]
+  },
+  {
+    "id": "db.internals.wal-log-hints",
+    "title": "wal_log_hints: 힌트 비트 변경도 WAL에 남기기",
+    "en": "wal_log_hints",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "체크포인트 뒤 페이지의 첫 힌트 비트 변경도 전체 페이지 이미지로 WAL에 쓰게 하는 설정으로, 체크섬이 켜져 있으면 무시되고 늘 그렇게 동작한다.",
+    "parent": "db.internals.data-checksums",
+    "related": [
+      "db.internals.full-page-writes"
+    ],
+    "aliases": [
+      "힌트 비트 WAL 기록",
+      "wal_log_hints 설정"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/runtime-config-wal.html"
+    ]
+  },
+  {
+    "id": "db.internals.pg-checksums",
+    "title": "pg_checksums: 멈춘 클러스터의 체크섬 확인과 전환",
+    "en": "pg_checksums",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "깨끗이 멈춘 클러스터에서 데이터 체크섬을 검사하거나 켜고 끄는 도구로, 켤 때는 체크섬이 바뀌는 블록을 제자리에서 다시 써 큰 클러스터에서는 오래 걸린다.",
+    "parent": "db.internals.data-checksums",
+    "aliases": [
+      "pg_checksums --enable",
+      "pg_checksums --check",
+      "PostgreSQL 체크섬 켜기"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/app-pgchecksums.html"
+    ]
+  },
+  {
+    "id": "db.internals.security-barrier-view",
+    "title": "security_barrier 뷰와 LEAKPROOF 함수",
+    "en": "Security Barrier Views and LEAKPROOF Functions",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "뷰의 조건을 바깥 조건보다 먼저 적용하게 해 숨긴 행이 사용자 함수로 새지 않게 하며, LEAKPROOF로 표시된 함수만 그 앞에서 평가될 수 있어 계획이 느려질 수 있다.",
+    "parent": "db.internals.rule-system",
+    "related": [
+      "db.sql.row-level-security"
+    ],
+    "aliases": [
+      "security_barrier",
+      "보안 장벽 뷰",
+      "LEAKPROOF",
+      "leakproof function"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/rules-privileges.html"
+    ]
+  },
+  {
+    "id": "db.nosql.dynamodb-burst-capacity",
+    "title": "DynamoDB 버스트 용량",
+    "en": "DynamoDB Burst Capacity",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "NoSQL",
+    "summary": "쓰지 않은 프로비저닝 처리량을 최대 300초어치 모아 두었다가 순간 급증에 쓰는 여유분으로, 내부 유지 작업도 예고 없이 쓸 수 있어 기대면 안 된다.",
+    "parent": "db.nosql.dynamodb-adaptive-capacity",
+    "aliases": [
+      "burst capacity",
+      "버스트 용량",
+      "DynamoDB 버스트"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "db.internals.sqlite-auto-vacuum",
+    "title": "SQLite auto_vacuum과 incremental_vacuum",
+    "en": "SQLite auto_vacuum and incremental_vacuum",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "freelist 페이지를 파일 끝으로 옮겨 잘라 내는 SQLite 설정으로, 포인터 맵 페이지가 필요해 표를 만든 뒤에는 VACUUM을 거쳐야 바꿀 수 있고 조각화를 오히려 키울 수 있다.",
+    "parent": "db.internals.sqlite-file-format",
+    "aliases": [
+      "PRAGMA auto_vacuum",
+      "PRAGMA incremental_vacuum",
+      "SQLite ptrmap",
+      "SQLite 파일 줄이기"
+    ],
+    "refs": [
+      "https://www.sqlite.org/pragma.html",
+      "https://www.sqlite.org/fileformat2.html"
     ]
   }
 ]

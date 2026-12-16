@@ -11251,6 +11251,43 @@
     "checked_at": "2026-11-13"
   },
   {
+    "id": "rag.retrieval.graphrag-internals",
+    "title": "GraphRAG의 내부: 엔티티 그래프·커뮤니티 보고서·검색 방식",
+    "en": "GraphRAG Internals: Entity Graph, Community Reports and Search Modes",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "검색 내부",
+    "summary": "문서 조각에서 LLM으로 엔티티와 관계를 뽑아 그래프를 만들고 계층 커뮤니티마다 보고서를 써 두는 색인 과정과, 그 위의 전역·지역 검색이 치르는 비용을 다룬다.",
+    "objectives": [
+      "텍스트 단위 나누기·엔티티와 관계 추출·Leiden 계층 군집·커뮤니티 보고서·임베딩으로 이어지는 색인 단계에서 LLM 호출이 어디에 몰리는지 설명할 수 있다",
+      "말뭉치 전체를 묻는 질문에서 벡터 검색 RAG가 약한 이유와 커뮤니티 보고서를 맵리듀스로 합치는 전역 검색이 이를 메우는 방식을 비교할 수 있다",
+      "커뮤니티 계층 수준과 텍스트 단위 크기가 답의 자세함·색인 시간·LLM 비용에 주는 손익을 따져 설정을 고를 수 있다",
+      "질문과 가까운 엔티티에서 출발해 원문 조각·관계·보고서를 한 문맥 창에 우선순위대로 채우는 지역 검색이 맞는 질문 유형을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.retrieval.quality"
+    ],
+    "related": [
+      "rag.retrieval.graphrag",
+      "rag.retrieval.hybrid-rerank"
+    ],
+    "aliases": [
+      "GraphRAG 내부",
+      "Microsoft GraphRAG",
+      "GraphRAG 색인",
+      "GraphRAG indexing",
+      "커뮤니티 요약 RAG"
+    ],
+    "refs": [
+      "https://microsoft.github.io/graphrag/index/default_dataflow/",
+      "https://microsoft.github.io/graphrag/query/global_search/",
+      "https://microsoft.github.io/graphrag/query/local_search/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "rag.vector-db.qdrant-segment-optimizer",
     "title": "Qdrant 세그먼트와 최적화기: 색인·삭제 정리·읽기 쓰기 경합",
     "en": "Qdrant Segments and Optimizers",
@@ -11868,6 +11905,114 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-13"
+  },
+  {
+    "id": "rag.vector-db.redis-vector-index-tradeoffs",
+    "title": "Redis 벡터 색인 FLAT·HNSW·SVS-VAMANA의 손익",
+    "en": "Redis Vector Index Trade-offs: FLAT, HNSW, SVS-VAMANA and Filtered Execution",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "Redis에서 FLAT·HNSW·SVS-VAMANA 색인과 압축 방식, 필터 검색 실행 방식, 클러스터 샤드별 후보 수가 정확도·메모리·지연에 주는 손익을 다룬다.",
+    "objectives": [
+      "FLAT·HNSW·SVS-VAMANA의 정확도·메모리·하드웨어 조건을 비교해 데이터 규모와 배포 환경에 맞는 색인을 고를 수 있다",
+      "HNSW의 SQ8과 SVS-VAMANA의 LVQ·LeanVec 압축이 학습 기준 개수에 이르기 전후로 어떻게 동작하고, 인텔 최적화가 없는 환경에서 단순 8비트 양자화로 바뀌는 점을 근거로 기대 재현율을 따질 수 있다",
+      "필터 통과 문서 비율에 따라 배치 방식과 즉석 전수 비교 방식이 갈리는 원리를 설명하고 결과가 모자라거나 느린 원인을 찾을 수 있다",
+      "클러스터에서 샤드별 후보 비율을 낮출 때 얻는 속도와 샤드 불균형으로 상위 k개를 못 채우는 위험을 저울질할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.vector-index.internals",
+      "rag.vector-db.filtered-hnsw-internals"
+    ],
+    "related": [
+      "rag.vector-db.diskann-internals",
+      "rag.vector-db.vamana-graph",
+      "rag.embedding.quantization"
+    ],
+    "aliases": [
+      "Redis 벡터 색인",
+      "Redis vector index",
+      "Redis SVS-VAMANA",
+      "Redis HNSW",
+      "SHARD_K_RATIO"
+    ],
+    "refs": [
+      "https://redis.io/docs/latest/develop/ai/search-and-query/vectors/",
+      "https://redis.io/docs/latest/develop/ai/search-and-query/vectors/svs-compression/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.vector-db.opensearch-disk-vector-search",
+    "title": "OpenSearch 디스크 기반 벡터 검색: 압축 수준과 재채점",
+    "en": "OpenSearch Disk-Based Vector Search: Compression Levels and Rescoring",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "OpenSearch에서 양자화한 벡터만 메모리에 두고 원본 벡터는 디스크에 둔 채, 압축 색인으로 후보를 찾고 디스크의 원본으로 다시 채점하는 방식의 메모리·지연·재현율 손익을 다룬다.",
+    "objectives": [
+      "compression_level에 따라 메모리에 남는 양자화 벡터와 디스크에 남는 원본 벡터가 어떻게 나뉘는지 설명할 수 있다",
+      "압축 색인으로 후보를 찾고 디스크의 원본 벡터로 다시 채점하는 두 단계 검색이 메모리를 아끼는 대신 검색 지연을 조금 늘리는 손익과, oversample_factor로 재채점 후보 수를 조정하는 방법을 설명할 수 있다",
+      "압축 수준별로 쓰이는 엔진과 양자화 방식, 지원하지 않는 자료형·질의 조합을 근거로 메모리가 모자란 클러스터의 구성을 고를 수 있다"
+    ],
+    "prerequisites": [
+      "rag.vector-db.opensearch-knn-engines"
+    ],
+    "related": [
+      "rag.vector-db.elasticsearch-vector-quantization",
+      "rag.embedding.quantization"
+    ],
+    "aliases": [
+      "OpenSearch disk-based vector search",
+      "OpenSearch 디스크 벡터 검색",
+      "OpenSearch compression_level",
+      "OpenSearch on_disk"
+    ],
+    "refs": [
+      "https://docs.opensearch.org/latest/vector-search/optimizing-storage/disk-based-vector-search/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.agent.acp-protocol-internals",
+    "title": "ACP 프로토콜의 구조: 세션·프롬프트 턴·권한 요청",
+    "en": "Agent Client Protocol Internals: Sessions, Prompt Turns and Permission Requests",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "편집기(클라이언트)와 코딩 에이전트가 JSON-RPC로 세션을 열고, 프롬프트 턴 동안 진행 알림·도구 호출·권한 요청을 주고받다 종료 이유로 턴을 닫는 ACP의 구조와 신뢰 경계를 다룬다.",
+    "objectives": [
+      "initialize부터 session/new·session/prompt·session/update·종료 이유 응답까지의 메시지 흐름을 그려 어느 쪽이 요청하고 어느 쪽이 알림을 보내는지 설명할 수 있다",
+      "취소할 때 클라이언트가 대기 중인 권한 요청에 cancelled로 답하고 에이전트가 중단 오류를 cancelled 종료 이유로 바꿔야 하는 규칙을 근거로 멈춘 턴의 원인을 찾을 수 있다",
+      "파일 읽기·쓰기와 터미널을 클라이언트가 대신 실행하는 구조에서 권한 요청이 권고일 뿐이라는 점과 에이전트가 쓴 경로·링크를 믿지 않아야 하는 신뢰 경계를 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.acp-idea",
+      "rag.agent.mcp-protocol"
+    ],
+    "related": [
+      "rag.agent.a2a-protocol-internals",
+      "rag.agent.mcp-protocol"
+    ],
+    "aliases": [
+      "Agent Client Protocol 구조",
+      "ACP prompt turn",
+      "ACP session/prompt",
+      "ACP 권한 요청",
+      "session/request_permission"
+    ],
+    "refs": [
+      "https://agentclientprotocol.com/protocol/overview",
+      "https://agentclientprotocol.com/protocol/v1/prompt-turn",
+      "https://agentclientprotocol.com/protocol/v1/security"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "rag.vector-index.recall",
@@ -12931,5 +13076,129 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-13"
+  },
+  {
+    "id": "rag.retrieval.graphrag-community-report",
+    "title": "GraphRAG 커뮤니티 보고서와 계층 수준",
+    "en": "GraphRAG Community Reports and Hierarchy Levels",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "검색 내부",
+    "summary": "Leiden 계층 군집으로 나눈 엔티티 무리마다 LLM이 미리 써 둔 요약 보고서로, 낮은 수준일수록 보고서가 많고 자세해 검색 비용이 커진다.",
+    "parent": "rag.retrieval.graphrag-internals",
+    "aliases": [
+      "커뮤니티 보고서",
+      "community report",
+      "GraphRAG 커뮤니티 요약",
+      "GraphRAG community level"
+    ],
+    "refs": [
+      "https://microsoft.github.io/graphrag/index/default_dataflow/"
+    ]
+  },
+  {
+    "id": "rag.retrieval.graphrag-global-map-reduce",
+    "title": "GraphRAG 전역 검색의 맵리듀스",
+    "en": "GraphRAG Global Search Map-Reduce",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "검색 내부",
+    "summary": "커뮤니티 보고서를 조각으로 나눠 조각마다 중요도 점수가 붙은 중간 답을 내고, 점수가 높은 요점만 모아 최종 답을 쓰는 GraphRAG 전역 검색의 두 단계 처리다.",
+    "parent": "rag.retrieval.graphrag-internals",
+    "aliases": [
+      "GraphRAG global search",
+      "GraphRAG 전역 검색",
+      "GraphRAG 맵리듀스",
+      "global search map-reduce"
+    ],
+    "refs": [
+      "https://microsoft.github.io/graphrag/query/global_search/"
+    ]
+  },
+  {
+    "id": "rag.vector-db.lvq-leanvec",
+    "title": "LVQ·LeanVec 두 단계 벡터 압축",
+    "en": "LVQ and LeanVec Two-Level Vector Compression",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "벡터마다 따로 정규화해 적은 비트로 양자화한 첫 단계로 후보를 빨리 찾고, 잔차를 담은 둘째 단계로 재순위하는 압축이며 LeanVec은 첫 단계 앞에 차원 축소를 더한다.",
+    "parent": "rag.vector-db.redis-vector-index-tradeoffs",
+    "aliases": [
+      "LeanVec",
+      "Locally-adaptive Vector Quantization",
+      "LVQ 압축",
+      "LVQ4x8",
+      "LeanVec4x8"
+    ],
+    "refs": [
+      "https://redis.io/docs/latest/develop/ai/search-and-query/vectors/svs-compression/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.vector-db.redis-hybrid-policy",
+    "title": "Redis 필터 벡터 검색 방식(BATCHES·ADHOC_BF)",
+    "en": "Redis Filtered Vector Search Policy (HYBRID_POLICY)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "필터가 걸린 Redis 벡터 검색에서 색인 이웃을 묶음으로 넘기며 조건을 거르는 배치 방식과, 조건을 통과한 문서만 모두 비교하는 즉석 전수 방식 가운데 실행 방식을 정하는 설정이다.",
+    "parent": "rag.vector-db.redis-vector-index-tradeoffs",
+    "aliases": [
+      "HYBRID_POLICY",
+      "ADHOC_BF",
+      "Redis 필터 검색 모드",
+      "Redis filter mode"
+    ],
+    "refs": [
+      "https://redis.io/docs/latest/develop/ai/search-and-query/vectors/"
+    ]
+  },
+  {
+    "id": "rag.vector-db.opensearch-oversample-factor",
+    "title": "OpenSearch 재채점 후보 배수(oversample_factor)",
+    "en": "OpenSearch Rescore Oversample Factor",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "벡터 DB",
+    "summary": "압축 색인에서 요청한 k의 몇 배를 먼저 뽑아 디스크의 원본 벡터로 다시 채점할지 정하는 값으로, 32배 압축에서 기본 2.0이며 질의마다 바꿀 수 있다.",
+    "parent": "rag.vector-db.opensearch-disk-vector-search",
+    "aliases": [
+      "oversample_factor",
+      "OpenSearch oversample_factor",
+      "재채점 후보 배수",
+      "OpenSearch 오버샘플"
+    ],
+    "refs": [
+      "https://docs.opensearch.org/latest/vector-search/optimizing-storage/disk-based-vector-search/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "rag.agent.acp-stop-reason",
+    "title": "ACP 프롬프트 턴 종료 이유(stopReason)",
+    "en": "ACP Prompt Turn Stop Reason",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "ACP 에이전트가 session/prompt 응답에 실어 턴이 왜 끝났는지 알리는 값으로, end_turn·max_tokens·max_turn_requests·refusal·cancelled 가운데 하나다.",
+    "parent": "rag.agent.acp-protocol-internals",
+    "aliases": [
+      "ACP stop reason",
+      "ACP 종료 이유",
+      "max_turn_requests"
+    ],
+    "refs": [
+      "https://agentclientprotocol.com/protocol/v1/prompt-turn"
+    ]
   }
 ]

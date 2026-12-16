@@ -11243,6 +11243,172 @@
     ]
   },
   {
+    "id": "cs.net.bbr-congestion-control",
+    "title": "BBR 혼잡 제어: 병목 대역폭과 최소 RTT 모델",
+    "en": "BBR Congestion Control",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "손실 대신 측정한 전달 속도와 최소 왕복 시간으로 경로 모델을 세워 보내는 속도를 정하는 BBR의 상태 기계와 손익을 분석한다.",
+    "objectives": [
+      "최대 전달 속도와 10초 창 최소 RTT로 대역폭 지연 곱을 추정하고 이를 페이싱 속도와 혼잡 창에 쓰는 방식을 설명할 수 있다",
+      "Startup·Drain·ProbeBW·ProbeRTT 상태가 각각 무엇을 재거나 비우려고 있는지 설명할 수 있다",
+      "얕은 버퍼와 무작위 손실이 있는 경로에서 CUBIC 같은 손실 기반 방식과 처리량·큐 지연이 어떻게 달라지는지 따질 수 있다",
+      "ProbeRTT가 최대 10초마다 전송 중 데이터를 BDP의 절반으로 줄여 치르는 약 1%의 처리량 비용과, 여러 BBR 흐름이 함께 큐를 비워 최소 RTT 추정을 맞추는 이득을 따질 수 있다"
+    ],
+    "prerequisites": [
+      "ops.network.tcp-internals",
+      "cs.net.cubic-congestion-control"
+    ],
+    "related": [
+      "cs.net.cubic-congestion-control",
+      "cs.net.ecn-l4s"
+    ],
+    "aliases": [
+      "BBR",
+      "BBRv3",
+      "TCP BBR",
+      "BBR congestion control",
+      "BBR 혼잡 제어"
+    ],
+    "refs": [
+      "https://datatracker.ietf.org/doc/draft-ietf-ccwg-bbr/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "cs.net.rack-tlp",
+    "title": "RACK-TLP: 시간 기반 TCP 손실 탐지",
+    "en": "RACK-TLP Loss Detection",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "중복 ACK 세 개를 세는 대신 보낸 시각과 SACK으로 손실을 판정하고 꼬리 손실은 탐침으로 끌어내는 RACK-TLP의 동작과 손익을 분석한다.",
+    "objectives": [
+      "중복 ACK 문턱 방식이 재정렬이 심한 경로와 응용 제한 흐름에서 오판하거나 늦는 이유를 설명할 수 있다",
+      "나중에 보낸 세그먼트가 도착했고 RTT와 재정렬 창이 지났을 때 앞선 세그먼트를 손실로 보는 판정 규칙을 설명할 수 있다",
+      "DSACK으로 가짜 재전송을 알게 되면 재정렬 창을 늘리는 이유와 그 대가로 손실 탐지가 늦어지는 손익을 따질 수 있다",
+      "꼬리 손실 탐침이 재전송 시간 초과(RTO) 대신 빠른 복구로 회복하게 만드는 과정을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.network.tcp-internals"
+    ],
+    "related": [
+      "cs.net.quic-loss-recovery"
+    ],
+    "aliases": [
+      "RACK-TLP",
+      "RFC 8985",
+      "TCP RACK",
+      "시간 기반 손실 탐지",
+      "time-based loss detection"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc8985.html"
+    ]
+  },
+  {
+    "id": "cs.dsa.merkle-tree-proofs",
+    "title": "머클 트리: 포함 증명과 일관성 증명",
+    "en": "Merkle Trees and Their Proofs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "자료구조",
+    "summary": "자식 해시를 묶어 올린 이진 해시 트리로 로그 하나가 항목을 담았는지와 덧붙이기만 했는지를 로그 크기의 로그 수준 증명으로 확인하는 구조를 분석한다.",
+    "objectives": [
+      "잎 해시와 내부 노드 해시에 서로 다른 접두 바이트를 붙여야 두 번째 원상 공격을 막는 이유를 설명할 수 있다",
+      "포함 증명의 형제 해시들로 뿌리를 다시 계산해 항목이 트리에 있음을 확인하는 과정을 설명할 수 있다",
+      "일관성 증명으로 이전 크기의 트리가 새 트리의 앞부분임을, 곧 기록이 지워지거나 바뀌지 않았음을 확인하는 원리를 설명할 수 있다",
+      "전체 데이터를 받는 대신 로그 크기에 로그 비례하는 증명만 주고받을 때 얻는 대역폭과 신뢰의 손익을 따질 수 있다"
+    ],
+    "prerequisites": [
+      "cs.dsa.tree-idea",
+      "cs.dsa.hash-table"
+    ],
+    "aliases": [
+      "머클 트리",
+      "Merkle tree",
+      "해시 트리",
+      "hash tree",
+      "Merkle hash tree"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc9162.html"
+    ]
+  },
+  {
+    "id": "cs.os.timer-wheel-hrtimers",
+    "title": "커널 타이머의 두 구조: 타이머 휠과 hrtimer",
+    "en": "Timer Wheel and High-Resolution Timers",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "대부분 만료 전에 지워지는 시간 제한은 거친 타이머 휠에, 정밀한 잠자기와 POSIX 타이머는 만료 시각순 레드-블랙 트리에 맡기는 리눅스 타이머 설계의 손익을 분석한다.",
+    "objectives": [
+      "타이머 휠이 대부분 만료 전에 지워지는 시간 제한 용도에 맞춰져 있어 jiffy 단위로 해상도가 거친 이유를 설명할 수 있다",
+      "오류 처리용 시간 제한과 정확한 만료가 필요한 타이머를 나누어 다른 자료구조에 맡기는 근거를 설명할 수 있다",
+      "hrtimer가 만료 시각순 레드-블랙 트리와 나노초 단위 절대 시각을 써서 얻는 정밀도와 그 비용을 따질 수 있다",
+      "타이머 여유(timer slack)가 깨어남을 묶어 전력을 아끼는 대신 지연을 늘리는 손익을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.arch.interrupt-idea",
+      "cs.os.fair-scheduler-internals"
+    ],
+    "related": [
+      "cs.os.wall-vs-monotonic-clock"
+    ],
+    "aliases": [
+      "타이머 휠",
+      "timer wheel",
+      "hrtimer",
+      "고해상도 타이머",
+      "high-resolution timer"
+    ],
+    "refs": [
+      "https://docs.kernel.org/timers/hrtimers.html",
+      "https://man7.org/linux/man-pages/man2/PR_SET_TIMERSLACK.2const.html"
+    ]
+  },
+  {
+    "id": "cs.os.spsc-ring-buffer",
+    "title": "잠금 없는 원형 버퍼: 단일 생산자·단일 소비자",
+    "en": "Lockless Single-Producer Single-Consumer Ring Buffer",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "생산자는 머리, 소비자는 꼬리 인덱스만 고치고 획득·해제 장벽으로 순서를 맞춰 공유 잠금 없이 주고받는 원형 버퍼의 구조와 한계를 분석한다.",
+    "objectives": [
+      "크기를 2의 거듭제곱으로 두어 나머지 연산을 비트 AND로 바꾸고 한 칸을 비워 가득 참과 빔을 가르는 방식을 설명할 수 있다",
+      "생산자가 항목을 쓴 뒤 해제 저장으로 머리를 올리고 소비자가 획득 읽기로 머리를 읽어야 하는 이유를 설명할 수 있다",
+      "생산자나 소비자가 여럿이면 직렬화가 필요해지는 이유와 그때 잠금·원자 연산 방식과의 손익을 따질 수 있다"
+    ],
+    "prerequisites": [
+      "cs.arch.memory-ordering-barriers",
+      "cs.dsa.stack-queue"
+    ],
+    "related": [
+      "cs.os.io-uring",
+      "cs.arch.acquire-release"
+    ],
+    "aliases": [
+      "원형 버퍼",
+      "circular buffer",
+      "링 버퍼",
+      "ring buffer",
+      "SPSC 큐",
+      "SPSC queue"
+    ],
+    "refs": [
+      "https://docs.kernel.org/core-api/circular-buffers.html"
+    ]
+  },
+  {
     "id": "cs.os.tlb",
     "title": "TLB(주소 변환 캐시)",
     "en": "Translation Lookaside Buffer (TLB)",
@@ -12283,6 +12449,145 @@
     ],
     "refs": [
       "https://www.rfc-editor.org/rfc/rfc7413.html"
+    ]
+  },
+  {
+    "id": "cs.net.pacing-rate",
+    "title": "페이싱 속도(pacing rate)",
+    "en": "Pacing Rate",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "패킷을 한꺼번에 몰아 보내지 않고 추정 대역폭에 맞춘 간격으로 띄워 보내 병목 큐가 쌓이지 않게 하는 송신 속도이다.",
+    "parent": "cs.net.bbr-congestion-control",
+    "aliases": [
+      "패킷 페이싱",
+      "packet pacing",
+      "송신 페이싱",
+      "BBR pacing rate"
+    ],
+    "refs": [
+      "https://datatracker.ietf.org/doc/draft-ietf-ccwg-bbr/"
+    ]
+  },
+  {
+    "id": "cs.net.bandwidth-delay-product",
+    "title": "대역폭 지연 곱(BDP)",
+    "en": "Bandwidth-Delay Product",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "병목 대역폭에 왕복 전파 지연을 곱한 값으로, 큐를 쌓지 않고 경로를 가득 채우는 데 필요한 전송 중 데이터의 양이다.",
+    "parent": "cs.net.bbr-congestion-control",
+    "aliases": [
+      "BDP",
+      "대역폭-지연 곱",
+      "bandwidth delay product"
+    ],
+    "refs": [
+      "https://datatracker.ietf.org/doc/draft-ietf-ccwg-bbr/"
+    ]
+  },
+  {
+    "id": "cs.net.bbr-probe-rtt",
+    "title": "BBR ProbeRTT(최소 RTT 재측정 상태)",
+    "en": "BBR ProbeRTT",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "최소 RTT 추정이 10초 넘게 갱신되지 않으면 전송 중 데이터를 BDP의 절반쯤으로 줄여 큐를 비우고 전파 지연을 다시 재는 BBR의 상태이다.",
+    "parent": "cs.net.bbr-congestion-control",
+    "aliases": [
+      "ProbeRTT",
+      "min_rtt 재측정",
+      "min RTT probing"
+    ],
+    "refs": [
+      "https://datatracker.ietf.org/doc/draft-ietf-ccwg-bbr/"
+    ]
+  },
+  {
+    "id": "cs.net.tail-loss-probe",
+    "title": "꼬리 손실 탐침(TLP)",
+    "en": "Tail Loss Probe",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "보낸 묶음의 끝부분이 사라져 ACK가 오지 않을 때 RTO보다 먼저 세그먼트 하나를 다시 보내 ACK를 받아 내는 TCP의 탐침이다.",
+    "parent": "cs.net.rack-tlp",
+    "related": [
+      "cs.net.quic-probe-timeout"
+    ],
+    "aliases": [
+      "TCP TLP",
+      "TCP 꼬리 손실 탐침",
+      "꼬리 손실 탐지"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc8985.html"
+    ]
+  },
+  {
+    "id": "cs.dsa.merkle-inclusion-proof",
+    "title": "머클 포함 증명(감사 경로)",
+    "en": "Merkle Inclusion Proof",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "자료구조",
+    "summary": "잎에서 뿌리까지 가는 길의 형제 해시만 모은 목록으로, 이것만으로 뿌리 해시를 다시 계산해 그 항목이 트리에 있음을 보이는 증명이다.",
+    "parent": "cs.dsa.merkle-tree-proofs",
+    "aliases": [
+      "감사 경로",
+      "audit path",
+      "inclusion proof",
+      "머클 포함 증명"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc9162.html"
+    ]
+  },
+  {
+    "id": "cs.dsa.merkle-consistency-proof",
+    "title": "머클 일관성 증명",
+    "en": "Merkle Consistency Proof",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "자료구조",
+    "summary": "작은 크기의 이전 트리가 큰 새 트리의 앞부분 그대로임을 보여, 로그가 덧붙이기만 했음을 확인하게 하는 해시 목록이다.",
+    "parent": "cs.dsa.merkle-tree-proofs",
+    "aliases": [
+      "consistency proof",
+      "덧붙이기 전용 증명",
+      "append-only proof"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc9162.html"
+    ]
+  },
+  {
+    "id": "cs.os.timer-slack",
+    "title": "타이머 여유(timer slack)",
+    "en": "Timer Slack",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "가까운 만료를 한데 묶어 CPU 깨어남을 줄이려고 커널이 잠자기·대기 호출의 만료를 정해진 나노초만큼 늦출 수 있게 둔 스레드별 허용치이다.",
+    "parent": "cs.os.timer-wheel-hrtimers",
+    "aliases": [
+      "timerslack",
+      "PR_SET_TIMERSLACK",
+      "timerslack_ns",
+      "타이머 슬랙"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man2/PR_SET_TIMERSLACK.2const.html"
     ]
   }
 ]

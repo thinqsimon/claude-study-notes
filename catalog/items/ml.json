@@ -11380,6 +11380,177 @@
     ]
   },
   {
+    "id": "ml.supervised.ridge-solvers",
+    "title": "릿지 회귀 솔버 내부: 직접 풀이와 반복 풀이의 손익",
+    "en": "Ridge Regression Solvers: Direct vs Iterative Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "같은 릿지 목표를 SVD·콜레스키로 바로 풀지 sparse_cg·lsqr·sag·lbfgs로 반복해 풀지에 따라 속도·메모리·안정성·지원 기능이 달라지는 주제다.",
+    "objectives": [
+      "콜레스키 풀이가 표본 수와 특성 수에 따라 원 문제와 쌍대 문제 중 하나를 고르고 그람 행렬 크기만큼 메모리를 쓰는 이유를 설명할 수 있다",
+      "희소 입력과 절편, positive 제약 조건에서 쓸 수 있는 솔버를 가려 고를 수 있다",
+      "SVD의 수치 안정성과 sag·saga의 대규모 데이터 속도를 특성 스케일 조건과 함께 비교할 수 있다",
+      "solver_와 n_iter_, tol의 솔버별 의미를 보고 수렴 문제를 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.ridge-lasso-regression"
+    ],
+    "related": [
+      "ml.supervised.lasso-solvers",
+      "ml.supervised.logistic-regression-solvers"
+    ],
+    "aliases": [
+      "Ridge solver",
+      "릿지 솔버",
+      "Ridge 솔버 비교",
+      "solver='sparse_cg'",
+      "Ridge lsqr"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.kernel-ridge-vs-svr",
+    "title": "커널 릿지와 SVR: 닫힌 해와 희소 해의 손익",
+    "en": "Kernel Ridge Regression vs SVR",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "같은 형태의 커널 회귀 모델을 제곱 손실의 닫힌 해로 구할지 ε-무감 손실의 반복 최적화로 구할지에 따라 학습·예측 비용이 갈리는 주제다.",
+    "objectives": [
+      "KernelRidge와 SVR이 손실 함수만 다르고 학습된 모델의 형태는 같다는 점을 설명할 수 있다",
+      "닫힌 해 풀이가 중간 크기 데이터에서 빠르지만 표본이 늘면 불리해지는 이유를 비교할 수 있다",
+      "SVR의 희소한 서포트 벡터 해가 예측 속도에 주는 이점을 근거로 두 모델 중 하나를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.ridge-lasso-regression",
+      "ml.supervised.svm-classification"
+    ],
+    "related": [
+      "ml.supervised.svm-solver-internals",
+      "ml.supervised.kernel-approximation"
+    ],
+    "aliases": [
+      "KernelRidge",
+      "커널 릿지 회귀",
+      "kernel ridge regression",
+      "KernelRidge vs SVR",
+      "서포트 벡터 회귀 비교"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/kernel_ridge.html",
+      "https://scikit-learn.org/stable/modules/svm.html#regression"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.spectral-clustering-internals",
+    "title": "스펙트럼 군집 내부: 친화도 그래프와 고유값 솔버",
+    "en": "Spectral Clustering Internals: Affinity Graphs and Eigensolvers",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "친화도 행렬로 그래프를 만들고 라플라시안 고유벡터 공간에서 레이블을 나누는 스펙트럼 군집이 친화도·고유값 솔버·레이블 할당 선택마다 비용과 안정성이 어떻게 달라지는지 다루는 주제다.",
+    "objectives": [
+      "친화도 행렬에서 라플라시안 고유벡터 임베딩을 거쳐 레이블을 정하는 단계를 설명할 수 있다",
+      "rbf 같은 조밀한 커널과 최근접 이웃 그래프의 메모리·계산 비용을 비교할 수 있다",
+      "arpack·lobpcg·amg 고유값 솔버의 속도와 안정성 손익을 판단할 수 있다",
+      "kmeans·discretize·cluster_qr 레이블 할당의 재현성과 품질 차이를 근거로 하나를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ml.unsupervised.kmeans-clustering"
+    ],
+    "related": [
+      "ml.unsupervised.manifold-learning-internals",
+      "ml.unsupervised.agglomerative-linkage-internals"
+    ],
+    "aliases": [
+      "SpectralClustering",
+      "스펙트럴 클러스터링",
+      "스펙트럼 군집화",
+      "spectral clustering"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/clustering.html#spectral-clustering",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.SpectralClustering.html"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.birch-cf-tree",
+    "title": "BIRCH 내부: CF 트리로 대용량 데이터 군집하기",
+    "en": "BIRCH Internals: Clustering Feature Tree",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "데이터를 CF 트리의 요약 통계로 손실 압축한 뒤 전역 군집을 돌리는 BIRCH가 threshold·branching_factor에 따라 메모리와 정확도를 맞바꾸는 방식을 다루는 주제다.",
+    "objectives": [
+      "CF 서브클러스터가 표본 수·선형 합·제곱 합만으로 중심과 반경을 갱신하는 방식을 설명할 수 있다",
+      "threshold와 branching_factor가 노드 분할과 서브클러스터 수에 주는 영향을 판단할 수 있다",
+      "전역 군집 단계와 partial_fit을 나눠 쓰는 순서를 설계할 수 있다",
+      "특성 차원과 목적에 따라 BIRCH와 MiniBatchKMeans 중 하나를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ml.unsupervised.kmeans-clustering",
+      "ml.unsupervised.hierarchical-clustering"
+    ],
+    "related": [
+      "ml.unsupervised.kmeans-algorithm-variants",
+      "ml.unsupervised.minibatch-kmeans"
+    ],
+    "aliases": [
+      "Birch",
+      "BIRCH 군집",
+      "BIRCH clustering",
+      "BIRCH 알고리즘",
+      "CF 트리",
+      "Clustering Feature Tree"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/clustering.html#birch",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.Birch.html"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.fastica-internals",
+    "title": "FastICA 내부: 화이트닝과 비가우시안성으로 신호 분리",
+    "en": "FastICA Internals: Whitening and Non-Gaussianity",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "섞인 신호를 화이트닝한 뒤 네겐트로피 근사를 키우는 방향으로 독립 성분을 찾는 FastICA가 PCA와 무엇이 다르고 설정마다 어떤 손익이 있는지 다루는 주제다.",
+    "objectives": [
+      "ICA가 분산이 큰 방향이 아니라 최대한 독립인 성분을 찾아 겹친 신호를 분리한다는 점에서 PCA와 다름을 설명할 수 있다",
+      "화이트닝이 필요한 이유와 whiten_solver의 eigh·svd가 데이터 모양에 따라 갖는 속도·안정성 손익을 비교할 수 있다",
+      "fun 함수가 네겐트로피 근사에 쓰인다는 점과 parallel·deflation에서 n_iter_의 뜻이 다르다는 점을 근거로 수렴 결과를 해석할 수 있다",
+      "components_와 mixing_의 관계로 분리 결과를 해석할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.unsupervised.pca-dimensionality-reduction"
+    ],
+    "related": [
+      "ml.unsupervised.pca-svd-solvers",
+      "ml.unsupervised.nmf-solvers-beta-divergence"
+    ],
+    "aliases": [
+      "독립 성분 분석",
+      "Independent Component Analysis",
+      "ICA 신호 분리",
+      "블라인드 신호 분리",
+      "blind source separation"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/decomposition.html#independent-component-analysis-ica",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.FastICA.html"
+    ]
+  },
+  {
     "id": "ml.nn.activation-checkpointing",
     "title": "활성화 체크포인팅(torch.utils.checkpoint)",
     "en": "Activation Checkpointing",
@@ -12459,6 +12630,161 @@
     ],
     "refs": [
       "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gaussian_kde.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.ridge-efficient-loo",
+    "title": "RidgeCV 효율적 LOO 교차 검증(gcv_mode)",
+    "en": "Efficient Leave-One-Out CV in RidgeCV",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "RidgeCV가 cv를 비워 두면 X의 SVD나 더 작은 쪽 그람 행렬의 고윳값 분해를 써서 alpha 후보마다 LOO 오차를 효율적으로 구하는 방식이다.",
+    "parent": "ml.supervised.ridge-solvers",
+    "related": [
+      "ml.eval.cross-validation"
+    ],
+    "aliases": [
+      "gcv_mode",
+      "RidgeCV LOO",
+      "릿지 LOO 교차 검증",
+      "efficient leave-one-out"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.RidgeCV.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.ridge-primal-dual",
+    "title": "릿지의 원 문제와 쌍대 문제 풀이",
+    "en": "Primal and Dual Formulations of Ridge",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "특성 수보다 표본 수가 많으면 XᵀX 쪽 원 문제를, 적으면 XXᵀ 쪽 쌍대 문제를 풀어 더 작은 그람 행렬로 계산하는 릿지 풀이 방식이다.",
+    "parent": "ml.supervised.ridge-solvers",
+    "related": [
+      "ml.supervised.kernel-ridge-vs-svr"
+    ],
+    "aliases": [
+      "릿지 쌍대 문제",
+      "ridge dual formulation",
+      "릿지 원 문제",
+      "ridge primal"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.cluster-qr",
+    "title": "cluster_qr 레이블 할당",
+    "en": "cluster_qr Label Assignment",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "스펙트럼 임베딩의 고유벡터에서 반복이나 조정 파라미터 없이 바로 군집을 뽑아 결정적인 결과를 내는 레이블 할당 방식이다.",
+    "parent": "ml.unsupervised.spectral-clustering-internals",
+    "aliases": [
+      "assign_labels cluster_qr",
+      "cluster QR",
+      "스펙트럼 레이블 할당"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.SpectralClustering.html",
+      "https://scikit-learn.org/stable/modules/clustering.html#spectral-clustering"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.normalized-graph-laplacian",
+    "title": "정규화 그래프 라플라시안",
+    "en": "Normalized Graph Laplacian",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "친화도 행렬 A와 차수 행렬 D로 D^(-1/2)(D−A)D^(-1/2)처럼 정규화한 행렬로, 스펙트럼 군집과 스펙트럼 임베딩이 이 행렬의 고윳값 분해로 저차원 표현을 얻는다.",
+    "parent": "ml.unsupervised.spectral-clustering-internals",
+    "related": [
+      "ml.unsupervised.manifold-learning-internals"
+    ],
+    "aliases": [
+      "graph Laplacian",
+      "그래프 라플라시안",
+      "normalized Laplacian",
+      "라플라시안 고유벡터"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.SpectralClustering.html",
+      "https://scikit-learn.org/stable/modules/manifold.html#spectral-embedding"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.clustering-feature",
+    "title": "CF 서브클러스터(군집 특성 요약)",
+    "en": "Clustering Feature (CF) Subcluster",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "표본 수·선형 합·제곱 합만 저장해 원본 없이도 중심과 반경을 갱신하고 합칠 수 있게 한 BIRCH의 요약 단위다.",
+    "parent": "ml.unsupervised.birch-cf-tree",
+    "aliases": [
+      "Clustering Feature",
+      "CF subcluster",
+      "BIRCH 서브클러스터",
+      "군집 특성 요약"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/clustering.html#birch"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.whitening",
+    "title": "화이트닝(백색화)",
+    "en": "Whitening",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "데이터의 상관을 없애고 각 방향의 분산을 1로 맞추는 선형 변환으로, ICA가 회전만 남긴 채 독립 성분을 찾게 해 준다.",
+    "parent": "ml.unsupervised.fastica-internals",
+    "related": [
+      "ml.unsupervised.pca-svd-solvers"
+    ],
+    "aliases": [
+      "whitening",
+      "백색화 변환",
+      "PCA whiten",
+      "whiten_solver"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/decomposition.html#independent-component-analysis-ica",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.FastICA.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.epsilon-insensitive-loss",
+    "title": "ε-무감 손실(epsilon-insensitive loss)",
+    "en": "Epsilon-Insensitive Loss",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "예측이 정답에서 ε 안쪽이면 손실을 0으로 두는 SVR의 손실로, 이 덕분에 일부 표본만 서포트 벡터로 남는 희소한 해가 나온다.",
+    "parent": "ml.supervised.kernel-ridge-vs-svr",
+    "aliases": [
+      "epsilon insensitive",
+      "SVR 손실",
+      "엡실론 무감 손실",
+      "SVR epsilon"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/svm.html#regression",
+      "https://scikit-learn.org/stable/modules/kernel_ridge.html"
     ]
   }
 ]

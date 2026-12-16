@@ -1,5 +1,5 @@
 {
- "version": "0.116.0",
+ "version": "0.117.0",
  "domains": [
   {
    "prefix": "dev",
@@ -24764,6 +24764,177 @@
    "domain": "cs"
   },
   {
+   "id": "cs.net.bbr-congestion-control",
+   "title": "BBR 혼잡 제어: 병목 대역폭과 최소 RTT 모델",
+   "en": "BBR Congestion Control",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "네트워크",
+   "summary": "손실 대신 측정한 전달 속도와 최소 왕복 시간으로 경로 모델을 세워 보내는 속도를 정하는 BBR의 상태 기계와 손익을 분석한다.",
+   "objectives": [
+    "최대 전달 속도와 10초 창 최소 RTT로 대역폭 지연 곱을 추정하고 이를 페이싱 속도와 혼잡 창에 쓰는 방식을 설명할 수 있다",
+    "Startup·Drain·ProbeBW·ProbeRTT 상태가 각각 무엇을 재거나 비우려고 있는지 설명할 수 있다",
+    "얕은 버퍼와 무작위 손실이 있는 경로에서 CUBIC 같은 손실 기반 방식과 처리량·큐 지연이 어떻게 달라지는지 따질 수 있다",
+    "ProbeRTT가 최대 10초마다 전송 중 데이터를 BDP의 절반으로 줄여 치르는 약 1%의 처리량 비용과, 여러 BBR 흐름이 함께 큐를 비워 최소 RTT 추정을 맞추는 이득을 따질 수 있다"
+   ],
+   "prerequisites": [
+    "ops.network.tcp-internals",
+    "cs.net.cubic-congestion-control"
+   ],
+   "related": [
+    "cs.net.cubic-congestion-control",
+    "cs.net.ecn-l4s"
+   ],
+   "aliases": [
+    "BBR",
+    "BBRv3",
+    "TCP BBR",
+    "BBR congestion control",
+    "BBR 혼잡 제어"
+   ],
+   "refs": [
+    "https://datatracker.ietf.org/doc/draft-ietf-ccwg-bbr/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.rack-tlp",
+   "title": "RACK-TLP: 시간 기반 TCP 손실 탐지",
+   "en": "RACK-TLP Loss Detection",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "네트워크",
+   "summary": "중복 ACK 세 개를 세는 대신 보낸 시각과 SACK으로 손실을 판정하고 꼬리 손실은 탐침으로 끌어내는 RACK-TLP의 동작과 손익을 분석한다.",
+   "objectives": [
+    "중복 ACK 문턱 방식이 재정렬이 심한 경로와 응용 제한 흐름에서 오판하거나 늦는 이유를 설명할 수 있다",
+    "나중에 보낸 세그먼트가 도착했고 RTT와 재정렬 창이 지났을 때 앞선 세그먼트를 손실로 보는 판정 규칙을 설명할 수 있다",
+    "DSACK으로 가짜 재전송을 알게 되면 재정렬 창을 늘리는 이유와 그 대가로 손실 탐지가 늦어지는 손익을 따질 수 있다",
+    "꼬리 손실 탐침이 재전송 시간 초과(RTO) 대신 빠른 복구로 회복하게 만드는 과정을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.network.tcp-internals"
+   ],
+   "related": [
+    "cs.net.quic-loss-recovery"
+   ],
+   "aliases": [
+    "RACK-TLP",
+    "RFC 8985",
+    "TCP RACK",
+    "시간 기반 손실 탐지",
+    "time-based loss detection"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc8985.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.dsa.merkle-tree-proofs",
+   "title": "머클 트리: 포함 증명과 일관성 증명",
+   "en": "Merkle Trees and Their Proofs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "자료구조",
+   "summary": "자식 해시를 묶어 올린 이진 해시 트리로 로그 하나가 항목을 담았는지와 덧붙이기만 했는지를 로그 크기의 로그 수준 증명으로 확인하는 구조를 분석한다.",
+   "objectives": [
+    "잎 해시와 내부 노드 해시에 서로 다른 접두 바이트를 붙여야 두 번째 원상 공격을 막는 이유를 설명할 수 있다",
+    "포함 증명의 형제 해시들로 뿌리를 다시 계산해 항목이 트리에 있음을 확인하는 과정을 설명할 수 있다",
+    "일관성 증명으로 이전 크기의 트리가 새 트리의 앞부분임을, 곧 기록이 지워지거나 바뀌지 않았음을 확인하는 원리를 설명할 수 있다",
+    "전체 데이터를 받는 대신 로그 크기에 로그 비례하는 증명만 주고받을 때 얻는 대역폭과 신뢰의 손익을 따질 수 있다"
+   ],
+   "prerequisites": [
+    "cs.dsa.tree-idea",
+    "cs.dsa.hash-table"
+   ],
+   "aliases": [
+    "머클 트리",
+    "Merkle tree",
+    "해시 트리",
+    "hash tree",
+    "Merkle hash tree"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9162.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.timer-wheel-hrtimers",
+   "title": "커널 타이머의 두 구조: 타이머 휠과 hrtimer",
+   "en": "Timer Wheel and High-Resolution Timers",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "대부분 만료 전에 지워지는 시간 제한은 거친 타이머 휠에, 정밀한 잠자기와 POSIX 타이머는 만료 시각순 레드-블랙 트리에 맡기는 리눅스 타이머 설계의 손익을 분석한다.",
+   "objectives": [
+    "타이머 휠이 대부분 만료 전에 지워지는 시간 제한 용도에 맞춰져 있어 jiffy 단위로 해상도가 거친 이유를 설명할 수 있다",
+    "오류 처리용 시간 제한과 정확한 만료가 필요한 타이머를 나누어 다른 자료구조에 맡기는 근거를 설명할 수 있다",
+    "hrtimer가 만료 시각순 레드-블랙 트리와 나노초 단위 절대 시각을 써서 얻는 정밀도와 그 비용을 따질 수 있다",
+    "타이머 여유(timer slack)가 깨어남을 묶어 전력을 아끼는 대신 지연을 늘리는 손익을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.arch.interrupt-idea",
+    "cs.os.fair-scheduler-internals"
+   ],
+   "related": [
+    "cs.os.wall-vs-monotonic-clock"
+   ],
+   "aliases": [
+    "타이머 휠",
+    "timer wheel",
+    "hrtimer",
+    "고해상도 타이머",
+    "high-resolution timer"
+   ],
+   "refs": [
+    "https://docs.kernel.org/timers/hrtimers.html",
+    "https://man7.org/linux/man-pages/man2/PR_SET_TIMERSLACK.2const.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.spsc-ring-buffer",
+   "title": "잠금 없는 원형 버퍼: 단일 생산자·단일 소비자",
+   "en": "Lockless Single-Producer Single-Consumer Ring Buffer",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "생산자는 머리, 소비자는 꼬리 인덱스만 고치고 획득·해제 장벽으로 순서를 맞춰 공유 잠금 없이 주고받는 원형 버퍼의 구조와 한계를 분석한다.",
+   "objectives": [
+    "크기를 2의 거듭제곱으로 두어 나머지 연산을 비트 AND로 바꾸고 한 칸을 비워 가득 참과 빔을 가르는 방식을 설명할 수 있다",
+    "생산자가 항목을 쓴 뒤 해제 저장으로 머리를 올리고 소비자가 획득 읽기로 머리를 읽어야 하는 이유를 설명할 수 있다",
+    "생산자나 소비자가 여럿이면 직렬화가 필요해지는 이유와 그때 잠금·원자 연산 방식과의 손익을 따질 수 있다"
+   ],
+   "prerequisites": [
+    "cs.arch.memory-ordering-barriers",
+    "cs.dsa.stack-queue"
+   ],
+   "related": [
+    "cs.os.io-uring",
+    "cs.arch.acquire-release"
+   ],
+   "aliases": [
+    "원형 버퍼",
+    "circular buffer",
+    "링 버퍼",
+    "ring buffer",
+    "SPSC 큐",
+    "SPSC queue"
+   ],
+   "refs": [
+    "https://docs.kernel.org/core-api/circular-buffers.html"
+   ],
+   "domain": "cs"
+  },
+  {
    "id": "cs.os.tlb",
    "title": "TLB(주소 변환 캐시)",
    "en": "Translation Lookaside Buffer (TLB)",
@@ -25857,6 +26028,152 @@
    ],
    "refs": [
     "https://www.rfc-editor.org/rfc/rfc7413.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.pacing-rate",
+   "title": "페이싱 속도(pacing rate)",
+   "en": "Pacing Rate",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "네트워크",
+   "summary": "패킷을 한꺼번에 몰아 보내지 않고 추정 대역폭에 맞춘 간격으로 띄워 보내 병목 큐가 쌓이지 않게 하는 송신 속도이다.",
+   "parent": "cs.net.bbr-congestion-control",
+   "aliases": [
+    "패킷 페이싱",
+    "packet pacing",
+    "송신 페이싱",
+    "BBR pacing rate"
+   ],
+   "refs": [
+    "https://datatracker.ietf.org/doc/draft-ietf-ccwg-bbr/"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.bandwidth-delay-product",
+   "title": "대역폭 지연 곱(BDP)",
+   "en": "Bandwidth-Delay Product",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "네트워크",
+   "summary": "병목 대역폭에 왕복 전파 지연을 곱한 값으로, 큐를 쌓지 않고 경로를 가득 채우는 데 필요한 전송 중 데이터의 양이다.",
+   "parent": "cs.net.bbr-congestion-control",
+   "aliases": [
+    "BDP",
+    "대역폭-지연 곱",
+    "bandwidth delay product"
+   ],
+   "refs": [
+    "https://datatracker.ietf.org/doc/draft-ietf-ccwg-bbr/"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.bbr-probe-rtt",
+   "title": "BBR ProbeRTT(최소 RTT 재측정 상태)",
+   "en": "BBR ProbeRTT",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "네트워크",
+   "summary": "최소 RTT 추정이 10초 넘게 갱신되지 않으면 전송 중 데이터를 BDP의 절반쯤으로 줄여 큐를 비우고 전파 지연을 다시 재는 BBR의 상태이다.",
+   "parent": "cs.net.bbr-congestion-control",
+   "aliases": [
+    "ProbeRTT",
+    "min_rtt 재측정",
+    "min RTT probing"
+   ],
+   "refs": [
+    "https://datatracker.ietf.org/doc/draft-ietf-ccwg-bbr/"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.tail-loss-probe",
+   "title": "꼬리 손실 탐침(TLP)",
+   "en": "Tail Loss Probe",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "네트워크",
+   "summary": "보낸 묶음의 끝부분이 사라져 ACK가 오지 않을 때 RTO보다 먼저 세그먼트 하나를 다시 보내 ACK를 받아 내는 TCP의 탐침이다.",
+   "parent": "cs.net.rack-tlp",
+   "related": [
+    "cs.net.quic-probe-timeout"
+   ],
+   "aliases": [
+    "TCP TLP",
+    "TCP 꼬리 손실 탐침",
+    "꼬리 손실 탐지"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc8985.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.dsa.merkle-inclusion-proof",
+   "title": "머클 포함 증명(감사 경로)",
+   "en": "Merkle Inclusion Proof",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "자료구조",
+   "summary": "잎에서 뿌리까지 가는 길의 형제 해시만 모은 목록으로, 이것만으로 뿌리 해시를 다시 계산해 그 항목이 트리에 있음을 보이는 증명이다.",
+   "parent": "cs.dsa.merkle-tree-proofs",
+   "aliases": [
+    "감사 경로",
+    "audit path",
+    "inclusion proof",
+    "머클 포함 증명"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9162.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.dsa.merkle-consistency-proof",
+   "title": "머클 일관성 증명",
+   "en": "Merkle Consistency Proof",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "자료구조",
+   "summary": "작은 크기의 이전 트리가 큰 새 트리의 앞부분 그대로임을 보여, 로그가 덧붙이기만 했음을 확인하게 하는 해시 목록이다.",
+   "parent": "cs.dsa.merkle-tree-proofs",
+   "aliases": [
+    "consistency proof",
+    "덧붙이기 전용 증명",
+    "append-only proof"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9162.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.timer-slack",
+   "title": "타이머 여유(timer slack)",
+   "en": "Timer Slack",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "가까운 만료를 한데 묶어 CPU 깨어남을 줄이려고 커널이 잠자기·대기 호출의 만료를 정해진 나노초만큼 늦출 수 있게 둔 스레드별 허용치이다.",
+   "parent": "cs.os.timer-wheel-hrtimers",
+   "aliases": [
+    "timerslack",
+    "PR_SET_TIMERSLACK",
+    "timerslack_ns",
+    "타이머 슬랙"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man2/PR_SET_TIMERSLACK.2const.html"
    ],
    "domain": "cs"
   },
@@ -36924,6 +37241,74 @@
    "domain": "plan"
   },
   {
+   "id": "plan.basics.control-chart-comparison",
+   "title": "지표 감시 관리도 비교: Shewhart·CUSUM·EWMA",
+   "en": "Comparing Shewhart, CUSUM and EWMA Control Charts",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "기획 기초",
+   "summary": "출시 뒤 성공 지표의 이상을 잡을 때 큰 변화에 빠른 Shewhart와 작은 이동에 빠른 CUSUM·EWMA를 평균 런 길이로 견줘 고른다.",
+   "objectives": [
+    "Shewhart·CUSUM·EWMA가 과거 자료를 쓰는 방식의 차이로 감지 속도가 갈리는 이유를 설명할 수 있다",
+    "평균 런 길이 표로 오경보 간격과 변화 감지 속도의 손익을 따질 수 있다",
+    "CUSUM의 k·h와 EWMA의 λ를 잡아낼 변화 크기에 맞춰 정할 수 있다",
+    "보조 판정 규칙을 더할 때 늘어나는 오경보를 근거로 채택 여부를 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "plan.basics.success-metrics",
+    "plan.basics.sample-size-power"
+   ],
+   "aliases": [
+    "관리도",
+    "control chart",
+    "CUSUM 관리도",
+    "CUSUM chart",
+    "Shewhart 관리도",
+    "관리도 비교"
+   ],
+   "refs": [
+    "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+    "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm",
+    "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc3231.htm",
+    "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc324.htm"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.cldr-number-patterns",
+   "title": "CLDR 숫자 형식: 자릿수 묶기·축약·통화·반올림",
+   "en": "CLDR Number Formatting Patterns",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "기획 기초",
+   "summary": "CLDR 숫자 패턴이 묶음 크기, 축약 단위의 문턱과 복수형, 통화 기호 간격, 반올림 방식을 로캘별로 정하는 방식을 분석해 화면 숫자 표기를 설계한다.",
+   "objectives": [
+    "숫자 패턴에서 1차·2차 묶음 크기가 정해지는 규칙으로 인도식 묶기 같은 차이를 설명할 수 있다",
+    "축약 숫자 형식이 문턱과 복수형 범주로 패턴을 고르는 순서를 따라가 결과를 예측할 수 있다",
+    "표준·회계 통화 형식과 통화 기호 간격 규칙의 차이로 표기 오류의 원인을 찾을 수 있다",
+    "기본 반올림 방식과 통화별 소수 자릿수 데이터가 패턴보다 앞서는 경우를 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "plan.basics.cldr-locale-inheritance"
+   ],
+   "related": [
+    "plan.basics.cldr-skeleton-matching"
+   ],
+   "aliases": [
+    "CLDR 숫자 형식",
+    "CLDR number format",
+    "숫자 표기 패턴",
+    "Intl.NumberFormat 규칙",
+    "로캘별 숫자 표기"
+   ],
+   "refs": [
+    "https://www.unicode.org/reports/tr35/tr35-numbers.html"
+   ],
+   "domain": "plan"
+  },
+  {
    "id": "plan.basics.wcag2ict",
    "title": "WCAG2ICT로 앱·문서에 WCAG 적용하기",
    "en": "Applying WCAG to Non-Web ICT with WCAG2ICT",
@@ -37421,6 +37806,71 @@
    "domain": "plan"
   },
   {
+   "id": "plan.basics.cldr-unit-preferences",
+   "title": "CLDR 단위 변환과 지역별 단위 선호",
+   "en": "CLDR Unit Conversion and Unit Preferences",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "CLDR가 기준 단위와 계수·오프셋으로 단위를 바꾸고, 양·용도·지역과 geq 문턱으로 보여 줄 단위를 고르는 순서를 분석한다.",
+   "objectives": [
+    "기준 단위·계수·오프셋으로 온도나 연비 같은 단위 변환이 이뤄지는 방식을 설명할 수 있다",
+    "용도와 지역의 대체 순서, geq 문턱으로 표시 단위가 정해지는 과정을 따라갈 수 있다",
+    "mu·ms·rg 로캘 키와 추정 지역의 우선순위로 예상과 다른 단위가 나온 원인을 찾을 수 있다",
+    "피트·인치 같은 혼합 단위의 반올림과 부호 규칙을 화면 설계에 반영할 수 있다"
+   ],
+   "prerequisites": [
+    "plan.basics.cldr-locale-inheritance"
+   ],
+   "related": [
+    "plan.basics.cldr-number-patterns"
+   ],
+   "aliases": [
+    "단위 선호",
+    "unit preferences",
+    "CLDR 단위 변환",
+    "CLDR unit conversion",
+    "지역별 측정 단위",
+    "CLDR 혼합 단위"
+   ],
+   "refs": [
+    "https://www.unicode.org/reports/tr35/tr35-info.html"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.klreq-justification",
+   "title": "한글 조판의 양쪽 정렬과 줄 조정",
+   "en": "Justification and Line Adjustment in Hangul Text Layout",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "W3C 한글 조판 요구사항이 정한 균등 배분 정렬, 줄 조정이 필요한 경우, 넓히면 안 되는 간격과 문장 부호 금칙을 근거로 긴 글 화면의 정렬 방식을 고른다.",
+   "objectives": [
+    "라틴 문자·숫자 혼합과 금칙 처리가 줄 조정을 일으키는 이유를 설명할 수 있다",
+    "줄 조정에서 넓히지 않는 간격과 괄호·가운뎃점 주변 간격 규칙을 화면 문구에 적용할 수 있다",
+    "균등 배분 정렬이 한글 조판의 기본값이고 줄 머리 정렬도 선택지라는 점을 근거로 긴 글 화면의 정렬 방식을 고를 수 있다"
+   ],
+   "prerequisites": [
+    "plan.basics.unicode-line-breaking"
+   ],
+   "aliases": [
+    "한글 조판",
+    "klreq",
+    "Hangul text layout",
+    "한글 양쪽 정렬",
+    "한국어 조판 요구사항"
+   ],
+   "refs": [
+    "https://www.w3.org/TR/klreq/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "plan"
+  },
+  {
    "id": "plan.basics.accessibility-supported",
    "title": "접근성 지원 기술 사용(accessibility supported)",
    "en": "Accessibility Supported Ways of Using Technologies",
@@ -37606,6 +38056,28 @@
    ],
    "refs": [
     "https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.average-run-length",
+   "title": "평균 런 길이(ARL)",
+   "en": "Average Run Length (ARL)",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "기획 기초",
+   "summary": "관리도가 신호를 내기까지 평균 몇 개의 점을 찍는지로, 안정 상태에서는 오경보 간격을, 변화 뒤에는 감지 속도를 뜻한다.",
+   "parent": "plan.basics.control-chart-comparison",
+   "aliases": [
+    "관리도 ARL",
+    "ARL 평균 런 길이",
+    "average run length",
+    "오경보 간격"
+   ],
+   "refs": [
+    "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm",
+    "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc3231.htm"
    ],
    "domain": "plan"
   },
@@ -38564,6 +39036,113 @@
    ],
    "refs": [
     "https://www.w3.org/TR/act-rules-format/"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.ewma-chart",
+   "title": "EWMA 관리도와 가중치 λ",
+   "en": "EWMA Control Chart",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "최근 값일수록 무겁게 지수 가중 평균을 내어 그리는 관리도로, λ가 작을수록 느리고 작은 이동에 민감하며 λ=1이면 Shewhart와 같다.",
+   "parent": "plan.basics.control-chart-comparison",
+   "aliases": [
+    "EWMA chart",
+    "EWMA control chart",
+    "EWMA 관리 한계"
+   ],
+   "refs": [
+    "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc324.htm"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.p-chart",
+   "title": "p 관리도: 비율 지표 감시",
+   "en": "p Control Chart",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "전환율·오류율처럼 표본에서 조건에 맞는 비율을 이항 분포로 보고 p±3√(p(1−p)/n)의 한계로 감시하는 관리도다.",
+   "parent": "plan.basics.control-chart-comparison",
+   "aliases": [
+    "p 관리도",
+    "p-chart",
+    "p chart",
+    "불량률 관리도",
+    "비율 관리도"
+   ],
+   "refs": [
+    "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc332.htm"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.cldr-compact-decimal",
+   "title": "축약 숫자 형식(compact decimal)",
+   "en": "Compact Decimal Format",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "1.2K·3만처럼 큰 수를 줄여 쓰는 CLDR 형식으로, 값 이하의 가장 큰 문턱 패턴을 고르고 나눈 값의 복수형 범주로 문구를 정한다.",
+   "parent": "plan.basics.cldr-number-patterns",
+   "aliases": [
+    "축약 숫자",
+    "compact number",
+    "compact decimal",
+    "notation compact",
+    "숫자 축약 표기"
+   ],
+   "refs": [
+    "https://www.unicode.org/reports/tr35/tr35-numbers.html#Compact_Number_Formats"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.cldr-minimum-grouping-digits",
+   "title": "최소 묶음 자릿수(minimumGroupingDigits)",
+   "en": "minimumGroupingDigits",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "짧은 정수에는 자릿수 구분 기호를 넣지 않도록 정하는 CLDR 값으로, 2이면 1000은 그대로 두고 10000부터 묶는다.",
+   "parent": "plan.basics.cldr-number-patterns",
+   "aliases": [
+    "minimumGroupingDigits",
+    "최소 묶음 자릿수",
+    "minimum grouping digits",
+    "천 단위 구분 생략"
+   ],
+   "refs": [
+    "https://www.unicode.org/reports/tr35/tr35-numbers.html#Examples_of_minimumGroupingDigits"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.line-head-end-prohibition",
+   "title": "줄 머리·줄 끝 금칙",
+   "en": "Line-Start and Line-End Prohibition Rules",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "닫는 괄호·마침표·쉼표·가운뎃점은 줄 첫머리에, 여는 괄호는 줄 끝에 오지 않게 막는 조판 규칙이다.",
+   "parent": "plan.basics.klreq-justification",
+   "aliases": [
+    "금칙 처리",
+    "줄 머리 금칙",
+    "줄 끝 금칙",
+    "kinsoku",
+    "line-start prohibition"
+   ],
+   "refs": [
+    "https://www.w3.org/TR/klreq/#line-head-rest"
    ],
    "domain": "plan"
   },
@@ -62537,6 +63116,111 @@
    "domain": "db"
   },
   {
+   "id": "db.internals.multixact",
+   "title": "PostgreSQL 행 잠금의 저장과 MultiXact",
+   "en": "Row Lock Storage and MultiXact IDs in PostgreSQL",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "행 잠금을 메모리 대신 행 머리의 xmax에 적고 여러 트랜잭션이 함께 잠그면 MultiXact ID로 묶는 방식과 그 정리 비용을 다룬다.",
+   "objectives": [
+    "SELECT FOR UPDATE가 행 잠금을 디스크 쓰기로 남기고, 여러 트랜잭션이 함께 잠근 행은 행 머리의 xmax에 MultiXact ID만 적고 구성원은 pg_multixact에 따로 두는 구조를 설명할 수 있다",
+    "네 가지 행 잠금 모드의 충돌 관계를 근거로 외래 키가 있는 표의 UPDATE가 막히는지 판단할 수 있다",
+    "pg_get_multixact_stats와 relminmxid에 대한 mxid_age로 MultiXact 소모와 members 공간 증가를 진단하고, 공격적 VACUUM이 강제되는 조건을 설명할 수 있다",
+    "MultiXact 고갈이 XID 고갈과 달리 행 잠금이 필요한 쓰기만 막는다는 점을 들어 장애 영향 범위를 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "db.internals.mvcc-vacuum",
+    "db.internals.locks"
+   ],
+   "related": [
+    "db.internals.xid-wraparound"
+   ],
+   "aliases": [
+    "MultiXact",
+    "멀티트랜잭션 ID",
+    "pg_multixact",
+    "MultiXactId",
+    "multixact wraparound",
+    "행 잠금 저장"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/explicit-locking.html",
+    "https://www.postgresql.org/docs/current/routine-vacuuming.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.data-checksums",
+   "title": "PostgreSQL 데이터 체크섬과 페이지 손상 탐지",
+   "en": "PostgreSQL Data Checksums",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "데이터 페이지마다 쓸 때 체크섬을 계산하고 읽을 때 확인해 저장 장치 손상을 잡아내는 구조와, 그 대가로 늘어나는 WAL 양을 다룬다.",
+   "objectives": [
+    "체크섬이 데이터 페이지만 덮고 내부 구조와 임시 파일은 덮지 않는다는 점을 근거로 탐지 범위를 설명할 수 있다",
+    "체크섬을 켜면 힌트 비트 변경도 전체 페이지 이미지로 WAL에 남는 이유를 설명하고 WAL 증가를 추정할 수 있다",
+    "pg_checksums로 오프라인 클러스터의 체크섬을 확인·켜기·끄기 할 때 복제본과 중지 시간을 고려한 절차를 세울 수 있다",
+    "체크섬 오류가 났을 때 ignore_checksum_failure를 복구 용도로만 써야 하는 이유를 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "db.internals.heap-page-layout",
+    "db.internals.checkpoints"
+   ],
+   "related": [
+    "db.internals.full-page-writes"
+   ],
+   "aliases": [
+    "data checksums",
+    "데이터 체크섬",
+    "PostgreSQL 체크섬",
+    "페이지 체크섬",
+    "ignore_checksum_failure"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/checksums.html",
+    "https://www.postgresql.org/docs/current/runtime-config-wal.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.nosql.dynamodb-adaptive-capacity",
+   "title": "DynamoDB 파티션 처리량과 적응형 용량",
+   "en": "DynamoDB Partition Throughput and Adaptive Capacity",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "NoSQL",
+   "summary": "DynamoDB가 파티션별 처리량 한도를 버스트 용량과 적응형 용량으로 넘겨 쓰게 하는 방식과, 그래도 뜨거운 파티션이 스로틀되는 조건을 다룬다.",
+   "objectives": [
+    "파티션당 초당 읽기 3000·쓰기 1000 한도를 근거로 표 전체 용량이 남아도 스로틀이 나는 원인을 분석할 수 있다",
+    "적응형 용량이 자주 쓰는 항목을 다른 파티션으로 떼어 내는 동작과 그 한계(단일 항목 상한, LSI가 있는 표)를 설명할 수 있다",
+    "정렬 키가 한 방향으로만 늘어나는 접근이 항목 모음 분할의 효과를 없애는 이유를 들어 키 설계를 고칠지 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "db.nosql.dynamodb-key-design"
+   ],
+   "related": [
+    "db.nosql.dynamodb-write-sharding"
+   ],
+   "aliases": [
+    "adaptive capacity",
+    "적응형 용량",
+    "DynamoDB adaptive capacity",
+    "DynamoDB 파티션 처리량 한도",
+    "DynamoDB 자주 쓰는 항목 격리"
+   ],
+   "refs": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "db"
+  },
+  {
    "id": "db.internals.wal-replication",
    "title": "WAL과 복제",
    "en": "WAL and Replication",
@@ -63092,6 +63776,75 @@
    "domain": "db"
   },
   {
+   "id": "db.internals.rule-system",
+   "title": "PostgreSQL 규칙 시스템: 뷰를 펼치는 질의 재작성",
+   "en": "PostgreSQL Rule System and Query Rewriting",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "플래너보다 먼저 도는 재작성기가 뷰 참조를 정의 쿼리로 바꿔 끼우는 방식과, 뷰를 대상으로 한 쓰기를 규칙·INSTEAD OF 트리거·자동 갱신 중 무엇이 처리하는지를 다룬다.",
+   "objectives": [
+    "뷰가 ON SELECT 규칙으로 구현되어 범위 표의 부분 쿼리로 바뀐 뒤 플래너가 기본 표처럼 최적화한다는 점을 설명할 수 있다",
+    "뷰에 대한 INSERT·UPDATE·DELETE가 규칙, INSTEAD OF 트리거, 자동 갱신 가능 뷰 순서로 처리되는 우선순위를 근거로 동작을 예측할 수 있다",
+    "보안용 뷰에서 플래너가 사용자 함수를 먼저 평가해 숨긴 행이 새는 경로와 security_barrier의 성능 비용을 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "db.internals.query-planner"
+   ],
+   "related": [
+    "db.sql.row-level-security"
+   ],
+   "aliases": [
+    "PostgreSQL rule system",
+    "PostgreSQL 규칙 시스템",
+    "PostgreSQL 쿼리 재작성기",
+    "CREATE RULE",
+    "뷰 재작성",
+    "ON SELECT 규칙"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/rules.html",
+    "https://www.postgresql.org/docs/current/rules-views.html",
+    "https://www.postgresql.org/docs/current/rules-privileges.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.sqlite-file-format",
+   "title": "SQLite 파일 형식: 페이지·B-tree·freelist",
+   "en": "SQLite Database File Format",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "SQLite 파일 하나가 고정 크기 페이지로 나뉘어 표·인덱스 B-tree, 넘침 페이지, freelist를 담는 구조와 그 구조가 파일 크기와 성능에 주는 영향을 다룬다.",
+   "objectives": [
+    "rowid 표는 표 B-tree, 인덱스와 WITHOUT ROWID 표는 인덱스 B-tree에 저장된다는 점을 근거로 저장 방식의 차이를 설명할 수 있다",
+    "페이로드가 페이지 안 한도를 넘으면 넘침 페이지 사슬로 나가는 규칙을 들어 큰 BLOB·TEXT 열의 읽기 비용을 분석할 수 있다",
+    "삭제한 페이지가 freelist로 가서 파일이 줄지 않는 이유와 VACUUM·auto_vacuum의 손익을 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "db.sql.sqlite-wal-concurrency"
+   ],
+   "related": [
+    "db.internals.heap-page-layout",
+    "db.internals.btree"
+   ],
+   "aliases": [
+    "SQLite file format",
+    "SQLite 파일 구조",
+    "SQLite 페이지 크기",
+    "SQLite overflow page",
+    "SQLite 넘침 페이지",
+    "SQLite freelist"
+   ],
+   "refs": [
+    "https://www.sqlite.org/fileformat2.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.internals.xid-wraparound",
    "title": "트랜잭션 ID 겹침과 동결(freeze)",
    "en": "Transaction ID Wraparound and Freezing",
@@ -63394,6 +64147,31 @@
    ],
    "refs": [
     "https://www.postgresql.org/docs/current/runtime-config-connection.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.row-lock-modes",
+   "title": "PostgreSQL 행 잠금 모드 네 가지",
+   "en": "Row-Level Lock Modes",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "가장 약한 FOR KEY SHARE는 키 열을 바꾸지 않는 UPDATE가 거는 FOR NO KEY UPDATE와 충돌하지 않고, 키를 바꾸는 UPDATE·DELETE가 거는 FOR UPDATE와만 충돌한다.",
+   "parent": "db.internals.multixact",
+   "related": [
+    "db.sql.skip-locked"
+   ],
+   "aliases": [
+    "FOR KEY SHARE",
+    "FOR NO KEY UPDATE",
+    "FOR SHARE",
+    "행 잠금 모드",
+    "row lock modes"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/explicit-locking.html"
    ],
    "domain": "db"
   },
@@ -64151,6 +64929,140 @@
    ],
    "refs": [
     "https://www.postgresql.org/docs/current/runtime-config-resource.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.autovacuum-multixact-freeze-max-age",
+   "title": "autovacuum_multixact_freeze_max_age",
+   "en": "autovacuum_multixact_freeze_max_age",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "표의 MultiXact 나이가 이 값을 넘으면 autovacuum을 꺼 두어도 공격적 VACUUM이 강제로 돌아 오래된 MultiXact를 정리하게 하는 안전 한도다.",
+   "parent": "db.internals.multixact",
+   "related": [
+    "db.internals.xid-wraparound"
+   ],
+   "aliases": [
+    "MultiXact 동결",
+    "multixact freeze",
+    "relminmxid",
+    "mxid_age"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/routine-vacuuming.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.wal-log-hints",
+   "title": "wal_log_hints: 힌트 비트 변경도 WAL에 남기기",
+   "en": "wal_log_hints",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "체크포인트 뒤 페이지의 첫 힌트 비트 변경도 전체 페이지 이미지로 WAL에 쓰게 하는 설정으로, 체크섬이 켜져 있으면 무시되고 늘 그렇게 동작한다.",
+   "parent": "db.internals.data-checksums",
+   "related": [
+    "db.internals.full-page-writes"
+   ],
+   "aliases": [
+    "힌트 비트 WAL 기록",
+    "wal_log_hints 설정"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/runtime-config-wal.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.pg-checksums",
+   "title": "pg_checksums: 멈춘 클러스터의 체크섬 확인과 전환",
+   "en": "pg_checksums",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "깨끗이 멈춘 클러스터에서 데이터 체크섬을 검사하거나 켜고 끄는 도구로, 켤 때는 체크섬이 바뀌는 블록을 제자리에서 다시 써 큰 클러스터에서는 오래 걸린다.",
+   "parent": "db.internals.data-checksums",
+   "aliases": [
+    "pg_checksums --enable",
+    "pg_checksums --check",
+    "PostgreSQL 체크섬 켜기"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/app-pgchecksums.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.security-barrier-view",
+   "title": "security_barrier 뷰와 LEAKPROOF 함수",
+   "en": "Security Barrier Views and LEAKPROOF Functions",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "뷰의 조건을 바깥 조건보다 먼저 적용하게 해 숨긴 행이 사용자 함수로 새지 않게 하며, LEAKPROOF로 표시된 함수만 그 앞에서 평가될 수 있어 계획이 느려질 수 있다.",
+   "parent": "db.internals.rule-system",
+   "related": [
+    "db.sql.row-level-security"
+   ],
+   "aliases": [
+    "security_barrier",
+    "보안 장벽 뷰",
+    "LEAKPROOF",
+    "leakproof function"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/rules-privileges.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.nosql.dynamodb-burst-capacity",
+   "title": "DynamoDB 버스트 용량",
+   "en": "DynamoDB Burst Capacity",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "NoSQL",
+   "summary": "쓰지 않은 프로비저닝 처리량을 최대 300초어치 모아 두었다가 순간 급증에 쓰는 여유분으로, 내부 유지 작업도 예고 없이 쓸 수 있어 기대면 안 된다.",
+   "parent": "db.nosql.dynamodb-adaptive-capacity",
+   "aliases": [
+    "burst capacity",
+    "버스트 용량",
+    "DynamoDB 버스트"
+   ],
+   "refs": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.sqlite-auto-vacuum",
+   "title": "SQLite auto_vacuum과 incremental_vacuum",
+   "en": "SQLite auto_vacuum and incremental_vacuum",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "freelist 페이지를 파일 끝으로 옮겨 잘라 내는 SQLite 설정으로, 포인터 맵 페이지가 필요해 표를 만든 뒤에는 VACUUM을 거쳐야 바꿀 수 있고 조각화를 오히려 키울 수 있다.",
+   "parent": "db.internals.sqlite-file-format",
+   "aliases": [
+    "PRAGMA auto_vacuum",
+    "PRAGMA incremental_vacuum",
+    "SQLite ptrmap",
+    "SQLite 파일 줄이기"
+   ],
+   "refs": [
+    "https://www.sqlite.org/pragma.html",
+    "https://www.sqlite.org/fileformat2.html"
    ],
    "domain": "db"
   },
@@ -102703,6 +103615,44 @@
    "domain": "rag"
   },
   {
+   "id": "rag.retrieval.graphrag-internals",
+   "title": "GraphRAG의 내부: 엔티티 그래프·커뮤니티 보고서·검색 방식",
+   "en": "GraphRAG Internals: Entity Graph, Community Reports and Search Modes",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "검색 내부",
+   "summary": "문서 조각에서 LLM으로 엔티티와 관계를 뽑아 그래프를 만들고 계층 커뮤니티마다 보고서를 써 두는 색인 과정과, 그 위의 전역·지역 검색이 치르는 비용을 다룬다.",
+   "objectives": [
+    "텍스트 단위 나누기·엔티티와 관계 추출·Leiden 계층 군집·커뮤니티 보고서·임베딩으로 이어지는 색인 단계에서 LLM 호출이 어디에 몰리는지 설명할 수 있다",
+    "말뭉치 전체를 묻는 질문에서 벡터 검색 RAG가 약한 이유와 커뮤니티 보고서를 맵리듀스로 합치는 전역 검색이 이를 메우는 방식을 비교할 수 있다",
+    "커뮤니티 계층 수준과 텍스트 단위 크기가 답의 자세함·색인 시간·LLM 비용에 주는 손익을 따져 설정을 고를 수 있다",
+    "질문과 가까운 엔티티에서 출발해 원문 조각·관계·보고서를 한 문맥 창에 우선순위대로 채우는 지역 검색이 맞는 질문 유형을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.retrieval.quality"
+   ],
+   "related": [
+    "rag.retrieval.graphrag",
+    "rag.retrieval.hybrid-rerank"
+   ],
+   "aliases": [
+    "GraphRAG 내부",
+    "Microsoft GraphRAG",
+    "GraphRAG 색인",
+    "GraphRAG indexing",
+    "커뮤니티 요약 RAG"
+   ],
+   "refs": [
+    "https://microsoft.github.io/graphrag/index/default_dataflow/",
+    "https://microsoft.github.io/graphrag/query/global_search/",
+    "https://microsoft.github.io/graphrag/query/local_search/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
    "id": "rag.vector-db.qdrant-segment-optimizer",
    "title": "Qdrant 세그먼트와 최적화기: 색인·삭제 정리·읽기 쓰기 경합",
    "en": "Qdrant Segments and Optimizers",
@@ -103337,6 +104287,117 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-13",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.redis-vector-index-tradeoffs",
+   "title": "Redis 벡터 색인 FLAT·HNSW·SVS-VAMANA의 손익",
+   "en": "Redis Vector Index Trade-offs: FLAT, HNSW, SVS-VAMANA and Filtered Execution",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "벡터 DB",
+   "summary": "Redis에서 FLAT·HNSW·SVS-VAMANA 색인과 압축 방식, 필터 검색 실행 방식, 클러스터 샤드별 후보 수가 정확도·메모리·지연에 주는 손익을 다룬다.",
+   "objectives": [
+    "FLAT·HNSW·SVS-VAMANA의 정확도·메모리·하드웨어 조건을 비교해 데이터 규모와 배포 환경에 맞는 색인을 고를 수 있다",
+    "HNSW의 SQ8과 SVS-VAMANA의 LVQ·LeanVec 압축이 학습 기준 개수에 이르기 전후로 어떻게 동작하고, 인텔 최적화가 없는 환경에서 단순 8비트 양자화로 바뀌는 점을 근거로 기대 재현율을 따질 수 있다",
+    "필터 통과 문서 비율에 따라 배치 방식과 즉석 전수 비교 방식이 갈리는 원리를 설명하고 결과가 모자라거나 느린 원인을 찾을 수 있다",
+    "클러스터에서 샤드별 후보 비율을 낮출 때 얻는 속도와 샤드 불균형으로 상위 k개를 못 채우는 위험을 저울질할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.vector-index.internals",
+    "rag.vector-db.filtered-hnsw-internals"
+   ],
+   "related": [
+    "rag.vector-db.diskann-internals",
+    "rag.vector-db.vamana-graph",
+    "rag.embedding.quantization"
+   ],
+   "aliases": [
+    "Redis 벡터 색인",
+    "Redis vector index",
+    "Redis SVS-VAMANA",
+    "Redis HNSW",
+    "SHARD_K_RATIO"
+   ],
+   "refs": [
+    "https://redis.io/docs/latest/develop/ai/search-and-query/vectors/",
+    "https://redis.io/docs/latest/develop/ai/search-and-query/vectors/svs-compression/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.opensearch-disk-vector-search",
+   "title": "OpenSearch 디스크 기반 벡터 검색: 압축 수준과 재채점",
+   "en": "OpenSearch Disk-Based Vector Search: Compression Levels and Rescoring",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "벡터 DB",
+   "summary": "OpenSearch에서 양자화한 벡터만 메모리에 두고 원본 벡터는 디스크에 둔 채, 압축 색인으로 후보를 찾고 디스크의 원본으로 다시 채점하는 방식의 메모리·지연·재현율 손익을 다룬다.",
+   "objectives": [
+    "compression_level에 따라 메모리에 남는 양자화 벡터와 디스크에 남는 원본 벡터가 어떻게 나뉘는지 설명할 수 있다",
+    "압축 색인으로 후보를 찾고 디스크의 원본 벡터로 다시 채점하는 두 단계 검색이 메모리를 아끼는 대신 검색 지연을 조금 늘리는 손익과, oversample_factor로 재채점 후보 수를 조정하는 방법을 설명할 수 있다",
+    "압축 수준별로 쓰이는 엔진과 양자화 방식, 지원하지 않는 자료형·질의 조합을 근거로 메모리가 모자란 클러스터의 구성을 고를 수 있다"
+   ],
+   "prerequisites": [
+    "rag.vector-db.opensearch-knn-engines"
+   ],
+   "related": [
+    "rag.vector-db.elasticsearch-vector-quantization",
+    "rag.embedding.quantization"
+   ],
+   "aliases": [
+    "OpenSearch disk-based vector search",
+    "OpenSearch 디스크 벡터 검색",
+    "OpenSearch compression_level",
+    "OpenSearch on_disk"
+   ],
+   "refs": [
+    "https://docs.opensearch.org/latest/vector-search/optimizing-storage/disk-based-vector-search/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.acp-protocol-internals",
+   "title": "ACP 프로토콜의 구조: 세션·프롬프트 턴·권한 요청",
+   "en": "Agent Client Protocol Internals: Sessions, Prompt Turns and Permission Requests",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "편집기(클라이언트)와 코딩 에이전트가 JSON-RPC로 세션을 열고, 프롬프트 턴 동안 진행 알림·도구 호출·권한 요청을 주고받다 종료 이유로 턴을 닫는 ACP의 구조와 신뢰 경계를 다룬다.",
+   "objectives": [
+    "initialize부터 session/new·session/prompt·session/update·종료 이유 응답까지의 메시지 흐름을 그려 어느 쪽이 요청하고 어느 쪽이 알림을 보내는지 설명할 수 있다",
+    "취소할 때 클라이언트가 대기 중인 권한 요청에 cancelled로 답하고 에이전트가 중단 오류를 cancelled 종료 이유로 바꿔야 하는 규칙을 근거로 멈춘 턴의 원인을 찾을 수 있다",
+    "파일 읽기·쓰기와 터미널을 클라이언트가 대신 실행하는 구조에서 권한 요청이 권고일 뿐이라는 점과 에이전트가 쓴 경로·링크를 믿지 않아야 하는 신뢰 경계를 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.agent.acp-idea",
+    "rag.agent.mcp-protocol"
+   ],
+   "related": [
+    "rag.agent.a2a-protocol-internals",
+    "rag.agent.mcp-protocol"
+   ],
+   "aliases": [
+    "Agent Client Protocol 구조",
+    "ACP prompt turn",
+    "ACP session/prompt",
+    "ACP 권한 요청",
+    "session/request_permission"
+   ],
+   "refs": [
+    "https://agentclientprotocol.com/protocol/overview",
+    "https://agentclientprotocol.com/protocol/v1/prompt-turn",
+    "https://agentclientprotocol.com/protocol/v1/security"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "rag"
   },
   {
@@ -104449,6 +105510,136 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-13",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.retrieval.graphrag-community-report",
+   "title": "GraphRAG 커뮤니티 보고서와 계층 수준",
+   "en": "GraphRAG Community Reports and Hierarchy Levels",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "검색 내부",
+   "summary": "Leiden 계층 군집으로 나눈 엔티티 무리마다 LLM이 미리 써 둔 요약 보고서로, 낮은 수준일수록 보고서가 많고 자세해 검색 비용이 커진다.",
+   "parent": "rag.retrieval.graphrag-internals",
+   "aliases": [
+    "커뮤니티 보고서",
+    "community report",
+    "GraphRAG 커뮤니티 요약",
+    "GraphRAG community level"
+   ],
+   "refs": [
+    "https://microsoft.github.io/graphrag/index/default_dataflow/"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.retrieval.graphrag-global-map-reduce",
+   "title": "GraphRAG 전역 검색의 맵리듀스",
+   "en": "GraphRAG Global Search Map-Reduce",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "검색 내부",
+   "summary": "커뮤니티 보고서를 조각으로 나눠 조각마다 중요도 점수가 붙은 중간 답을 내고, 점수가 높은 요점만 모아 최종 답을 쓰는 GraphRAG 전역 검색의 두 단계 처리다.",
+   "parent": "rag.retrieval.graphrag-internals",
+   "aliases": [
+    "GraphRAG global search",
+    "GraphRAG 전역 검색",
+    "GraphRAG 맵리듀스",
+    "global search map-reduce"
+   ],
+   "refs": [
+    "https://microsoft.github.io/graphrag/query/global_search/"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.lvq-leanvec",
+   "title": "LVQ·LeanVec 두 단계 벡터 압축",
+   "en": "LVQ and LeanVec Two-Level Vector Compression",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "벡터 DB",
+   "summary": "벡터마다 따로 정규화해 적은 비트로 양자화한 첫 단계로 후보를 빨리 찾고, 잔차를 담은 둘째 단계로 재순위하는 압축이며 LeanVec은 첫 단계 앞에 차원 축소를 더한다.",
+   "parent": "rag.vector-db.redis-vector-index-tradeoffs",
+   "aliases": [
+    "LeanVec",
+    "Locally-adaptive Vector Quantization",
+    "LVQ 압축",
+    "LVQ4x8",
+    "LeanVec4x8"
+   ],
+   "refs": [
+    "https://redis.io/docs/latest/develop/ai/search-and-query/vectors/svs-compression/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.redis-hybrid-policy",
+   "title": "Redis 필터 벡터 검색 방식(BATCHES·ADHOC_BF)",
+   "en": "Redis Filtered Vector Search Policy (HYBRID_POLICY)",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "벡터 DB",
+   "summary": "필터가 걸린 Redis 벡터 검색에서 색인 이웃을 묶음으로 넘기며 조건을 거르는 배치 방식과, 조건을 통과한 문서만 모두 비교하는 즉석 전수 방식 가운데 실행 방식을 정하는 설정이다.",
+   "parent": "rag.vector-db.redis-vector-index-tradeoffs",
+   "aliases": [
+    "HYBRID_POLICY",
+    "ADHOC_BF",
+    "Redis 필터 검색 모드",
+    "Redis filter mode"
+   ],
+   "refs": [
+    "https://redis.io/docs/latest/develop/ai/search-and-query/vectors/"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.vector-db.opensearch-oversample-factor",
+   "title": "OpenSearch 재채점 후보 배수(oversample_factor)",
+   "en": "OpenSearch Rescore Oversample Factor",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "벡터 DB",
+   "summary": "압축 색인에서 요청한 k의 몇 배를 먼저 뽑아 디스크의 원본 벡터로 다시 채점할지 정하는 값으로, 32배 압축에서 기본 2.0이며 질의마다 바꿀 수 있다.",
+   "parent": "rag.vector-db.opensearch-disk-vector-search",
+   "aliases": [
+    "oversample_factor",
+    "OpenSearch oversample_factor",
+    "재채점 후보 배수",
+    "OpenSearch 오버샘플"
+   ],
+   "refs": [
+    "https://docs.opensearch.org/latest/vector-search/optimizing-storage/disk-based-vector-search/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.acp-stop-reason",
+   "title": "ACP 프롬프트 턴 종료 이유(stopReason)",
+   "en": "ACP Prompt Turn Stop Reason",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "ACP 에이전트가 session/prompt 응답에 실어 턴이 왜 끝났는지 알리는 값으로, end_turn·max_tokens·max_turn_requests·refusal·cancelled 가운데 하나다.",
+   "parent": "rag.agent.acp-protocol-internals",
+   "aliases": [
+    "ACP stop reason",
+    "ACP 종료 이유",
+    "max_turn_requests"
+   ],
+   "refs": [
+    "https://agentclientprotocol.com/protocol/v1/prompt-turn"
+   ],
    "domain": "rag"
   },
   {
@@ -143305,6 +144496,182 @@
    "domain": "ml"
   },
   {
+   "id": "ml.supervised.ridge-solvers",
+   "title": "릿지 회귀 솔버 내부: 직접 풀이와 반복 풀이의 손익",
+   "en": "Ridge Regression Solvers: Direct vs Iterative Trade-offs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "같은 릿지 목표를 SVD·콜레스키로 바로 풀지 sparse_cg·lsqr·sag·lbfgs로 반복해 풀지에 따라 속도·메모리·안정성·지원 기능이 달라지는 주제다.",
+   "objectives": [
+    "콜레스키 풀이가 표본 수와 특성 수에 따라 원 문제와 쌍대 문제 중 하나를 고르고 그람 행렬 크기만큼 메모리를 쓰는 이유를 설명할 수 있다",
+    "희소 입력과 절편, positive 제약 조건에서 쓸 수 있는 솔버를 가려 고를 수 있다",
+    "SVD의 수치 안정성과 sag·saga의 대규모 데이터 속도를 특성 스케일 조건과 함께 비교할 수 있다",
+    "solver_와 n_iter_, tol의 솔버별 의미를 보고 수렴 문제를 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.supervised.ridge-lasso-regression"
+   ],
+   "related": [
+    "ml.supervised.lasso-solvers",
+    "ml.supervised.logistic-regression-solvers"
+   ],
+   "aliases": [
+    "Ridge solver",
+    "릿지 솔버",
+    "Ridge 솔버 비교",
+    "solver='sparse_cg'",
+    "Ridge lsqr"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.supervised.kernel-ridge-vs-svr",
+   "title": "커널 릿지와 SVR: 닫힌 해와 희소 해의 손익",
+   "en": "Kernel Ridge Regression vs SVR",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "같은 형태의 커널 회귀 모델을 제곱 손실의 닫힌 해로 구할지 ε-무감 손실의 반복 최적화로 구할지에 따라 학습·예측 비용이 갈리는 주제다.",
+   "objectives": [
+    "KernelRidge와 SVR이 손실 함수만 다르고 학습된 모델의 형태는 같다는 점을 설명할 수 있다",
+    "닫힌 해 풀이가 중간 크기 데이터에서 빠르지만 표본이 늘면 불리해지는 이유를 비교할 수 있다",
+    "SVR의 희소한 서포트 벡터 해가 예측 속도에 주는 이점을 근거로 두 모델 중 하나를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "ml.supervised.ridge-lasso-regression",
+    "ml.supervised.svm-classification"
+   ],
+   "related": [
+    "ml.supervised.svm-solver-internals",
+    "ml.supervised.kernel-approximation"
+   ],
+   "aliases": [
+    "KernelRidge",
+    "커널 릿지 회귀",
+    "kernel ridge regression",
+    "KernelRidge vs SVR",
+    "서포트 벡터 회귀 비교"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/kernel_ridge.html",
+    "https://scikit-learn.org/stable/modules/svm.html#regression"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.spectral-clustering-internals",
+   "title": "스펙트럼 군집 내부: 친화도 그래프와 고유값 솔버",
+   "en": "Spectral Clustering Internals: Affinity Graphs and Eigensolvers",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "친화도 행렬로 그래프를 만들고 라플라시안 고유벡터 공간에서 레이블을 나누는 스펙트럼 군집이 친화도·고유값 솔버·레이블 할당 선택마다 비용과 안정성이 어떻게 달라지는지 다루는 주제다.",
+   "objectives": [
+    "친화도 행렬에서 라플라시안 고유벡터 임베딩을 거쳐 레이블을 정하는 단계를 설명할 수 있다",
+    "rbf 같은 조밀한 커널과 최근접 이웃 그래프의 메모리·계산 비용을 비교할 수 있다",
+    "arpack·lobpcg·amg 고유값 솔버의 속도와 안정성 손익을 판단할 수 있다",
+    "kmeans·discretize·cluster_qr 레이블 할당의 재현성과 품질 차이를 근거로 하나를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "ml.unsupervised.kmeans-clustering"
+   ],
+   "related": [
+    "ml.unsupervised.manifold-learning-internals",
+    "ml.unsupervised.agglomerative-linkage-internals"
+   ],
+   "aliases": [
+    "SpectralClustering",
+    "스펙트럴 클러스터링",
+    "스펙트럼 군집화",
+    "spectral clustering"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/clustering.html#spectral-clustering",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.SpectralClustering.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.birch-cf-tree",
+   "title": "BIRCH 내부: CF 트리로 대용량 데이터 군집하기",
+   "en": "BIRCH Internals: Clustering Feature Tree",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "데이터를 CF 트리의 요약 통계로 손실 압축한 뒤 전역 군집을 돌리는 BIRCH가 threshold·branching_factor에 따라 메모리와 정확도를 맞바꾸는 방식을 다루는 주제다.",
+   "objectives": [
+    "CF 서브클러스터가 표본 수·선형 합·제곱 합만으로 중심과 반경을 갱신하는 방식을 설명할 수 있다",
+    "threshold와 branching_factor가 노드 분할과 서브클러스터 수에 주는 영향을 판단할 수 있다",
+    "전역 군집 단계와 partial_fit을 나눠 쓰는 순서를 설계할 수 있다",
+    "특성 차원과 목적에 따라 BIRCH와 MiniBatchKMeans 중 하나를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "ml.unsupervised.kmeans-clustering",
+    "ml.unsupervised.hierarchical-clustering"
+   ],
+   "related": [
+    "ml.unsupervised.kmeans-algorithm-variants",
+    "ml.unsupervised.minibatch-kmeans"
+   ],
+   "aliases": [
+    "Birch",
+    "BIRCH 군집",
+    "BIRCH clustering",
+    "BIRCH 알고리즘",
+    "CF 트리",
+    "Clustering Feature Tree"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/clustering.html#birch",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.Birch.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.fastica-internals",
+   "title": "FastICA 내부: 화이트닝과 비가우시안성으로 신호 분리",
+   "en": "FastICA Internals: Whitening and Non-Gaussianity",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "섞인 신호를 화이트닝한 뒤 네겐트로피 근사를 키우는 방향으로 독립 성분을 찾는 FastICA가 PCA와 무엇이 다르고 설정마다 어떤 손익이 있는지 다루는 주제다.",
+   "objectives": [
+    "ICA가 분산이 큰 방향이 아니라 최대한 독립인 성분을 찾아 겹친 신호를 분리한다는 점에서 PCA와 다름을 설명할 수 있다",
+    "화이트닝이 필요한 이유와 whiten_solver의 eigh·svd가 데이터 모양에 따라 갖는 속도·안정성 손익을 비교할 수 있다",
+    "fun 함수가 네겐트로피 근사에 쓰인다는 점과 parallel·deflation에서 n_iter_의 뜻이 다르다는 점을 근거로 수렴 결과를 해석할 수 있다",
+    "components_와 mixing_의 관계로 분리 결과를 해석할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.unsupervised.pca-dimensionality-reduction"
+   ],
+   "related": [
+    "ml.unsupervised.pca-svd-solvers",
+    "ml.unsupervised.nmf-solvers-beta-divergence"
+   ],
+   "aliases": [
+    "독립 성분 분석",
+    "Independent Component Analysis",
+    "ICA 신호 분리",
+    "블라인드 신호 분리",
+    "blind source separation"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/decomposition.html#independent-component-analysis-ica",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.FastICA.html"
+   ],
+   "domain": "ml"
+  },
+  {
    "id": "ml.nn.activation-checkpointing",
    "title": "활성화 체크포인팅(torch.utils.checkpoint)",
    "en": "Activation Checkpointing",
@@ -144435,6 +145802,168 @@
    ],
    "refs": [
     "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gaussian_kde.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.supervised.ridge-efficient-loo",
+   "title": "RidgeCV 효율적 LOO 교차 검증(gcv_mode)",
+   "en": "Efficient Leave-One-Out CV in RidgeCV",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "RidgeCV가 cv를 비워 두면 X의 SVD나 더 작은 쪽 그람 행렬의 고윳값 분해를 써서 alpha 후보마다 LOO 오차를 효율적으로 구하는 방식이다.",
+   "parent": "ml.supervised.ridge-solvers",
+   "related": [
+    "ml.eval.cross-validation"
+   ],
+   "aliases": [
+    "gcv_mode",
+    "RidgeCV LOO",
+    "릿지 LOO 교차 검증",
+    "efficient leave-one-out"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.RidgeCV.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.supervised.ridge-primal-dual",
+   "title": "릿지의 원 문제와 쌍대 문제 풀이",
+   "en": "Primal and Dual Formulations of Ridge",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "특성 수보다 표본 수가 많으면 XᵀX 쪽 원 문제를, 적으면 XXᵀ 쪽 쌍대 문제를 풀어 더 작은 그람 행렬로 계산하는 릿지 풀이 방식이다.",
+   "parent": "ml.supervised.ridge-solvers",
+   "related": [
+    "ml.supervised.kernel-ridge-vs-svr"
+   ],
+   "aliases": [
+    "릿지 쌍대 문제",
+    "ridge dual formulation",
+    "릿지 원 문제",
+    "ridge primal"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.cluster-qr",
+   "title": "cluster_qr 레이블 할당",
+   "en": "cluster_qr Label Assignment",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "스펙트럼 임베딩의 고유벡터에서 반복이나 조정 파라미터 없이 바로 군집을 뽑아 결정적인 결과를 내는 레이블 할당 방식이다.",
+   "parent": "ml.unsupervised.spectral-clustering-internals",
+   "aliases": [
+    "assign_labels cluster_qr",
+    "cluster QR",
+    "스펙트럼 레이블 할당"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.SpectralClustering.html",
+    "https://scikit-learn.org/stable/modules/clustering.html#spectral-clustering"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.normalized-graph-laplacian",
+   "title": "정규화 그래프 라플라시안",
+   "en": "Normalized Graph Laplacian",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "친화도 행렬 A와 차수 행렬 D로 D^(-1/2)(D−A)D^(-1/2)처럼 정규화한 행렬로, 스펙트럼 군집과 스펙트럼 임베딩이 이 행렬의 고윳값 분해로 저차원 표현을 얻는다.",
+   "parent": "ml.unsupervised.spectral-clustering-internals",
+   "related": [
+    "ml.unsupervised.manifold-learning-internals"
+   ],
+   "aliases": [
+    "graph Laplacian",
+    "그래프 라플라시안",
+    "normalized Laplacian",
+    "라플라시안 고유벡터"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.SpectralClustering.html",
+    "https://scikit-learn.org/stable/modules/manifold.html#spectral-embedding"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.clustering-feature",
+   "title": "CF 서브클러스터(군집 특성 요약)",
+   "en": "Clustering Feature (CF) Subcluster",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "표본 수·선형 합·제곱 합만 저장해 원본 없이도 중심과 반경을 갱신하고 합칠 수 있게 한 BIRCH의 요약 단위다.",
+   "parent": "ml.unsupervised.birch-cf-tree",
+   "aliases": [
+    "Clustering Feature",
+    "CF subcluster",
+    "BIRCH 서브클러스터",
+    "군집 특성 요약"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/clustering.html#birch"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.unsupervised.whitening",
+   "title": "화이트닝(백색화)",
+   "en": "Whitening",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "데이터의 상관을 없애고 각 방향의 분산을 1로 맞추는 선형 변환으로, ICA가 회전만 남긴 채 독립 성분을 찾게 해 준다.",
+   "parent": "ml.unsupervised.fastica-internals",
+   "related": [
+    "ml.unsupervised.pca-svd-solvers"
+   ],
+   "aliases": [
+    "whitening",
+    "백색화 변환",
+    "PCA whiten",
+    "whiten_solver"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/decomposition.html#independent-component-analysis-ica",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.FastICA.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.supervised.epsilon-insensitive-loss",
+   "title": "ε-무감 손실(epsilon-insensitive loss)",
+   "en": "Epsilon-Insensitive Loss",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "예측이 정답에서 ε 안쪽이면 손실을 0으로 두는 SVR의 손실로, 이 덕분에 일부 표본만 서포트 벡터로 남는 희소한 해가 나온다.",
+   "parent": "ml.supervised.kernel-ridge-vs-svr",
+   "aliases": [
+    "epsilon insensitive",
+    "SVR 손실",
+    "엡실론 무감 손실",
+    "SVR epsilon"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/svm.html#regression",
+    "https://scikit-learn.org/stable/modules/kernel_ridge.html"
    ],
    "domain": "ml"
   },
