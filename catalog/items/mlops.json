@@ -8576,6 +8576,169 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "mlops.serve.triton-model-analyzer",
+    "title": "Triton 서빙 설정 찾기: Model Analyzer",
+    "en": "Finding Triton Serving Configs with Model Analyzer",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "인스턴스 수·배치 크기·동시 요청 수를 바꿔 가며 재 보고 지연 목표 안에서 처리량이 가장 좋은 Triton 설정을 고르는 방법이다.",
+    "objectives": [
+      "Model Analyzer의 brute·quick 탐색 중 모델 구성에 맞는 쪽을 골라 근거를 말할 수 있다",
+      "perf_analyzer의 동시성 모드와 요청 속도 모드 중 서비스 트래픽에 맞는 측정 방식을 고를 수 있다",
+      "측정 결과에서 GPU 메모리와 p99 지연을 보고 한 GPU에 올릴 모델 구성을 정할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.triton-model-repository"
+    ],
+    "related": [
+      "mlops.serve.triton-instance-group",
+      "mlops.serve.triton-batcher-design",
+      "mlops.serve.performance-vs-load-test"
+    ],
+    "aliases": [
+      "Model Analyzer",
+      "모델 애널라이저",
+      "Triton 설정 탐색",
+      "Triton 성능 측정"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_analyzer.html",
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/model_analyzer/docs/config_search.html",
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/README.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.kserve-deployment-mode",
+    "title": "KServe 배포 방식 고르기: Standard와 Knative",
+    "en": "Choosing KServe Deployment Mode: Standard vs Knative",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "KServe 모델을 쿠버네티스 Deployment와 HPA로 띄울지, Knative 서비스로 띄워 0까지 줄일지를 작업 종류와 비용으로 정하는 선택이다.",
+    "objectives": [
+      "LLM 생성 작업과 예측 모델 작업에 각각 어느 배포 방식이 맞는지 근거를 들어 고를 수 있다",
+      "Standard 방식은 HTTP 요청으로 0개에서 다시 늘리는 동작을 지원하지 않는다는 점을 고려해 0까지 줄일 작업에 맞는 방식을 고를 수 있다",
+      "클러스터 기본 배포 방식 설정과 필요한 게이트웨이·Ingress 구성을 점검할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.kserve-first-inference-service"
+    ],
+    "related": [
+      "mlops.serve.kserve-autoscaling",
+      "mlops.serve.model-cold-start",
+      "mlops.serve.knative-request-path"
+    ],
+    "aliases": [
+      "KServe 배포 모드",
+      "KServe deployment mode",
+      "KServe Standard 모드",
+      "KServe Knative 모드",
+      "KServe 서버리스 모드"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/admin-guide/overview",
+      "https://kserve.github.io/website/docs/admin-guide/kubernetes-deployment"
+    ]
+  },
+  {
+    "id": "mlops.serve.kserve-payload-logging",
+    "title": "KServe 추론 로거로 요청·응답 기록하기",
+    "en": "KServe Inference Payload Logging",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "InferenceService에 로거를 달아 모델이 받은 입력과 내놓은 예측을 CloudEvent로 다른 서비스에 보내 감시·감사·재학습 자료로 쓰는 구성이다.",
+    "objectives": [
+      "모니터링·감사·재학습 데이터 모으기 중 목적에 맞게 로거 받는 곳을 설계할 수 있다",
+      "로그 이벤트의 유형과 id로 요청과 응답을 짝지어 문제 예측의 원인을 찾을 수 있다",
+      "요청 헤더 기록·TLS·Knative Eventing·블롭 저장소 같은 로거 구성 중 목적에 맞는 것을 고를 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.kserve-first-inference-service"
+    ],
+    "related": [
+      "mlops.observe.drift-detection",
+      "mlops.observe.llm-tracing"
+    ],
+    "aliases": [
+      "KServe logger",
+      "KServe 추론 로거",
+      "KServe inference logger",
+      "KServe payload logging",
+      "KServe 페이로드 로깅"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/model-serving/predictive-inference/logger",
+      "https://kserve.github.io/website/docs/model-serving/predictive-inference/logger/basic-logger"
+    ]
+  },
+  {
+    "id": "mlops.basics.kfp-caching",
+    "title": "Kubeflow Pipelines 실행 캐시: 재사용과 끄는 범위",
+    "en": "Kubeflow Pipelines Execution Caching",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "같은 입력으로 다시 돈 컴포넌트의 이전 출력을 다시 쓰는 KFP 캐시가 언제 걸리는지 알고, 작업·실행·컴파일 중 어디서 끌지 정하는 방법이다.",
+    "objectives": [
+      "단계가 다시 돌지 않고 옛 결과를 낸 원인이 캐시 재사용인지 확인할 수 있다",
+      "작업별 set_caching_options보다 실행 단위 enable_caching이 앞선다는 점을 알고 작업·실행·컴파일 기본값 중 어디서 캐시를 끌지 고를 수 있다",
+      "외부 데이터를 읽는 단계처럼 캐시를 꺼야 하는 단계를 골라 근거를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.basics.kfp-first-pipeline"
+    ],
+    "related": [
+      "mlops.basics.kfp-component"
+    ],
+    "aliases": [
+      "KFP 캐시",
+      "KFP caching",
+      "파이프라인 캐시",
+      "set_caching_options",
+      "execution caching"
+    ],
+    "refs": [
+      "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/caching/"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.output-rail-streaming",
+    "title": "NeMo Guardrails 출력 레일 스트리밍: 청크와 먼저 보내기",
+    "en": "NeMo Guardrails Output Rail Streaming",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "스트리밍 응답을 일정 토큰씩 끊어 출력 레일로 검사할 때 청크 크기·겹침·검사 전 전송 여부로 첫 토큰 속도와 안전을 맞바꾸는 설계다.",
+    "objectives": [
+      "chunk_size를 키우거나 줄일 때 첫 토큰 지연과 레일 실행 횟수가 어떻게 바뀌는지 설명할 수 있다",
+      "stream_first를 켤지 끌지 서비스의 위험 수준에 맞춰 고를 수 있다",
+      "스트림이 오류 객체로 끝났을 때 차단인지 레일 실행 실패인지 구분해 대응할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.guardrail.nemo-guardrails-first-rail"
+    ],
+    "related": [
+      "mlops.guardrail.gateway-guardrails",
+      "mlops.guardrail.input-output-guardrails"
+    ],
+    "aliases": [
+      "출력 레일 스트리밍",
+      "output rails streaming",
+      "가드레일 스트리밍",
+      "스트리밍 출력 검사"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/yaml-schema/streaming/output-rail-streaming.md"
+    ]
+  },
+  {
     "id": "mlops.serve.kserve-canary-rollout",
     "title": "KServe로 모델 카나리 출시하고 되돌리기",
     "en": "Canary Rollout and Rollback with KServe",
@@ -10428,6 +10591,164 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-15"
+  },
+  {
+    "id": "mlops.serve.model-analyzer-search-mode",
+    "title": "Model Analyzer 탐색 모드(brute·quick·optuna)",
+    "en": "Model Analyzer Search Modes",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "모든 조합을 다 재는 brute, 언덕 오르기로 일부만 재는 quick, 하이퍼파라미터 최적화로 고르는 optuna로 나뉘는 설정 탐색 방식이다.",
+    "parent": "mlops.serve.triton-model-analyzer",
+    "aliases": [
+      "brute 탐색",
+      "quick 탐색",
+      "optuna 탐색",
+      "run-config-search-mode"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/model_analyzer/docs/config_search.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.perf-analyzer-load-mode",
+    "title": "perf_analyzer 부하 방식(동시성·요청 속도)",
+    "en": "perf_analyzer Load Modes",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "동시에 떠 있는 요청 수를 고정하거나 초당 요청 수를 정해 보내는 식으로 Triton에 부하를 거는 perf_analyzer의 측정 방식이다.",
+    "parent": "mlops.serve.triton-model-analyzer",
+    "aliases": [
+      "perf_analyzer 부하 방식",
+      "perf_analyzer concurrency mode",
+      "perf_analyzer request rate mode",
+      "perf_analyzer 동시성 모드"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/README.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.kserve-default-deployment-mode",
+    "title": "defaultDeploymentMode(KServe 기본 배포 방식)",
+    "en": "KServe defaultDeploymentMode",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "inferenceservice-config의 deploy 항목에 적어 클러스터의 InferenceService가 Standard와 Knative 중 무엇으로 만들어질지 정하는 값이다.",
+    "parent": "mlops.serve.kserve-deployment-mode",
+    "aliases": [
+      "defaultDeploymentMode",
+      "KServe deploymentMode",
+      "KServe 기본 배포 모드",
+      "KServe 배포 모드 설정"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/admin-guide/kubernetes-deployment"
+    ]
+  },
+  {
+    "id": "mlops.serve.kserve-logger-mode",
+    "title": "KServe 로거 mode와 url",
+    "en": "KServe Logger mode and url",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "InferenceService의 logger 설정에서 무엇을 기록할지(mode)와 기록 이벤트를 받을 주소(url)를 정하는 두 칸이다.",
+    "parent": "mlops.serve.kserve-payload-logging",
+    "aliases": [
+      "KServe logger mode",
+      "KServe logger url",
+      "KServe 로거 설정",
+      "KServe 로거 mode"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/model-serving/predictive-inference/logger/basic-logger"
+    ]
+  },
+  {
+    "id": "mlops.serve.inference-log-cloudevent",
+    "title": "추론 로그 CloudEvent(id·type으로 요청·응답 짝짓기)",
+    "en": "Inference Log CloudEvents",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "KServe 로거가 보내는 기록 하나하나로, type이 요청과 응답을 가르고 같은 id가 한 번의 추론을 묶는다.",
+    "parent": "mlops.serve.kserve-payload-logging",
+    "aliases": [
+      "KServe CloudEvent 로그",
+      "inference.request",
+      "inference.response",
+      "KServe 추론 이벤트"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/model-serving/predictive-inference/logger/basic-logger"
+    ]
+  },
+  {
+    "id": "mlops.basics.kfp-caching-precedence",
+    "title": "KFP 캐시 설정 우선순위(실행 단위 enable_caching)",
+    "en": "KFP Caching Setting Precedence",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "실행을 만들 때 준 enable_caching이 작업별 set_caching_options보다 앞서고, 컴파일 기본값 환경변수는 KFP를 불러오기 전에 정해야 먹히는 규칙이다.",
+    "parent": "mlops.basics.kfp-caching",
+    "aliases": [
+      "KFP enable_caching",
+      "KFP_DISABLE_EXECUTION_CACHING_BY_DEFAULT",
+      "disable-execution-caching-by-default"
+    ],
+    "refs": [
+      "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/caching/"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.stream-first",
+    "title": "stream_first(검사 전에 먼저 보내기)",
+    "en": "stream_first",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "켜면 청크를 사용자에게 먼저 보내고 검사해 첫 토큰이 빠르지만, 차단된 내용이 이미 보였을 수 있게 되는 출력 레일 스트리밍 설정이다.",
+    "parent": "mlops.guardrail.output-rail-streaming",
+    "aliases": [
+      "stream first",
+      "NeMo stream_first",
+      "출력 레일 먼저 보내기"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/yaml-schema/streaming/output-rail-streaming.md"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.rail-chunk-context-size",
+    "title": "chunk_size와 context_size(출력 레일 청크와 겹침)",
+    "en": "Output Rail chunk_size and context_size",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "몇 토큰을 모아 출력 레일에 넘길지와 앞 청크 끝 몇 토큰을 겹쳐 경계에 걸친 문장도 검사할지를 정하는 두 값이다.",
+    "parent": "mlops.guardrail.output-rail-streaming",
+    "aliases": [
+      "레일 청크 크기",
+      "rails chunk_size",
+      "rails context_size",
+      "레일 청크 겹침"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/yaml-schema/streaming/output-rail-streaming.md"
+    ]
   },
   {
     "id": "mlops.serve.vllm-v1-process-architecture",

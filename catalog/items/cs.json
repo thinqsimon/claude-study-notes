@@ -8382,6 +8382,106 @@
     ]
   },
   {
+    "id": "cs.os.inotify-watch-limits",
+    "title": "파일 감시가 멈출 때: inotify 감시 한도와 한계",
+    "en": "inotify Watch Limits and Pitfalls",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "운영체제",
+    "summary": "개발 서버의 자동 새로고침이나 파일 감시 도구가 멈추는 원인을 inotify의 감시 수 한도, 이벤트 큐 넘침, 감시할 수 없는 파일 시스템에서 가려낸다.",
+    "objectives": [
+      "디스크가 비었는데도 파일 감시 도구가 ENOSPC를 내는 원인을 사용자별 감시 수 한도에서 찾을 수 있다",
+      "이벤트 큐가 넘쳐 IN_Q_OVERFLOW가 오면 놓친 변경을 다시 훑어 상태를 맞추도록 설계할 수 있다",
+      "네트워크 파일 시스템이나 공유 폴더에서 변경 알림이 오지 않을 때 폴링 방식으로 바꿀지 근거를 들어 고를 수 있다",
+      "감시가 재귀적이지 않아 큰 폴더 트리에서는 디렉터리마다 감시가 하나씩 든다는 점으로 한도 소비를 어림할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.os.fd-exhaustion"
+    ],
+    "related": [
+      "dev.git.repo-performance"
+    ],
+    "aliases": [
+      "inotify",
+      "inotify 한도",
+      "file watcher limit",
+      "파일 감시 한도",
+      "inotify 감시 멈춤"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man7/inotify.7.html",
+      "https://man7.org/linux/man-pages/man5/proc_sys_fs_inotify.5.html",
+      "https://man7.org/linux/man-pages/man2/inotify_add_watch.2.html"
+    ]
+  },
+  {
+    "id": "cs.data.utf8-validation",
+    "title": "UTF-8 검증: 잘못된 바이트 열과 보안 검사 우회",
+    "en": "UTF-8 Validation and Ill-Formed Sequences",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "데이터 표현",
+    "summary": "과잉 길이 부호·대리 코드 포인트처럼 UTF-8에서 금지된 바이트 열을 거르지 않으면 바이트 단계의 검사를 빠져나가는 공격이 되므로, 디코딩한 뒤에 검사한다.",
+    "objectives": [
+      "과잉 길이 부호, 대리 코드 포인트, U+10FFFF를 넘는 값이 UTF-8에서 금지된 까닭을 설명할 수 있다",
+      "바이트에서 '../'나 NUL을 막은 검사가 과잉 길이 부호로 우회되는 원리를 근거로, 검사를 디코딩한 문자열에 하도록 설계할 수 있다",
+      "잘못된 바이트를 만났을 때 오류로 거절할지 U+FFFD로 바꿀지를 입력의 용도에 따라 고를 수 있다"
+    ],
+    "prerequisites": [
+      "cs.data.utf8-encoding"
+    ],
+    "related": [
+      "cs.data.unicode-confusables",
+      "cs.data.replacement-character"
+    ],
+    "aliases": [
+      "UTF-8 검증",
+      "UTF-8 validation",
+      "잘못된 UTF-8",
+      "invalid UTF-8",
+      "ill-formed UTF-8"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc3629",
+      "https://docs.python.org/3/howto/unicode.html"
+    ]
+  },
+  {
+    "id": "cs.data.json-duplicate-names",
+    "title": "JSON 중복 이름과 파서마다 다른 해석",
+    "en": "Duplicate Names in JSON Objects and Parser Differences",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "데이터 표현",
+    "summary": "JSON 객체에 같은 이름이 두 번 나오면 파서마다 마지막 값을 쓰거나 오류를 내거나 모두 돌려주므로, 검사하는 쪽과 쓰는 쪽의 해석이 갈리는 틈을 막는다.",
+    "objectives": [
+      "같은 이름이 두 번 들어간 JSON을 두 구성 요소가 서로 다른 값으로 읽어 검사를 우회당하는 원인을 설명할 수 있다",
+      "Python json처럼 마지막 값을 쓰는 파서에서 object_pairs_hook으로 중복 이름을 찾아 거절하도록 설계할 수 있다",
+      "NaN·Infinity처럼 파서가 확장으로 받아 주는 값이 다른 언어에서 파싱 오류를 내는 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "be.python.json"
+    ],
+    "related": [
+      "cs.data.json-large-integer",
+      "cs.data.i-json"
+    ],
+    "aliases": [
+      "JSON 중복 키",
+      "JSON duplicate key",
+      "중복 키 JSON",
+      "JSON 중복 이름",
+      "JSON parser differential"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc8259",
+      "https://docs.python.org/3/library/json.html"
+    ]
+  },
+  {
     "id": "cs.net.nagle-delayed-ack",
     "title": "Nagle 알고리즘과 지연 ACK의 지연",
     "en": "Nagle's Algorithm, Delayed ACK, and TCP_NODELAY",
@@ -8606,6 +8706,39 @@
       "https://man7.org/linux/man-pages/man7/attributes.7.html",
       "https://man7.org/linux/man-pages/man3/localtime.3.html",
       "https://man7.org/linux/man-pages/man3/setenv.3.html"
+    ]
+  },
+  {
+    "id": "cs.net.reuseport-listener-sharding",
+    "title": "여러 프로세스가 한 포트에서 받기: SO_REUSEPORT와 몰려 깨기",
+    "en": "Sharing a Listening Port: SO_REUSEPORT and the Thundering Herd",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "워커 여럿이 한 포트로 연결을 받을 때 수신 소켓 하나를 함께 쓸지 워커마다 SO_REUSEPORT 소켓을 둘지 고르고, 몰려 깨기를 줄이는 방법이다.",
+    "objectives": [
+      "수신 소켓 하나를 여러 워커가 나눠 accept하는 방식과 워커마다 SO_REUSEPORT 소켓을 두는 방식의 부하 분산 차이를 근거와 함께 비교할 수 있다",
+      "SO_REUSEPORT로 bind가 실패하는 원인을 모든 소켓에 bind 전에 옵션을 켰는지와 실효 사용자 ID가 같은지로 찾을 수 있다",
+      "이벤트 하나에 여러 워커가 함께 깨어나는 몰려 깨기를 EPOLLEXCLUSIVE로 줄일 수 있는 조건을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.net.listen-backlog",
+      "cs.os.epoll-trigger-modes"
+    ],
+    "related": [
+      "cs.net.so-reuseaddr"
+    ],
+    "aliases": [
+      "SO_REUSEPORT",
+      "reuseport",
+      "포트 공유 수신",
+      "멀티 워커 accept",
+      "listener sharding"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man7/socket.7.html",
+      "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html"
     ]
   },
   {
@@ -9289,6 +9422,27 @@
     ],
     "refs": [
       "https://man7.org/linux/man-pages/man2/open.2.html"
+    ]
+  },
+  {
+    "id": "cs.os.inotify-max-user-watches",
+    "title": "inotify 감시 수 한도(max_user_watches)",
+    "en": "inotify max_user_watches",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "운영체제",
+    "summary": "한 사용자가 만들 수 있는 inotify 감시의 개수 상한으로, 넘으면 감시를 더할 때 디스크 공간과 무관한 ENOSPC 오류가 난다.",
+    "parent": "cs.os.inotify-watch-limits",
+    "aliases": [
+      "max_user_watches",
+      "fs.inotify.max_user_watches",
+      "inotify watch limit",
+      "감시 수 한도"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man5/proc_sys_fs_inotify.5.html",
+      "https://man7.org/linux/man-pages/man2/inotify_add_watch.2.html"
     ]
   },
   {
@@ -10026,6 +10180,135 @@
     ],
     "refs": [
       "https://man7.org/linux/man-pages/man7/attributes.7.html"
+    ]
+  },
+  {
+    "id": "cs.os.inotify-queue-overflow",
+    "title": "inotify 이벤트 큐 넘침(IN_Q_OVERFLOW)",
+    "en": "inotify Event Queue Overflow (IN_Q_OVERFLOW)",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "읽지 않은 inotify 이벤트가 max_queued_events를 넘으면 그 뒤 이벤트를 버리고 알리는 표시로, 받으면 감시 대상을 다시 훑어야 한다.",
+    "parent": "cs.os.inotify-watch-limits",
+    "aliases": [
+      "IN_Q_OVERFLOW",
+      "max_queued_events",
+      "inotify 큐 넘침",
+      "inotify queue overflow"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man7/inotify.7.html",
+      "https://man7.org/linux/man-pages/man5/proc_sys_fs_inotify.5.html"
+    ]
+  },
+  {
+    "id": "cs.net.thundering-herd",
+    "title": "프로세스 몰려 깨기(thundering herd wakeup)",
+    "en": "Thundering Herd Wakeup",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "하나의 이벤트를 기다리던 여러 프로세스나 스레드가 한꺼번에 깨어나지만 하나만 일을 얻고 나머지는 헛되이 CPU를 쓰는 현상이다.",
+    "parent": "cs.net.reuseport-listener-sharding",
+    "aliases": [
+      "accept thundering herd",
+      "epoll thundering herd",
+      "accept 몰려 깨기",
+      "썬더링 허드 깨움"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html"
+    ]
+  },
+  {
+    "id": "cs.os.epollexclusive",
+    "title": "EPOLLEXCLUSIVE(한쪽만 깨우기)",
+    "en": "EPOLLEXCLUSIVE",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "같은 파일 디스크립터를 여러 epoll 인스턴스가 지켜볼 때 이벤트마다 모두가 아니라 일부만 깨우도록 등록 때 주는 epoll 플래그다.",
+    "parent": "cs.net.reuseport-listener-sharding",
+    "aliases": [
+      "EPOLLEXCLUSIVE",
+      "epoll exclusive wakeup",
+      "epoll 배타적 깨움"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html"
+    ]
+  },
+  {
+    "id": "cs.data.overlong-utf8",
+    "title": "과잉 길이 UTF-8 부호(overlong encoding)",
+    "en": "Overlong UTF-8 Encoding",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "데이터 표현",
+    "summary": "짧게 쓸 수 있는 글자를 필요보다 많은 바이트로 쓴 금지된 UTF-8 열로, 느슨한 디코더가 받아 주면 바이트 검사를 우회하는 데 쓰인다.",
+    "parent": "cs.data.utf8-validation",
+    "aliases": [
+      "overlong encoding",
+      "overlong UTF-8",
+      "C0 80",
+      "과잉 길이 부호"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc3629"
+    ]
+  },
+  {
+    "id": "cs.data.lone-surrogate",
+    "title": "짝 없는 대리 코드 포인트(lone surrogate)",
+    "en": "Lone Surrogate Code Point",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "데이터 표현",
+    "summary": "UTF-16 대리 쌍용으로 남겨 둔 U+D800~U+DFFF 값이 짝 없이 홀로 나온 것으로, UTF-8은 이 범위를 인코딩하지 못하게 금지한다.",
+    "parent": "cs.data.utf8-validation",
+    "related": [
+      "cs.data.utf16-surrogate-pair"
+    ],
+    "aliases": [
+      "lone surrogate",
+      "unpaired surrogate",
+      "짝 없는 서로게이트",
+      "짝 없는 대리 값"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc3629",
+      "https://docs.python.org/3/howto/unicode.html"
+    ]
+  },
+  {
+    "id": "cs.data.json-nan-infinity",
+    "title": "JSON에 없는 NaN·Infinity 값",
+    "en": "NaN and Infinity as Non-Standard JSON",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "데이터 표현",
+    "summary": "JSON 문법에는 NaN과 무한대가 없지만 일부 직렬화기가 확장으로 내보내므로, 받는 쪽 엄격한 파서에서 오류가 나는 원인이 된다.",
+    "parent": "cs.data.json-duplicate-names",
+    "related": [
+      "cs.data.nan",
+      "cs.data.float-infinity"
+    ],
+    "aliases": [
+      "JSON NaN",
+      "allow_nan",
+      "JSON Infinity",
+      "parse_constant"
+    ],
+    "refs": [
+      "https://docs.python.org/3/library/json.html",
+      "https://www.rfc-editor.org/rfc/rfc8259"
     ]
   },
   {

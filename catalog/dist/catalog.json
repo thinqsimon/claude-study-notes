@@ -1,5 +1,5 @@
 {
- "version": "0.122.0",
+ "version": "0.123.0",
  "domains": [
   {
    "prefix": "dev",
@@ -8809,6 +8809,142 @@
    "domain": "dev"
   },
   {
+   "id": "dev.git.distributed-workflows",
+   "title": "분산 협업 방식 고르기: 중앙 저장소·통합 관리자·독재자와 부관",
+   "en": "Distributed Git Workflows",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "Git",
+   "summary": "누가 어느 저장소에 쓸 수 있는지에 따라 중앙 저장소, 통합 관리자, 독재자와 부관 방식 중 팀에 맞는 협업 구조를 고른다.",
+   "objectives": [
+    "중앙 저장소 방식과 통합 관리자 방식의 쓰기 권한과 병합 책임 차이를 설명할 수 있다",
+    "팀 규모와 기여자에게 쓰기 권한을 줄 수 있는지에 따라 협업 방식을 고르고 그 근거를 말할 수 있다",
+    "통합 관리자 한 명이 모든 기여를 병합하는 구조와 부관에게 병합을 나눠 맡기는 구조를 프로젝트 규모에 따라 비교할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.git.branching-workflows",
+    "dev.git.fork-duplicate"
+   ],
+   "related": [
+    "dev.git.branching-workflows"
+   ],
+   "aliases": [
+    "분산 워크플로",
+    "distributed workflow",
+    "통합 관리자 워크플로",
+    "integration-manager workflow",
+    "독재자와 부관"
+   ],
+   "refs": [
+    "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+    "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.library-vs-app-deps",
+   "title": "라이브러리와 애플리케이션의 의존성 지정 다르게 하기",
+   "en": "Abstract vs Concrete Dependencies",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "개발 환경",
+   "summary": "남이 가져다 쓰는 라이브러리는 최소 요구와 버전 범위로, 배포하는 애플리케이션은 버전을 모두 고정한 목록으로 의존성을 적는 이유와 손익을 따진다.",
+   "objectives": [
+    "라이브러리의 install_requires에 정확한 버전 고정을 쓰면 사용자가 의존성 업그레이드를 받지 못하게 되는 이유를 설명할 수 있다",
+    "하한과 상한을 언제 붙일지 근거를 들어 정할 수 있다",
+    "애플리케이션 환경은 고정 버전을 빠짐없이 적은 requirements 파일로 설치를 재현하는 이유를 말할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.basics.uv-project",
+    "dev.basics.uv-lock-file"
+   ],
+   "related": [
+    "dev.basics.dependency-conflict",
+    "dev.basics.constraints-file"
+   ],
+   "aliases": [
+    "install_requires와 requirements",
+    "install_requires vs requirements",
+    "파이썬 의존성 버전 고정",
+    "의존성 상한",
+    "upper bound pin"
+   ],
+   "refs": [
+    "https://packaging.python.org/en/latest/discussions/install-requires-vs-requirements/",
+    "https://packaging.python.org/en/latest/specifications/version-specifiers/"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.drop-python-versions",
+   "title": "오래된 파이썬 버전 지원 끊기: Requires-Python",
+   "en": "Dropping Support for Older Python Versions",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "개발 환경",
+   "summary": "패키지가 지원하는 파이썬 범위를 메타데이터에 밝혀, 옛 파이썬 사용자는 마지막으로 맞는 릴리스를 받게 하면서 지원을 끊는 절차다.",
+   "objectives": [
+    "requires-python을 설정하고 배포 전에 메타데이터에 제대로 들어갔는지 확인할 수 있다",
+    "옛 파이썬에서 설치가 깨지는 원인을 설치 도구의 Requires-Python 처리로 설명할 수 있다",
+    "잘못 올린 릴리스를 지우는 대신 철회(yank)로 다룰지 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.basics.uv-project"
+   ],
+   "related": [
+    "dev.basics.library-vs-app-deps",
+    "dev.git.semver"
+   ],
+   "aliases": [
+    "파이썬 지원 중단",
+    "drop python support",
+    "지원 파이썬 버전"
+   ],
+   "refs": [
+    "https://packaging.python.org/en/latest/guides/dropping-older-python-versions/",
+    "https://packaging.python.org/en/latest/specifications/file-yanking/"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.security-reporting",
+   "title": "취약점 신고 받기: 보안 정책과 비공개 신고",
+   "en": "Security Policy and Private Vulnerability Reporting",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "Git",
+   "summary": "공개 저장소에서 취약점이 공개 이슈로 먼저 퍼지지 않도록 신고 창구를 정하고, 비공개로 고친 뒤 보안 권고로 알리는 흐름이다.",
+   "objectives": [
+    "SECURITY.md에 지원 버전과 신고 방법을 적어 둘 수 있다",
+    "비공개 취약점 신고를 켜고 들어온 신고를 초안 보안 권고로 이어 처리할 수 있다",
+    "수정 버전과 CVE를 갖춘 뒤 권고를 공개하는 순서를 정하고 그 이유를 말할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.git.issue-pr-link"
+   ],
+   "related": [
+    "be.security.supply-chain",
+    "dev.git.leaked-secret-cleanup"
+   ],
+   "aliases": [
+    "SECURITY.md",
+    "보안 정책 파일",
+    "GitHub security policy",
+    "취약점 신고 창구",
+    "vulnerability disclosure"
+   ],
+   "refs": [
+    "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
+    "https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability",
+    "https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/about-repository-security-advisories"
+   ],
+   "domain": "dev"
+  },
+  {
    "id": "dev.git.large-repo-clone",
    "title": "큰 저장소 가볍게 받기: 얕은·부분 클론과 sparse-checkout",
    "en": "Shallow Clone, Partial Clone, and Sparse Checkout for Large Repositories",
@@ -9508,6 +9644,88 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-12",
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.compatible-release",
+   "title": "호환 릴리스 지정자(~=)",
+   "en": "Compatible Release Specifier",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "개발 환경",
+   "summary": "적은 버전 이상이면서 마지막 자리를 뺀 앞자리가 같은 버전만 허용하는 버전 지정 연산자로, 자릿수를 몇 개 쓰느냐에 따라 허용 범위가 달라진다.",
+   "parent": "dev.basics.library-vs-app-deps",
+   "aliases": [
+    "~= 연산자",
+    "물결 등호",
+    "compatible release operator",
+    "tilde equals"
+   ],
+   "refs": [
+    "https://packaging.python.org/en/latest/specifications/version-specifiers/"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.requires-python",
+   "title": "Requires-Python 메타데이터",
+   "en": "Requires-Python",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "개발 환경",
+   "summary": "pyproject.toml의 requires-python 값이 들어가는 패키지 메타데이터 칸으로, 설치 도구는 이를 보고 사용자의 파이썬에 맞는 마지막 릴리스를 고른다.",
+   "parent": "dev.basics.drop-python-versions",
+   "aliases": [
+    "requires-python",
+    "파이썬 버전 요구",
+    "Requires-Python 필드"
+   ],
+   "refs": [
+    "https://packaging.python.org/en/latest/guides/dropping-older-python-versions/"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.private-vulnerability-reporting",
+   "title": "비공개 취약점 신고",
+   "en": "Private Vulnerability Reporting",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "Git",
+   "summary": "공개 저장소 관리자가 켜 두면 누구나 공개 이슈 대신 관리자에게만 보이게 취약점을 신고할 수 있는 GitHub 기능으로, 신고는 보안 권고 양식으로 제출된다.",
+   "parent": "dev.git.security-reporting",
+   "aliases": [
+    "취약점 비공개 신고",
+    "private vulnerability report",
+    "Report a vulnerability"
+   ],
+   "refs": [
+    "https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.repository-security-advisory",
+   "title": "저장소 보안 권고",
+   "en": "Repository Security Advisory",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "Git",
+   "summary": "관리자가 취약점을 초안 상태로 비공개 논의하고 임시 비공개 포크에서 고친 뒤, CVE를 받아 공개하면 의존하는 쪽에 알림이 가게 하는 GitHub 기능이다.",
+   "parent": "dev.git.security-reporting",
+   "aliases": [
+    "GitHub 보안 권고",
+    "GitHub security advisory",
+    "저장소 보안 권고 초안",
+    "임시 비공개 포크"
+   ],
+   "refs": [
+    "https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/about-repository-security-advisories"
+   ],
    "domain": "dev"
   },
   {
@@ -10550,6 +10768,68 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-16",
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.request-pull",
+   "title": "git request-pull",
+   "en": "git request-pull",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Git",
+   "summary": "자기 포크에 올린 브랜치의 기준 커밋, 포함된 커밋, 가져갈 주소, 변경 통계를 묶어 관리자에게 보낼 병합 요청문을 만드는 명령이다.",
+   "parent": "dev.git.distributed-workflows",
+   "aliases": [
+    "request-pull",
+    "풀 요청 메일"
+   ],
+   "refs": [
+    "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.format-patch-am",
+   "title": "git format-patch와 git am",
+   "en": "git format-patch and git am",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Git",
+   "summary": "커밋을 작성자와 메시지가 담긴 메일 형식 패치로 내보내고 받은 쪽에서 그 정보를 살린 커밋으로 적용하는 한 쌍으로, 충돌하면 -3로 3방향 병합을 시도할 수 있다.",
+   "parent": "dev.git.distributed-workflows",
+   "aliases": [
+    "format-patch",
+    "git am -3",
+    "메일 패치",
+    "email patch"
+   ],
+   "refs": [
+    "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project",
+    "https://git-scm.com/book/en/v2/Distributed-Git-Maintaining-a-Project"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.yanked-release",
+   "title": "릴리스 철회(yank)",
+   "en": "Yanked Release",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "개발 환경",
+   "summary": "잘못 올린 릴리스를 지우지 않고 철회 표시만 달아, 범위 지정 설치에서는 건너뛰고 정확히 고정한 설치에서만 경고와 함께 받게 하는 방법이다.",
+   "parent": "dev.basics.drop-python-versions",
+   "aliases": [
+    "PyPI yank",
+    "PyPI 릴리스 철회",
+    "yanked version",
+    "yanked release 설치"
+   ],
+   "refs": [
+    "https://packaging.python.org/en/latest/specifications/file-yanking/"
+   ],
    "domain": "dev"
   },
   {
@@ -22286,6 +22566,109 @@
    "domain": "cs"
   },
   {
+   "id": "cs.os.inotify-watch-limits",
+   "title": "파일 감시가 멈출 때: inotify 감시 한도와 한계",
+   "en": "inotify Watch Limits and Pitfalls",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "운영체제",
+   "summary": "개발 서버의 자동 새로고침이나 파일 감시 도구가 멈추는 원인을 inotify의 감시 수 한도, 이벤트 큐 넘침, 감시할 수 없는 파일 시스템에서 가려낸다.",
+   "objectives": [
+    "디스크가 비었는데도 파일 감시 도구가 ENOSPC를 내는 원인을 사용자별 감시 수 한도에서 찾을 수 있다",
+    "이벤트 큐가 넘쳐 IN_Q_OVERFLOW가 오면 놓친 변경을 다시 훑어 상태를 맞추도록 설계할 수 있다",
+    "네트워크 파일 시스템이나 공유 폴더에서 변경 알림이 오지 않을 때 폴링 방식으로 바꿀지 근거를 들어 고를 수 있다",
+    "감시가 재귀적이지 않아 큰 폴더 트리에서는 디렉터리마다 감시가 하나씩 든다는 점으로 한도 소비를 어림할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.os.fd-exhaustion"
+   ],
+   "related": [
+    "dev.git.repo-performance"
+   ],
+   "aliases": [
+    "inotify",
+    "inotify 한도",
+    "file watcher limit",
+    "파일 감시 한도",
+    "inotify 감시 멈춤"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man7/inotify.7.html",
+    "https://man7.org/linux/man-pages/man5/proc_sys_fs_inotify.5.html",
+    "https://man7.org/linux/man-pages/man2/inotify_add_watch.2.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.data.utf8-validation",
+   "title": "UTF-8 검증: 잘못된 바이트 열과 보안 검사 우회",
+   "en": "UTF-8 Validation and Ill-Formed Sequences",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "데이터 표현",
+   "summary": "과잉 길이 부호·대리 코드 포인트처럼 UTF-8에서 금지된 바이트 열을 거르지 않으면 바이트 단계의 검사를 빠져나가는 공격이 되므로, 디코딩한 뒤에 검사한다.",
+   "objectives": [
+    "과잉 길이 부호, 대리 코드 포인트, U+10FFFF를 넘는 값이 UTF-8에서 금지된 까닭을 설명할 수 있다",
+    "바이트에서 '../'나 NUL을 막은 검사가 과잉 길이 부호로 우회되는 원리를 근거로, 검사를 디코딩한 문자열에 하도록 설계할 수 있다",
+    "잘못된 바이트를 만났을 때 오류로 거절할지 U+FFFD로 바꿀지를 입력의 용도에 따라 고를 수 있다"
+   ],
+   "prerequisites": [
+    "cs.data.utf8-encoding"
+   ],
+   "related": [
+    "cs.data.unicode-confusables",
+    "cs.data.replacement-character"
+   ],
+   "aliases": [
+    "UTF-8 검증",
+    "UTF-8 validation",
+    "잘못된 UTF-8",
+    "invalid UTF-8",
+    "ill-formed UTF-8"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc3629",
+    "https://docs.python.org/3/howto/unicode.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.data.json-duplicate-names",
+   "title": "JSON 중복 이름과 파서마다 다른 해석",
+   "en": "Duplicate Names in JSON Objects and Parser Differences",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "데이터 표현",
+   "summary": "JSON 객체에 같은 이름이 두 번 나오면 파서마다 마지막 값을 쓰거나 오류를 내거나 모두 돌려주므로, 검사하는 쪽과 쓰는 쪽의 해석이 갈리는 틈을 막는다.",
+   "objectives": [
+    "같은 이름이 두 번 들어간 JSON을 두 구성 요소가 서로 다른 값으로 읽어 검사를 우회당하는 원인을 설명할 수 있다",
+    "Python json처럼 마지막 값을 쓰는 파서에서 object_pairs_hook으로 중복 이름을 찾아 거절하도록 설계할 수 있다",
+    "NaN·Infinity처럼 파서가 확장으로 받아 주는 값이 다른 언어에서 파싱 오류를 내는 원인을 찾을 수 있다"
+   ],
+   "prerequisites": [
+    "be.python.json"
+   ],
+   "related": [
+    "cs.data.json-large-integer",
+    "cs.data.i-json"
+   ],
+   "aliases": [
+    "JSON 중복 키",
+    "JSON duplicate key",
+    "중복 키 JSON",
+    "JSON 중복 이름",
+    "JSON parser differential"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc8259",
+    "https://docs.python.org/3/library/json.html"
+   ],
+   "domain": "cs"
+  },
+  {
    "id": "cs.net.nagle-delayed-ack",
    "title": "Nagle 알고리즘과 지연 ACK의 지연",
    "en": "Nagle's Algorithm, Delayed ACK, and TCP_NODELAY",
@@ -22516,6 +22899,40 @@
     "https://man7.org/linux/man-pages/man7/attributes.7.html",
     "https://man7.org/linux/man-pages/man3/localtime.3.html",
     "https://man7.org/linux/man-pages/man3/setenv.3.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.reuseport-listener-sharding",
+   "title": "여러 프로세스가 한 포트에서 받기: SO_REUSEPORT와 몰려 깨기",
+   "en": "Sharing a Listening Port: SO_REUSEPORT and the Thundering Herd",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "네트워크",
+   "summary": "워커 여럿이 한 포트로 연결을 받을 때 수신 소켓 하나를 함께 쓸지 워커마다 SO_REUSEPORT 소켓을 둘지 고르고, 몰려 깨기를 줄이는 방법이다.",
+   "objectives": [
+    "수신 소켓 하나를 여러 워커가 나눠 accept하는 방식과 워커마다 SO_REUSEPORT 소켓을 두는 방식의 부하 분산 차이를 근거와 함께 비교할 수 있다",
+    "SO_REUSEPORT로 bind가 실패하는 원인을 모든 소켓에 bind 전에 옵션을 켰는지와 실효 사용자 ID가 같은지로 찾을 수 있다",
+    "이벤트 하나에 여러 워커가 함께 깨어나는 몰려 깨기를 EPOLLEXCLUSIVE로 줄일 수 있는 조건을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.net.listen-backlog",
+    "cs.os.epoll-trigger-modes"
+   ],
+   "related": [
+    "cs.net.so-reuseaddr"
+   ],
+   "aliases": [
+    "SO_REUSEPORT",
+    "reuseport",
+    "포트 공유 수신",
+    "멀티 워커 accept",
+    "listener sharding"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man7/socket.7.html",
+    "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html"
    ],
    "domain": "cs"
   },
@@ -23231,6 +23648,28 @@
    ],
    "refs": [
     "https://man7.org/linux/man-pages/man2/open.2.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.inotify-max-user-watches",
+   "title": "inotify 감시 수 한도(max_user_watches)",
+   "en": "inotify max_user_watches",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "운영체제",
+   "summary": "한 사용자가 만들 수 있는 inotify 감시의 개수 상한으로, 넘으면 감시를 더할 때 디스크 공간과 무관한 ENOSPC 오류가 난다.",
+   "parent": "cs.os.inotify-watch-limits",
+   "aliases": [
+    "max_user_watches",
+    "fs.inotify.max_user_watches",
+    "inotify watch limit",
+    "감시 수 한도"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man5/proc_sys_fs_inotify.5.html",
+    "https://man7.org/linux/man-pages/man2/inotify_add_watch.2.html"
    ],
    "domain": "cs"
   },
@@ -24004,6 +24443,141 @@
    ],
    "refs": [
     "https://man7.org/linux/man-pages/man7/attributes.7.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.inotify-queue-overflow",
+   "title": "inotify 이벤트 큐 넘침(IN_Q_OVERFLOW)",
+   "en": "inotify Event Queue Overflow (IN_Q_OVERFLOW)",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "읽지 않은 inotify 이벤트가 max_queued_events를 넘으면 그 뒤 이벤트를 버리고 알리는 표시로, 받으면 감시 대상을 다시 훑어야 한다.",
+   "parent": "cs.os.inotify-watch-limits",
+   "aliases": [
+    "IN_Q_OVERFLOW",
+    "max_queued_events",
+    "inotify 큐 넘침",
+    "inotify queue overflow"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man7/inotify.7.html",
+    "https://man7.org/linux/man-pages/man5/proc_sys_fs_inotify.5.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.thundering-herd",
+   "title": "프로세스 몰려 깨기(thundering herd wakeup)",
+   "en": "Thundering Herd Wakeup",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "네트워크",
+   "summary": "하나의 이벤트를 기다리던 여러 프로세스나 스레드가 한꺼번에 깨어나지만 하나만 일을 얻고 나머지는 헛되이 CPU를 쓰는 현상이다.",
+   "parent": "cs.net.reuseport-listener-sharding",
+   "aliases": [
+    "accept thundering herd",
+    "epoll thundering herd",
+    "accept 몰려 깨기",
+    "썬더링 허드 깨움"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.epollexclusive",
+   "title": "EPOLLEXCLUSIVE(한쪽만 깨우기)",
+   "en": "EPOLLEXCLUSIVE",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "같은 파일 디스크립터를 여러 epoll 인스턴스가 지켜볼 때 이벤트마다 모두가 아니라 일부만 깨우도록 등록 때 주는 epoll 플래그다.",
+   "parent": "cs.net.reuseport-listener-sharding",
+   "aliases": [
+    "EPOLLEXCLUSIVE",
+    "epoll exclusive wakeup",
+    "epoll 배타적 깨움"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.data.overlong-utf8",
+   "title": "과잉 길이 UTF-8 부호(overlong encoding)",
+   "en": "Overlong UTF-8 Encoding",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "데이터 표현",
+   "summary": "짧게 쓸 수 있는 글자를 필요보다 많은 바이트로 쓴 금지된 UTF-8 열로, 느슨한 디코더가 받아 주면 바이트 검사를 우회하는 데 쓰인다.",
+   "parent": "cs.data.utf8-validation",
+   "aliases": [
+    "overlong encoding",
+    "overlong UTF-8",
+    "C0 80",
+    "과잉 길이 부호"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc3629"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.data.lone-surrogate",
+   "title": "짝 없는 대리 코드 포인트(lone surrogate)",
+   "en": "Lone Surrogate Code Point",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "데이터 표현",
+   "summary": "UTF-16 대리 쌍용으로 남겨 둔 U+D800~U+DFFF 값이 짝 없이 홀로 나온 것으로, UTF-8은 이 범위를 인코딩하지 못하게 금지한다.",
+   "parent": "cs.data.utf8-validation",
+   "related": [
+    "cs.data.utf16-surrogate-pair"
+   ],
+   "aliases": [
+    "lone surrogate",
+    "unpaired surrogate",
+    "짝 없는 서로게이트",
+    "짝 없는 대리 값"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc3629",
+    "https://docs.python.org/3/howto/unicode.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.data.json-nan-infinity",
+   "title": "JSON에 없는 NaN·Infinity 값",
+   "en": "NaN and Infinity as Non-Standard JSON",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "데이터 표현",
+   "summary": "JSON 문법에는 NaN과 무한대가 없지만 일부 직렬화기가 확장으로 내보내므로, 받는 쪽 엄격한 파서에서 오류가 나는 원인이 된다.",
+   "parent": "cs.data.json-duplicate-names",
+   "related": [
+    "cs.data.nan",
+    "cs.data.float-infinity"
+   ],
+   "aliases": [
+    "JSON NaN",
+    "allow_nan",
+    "JSON Infinity",
+    "parse_constant"
+   ],
+   "refs": [
+    "https://docs.python.org/3/library/json.html",
+    "https://www.rfc-editor.org/rfc/rfc8259"
    ],
    "domain": "cs"
   },
@@ -35276,6 +35850,68 @@
    "domain": "plan"
   },
   {
+   "id": "plan.figma.color-profile-management",
+   "title": "Figma 색 프로필 지정과 변환",
+   "en": "Managing Color Profiles in Figma Design Files",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "Figma와 디자인 시스템",
+   "summary": "디자인 파일을 sRGB와 Display P3 중 어느 색 프로필로 둘지 정하고, 바꿀 때 색 값을 지킬지 보이는 색을 지킬지 골라 화면·내보내기 색 차이를 막는 운영이다.",
+   "objectives": [
+    "웹 중심 제품과 iOS·고해상도 화면 중심 제품에서 파일 색 프로필을 sRGB와 Display P3 중 무엇으로 둘지 근거를 들어 고를 수 있다",
+    "프로필을 바꿀 때 지정(색 값 유지)과 변환(보이는 색 유지) 중 무엇을 쓸지 브랜드 색 값 유지 여부로 판단할 수 있다",
+    "개발 화면과 Figma의 색이 다르게 보이는 원인을 파일 프로필, 내보내기 프로필, 모니터 지원 범위에서 찾을 수 있다",
+    "변환해도 색 스타일·변수 값은 바뀌지 않고 브랜치 머지로는 프로필을 바꿀 수 없다는 점을 고려해 변경 절차를 정할 수 있다"
+   ],
+   "aliases": [
+    "Figma 색 프로필",
+    "Figma color profile",
+    "피그마 색 프로필",
+    "파일 색 프로필 변경",
+    "sRGB와 Display P3"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/360039825114"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.beta-phase-progression",
+   "title": "비공개 베타에서 공개 베타로 넘어가는 판단",
+   "en": "Moving from Private Beta to Public Beta",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "기획 기초",
+   "summary": "비공개 베타에서 조사·지표·지원 체계로 서비스를 다듬은 뒤, 규모를 견딜 근거와 평가를 갖춰 누구나 쓰게 여는 시점을 정하는 진행 판단이다.",
+   "objectives": [
+    "비공개 베타에서 측정할 지표와 지원 담당자 준비 상태로 공개 전환 준비가 되었는지 판단할 수 있다",
+    "공개 베타 전에 끝내야 할 접근성 감사 조치, 기존 서비스 병행 운영, 성과 데이터 공개를 점검 목록으로 만들 수 있다",
+    "서비스 평가 결과가 주황이나 빨강일 때 다음 단계로 갈 수 있는지와 해야 할 후속 작업을 구분할 수 있다"
+   ],
+   "prerequisites": [
+    "plan.basics.discovery-alpha"
+   ],
+   "related": [
+    "plan.basics.private-beta",
+    "plan.basics.public-beta"
+   ],
+   "aliases": [
+    "베타 전환 판단",
+    "공개 베타 전환",
+    "beta assessment",
+    "서비스 베타 평가"
+   ],
+   "refs": [
+    "https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works",
+    "https://www.gov.uk/service-manual/service-assessments/how-service-assessments-work"
+   ],
+   "domain": "plan"
+  },
+  {
    "id": "plan.figma.design-token-architecture",
    "title": "디자인 토큰 표준과 별칭 계층 설계",
    "en": "Design Token Standard and Alias Layers",
@@ -35632,6 +36268,105 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-13",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.saml-sso-scim",
+   "title": "Figma SAML SSO와 SCIM 프로비저닝 설계",
+   "en": "Designing Figma SAML SSO and SCIM Provisioning",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "조직의 ID 공급자로 Figma 로그인을 묶고, 사용자 생성·변경·비활성화를 로그인 시점 반영(JIT)으로 둘지 SCIM으로 즉시 밀어 넣을지 고르는 계정 관리 설계다.",
+   "objectives": [
+    "SAML만 강제할지, 이메일·비밀번호 로그인도 함께 허용할지를 도입 단계와 위험에 따라 고를 수 있다",
+    "JIT 프로비저닝만 쓸 때와 SCIM을 더할 때 퇴사자 비활성화·좌석 배정이 언제 반영되는지 비교해 고를 수 있다",
+    "SAML SSO를 켰는데도 일부 사용자가 다른 방식으로 로그인하는 원인을 게스트 적용 범위와 도메인 검증에서 찾을 수 있다"
+   ],
+   "prerequisites": [
+    "be.auth.identity-provider"
+   ],
+   "aliases": [
+    "Figma SSO",
+    "Figma SAML",
+    "피그마 SSO",
+    "Figma SCIM 설정",
+    "Figma 계정 프로비저닝"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/360040532333"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.activity-logs",
+   "title": "Figma 활동 로그로 조직 보안 이벤트 추적하기",
+   "en": "Auditing a Figma Organization with Activity Logs",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "조직 관리자가 파일 공유·내보내기·권한 변경·SSO 같은 사건을 활동 로그에서 걸러 보고 내보내며, 로그에 남지 않는 범위를 알고 감사 절차를 짜는 운영이다.",
+   "objectives": [
+    "외부 유출이 의심될 때 활동 로그를 구성원·기간·이벤트 종류로 걸러 공유·내보내기 경로를 추적할 수 있다",
+    "CSV 내보내기가 다른 필터를 무시하고 기간만 따른다는 점을 고려해 감사 자료를 준비할 수 있다",
+    "게스트 로그인, 로그아웃 없이 끝난 세션, 업그레이드 전 기간처럼 기록되지 않는 범위를 알고 다른 증거가 필요한지 판단할 수 있다",
+    "주기적 수집이 필요할 때 화면 내보내기와 활동 로그 API 중 무엇을 쓸지 요금제와 권한 범위로 고를 수 있다"
+   ],
+   "prerequisites": [
+    "plan.figma.external-sharing-controls"
+   ],
+   "aliases": [
+    "Figma 활동 로그",
+    "Figma activity log",
+    "피그마 감사 로그",
+    "Figma audit log"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/360040449533",
+    "https://developers.figma.com/docs/rest-api/activity-logs/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.org-access-restrictions",
+   "title": "Figma 조직 접속 제한: 유휴 세션·IP 허용 목록·네트워크 제한",
+   "en": "Restricting Access to a Figma Organization",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "유휴 세션 시간 제한, IP 허용 목록, 회사 네트워크의 외부 계정 차단을 조합해 누가 어디서 조직 디자인 파일에 들어올 수 있는지 정하는 보안 설계다.",
+   "objectives": [
+    "유휴 세션 시간을 짧게 둘 때의 보안 이득과 재로그인 부담을 비교해 값을 정할 수 있다",
+    "IP 허용 목록이 구성원만 막고 게스트·관리자·API 토큰·MCP 접속은 막지 않는다는 점을 근거로 보완 통제가 필요한지 판단할 수 있다",
+    "회사 네트워크에서 개인 계정을 막아야 할 때 IP 허용 목록과 네트워크 접근 제한 중 무엇을 쓸지 고를 수 있다",
+    "구성원이 갑자기 네트워크를 바꾸라는 안내를 받거나 다시 로그인하게 되는 원인을 이 설정들에서 찾을 수 있다"
+   ],
+   "prerequisites": [
+    "plan.figma.external-sharing-controls"
+   ],
+   "related": [
+    "plan.basics.session-timeout-design"
+   ],
+   "aliases": [
+    "Figma 유휴 세션 시간 제한",
+    "Figma idle session timeout",
+    "Figma 접속 제한",
+    "Figma 조직 접근 제한"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/14376092335127-Set-an-idle-session-timeout",
+    "https://help.figma.com/hc/en-us/articles/45182117742487-Set-up-an-IP-allowlist",
+    "https://help.figma.com/hc/en-us/articles/45182259260055-Restrict-external-accounts-on-your-network"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "plan"
   },
   {
@@ -36260,6 +36995,30 @@
    "refs": [
     "https://pair.withgoogle.com/chapter/data-collection/"
    ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.color-profile-assign-convert",
+   "title": "색 프로필 지정(assign)과 변환(convert)",
+   "en": "Assigning vs Converting a Color Profile",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "Figma와 디자인 시스템",
+   "summary": "지정은 색 값을 그대로 두어 보이는 색이 달라지고, 변환은 보이는 색을 지키려 색 값을 바꾸며 P3에서 sRGB로 갈 때 일부 색이 가장 가까운 색으로 잘린다.",
+   "parent": "plan.figma.color-profile-management",
+   "aliases": [
+    "색 프로필 지정",
+    "색 프로필 변환",
+    "Keep color values",
+    "Keep appearance",
+    "Figma 색 프로필 변환"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/360039825114"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "plan"
   },
   {
@@ -36981,6 +37740,175 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-13",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.display-p3",
+   "title": "Display P3 색 프로필",
+   "en": "Display P3 Color Profile",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "sRGB보다 넓은 범위의 선명한 색을 담는 색 프로필로, iOS 기기와 고해상도 화면용 디자인에 쓰지만 지원하지 않는 모니터에서는 제대로 보이지 않는다.",
+   "parent": "plan.figma.color-profile-management",
+   "aliases": [
+    "P3 색 공간",
+    "Display P3",
+    "디스플레이 P3",
+    "Figma Display P3"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/360039825114"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.jit-provisioning",
+   "title": "JIT 프로비저닝(just-in-time provisioning)",
+   "en": "Just-in-Time User Provisioning",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "SAML 로그인 때 넘어온 속성으로 계정을 만들거나 고치는 방식으로, 변경이 그 사용자의 다음 로그인 때에야 반영된다.",
+   "parent": "plan.figma.saml-sso-scim",
+   "related": [
+    "plan.figma.scim-provisioning"
+   ],
+   "aliases": [
+    "Figma JIT 프로비저닝",
+    "Figma JIT provisioning",
+    "SAML JIT 프로비저닝",
+    "SAML 로그인 시 계정 생성"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/360040532333"
+   ],
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.scim-provisioning",
+   "title": "SCIM 프로비저닝",
+   "en": "SCIM User Provisioning",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "ID 공급자가 사용자 생성·변경·비활성화와 그룹을 Figma에 바로 밀어 넣는 방식으로, 퇴사자 접근 차단과 좌석 배정을 로그인과 상관없이 반영한다.",
+   "parent": "plan.figma.saml-sso-scim",
+   "related": [
+    "plan.figma.jit-provisioning"
+   ],
+   "aliases": [
+    "Figma SCIM 프로비저닝",
+    "Figma SCIM provisioning",
+    "Figma SCIM 그룹",
+    "Figma SCIM 사용자 동기화"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/360040532333",
+    "https://help.figma.com/hc/en-us/articles/37835780984215-Manage-SCIM-Groups-for-Microsoft-Entra-ID"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.activity-logs-api",
+   "title": "Figma 활동 로그 API",
+   "en": "Figma Activity Logs API",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "엔터프라이즈 조직 관리자가 org:activity_log_read 범위의 OAuth 토큰으로 활동 로그를 프로그램으로 가져가 보안 도구에 모을 때 쓰는 REST 엔드포인트다.",
+   "parent": "plan.figma.activity-logs",
+   "aliases": [
+    "Activity Logs API",
+    "Figma 감사 로그 API",
+    "activity_logs 엔드포인트",
+    "org:activity_log_read"
+   ],
+   "refs": [
+    "https://developers.figma.com/docs/rest-api/activity-logs/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.ip-allowlist",
+   "title": "Figma IP 허용 목록(IP allowlist)",
+   "en": "Figma IP Allowlist",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "승인한 IPv4 주소와 CIDR 범위에서만 조직 구성원이 Figma를 쓰게 하는 설정으로, 게스트·관리자·API 토큰 접속은 대상이 아니다.",
+   "parent": "plan.figma.org-access-restrictions",
+   "related": [
+    "plan.figma.network-access-restrictions"
+   ],
+   "aliases": [
+    "Figma IP 허용 목록",
+    "Figma IP allowlist",
+    "피그마 IP 제한",
+    "Figma IP 화이트리스트"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/45182117742487-Set-up-an-IP-allowlist"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.figma.network-access-restrictions",
+   "title": "Figma 네트워크 접근 제한(NAR)",
+   "en": "Figma Network Access Restrictions",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Figma와 디자인 시스템",
+   "summary": "회사 네트워크에서는 조직 도메인 계정과 조직 게스트 계정만 Figma를 쓰게 해 개인 계정 사용을 막는 설정으로, IP 소유 증명과 섀도 모드 점검을 거쳐 지원팀이 켠다.",
+   "parent": "plan.figma.org-access-restrictions",
+   "related": [
+    "plan.figma.ip-allowlist"
+   ],
+   "aliases": [
+    "Figma NAR",
+    "Network Access Restrictions",
+    "Figma 외부 계정 차단",
+    "Figma 개인 계정 차단"
+   ],
+   "refs": [
+    "https://help.figma.com/hc/en-us/articles/45182259260055-Restrict-external-accounts-on-your-network"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "plan"
+  },
+  {
+   "id": "plan.basics.service-assessment-rating",
+   "title": "서비스 평가 결과 등급(녹색·주황·빨강)",
+   "en": "Service Assessment Ratings",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "기획 기초",
+   "summary": "서비스 표준 평가에서 녹색은 다음 단계 진행, 주황은 진행하되 정한 기간 안에 문제 해결, 빨강은 현재 단계에 머물며 다시 평가받는다는 결과다.",
+   "parent": "plan.basics.beta-phase-progression",
+   "aliases": [
+    "서비스 평가 결과",
+    "service assessment outcome",
+    "서비스 표준 평가"
+   ],
+   "refs": [
+    "https://www.gov.uk/service-manual/service-assessments/how-service-assessments-work"
+   ],
    "domain": "plan"
   },
   {
@@ -49156,6 +50084,108 @@
    "domain": "be"
   },
   {
+   "id": "be.auth.session-lifecycle",
+   "title": "세션 수명 관리: 재발급·만료·무효화",
+   "en": "Session Lifecycle Management",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "인증·인가",
+   "summary": "로그인 때 세션 ID를 새로 주고 유휴·절대 만료와 로그아웃 무효화를 서버에서 지켜 탈취된 세션의 쓸모를 줄인다.",
+   "objectives": [
+    "로그인과 권한 변경 때 세션 ID를 재발급하도록 구현할 수 있다",
+    "서비스 위험도에 맞게 유휴 만료와 절대 만료 시간을 정하고 근거를 말할 수 있다",
+    "로그아웃 뒤에도 세션이 살아 있는 원인을 찾아 서버 쪽 무효화로 고칠 수 있다"
+   ],
+   "prerequisites": [
+    "be.auth.session-cookie"
+   ],
+   "related": [
+    "be.auth.jwt-vs-session",
+    "be.auth.refresh-token"
+   ],
+   "aliases": [
+    "세션 수명 주기",
+    "session lifecycle",
+    "세션 ID 재발급",
+    "세션 무효화",
+    "session invalidation"
+   ],
+   "refs": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#session-id-life-cycle"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.auth.oauth2-scopes",
+   "title": "OAuth2 스코프로 API 권한 나누기",
+   "en": "Fine-Grained API Permissions with OAuth2 Scopes",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "인증·인가",
+   "summary": "토큰에 담긴 스코프로 엔드포인트마다 필요한 권한을 선언하고 모자라면 거절해 권한을 잘게 나눈다.",
+   "objectives": [
+    "엔드포인트와 의존성마다 필요한 스코프를 선언하고 토큰의 스코프와 대조할 수 있다",
+    "역할 검사와 스코프 검사 중 무엇을 쓸지 서비스 조건으로 고를 수 있다",
+    "스코프가 모자랄 때 401과 403 중 무엇을 돌려줄지 근거를 들어 정할 수 있다"
+   ],
+   "prerequisites": [
+    "be.auth.jwt-flow",
+    "be.auth.role-check",
+    "be.fastapi.dependencies"
+   ],
+   "related": [
+    "be.auth.oauth2-social",
+    "be.auth.object-level"
+   ],
+   "aliases": [
+    "OAuth2 scopes",
+    "스코프 권한",
+    "SecurityScopes",
+    "FastAPI Security 스코프",
+    "토큰 스코프 검사"
+   ],
+   "refs": [
+    "https://fastapi.tiangolo.com/advanced/security/oauth2-scopes/",
+    "https://www.rfc-editor.org/rfc/rfc6750.html#section-3.1"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.pydantic.strict-mode",
+   "title": "Pydantic 엄격 모드와 자동 형 변환",
+   "en": "Pydantic Strict Mode and Lax Coercion",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "데이터 검증",
+   "summary": "기본 lax 모드의 자동 형 변환이 숨기는 잘못된 입력을 엄격 모드로 막을지 필드별로 정한다.",
+   "objectives": [
+    "문자열 숫자가 조용히 정수로 바뀌어 생긴 버그의 원인을 찾을 수 있다",
+    "호출·필드·모델 설정 중 어디에 엄격 모드를 걸지 골라 근거를 말할 수 있다",
+    "JSON 입력과 파이썬 객체 입력에서 엄격 모드가 다르게 동작하는 점을 반영해 검증을 설계할 수 있다"
+   ],
+   "prerequisites": [
+    "be.fastapi.validation",
+    "be.pydantic.validators"
+   ],
+   "related": [
+    "be.security.input-output"
+   ],
+   "aliases": [
+    "Pydantic strict mode",
+    "Pydantic 엄격 모드",
+    "StrictInt",
+    "strict=True 검증",
+    "Pydantic 형 변환"
+   ],
+   "refs": [
+    "https://pydantic.dev/docs/validation/latest/concepts/strict_mode/"
+   ],
+   "domain": "be"
+  },
+  {
    "id": "be.arch.reusable-starter",
    "title": "재사용 가능한 스타터킷 설계",
    "en": "Designing a Reusable Starter Kit",
@@ -49303,6 +50333,42 @@
    ],
    "refs": [
     "https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.range-requests",
+   "title": "범위 요청으로 이어받기와 부분 응답",
+   "en": "Range Requests and Partial Responses",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "HTTP",
+   "summary": "Range 헤더로 파일의 일부만 주고받아 끊긴 다운로드를 잇고 영상 탐색을 가능하게 하는 설계다.",
+   "objectives": [
+    "서버가 범위 요청을 지원하는지 Accept-Ranges와 206 응답으로 확인할 수 있다",
+    "이어받기 중 파일이 바뀐 경우를 If-Range와 ETag로 안전하게 처리할 수 있다",
+    "416 응답이나 영상 탐색 실패의 원인을 헤더를 읽어 찾을 수 있다"
+   ],
+   "prerequisites": [
+    "be.http.headers-body",
+    "be.fastapi.response-types"
+   ],
+   "related": [
+    "be.http.caching",
+    "be.rest.upload-large"
+   ],
+   "aliases": [
+    "Range 요청",
+    "range request",
+    "부분 다운로드",
+    "다운로드 이어받기",
+    "resumable download",
+    "Accept-Ranges"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Range_requests",
+    "https://www.rfc-editor.org/rfc/rfc9110.html#name-range-requests"
    ],
    "domain": "be"
   },
@@ -49952,6 +51018,93 @@
    "domain": "be"
   },
   {
+   "id": "be.auth.session-fixation",
+   "title": "세션 고정 공격",
+   "en": "Session Fixation",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "인증·인가",
+   "summary": "공격자가 미리 아는 세션 ID를 피해자가 쓰게 한 뒤 로그인이 끝나면 그 세션을 가로채는 공격이다.",
+   "parent": "be.auth.session-lifecycle",
+   "aliases": [
+    "session fixation attack",
+    "세션 픽세이션",
+    "세션 고정 취약점"
+   ],
+   "refs": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#renew-the-session-id-after-any-privilege-level-change"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.auth.session-timeout",
+   "title": "유휴 만료와 절대 만료",
+   "en": "Idle and Absolute Session Timeout",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "인증·인가",
+   "summary": "요청이 없는 시간으로 끊는 유휴 만료와 만든 때부터 정해진 시간이 지나면 끊는 절대 만료를 함께 쓰는 세션 만료 방식이다.",
+   "parent": "be.auth.session-lifecycle",
+   "aliases": [
+    "세션 유휴 만료",
+    "idle session timeout",
+    "세션 절대 만료",
+    "absolute session timeout",
+    "세션 만료 시간"
+   ],
+   "refs": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#session-expiration"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.auth.oauth-scope",
+   "title": "OAuth 스코프",
+   "en": "OAuth Scope",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "인증·인가",
+   "summary": "액세스 토큰이 무엇을 할 수 있는지 공백으로 나눈 문자열로 적어 둔 권한 범위다.",
+   "parent": "be.auth.oauth2-scopes",
+   "aliases": [
+    "OAuth scope",
+    "토큰 권한 범위",
+    "scope 클레임",
+    "access token scope"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc6749.html#section-3.3"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.www-authenticate",
+   "title": "WWW-Authenticate 헤더",
+   "en": "WWW-Authenticate Header",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "HTTP",
+   "summary": "401 응답에 붙여 서버가 받는 인증 방식과 필요한 매개변수를 클라이언트에 알리는 응답 헤더다.",
+   "parent": "be.auth.oauth2-scopes",
+   "related": [
+    "be.http.authorization-header"
+   ],
+   "aliases": [
+    "WWW-Authenticate",
+    "인증 챌린지 헤더",
+    "authentication challenge",
+    "401 인증 챌린지"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/WWW-Authenticate"
+   ],
+   "domain": "be"
+  },
+  {
    "id": "be.security.honeytoken",
    "title": "허니토큰",
    "en": "Honeytoken",
@@ -49970,6 +51123,95 @@
    ],
    "refs": [
     "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.auth.insufficient-scope",
+   "title": "insufficient_scope 오류",
+   "en": "insufficient_scope Error",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "인증·인가",
+   "summary": "토큰은 유효하지만 요청에 필요한 스코프가 없을 때 자원 서버가 403과 함께 알리는 오류 코드다.",
+   "parent": "be.auth.oauth2-scopes",
+   "related": [
+    "be.auth.oauth-scope"
+   ],
+   "aliases": [
+    "insufficient_scope",
+    "스코프 부족 오류",
+    "insufficient_scope 403"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc6750.html#section-3.1"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.partial-content",
+   "title": "206 Partial Content",
+   "en": "206 Partial Content",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "HTTP",
+   "summary": "범위 요청이 성공해 요청한 부분만 Content-Range와 함께 돌려줄 때 쓰는 상태 코드다.",
+   "parent": "be.http.range-requests",
+   "aliases": [
+    "206 응답",
+    "부분 콘텐츠",
+    "Content-Range",
+    "HTTP 206"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/206"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.if-range",
+   "title": "If-Range 헤더",
+   "en": "If-Range Header",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "HTTP",
+   "summary": "자원이 바뀌지 않았을 때만 범위를 주고 바뀌었으면 전체를 다시 주라고 조건을 거는 요청 헤더다.",
+   "parent": "be.http.range-requests",
+   "related": [
+    "be.http.etag",
+    "be.http.if-match"
+   ],
+   "aliases": [
+    "If-Range",
+    "조건부 범위 요청",
+    "conditional range request"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-Range"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.pydantic.lax-coercion",
+   "title": "lax 모드 자동 형 변환",
+   "en": "Lax Mode Type Coercion",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "데이터 검증",
+   "summary": "Pydantic이 기본으로 '123'을 정수 123으로 바꾸듯 맞출 수 있는 입력을 대상 타입으로 바꿔 받는 동작이다.",
+   "parent": "be.pydantic.strict-mode",
+   "aliases": [
+    "Pydantic lax mode",
+    "Pydantic 강제 변환",
+    "type coercion Pydantic",
+    "Pydantic 자동 변환"
+   ],
+   "refs": [
+    "https://pydantic.dev/docs/validation/latest/concepts/strict_mode/"
    ],
    "domain": "be"
   },
@@ -158271,6 +159513,174 @@
    "domain": "mlops"
   },
   {
+   "id": "mlops.serve.triton-model-analyzer",
+   "title": "Triton 서빙 설정 찾기: Model Analyzer",
+   "en": "Finding Triton Serving Configs with Model Analyzer",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "인스턴스 수·배치 크기·동시 요청 수를 바꿔 가며 재 보고 지연 목표 안에서 처리량이 가장 좋은 Triton 설정을 고르는 방법이다.",
+   "objectives": [
+    "Model Analyzer의 brute·quick 탐색 중 모델 구성에 맞는 쪽을 골라 근거를 말할 수 있다",
+    "perf_analyzer의 동시성 모드와 요청 속도 모드 중 서비스 트래픽에 맞는 측정 방식을 고를 수 있다",
+    "측정 결과에서 GPU 메모리와 p99 지연을 보고 한 GPU에 올릴 모델 구성을 정할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.serve.triton-model-repository"
+   ],
+   "related": [
+    "mlops.serve.triton-instance-group",
+    "mlops.serve.triton-batcher-design",
+    "mlops.serve.performance-vs-load-test"
+   ],
+   "aliases": [
+    "Model Analyzer",
+    "모델 애널라이저",
+    "Triton 설정 탐색",
+    "Triton 성능 측정"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_analyzer.html",
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/model_analyzer/docs/config_search.html",
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/README.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.kserve-deployment-mode",
+   "title": "KServe 배포 방식 고르기: Standard와 Knative",
+   "en": "Choosing KServe Deployment Mode: Standard vs Knative",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "KServe 모델을 쿠버네티스 Deployment와 HPA로 띄울지, Knative 서비스로 띄워 0까지 줄일지를 작업 종류와 비용으로 정하는 선택이다.",
+   "objectives": [
+    "LLM 생성 작업과 예측 모델 작업에 각각 어느 배포 방식이 맞는지 근거를 들어 고를 수 있다",
+    "Standard 방식은 HTTP 요청으로 0개에서 다시 늘리는 동작을 지원하지 않는다는 점을 고려해 0까지 줄일 작업에 맞는 방식을 고를 수 있다",
+    "클러스터 기본 배포 방식 설정과 필요한 게이트웨이·Ingress 구성을 점검할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.serve.kserve-first-inference-service"
+   ],
+   "related": [
+    "mlops.serve.kserve-autoscaling",
+    "mlops.serve.model-cold-start",
+    "mlops.serve.knative-request-path"
+   ],
+   "aliases": [
+    "KServe 배포 모드",
+    "KServe deployment mode",
+    "KServe Standard 모드",
+    "KServe Knative 모드",
+    "KServe 서버리스 모드"
+   ],
+   "refs": [
+    "https://kserve.github.io/website/docs/admin-guide/overview",
+    "https://kserve.github.io/website/docs/admin-guide/kubernetes-deployment"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.kserve-payload-logging",
+   "title": "KServe 추론 로거로 요청·응답 기록하기",
+   "en": "KServe Inference Payload Logging",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "InferenceService에 로거를 달아 모델이 받은 입력과 내놓은 예측을 CloudEvent로 다른 서비스에 보내 감시·감사·재학습 자료로 쓰는 구성이다.",
+   "objectives": [
+    "모니터링·감사·재학습 데이터 모으기 중 목적에 맞게 로거 받는 곳을 설계할 수 있다",
+    "로그 이벤트의 유형과 id로 요청과 응답을 짝지어 문제 예측의 원인을 찾을 수 있다",
+    "요청 헤더 기록·TLS·Knative Eventing·블롭 저장소 같은 로거 구성 중 목적에 맞는 것을 고를 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.serve.kserve-first-inference-service"
+   ],
+   "related": [
+    "mlops.observe.drift-detection",
+    "mlops.observe.llm-tracing"
+   ],
+   "aliases": [
+    "KServe logger",
+    "KServe 추론 로거",
+    "KServe inference logger",
+    "KServe payload logging",
+    "KServe 페이로드 로깅"
+   ],
+   "refs": [
+    "https://kserve.github.io/website/docs/model-serving/predictive-inference/logger",
+    "https://kserve.github.io/website/docs/model-serving/predictive-inference/logger/basic-logger"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.basics.kfp-caching",
+   "title": "Kubeflow Pipelines 실행 캐시: 재사용과 끄는 범위",
+   "en": "Kubeflow Pipelines Execution Caching",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "같은 입력으로 다시 돈 컴포넌트의 이전 출력을 다시 쓰는 KFP 캐시가 언제 걸리는지 알고, 작업·실행·컴파일 중 어디서 끌지 정하는 방법이다.",
+   "objectives": [
+    "단계가 다시 돌지 않고 옛 결과를 낸 원인이 캐시 재사용인지 확인할 수 있다",
+    "작업별 set_caching_options보다 실행 단위 enable_caching이 앞선다는 점을 알고 작업·실행·컴파일 기본값 중 어디서 캐시를 끌지 고를 수 있다",
+    "외부 데이터를 읽는 단계처럼 캐시를 꺼야 하는 단계를 골라 근거를 말할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.basics.kfp-first-pipeline"
+   ],
+   "related": [
+    "mlops.basics.kfp-component"
+   ],
+   "aliases": [
+    "KFP 캐시",
+    "KFP caching",
+    "파이프라인 캐시",
+    "set_caching_options",
+    "execution caching"
+   ],
+   "refs": [
+    "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/caching/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.guardrail.output-rail-streaming",
+   "title": "NeMo Guardrails 출력 레일 스트리밍: 청크와 먼저 보내기",
+   "en": "NeMo Guardrails Output Rail Streaming",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "스트리밍 응답을 일정 토큰씩 끊어 출력 레일로 검사할 때 청크 크기·겹침·검사 전 전송 여부로 첫 토큰 속도와 안전을 맞바꾸는 설계다.",
+   "objectives": [
+    "chunk_size를 키우거나 줄일 때 첫 토큰 지연과 레일 실행 횟수가 어떻게 바뀌는지 설명할 수 있다",
+    "stream_first를 켤지 끌지 서비스의 위험 수준에 맞춰 고를 수 있다",
+    "스트림이 오류 객체로 끝났을 때 차단인지 레일 실행 실패인지 구분해 대응할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.guardrail.nemo-guardrails-first-rail"
+   ],
+   "related": [
+    "mlops.guardrail.gateway-guardrails",
+    "mlops.guardrail.input-output-guardrails"
+   ],
+   "aliases": [
+    "출력 레일 스트리밍",
+    "output rails streaming",
+    "가드레일 스트리밍",
+    "스트리밍 출력 검사"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/yaml-schema/streaming/output-rail-streaming.md"
+   ],
+   "domain": "mlops"
+  },
+  {
    "id": "mlops.serve.kserve-canary-rollout",
    "title": "KServe로 모델 카나리 출시하고 되돌리기",
    "en": "Canary Rollout and Rollback with KServe",
@@ -160198,6 +161608,172 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-15",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.model-analyzer-search-mode",
+   "title": "Model Analyzer 탐색 모드(brute·quick·optuna)",
+   "en": "Model Analyzer Search Modes",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "모든 조합을 다 재는 brute, 언덕 오르기로 일부만 재는 quick, 하이퍼파라미터 최적화로 고르는 optuna로 나뉘는 설정 탐색 방식이다.",
+   "parent": "mlops.serve.triton-model-analyzer",
+   "aliases": [
+    "brute 탐색",
+    "quick 탐색",
+    "optuna 탐색",
+    "run-config-search-mode"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/model_analyzer/docs/config_search.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.perf-analyzer-load-mode",
+   "title": "perf_analyzer 부하 방식(동시성·요청 속도)",
+   "en": "perf_analyzer Load Modes",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "동시에 떠 있는 요청 수를 고정하거나 초당 요청 수를 정해 보내는 식으로 Triton에 부하를 거는 perf_analyzer의 측정 방식이다.",
+   "parent": "mlops.serve.triton-model-analyzer",
+   "aliases": [
+    "perf_analyzer 부하 방식",
+    "perf_analyzer concurrency mode",
+    "perf_analyzer request rate mode",
+    "perf_analyzer 동시성 모드"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/README.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.kserve-default-deployment-mode",
+   "title": "defaultDeploymentMode(KServe 기본 배포 방식)",
+   "en": "KServe defaultDeploymentMode",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "inferenceservice-config의 deploy 항목에 적어 클러스터의 InferenceService가 Standard와 Knative 중 무엇으로 만들어질지 정하는 값이다.",
+   "parent": "mlops.serve.kserve-deployment-mode",
+   "aliases": [
+    "defaultDeploymentMode",
+    "KServe deploymentMode",
+    "KServe 기본 배포 모드",
+    "KServe 배포 모드 설정"
+   ],
+   "refs": [
+    "https://kserve.github.io/website/docs/admin-guide/kubernetes-deployment"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.kserve-logger-mode",
+   "title": "KServe 로거 mode와 url",
+   "en": "KServe Logger mode and url",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "InferenceService의 logger 설정에서 무엇을 기록할지(mode)와 기록 이벤트를 받을 주소(url)를 정하는 두 칸이다.",
+   "parent": "mlops.serve.kserve-payload-logging",
+   "aliases": [
+    "KServe logger mode",
+    "KServe logger url",
+    "KServe 로거 설정",
+    "KServe 로거 mode"
+   ],
+   "refs": [
+    "https://kserve.github.io/website/docs/model-serving/predictive-inference/logger/basic-logger"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.inference-log-cloudevent",
+   "title": "추론 로그 CloudEvent(id·type으로 요청·응답 짝짓기)",
+   "en": "Inference Log CloudEvents",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "KServe 로거가 보내는 기록 하나하나로, type이 요청과 응답을 가르고 같은 id가 한 번의 추론을 묶는다.",
+   "parent": "mlops.serve.kserve-payload-logging",
+   "aliases": [
+    "KServe CloudEvent 로그",
+    "inference.request",
+    "inference.response",
+    "KServe 추론 이벤트"
+   ],
+   "refs": [
+    "https://kserve.github.io/website/docs/model-serving/predictive-inference/logger/basic-logger"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.basics.kfp-caching-precedence",
+   "title": "KFP 캐시 설정 우선순위(실행 단위 enable_caching)",
+   "en": "KFP Caching Setting Precedence",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "실행을 만들 때 준 enable_caching이 작업별 set_caching_options보다 앞서고, 컴파일 기본값 환경변수는 KFP를 불러오기 전에 정해야 먹히는 규칙이다.",
+   "parent": "mlops.basics.kfp-caching",
+   "aliases": [
+    "KFP enable_caching",
+    "KFP_DISABLE_EXECUTION_CACHING_BY_DEFAULT",
+    "disable-execution-caching-by-default"
+   ],
+   "refs": [
+    "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/caching/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.guardrail.stream-first",
+   "title": "stream_first(검사 전에 먼저 보내기)",
+   "en": "stream_first",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "켜면 청크를 사용자에게 먼저 보내고 검사해 첫 토큰이 빠르지만, 차단된 내용이 이미 보였을 수 있게 되는 출력 레일 스트리밍 설정이다.",
+   "parent": "mlops.guardrail.output-rail-streaming",
+   "aliases": [
+    "stream first",
+    "NeMo stream_first",
+    "출력 레일 먼저 보내기"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/yaml-schema/streaming/output-rail-streaming.md"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.guardrail.rail-chunk-context-size",
+   "title": "chunk_size와 context_size(출력 레일 청크와 겹침)",
+   "en": "Output Rail chunk_size and context_size",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "몇 토큰을 모아 출력 레일에 넘길지와 앞 청크 끝 몇 토큰을 겹쳐 경계에 걸친 문장도 검사할지를 정하는 두 값이다.",
+   "parent": "mlops.guardrail.output-rail-streaming",
+   "aliases": [
+    "레일 청크 크기",
+    "rails chunk_size",
+    "rails context_size",
+    "레일 청크 겹침"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/yaml-schema/streaming/output-rail-streaming.md"
+   ],
    "domain": "mlops"
   },
   {

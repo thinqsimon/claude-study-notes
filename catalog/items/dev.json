@@ -8217,6 +8217,138 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "dev.git.distributed-workflows",
+    "title": "분산 협업 방식 고르기: 중앙 저장소·통합 관리자·독재자와 부관",
+    "en": "Distributed Git Workflows",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Git",
+    "summary": "누가 어느 저장소에 쓸 수 있는지에 따라 중앙 저장소, 통합 관리자, 독재자와 부관 방식 중 팀에 맞는 협업 구조를 고른다.",
+    "objectives": [
+      "중앙 저장소 방식과 통합 관리자 방식의 쓰기 권한과 병합 책임 차이를 설명할 수 있다",
+      "팀 규모와 기여자에게 쓰기 권한을 줄 수 있는지에 따라 협업 방식을 고르고 그 근거를 말할 수 있다",
+      "통합 관리자 한 명이 모든 기여를 병합하는 구조와 부관에게 병합을 나눠 맡기는 구조를 프로젝트 규모에 따라 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "dev.git.branching-workflows",
+      "dev.git.fork-duplicate"
+    ],
+    "related": [
+      "dev.git.branching-workflows"
+    ],
+    "aliases": [
+      "분산 워크플로",
+      "distributed workflow",
+      "통합 관리자 워크플로",
+      "integration-manager workflow",
+      "독재자와 부관"
+    ],
+    "refs": [
+      "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+      "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project"
+    ]
+  },
+  {
+    "id": "dev.basics.library-vs-app-deps",
+    "title": "라이브러리와 애플리케이션의 의존성 지정 다르게 하기",
+    "en": "Abstract vs Concrete Dependencies",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "개발 환경",
+    "summary": "남이 가져다 쓰는 라이브러리는 최소 요구와 버전 범위로, 배포하는 애플리케이션은 버전을 모두 고정한 목록으로 의존성을 적는 이유와 손익을 따진다.",
+    "objectives": [
+      "라이브러리의 install_requires에 정확한 버전 고정을 쓰면 사용자가 의존성 업그레이드를 받지 못하게 되는 이유를 설명할 수 있다",
+      "하한과 상한을 언제 붙일지 근거를 들어 정할 수 있다",
+      "애플리케이션 환경은 고정 버전을 빠짐없이 적은 requirements 파일로 설치를 재현하는 이유를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "dev.basics.uv-project",
+      "dev.basics.uv-lock-file"
+    ],
+    "related": [
+      "dev.basics.dependency-conflict",
+      "dev.basics.constraints-file"
+    ],
+    "aliases": [
+      "install_requires와 requirements",
+      "install_requires vs requirements",
+      "파이썬 의존성 버전 고정",
+      "의존성 상한",
+      "upper bound pin"
+    ],
+    "refs": [
+      "https://packaging.python.org/en/latest/discussions/install-requires-vs-requirements/",
+      "https://packaging.python.org/en/latest/specifications/version-specifiers/"
+    ]
+  },
+  {
+    "id": "dev.basics.drop-python-versions",
+    "title": "오래된 파이썬 버전 지원 끊기: Requires-Python",
+    "en": "Dropping Support for Older Python Versions",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "개발 환경",
+    "summary": "패키지가 지원하는 파이썬 범위를 메타데이터에 밝혀, 옛 파이썬 사용자는 마지막으로 맞는 릴리스를 받게 하면서 지원을 끊는 절차다.",
+    "objectives": [
+      "requires-python을 설정하고 배포 전에 메타데이터에 제대로 들어갔는지 확인할 수 있다",
+      "옛 파이썬에서 설치가 깨지는 원인을 설치 도구의 Requires-Python 처리로 설명할 수 있다",
+      "잘못 올린 릴리스를 지우는 대신 철회(yank)로 다룰지 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "dev.basics.uv-project"
+    ],
+    "related": [
+      "dev.basics.library-vs-app-deps",
+      "dev.git.semver"
+    ],
+    "aliases": [
+      "파이썬 지원 중단",
+      "drop python support",
+      "지원 파이썬 버전"
+    ],
+    "refs": [
+      "https://packaging.python.org/en/latest/guides/dropping-older-python-versions/",
+      "https://packaging.python.org/en/latest/specifications/file-yanking/"
+    ]
+  },
+  {
+    "id": "dev.git.security-reporting",
+    "title": "취약점 신고 받기: 보안 정책과 비공개 신고",
+    "en": "Security Policy and Private Vulnerability Reporting",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Git",
+    "summary": "공개 저장소에서 취약점이 공개 이슈로 먼저 퍼지지 않도록 신고 창구를 정하고, 비공개로 고친 뒤 보안 권고로 알리는 흐름이다.",
+    "objectives": [
+      "SECURITY.md에 지원 버전과 신고 방법을 적어 둘 수 있다",
+      "비공개 취약점 신고를 켜고 들어온 신고를 초안 보안 권고로 이어 처리할 수 있다",
+      "수정 버전과 CVE를 갖춘 뒤 권고를 공개하는 순서를 정하고 그 이유를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "dev.git.issue-pr-link"
+    ],
+    "related": [
+      "be.security.supply-chain",
+      "dev.git.leaked-secret-cleanup"
+    ],
+    "aliases": [
+      "SECURITY.md",
+      "보안 정책 파일",
+      "GitHub security policy",
+      "취약점 신고 창구",
+      "vulnerability disclosure"
+    ],
+    "refs": [
+      "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
+      "https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability",
+      "https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/about-repository-security-advisories"
+    ]
+  },
+  {
     "id": "dev.git.large-repo-clone",
     "title": "큰 저장소 가볍게 받기: 얕은·부분 클론과 sparse-checkout",
     "en": "Shallow Clone, Partial Clone, and Sparse Checkout for Large Repositories",
@@ -8889,6 +9021,84 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-12"
+  },
+  {
+    "id": "dev.basics.compatible-release",
+    "title": "호환 릴리스 지정자(~=)",
+    "en": "Compatible Release Specifier",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "개발 환경",
+    "summary": "적은 버전 이상이면서 마지막 자리를 뺀 앞자리가 같은 버전만 허용하는 버전 지정 연산자로, 자릿수를 몇 개 쓰느냐에 따라 허용 범위가 달라진다.",
+    "parent": "dev.basics.library-vs-app-deps",
+    "aliases": [
+      "~= 연산자",
+      "물결 등호",
+      "compatible release operator",
+      "tilde equals"
+    ],
+    "refs": [
+      "https://packaging.python.org/en/latest/specifications/version-specifiers/"
+    ]
+  },
+  {
+    "id": "dev.basics.requires-python",
+    "title": "Requires-Python 메타데이터",
+    "en": "Requires-Python",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "개발 환경",
+    "summary": "pyproject.toml의 requires-python 값이 들어가는 패키지 메타데이터 칸으로, 설치 도구는 이를 보고 사용자의 파이썬에 맞는 마지막 릴리스를 고른다.",
+    "parent": "dev.basics.drop-python-versions",
+    "aliases": [
+      "requires-python",
+      "파이썬 버전 요구",
+      "Requires-Python 필드"
+    ],
+    "refs": [
+      "https://packaging.python.org/en/latest/guides/dropping-older-python-versions/"
+    ]
+  },
+  {
+    "id": "dev.git.private-vulnerability-reporting",
+    "title": "비공개 취약점 신고",
+    "en": "Private Vulnerability Reporting",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Git",
+    "summary": "공개 저장소 관리자가 켜 두면 누구나 공개 이슈 대신 관리자에게만 보이게 취약점을 신고할 수 있는 GitHub 기능으로, 신고는 보안 권고 양식으로 제출된다.",
+    "parent": "dev.git.security-reporting",
+    "aliases": [
+      "취약점 비공개 신고",
+      "private vulnerability report",
+      "Report a vulnerability"
+    ],
+    "refs": [
+      "https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability"
+    ]
+  },
+  {
+    "id": "dev.git.repository-security-advisory",
+    "title": "저장소 보안 권고",
+    "en": "Repository Security Advisory",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Git",
+    "summary": "관리자가 취약점을 초안 상태로 비공개 논의하고 임시 비공개 포크에서 고친 뒤, CVE를 받아 공개하면 의존하는 쪽에 알림이 가게 하는 GitHub 기능이다.",
+    "parent": "dev.git.security-reporting",
+    "aliases": [
+      "GitHub 보안 권고",
+      "GitHub security advisory",
+      "저장소 보안 권고 초안",
+      "임시 비공개 포크"
+    ],
+    "refs": [
+      "https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/about-repository-security-advisories"
+    ]
   },
   {
     "id": "dev.robust.fsync",
@@ -9882,6 +10092,65 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "dev.git.request-pull",
+    "title": "git request-pull",
+    "en": "git request-pull",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Git",
+    "summary": "자기 포크에 올린 브랜치의 기준 커밋, 포함된 커밋, 가져갈 주소, 변경 통계를 묶어 관리자에게 보낼 병합 요청문을 만드는 명령이다.",
+    "parent": "dev.git.distributed-workflows",
+    "aliases": [
+      "request-pull",
+      "풀 요청 메일"
+    ],
+    "refs": [
+      "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project"
+    ]
+  },
+  {
+    "id": "dev.git.format-patch-am",
+    "title": "git format-patch와 git am",
+    "en": "git format-patch and git am",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Git",
+    "summary": "커밋을 작성자와 메시지가 담긴 메일 형식 패치로 내보내고 받은 쪽에서 그 정보를 살린 커밋으로 적용하는 한 쌍으로, 충돌하면 -3로 3방향 병합을 시도할 수 있다.",
+    "parent": "dev.git.distributed-workflows",
+    "aliases": [
+      "format-patch",
+      "git am -3",
+      "메일 패치",
+      "email patch"
+    ],
+    "refs": [
+      "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project",
+      "https://git-scm.com/book/en/v2/Distributed-Git-Maintaining-a-Project"
+    ]
+  },
+  {
+    "id": "dev.basics.yanked-release",
+    "title": "릴리스 철회(yank)",
+    "en": "Yanked Release",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "개발 환경",
+    "summary": "잘못 올린 릴리스를 지우지 않고 철회 표시만 달아, 범위 지정 설치에서는 건너뛰고 정확히 고정한 설치에서만 경고와 함께 받게 하는 방법이다.",
+    "parent": "dev.basics.drop-python-versions",
+    "aliases": [
+      "PyPI yank",
+      "PyPI 릴리스 철회",
+      "yanked version",
+      "yanked release 설치"
+    ],
+    "refs": [
+      "https://packaging.python.org/en/latest/specifications/file-yanking/"
+    ]
   },
   {
     "id": "dev.git.internals",

@@ -9007,6 +9007,105 @@
     ]
   },
   {
+    "id": "be.auth.session-lifecycle",
+    "title": "세션 수명 관리: 재발급·만료·무효화",
+    "en": "Session Lifecycle Management",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "로그인 때 세션 ID를 새로 주고 유휴·절대 만료와 로그아웃 무효화를 서버에서 지켜 탈취된 세션의 쓸모를 줄인다.",
+    "objectives": [
+      "로그인과 권한 변경 때 세션 ID를 재발급하도록 구현할 수 있다",
+      "서비스 위험도에 맞게 유휴 만료와 절대 만료 시간을 정하고 근거를 말할 수 있다",
+      "로그아웃 뒤에도 세션이 살아 있는 원인을 찾아 서버 쪽 무효화로 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "be.auth.session-cookie"
+    ],
+    "related": [
+      "be.auth.jwt-vs-session",
+      "be.auth.refresh-token"
+    ],
+    "aliases": [
+      "세션 수명 주기",
+      "session lifecycle",
+      "세션 ID 재발급",
+      "세션 무효화",
+      "session invalidation"
+    ],
+    "refs": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#session-id-life-cycle"
+    ]
+  },
+  {
+    "id": "be.auth.oauth2-scopes",
+    "title": "OAuth2 스코프로 API 권한 나누기",
+    "en": "Fine-Grained API Permissions with OAuth2 Scopes",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "토큰에 담긴 스코프로 엔드포인트마다 필요한 권한을 선언하고 모자라면 거절해 권한을 잘게 나눈다.",
+    "objectives": [
+      "엔드포인트와 의존성마다 필요한 스코프를 선언하고 토큰의 스코프와 대조할 수 있다",
+      "역할 검사와 스코프 검사 중 무엇을 쓸지 서비스 조건으로 고를 수 있다",
+      "스코프가 모자랄 때 401과 403 중 무엇을 돌려줄지 근거를 들어 정할 수 있다"
+    ],
+    "prerequisites": [
+      "be.auth.jwt-flow",
+      "be.auth.role-check",
+      "be.fastapi.dependencies"
+    ],
+    "related": [
+      "be.auth.oauth2-social",
+      "be.auth.object-level"
+    ],
+    "aliases": [
+      "OAuth2 scopes",
+      "스코프 권한",
+      "SecurityScopes",
+      "FastAPI Security 스코프",
+      "토큰 스코프 검사"
+    ],
+    "refs": [
+      "https://fastapi.tiangolo.com/advanced/security/oauth2-scopes/",
+      "https://www.rfc-editor.org/rfc/rfc6750.html#section-3.1"
+    ]
+  },
+  {
+    "id": "be.pydantic.strict-mode",
+    "title": "Pydantic 엄격 모드와 자동 형 변환",
+    "en": "Pydantic Strict Mode and Lax Coercion",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "데이터 검증",
+    "summary": "기본 lax 모드의 자동 형 변환이 숨기는 잘못된 입력을 엄격 모드로 막을지 필드별로 정한다.",
+    "objectives": [
+      "문자열 숫자가 조용히 정수로 바뀌어 생긴 버그의 원인을 찾을 수 있다",
+      "호출·필드·모델 설정 중 어디에 엄격 모드를 걸지 골라 근거를 말할 수 있다",
+      "JSON 입력과 파이썬 객체 입력에서 엄격 모드가 다르게 동작하는 점을 반영해 검증을 설계할 수 있다"
+    ],
+    "prerequisites": [
+      "be.fastapi.validation",
+      "be.pydantic.validators"
+    ],
+    "related": [
+      "be.security.input-output"
+    ],
+    "aliases": [
+      "Pydantic strict mode",
+      "Pydantic 엄격 모드",
+      "StrictInt",
+      "strict=True 검증",
+      "Pydantic 형 변환"
+    ],
+    "refs": [
+      "https://pydantic.dev/docs/validation/latest/concepts/strict_mode/"
+    ]
+  },
+  {
     "id": "be.arch.reusable-starter",
     "title": "재사용 가능한 스타터킷 설계",
     "en": "Designing a Reusable Starter Kit",
@@ -9150,6 +9249,41 @@
     ],
     "refs": [
       "https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/"
+    ]
+  },
+  {
+    "id": "be.http.range-requests",
+    "title": "범위 요청으로 이어받기와 부분 응답",
+    "en": "Range Requests and Partial Responses",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "HTTP",
+    "summary": "Range 헤더로 파일의 일부만 주고받아 끊긴 다운로드를 잇고 영상 탐색을 가능하게 하는 설계다.",
+    "objectives": [
+      "서버가 범위 요청을 지원하는지 Accept-Ranges와 206 응답으로 확인할 수 있다",
+      "이어받기 중 파일이 바뀐 경우를 If-Range와 ETag로 안전하게 처리할 수 있다",
+      "416 응답이나 영상 탐색 실패의 원인을 헤더를 읽어 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "be.http.headers-body",
+      "be.fastapi.response-types"
+    ],
+    "related": [
+      "be.http.caching",
+      "be.rest.upload-large"
+    ],
+    "aliases": [
+      "Range 요청",
+      "range request",
+      "부분 다운로드",
+      "다운로드 이어받기",
+      "resumable download",
+      "Accept-Ranges"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Range_requests",
+      "https://www.rfc-editor.org/rfc/rfc9110.html#name-range-requests"
     ]
   },
   {
@@ -9759,6 +9893,89 @@
     ]
   },
   {
+    "id": "be.auth.session-fixation",
+    "title": "세션 고정 공격",
+    "en": "Session Fixation",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "공격자가 미리 아는 세션 ID를 피해자가 쓰게 한 뒤 로그인이 끝나면 그 세션을 가로채는 공격이다.",
+    "parent": "be.auth.session-lifecycle",
+    "aliases": [
+      "session fixation attack",
+      "세션 픽세이션",
+      "세션 고정 취약점"
+    ],
+    "refs": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#renew-the-session-id-after-any-privilege-level-change"
+    ]
+  },
+  {
+    "id": "be.auth.session-timeout",
+    "title": "유휴 만료와 절대 만료",
+    "en": "Idle and Absolute Session Timeout",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "요청이 없는 시간으로 끊는 유휴 만료와 만든 때부터 정해진 시간이 지나면 끊는 절대 만료를 함께 쓰는 세션 만료 방식이다.",
+    "parent": "be.auth.session-lifecycle",
+    "aliases": [
+      "세션 유휴 만료",
+      "idle session timeout",
+      "세션 절대 만료",
+      "absolute session timeout",
+      "세션 만료 시간"
+    ],
+    "refs": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#session-expiration"
+    ]
+  },
+  {
+    "id": "be.auth.oauth-scope",
+    "title": "OAuth 스코프",
+    "en": "OAuth Scope",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "액세스 토큰이 무엇을 할 수 있는지 공백으로 나눈 문자열로 적어 둔 권한 범위다.",
+    "parent": "be.auth.oauth2-scopes",
+    "aliases": [
+      "OAuth scope",
+      "토큰 권한 범위",
+      "scope 클레임",
+      "access token scope"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc6749.html#section-3.3"
+    ]
+  },
+  {
+    "id": "be.http.www-authenticate",
+    "title": "WWW-Authenticate 헤더",
+    "en": "WWW-Authenticate Header",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "HTTP",
+    "summary": "401 응답에 붙여 서버가 받는 인증 방식과 필요한 매개변수를 클라이언트에 알리는 응답 헤더다.",
+    "parent": "be.auth.oauth2-scopes",
+    "related": [
+      "be.http.authorization-header"
+    ],
+    "aliases": [
+      "WWW-Authenticate",
+      "인증 챌린지 헤더",
+      "authentication challenge",
+      "401 인증 챌린지"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/WWW-Authenticate"
+    ]
+  },
+  {
     "id": "be.security.honeytoken",
     "title": "허니토큰",
     "en": "Honeytoken",
@@ -9777,6 +9994,91 @@
     ],
     "refs": [
       "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures"
+    ]
+  },
+  {
+    "id": "be.auth.insufficient-scope",
+    "title": "insufficient_scope 오류",
+    "en": "insufficient_scope Error",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "인증·인가",
+    "summary": "토큰은 유효하지만 요청에 필요한 스코프가 없을 때 자원 서버가 403과 함께 알리는 오류 코드다.",
+    "parent": "be.auth.oauth2-scopes",
+    "related": [
+      "be.auth.oauth-scope"
+    ],
+    "aliases": [
+      "insufficient_scope",
+      "스코프 부족 오류",
+      "insufficient_scope 403"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc6750.html#section-3.1"
+    ]
+  },
+  {
+    "id": "be.http.partial-content",
+    "title": "206 Partial Content",
+    "en": "206 Partial Content",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "HTTP",
+    "summary": "범위 요청이 성공해 요청한 부분만 Content-Range와 함께 돌려줄 때 쓰는 상태 코드다.",
+    "parent": "be.http.range-requests",
+    "aliases": [
+      "206 응답",
+      "부분 콘텐츠",
+      "Content-Range",
+      "HTTP 206"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/206"
+    ]
+  },
+  {
+    "id": "be.http.if-range",
+    "title": "If-Range 헤더",
+    "en": "If-Range Header",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "HTTP",
+    "summary": "자원이 바뀌지 않았을 때만 범위를 주고 바뀌었으면 전체를 다시 주라고 조건을 거는 요청 헤더다.",
+    "parent": "be.http.range-requests",
+    "related": [
+      "be.http.etag",
+      "be.http.if-match"
+    ],
+    "aliases": [
+      "If-Range",
+      "조건부 범위 요청",
+      "conditional range request"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-Range"
+    ]
+  },
+  {
+    "id": "be.pydantic.lax-coercion",
+    "title": "lax 모드 자동 형 변환",
+    "en": "Lax Mode Type Coercion",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "데이터 검증",
+    "summary": "Pydantic이 기본으로 '123'을 정수 123으로 바꾸듯 맞출 수 있는 입력을 대상 타입으로 바꿔 받는 동작이다.",
+    "parent": "be.pydantic.strict-mode",
+    "aliases": [
+      "Pydantic lax mode",
+      "Pydantic 강제 변환",
+      "type coercion Pydantic",
+      "Pydantic 자동 변환"
+    ],
+    "refs": [
+      "https://pydantic.dev/docs/validation/latest/concepts/strict_mode/"
     ]
   },
   {
