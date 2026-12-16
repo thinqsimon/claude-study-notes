@@ -1,5 +1,5 @@
 {
- "version": "0.119.0",
+ "version": "0.120.0",
  "domains": [
   {
    "prefix": "dev",
@@ -50246,6 +50246,43 @@
    "domain": "be"
   },
   {
+   "id": "be.security.fetch-metadata",
+   "title": "Fetch 메타데이터 헤더와 자원 격리 정책",
+   "en": "Fetch Metadata Request Headers and Resource Isolation Policy",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "웹 보안",
+   "summary": "브라우저가 붙이는 Sec-Fetch-* 헤더로 요청이 어디서 어떤 방식으로 왔는지 보고, 서버가 교차 사이트 요청을 거르는 정책을 세우는 방법이다.",
+   "objectives": [
+    "Sec-Fetch-Site 값이 리다이렉트 체인과 사용자 탐색에 따라 어떻게 정해지는지 설명할 수 있다",
+    "Fetch 메타데이터 정책과 CSRF 토큰·SameSite 쿠키의 방어 범위와 운영 비용을 비교할 수 있다",
+    "헤더가 없는 구형 브라우저와 헤더를 지우는 프록시를 고려해 대체 검사와 로그 전용 단계를 설계할 수 있다"
+   ],
+   "prerequisites": [
+    "be.security.csrf-samesite",
+    "be.http.cors"
+   ],
+   "related": [
+    "be.security.csrf",
+    "be.http.same-origin-policy"
+   ],
+   "aliases": [
+    "Fetch Metadata",
+    "Fetch 메타데이터",
+    "Sec-Fetch 헤더",
+    "자원 격리 정책",
+    "resource isolation policy"
+   ],
+   "refs": [
+    "https://w3c.github.io/webappsec-fetch-metadata/",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+    "https://web.dev/articles/fetch-metadata"
+   ],
+   "domain": "be"
+  },
+  {
    "id": "be.async.asgi",
    "title": "ASGI: 파이썬 비동기 서버의 약속",
    "en": "ASGI Specification",
@@ -51194,6 +51231,28 @@
    ],
    "refs": [
     "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.security.sec-fetch-site",
+   "title": "Sec-Fetch-Site 헤더",
+   "en": "Sec-Fetch-Site Header",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "웹 보안",
+   "summary": "요청을 시작한 쪽과 받는 서버가 같은 출처·같은 사이트·다른 사이트인지, 사용자가 직접 연 것인지를 브라우저가 알려 주는 요청 헤더다.",
+   "parent": "be.security.fetch-metadata",
+   "related": [
+    "be.http.origin"
+   ],
+   "aliases": [
+    "Sec-Fetch-Site",
+    "Sec-Fetch-Site 요청 헤더"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site"
    ],
    "domain": "be"
   },
