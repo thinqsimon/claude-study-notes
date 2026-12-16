@@ -1,5 +1,5 @@
 {
- "version": "0.130.0",
+ "version": "0.131.0",
  "domains": [
   {
    "prefix": "dev",
@@ -21942,6 +21942,30 @@
    ],
    "refs": [
     "https://man7.org/linux/man-pages/man2/open.2.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.dsa.load-factor",
+   "title": "적재율(해시 테이블)",
+   "en": "Load Factor",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "자료구조",
+   "summary": "해시 테이블에 든 원소 수를 칸 수로 나눈 값으로, 커질수록 찾기가 느려지고 개방 주소법에서는 1을 넘을 수 없다.",
+   "parent": "cs.dsa.hash-table",
+   "related": [
+    "cs.dsa.hash-collision"
+   ],
+   "aliases": [
+    "load factor",
+    "해시 적재율",
+    "hash load factor",
+    "부하율"
+   ],
+   "refs": [
+    "https://xlinux.nist.gov/dads/HTML/loadfactor.html"
    ],
    "domain": "cs"
   },
@@ -63159,6 +63183,30 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-17",
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.nulls-first-last",
+   "title": "NULLS FIRST와 NULLS LAST: NULL 정렬 위치",
+   "en": "NULLS FIRST and NULLS LAST",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "PostgreSQL은 NULL을 가장 큰 값처럼 정렬해 오름차순이면 맨 뒤, 내림차순이면 맨 앞에 두므로 원하는 위치는 NULLS FIRST·LAST로 직접 정한다.",
+   "related": [
+    "db.sql.null-comparison"
+   ],
+   "aliases": [
+    "NULLS LAST",
+    "NULLS FIRST",
+    "NULL 정렬 순서",
+    "null 정렬 위치",
+    "DESC NULLS LAST"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/queries-order.html"
+   ],
    "domain": "db"
   },
   {
@@ -148773,6 +148821,42 @@
    "domain": "ml"
   },
   {
+   "id": "ml.nn.keras-preprocessing-layers",
+   "title": "Keras 전처리 층으로 원본 입력 다듬기",
+   "en": "Keras Preprocessing Layers",
+   "kind": "topic",
+   "level": 3,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "Normalization·StringLookup·Rescaling 같은 층으로 숫자·범주·이미지 입력을 모델이 읽을 모양으로 바꾸고, 그 전처리를 모델과 함께 저장한다.",
+   "objectives": [
+    "숫자·범주·텍스트·이미지 입력마다 알맞은 Keras 전처리 층을 골라 쓸 수 있다",
+    "학습 데이터로 adapt를 먼저 호출해 정규화 통계와 어휘를 채운 뒤 학습할 수 있다",
+    "전처리 층을 모델 안에 둘지 tf.data 파이프라인의 map에 둘지 장치에 맞춰 정할 수 있다",
+    "전처리 층과 학습된 모델을 이어 원본 값을 바로 받는 추론용 모델을 만들 수 있다"
+   ],
+   "prerequisites": [
+    "ml.nn.keras-functional-api",
+    "ml.data.numeric-categorical-preprocessing"
+   ],
+   "related": [
+    "ml.supervised.sklearn-pipeline",
+    "ml.data.training-serving-skew",
+    "ml.data.text-vectorization"
+   ],
+   "aliases": [
+    "Keras 전처리 층",
+    "keras preprocessing layers",
+    "Normalization 층",
+    "StringLookup",
+    "Rescaling 층"
+   ],
+   "refs": [
+    "https://www.tensorflow.org/guide/keras/preprocessing_layers"
+   ],
+   "domain": "ml"
+  },
+  {
    "id": "ml.unsupervised.topic-modeling",
    "title": "토픽 모델링: NMF와 LDA로 문서 주제 찾기",
    "en": "Topic Modeling with NMF and LDA",
@@ -150113,6 +150197,30 @@
    ],
    "refs": [
     "https://pandas.pydata.org/docs/user_guide/window.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.nn.keras-adapt",
+   "title": "adapt()(전처리 층 상태 채우기)",
+   "en": "adapt() Method of Keras Preprocessing Layers",
+   "kind": "term",
+   "level": 3,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "Normalization의 평균·표준편차나 StringLookup의 어휘처럼 학습 중에 바뀌지 않는 전처리 층의 상태를 학습 전에 데이터로 계산해 채우는 메서드다.",
+   "parent": "ml.nn.keras-preprocessing-layers",
+   "related": [
+    "ml.data.fit-transform"
+   ],
+   "aliases": [
+    "adapt 메서드",
+    "layer.adapt",
+    "전처리 층 adapt",
+    "Keras adapt"
+   ],
+   "refs": [
+    "https://www.tensorflow.org/guide/keras/preprocessing_layers"
    ],
    "domain": "ml"
   },
