@@ -8146,6 +8146,77 @@
     ]
   },
   {
+    "id": "dev.git.lost-commit-recovery",
+    "title": "잃어버린 커밋 되찾기: reflog와 fsck",
+    "en": "Recovering Lost Commits with Reflog and fsck",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Git",
+    "summary": "reset --hard나 브랜치 삭제로 사라진 것 같은 커밋을 reflog와 fsck로 찾아 브랜치를 다시 달아 살려 낸다.",
+    "objectives": [
+      "reflog와 git log -g에서 사라진 커밋의 해시를 찾아 새 브랜치로 되살릴 수 있다",
+      "reflog에도 남지 않은 커밋을 git fsck로 매달린 객체에서 찾아낼 수 있다",
+      "reflog 보존 기간과 gc가 지난 뒤에는 되찾을 수 없다는 점을 알고 복구 가능 여부를 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "dev.git.undo-commits"
+    ],
+    "related": [
+      "dev.git.reflog",
+      "dev.git.dangling-object"
+    ],
+    "aliases": [
+      "커밋 복구",
+      "사라진 커밋 복구",
+      "lost commit",
+      "git log -g"
+    ],
+    "refs": [
+      "https://git-scm.com/book/en/v2/Git-Internals-Maintenance-and-Data-Recovery",
+      "https://git-scm.com/docs/git-fsck",
+      "https://git-scm.com/docs/git-reflog"
+    ]
+  },
+  {
+    "id": "dev.basics.pypi-trusted-publishing",
+    "title": "토큰 없이 PyPI에 배포하기: 신뢰할 수 있는 게시자",
+    "en": "PyPI Trusted Publishing",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "개발 환경",
+    "summary": "CI가 내주는 OIDC 신원으로 PyPI에서 짧게 쓰고 사라지는 업로드 토큰을 받아, 오래 사는 API 토큰을 저장하지 않고 패키지를 배포한다.",
+    "objectives": [
+      "오래 사는 PyPI API 토큰과 신뢰할 수 있는 게시자의 위험 차이를 설명하고 배포 방식을 고를 수 있다",
+      "PyPI 프로젝트에 CI 워크플로를 신뢰할 수 있는 게시자로 등록하고, 아직 없는 프로젝트는 대기 중인 게시자로 준비할 수 있다",
+      "업로드가 거절될 때 등록한 저장소·워크플로·환경 이름이 실제 실행과 맞는지 확인해 원인을 찾을 수 있다",
+      "배포 파일에 붙는 디지털 증명이 파일 내용과 그 파일을 올린 신뢰할 수 있는 게시자를 묶어 준다는 점을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "dev.basics.uv-project"
+    ],
+    "related": [
+      "ops.ci.oidc-cloud-deploy",
+      "dev.basics.pip-hash-checking"
+    ],
+    "aliases": [
+      "trusted publisher",
+      "trusted publishing",
+      "PyPI OIDC 배포",
+      "PyPI 신뢰할 수 있는 게시자"
+    ],
+    "refs": [
+      "https://docs.pypi.org/trusted-publishers/",
+      "https://docs.pypi.org/trusted-publishers/adding-a-publisher/",
+      "https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/",
+      "https://docs.pypi.org/trusted-publishers/troubleshooting/",
+      "https://docs.pypi.org/attestations/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "dev.git.large-repo-clone",
     "title": "큰 저장소 가볍게 받기: 얕은·부분 클론과 sparse-checkout",
     "en": "Shallow Clone, Partial Clone, and Sparse Checkout for Large Repositories",
@@ -8430,6 +8501,39 @@
     ],
     "refs": [
       "https://pip.pypa.io/en/stable/topics/secure-installs/"
+    ]
+  },
+  {
+    "id": "dev.debug.exception-groups",
+    "title": "여러 실패 함께 다루기: ExceptionGroup과 except*",
+    "en": "Handling Multiple Failures with ExceptionGroup and except*",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "디버깅",
+    "summary": "동시에 돌린 작업들이 함께 실패할 때 생기는 예외 그룹을 읽고, 종류별로 나눠 처리하며, 메모를 붙여 어느 작업이 실패했는지 남긴다.",
+    "objectives": [
+      "asyncio.TaskGroup 등에서 올라온 예외 그룹의 traceback을 읽고 각 실패의 원인을 찾을 수 있다",
+      "except*로 예외 그룹 안의 오류를 종류별로 나눠 처리하고 나머지는 다시 올라가게 둘 수 있다",
+      "첫 실패에서 멈출지, 실패를 모아 한꺼번에 알릴지 고르고 그 근거를 말할 수 있다",
+      "add_note로 예외에 어느 입력·반복에서 났는지 덧붙일 수 있다"
+    ],
+    "prerequisites": [
+      "dev.robust.report-failure"
+    ],
+    "related": [
+      "be.error.handling-design"
+    ],
+    "aliases": [
+      "예외 그룹",
+      "exception group",
+      "TaskGroup 예외",
+      "BaseExceptionGroup"
+    ],
+    "refs": [
+      "https://docs.python.org/3/tutorial/errors.html",
+      "https://docs.python.org/3/library/exceptions.html#exception-groups",
+      "https://docs.python.org/3/library/asyncio-task.html#task-groups"
     ]
   },
   {
@@ -9673,6 +9777,111 @@
     "refs": [
       "https://pip.pypa.io/en/stable/topics/secure-installs/"
     ]
+  },
+  {
+    "id": "dev.git.reflog-expire",
+    "title": "reflog 보존 기간(gc.reflogExpire)",
+    "en": "Reflog Expiry",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Git",
+    "summary": "reflog 기록이 지워지기까지의 기간으로, 기본은 도달 가능한 기록 90일·도달 불가 기록 30일이며 이 기간이 커밋 복구의 마감이 된다.",
+    "parent": "dev.git.lost-commit-recovery",
+    "aliases": [
+      "gc.reflogExpire",
+      "gc.reflogExpireUnreachable",
+      "git reflog expire",
+      "reflog 만료"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/git-reflog"
+    ]
+  },
+  {
+    "id": "dev.git.fsck-lost-found",
+    "title": "git fsck --lost-found",
+    "en": "git fsck --lost-found",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Git",
+    "summary": "어떤 참조도 가리키지 않는 매달린 커밋과 파일 내용을 .git/lost-found 폴더에 꺼내 두어 손으로 살펴보게 하는 옵션이다.",
+    "parent": "dev.git.lost-commit-recovery",
+    "aliases": [
+      "lost-found",
+      "--lost-found",
+      "fsck lost-found",
+      ".git/lost-found"
+    ],
+    "refs": [
+      "https://git-scm.com/docs/git-fsck"
+    ]
+  },
+  {
+    "id": "dev.debug.except-star",
+    "title": "except* 절",
+    "en": "except* Clause",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "디버깅",
+    "summary": "예외 그룹 안에서 지정한 종류의 예외만 골라 처리하고, 맞지 않는 예외는 남겨 다시 올려 보내는 except 문의 형태다.",
+    "parent": "dev.debug.exception-groups",
+    "aliases": [
+      "except star",
+      "except 별표",
+      "except*절"
+    ],
+    "refs": [
+      "https://docs.python.org/3/tutorial/errors.html"
+    ]
+  },
+  {
+    "id": "dev.basics.pypi-pending-publisher",
+    "title": "대기 중인 게시자(pending publisher)",
+    "en": "Pending Publisher",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "개발 환경",
+    "summary": "아직 없는 PyPI 프로젝트에 미리 걸어 두는 신뢰할 수 있는 게시자로, 첫 배포 때 프로젝트가 만들어지지만 그 전에는 이름을 맡아 두지 못한다.",
+    "parent": "dev.basics.pypi-trusted-publishing",
+    "aliases": [
+      "pending publisher",
+      "PyPI 대기 게시자"
+    ],
+    "refs": [
+      "https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "dev.basics.pypi-attestations",
+    "title": "PyPI 디지털 증명(attestation)",
+    "en": "PyPI Digital Attestations",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "개발 환경",
+    "summary": "배포 파일의 해시에 서명해 어느 신뢰할 수 있는 게시자 워크플로가 그 파일을 올렸는지 누구나 확인하게 하는 PyPI의 증명이다.",
+    "parent": "dev.basics.pypi-trusted-publishing",
+    "related": [
+      "ops.ci.artifact-attestations"
+    ],
+    "aliases": [
+      "PyPI attestation",
+      "PEP 740",
+      "게시 증명",
+      "publish attestation"
+    ],
+    "refs": [
+      "https://docs.pypi.org/attestations/",
+      "https://peps.python.org/pep-0740/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "dev.git.internals",

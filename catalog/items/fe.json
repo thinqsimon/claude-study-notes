@@ -7858,6 +7858,69 @@
     "checked_at": "2026-11-12"
   },
   {
+    "id": "fe.react.effect-dependencies",
+    "title": "Effect 의존성 줄이기와 무한 재실행 원인 찾기",
+    "en": "Removing Effect Dependencies",
+    "kind": "topic",
+    "level": 4,
+    "importance": 1,
+    "group": "React",
+    "summary": "린트를 끄지 않고 코드를 고쳐서 Effect가 너무 자주 다시 실행되거나 오래된 값을 읽는 문제를 없애는 방법이다.",
+    "objectives": [
+      "의존성 배열 경고를 끄면 오래된 값을 읽는 버그가 생기는 이유를 설명할 수 있다",
+      "Effect가 매 렌더마다 다시 실행될 때 객체·함수 의존성이 원인인지 찾아낼 수 있다",
+      "이벤트 핸들러로 옮기기·Effect 나누기·업데이터 함수·Effect Event 중 알맞은 고치는 방법을 고를 수 있다"
+    ],
+    "prerequisites": [
+      "fe.react.use-effect"
+    ],
+    "related": [
+      "fe.react.unnecessary-effects",
+      "fe.react.dependency-array"
+    ],
+    "aliases": [
+      "Effect 의존성 줄이기",
+      "useEffect 무한 루프",
+      "removing effect dependencies",
+      "Effect 의존성 경고"
+    ],
+    "refs": [
+      "https://react.dev/learn/removing-effect-dependencies"
+    ]
+  },
+  {
+    "id": "fe.next.redirect-choice",
+    "title": "Next.js 리다이렉트 방식 고르기",
+    "en": "Choosing Redirects in Next.js",
+    "kind": "topic",
+    "level": 4,
+    "importance": 1,
+    "group": "Next.js",
+    "summary": "redirect 함수·useRouter·next.config의 redirects·Proxy 중 언제, 어디서, 어떤 상태 코드로 다른 주소로 보낼지 고르는 일이다.",
+    "objectives": [
+      "렌더링 전·렌더링 중·저장 후·클릭 뒤 중 리다이렉트가 일어날 시점에 맞는 API를 고를 수 있다",
+      "임시(307)·영구(308)·폼 제출 뒤(303) 리다이렉트를 구분해 고를 수 있다",
+      "try 블록 안에서 부른 redirect가 동작하지 않는 원인을 찾아 고칠 수 있다",
+      "리다이렉트가 많을 때 설정 파일과 Proxy 중 어느 쪽에 둘지 손익을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.next.routes-layouts",
+      "fe.next.server-actions"
+    ],
+    "related": [
+      "fe.next.proxy-file",
+      "fe.next.auth-check-placement"
+    ],
+    "aliases": [
+      "Next.js 리다이렉트",
+      "Next.js redirect",
+      "Next.js 리디렉션"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/guides/redirecting"
+    ]
+  },
+  {
     "id": "fe.internals.server-client-boundary",
     "title": "서버 컴포넌트와 클라이언트 컴포넌트 경계 정하기",
     "en": "Choosing the Server and Client Component Boundary",
@@ -8622,6 +8685,39 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "fe.next.parallel-intercepting-routes",
+    "title": "병렬 라우트와 가로채기 라우트로 URL 있는 모달 만들기",
+    "en": "Parallel and Intercepting Routes",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Next.js",
+    "summary": "@슬롯 폴더로 한 레이아웃에 여러 페이지를 함께 그리고, 다른 경로를 현재 화면 위에 띄워 공유·새로고침에도 버티는 모달을 만드는 Next.js 라우팅 방식이다.",
+    "objectives": [
+      "클라이언트 이동과 새로고침에서 슬롯이 다르게 그려지는 이유를 설명하고 default.js가 필요한 곳을 찾을 수 있다",
+      "가로채기 라우트와 병렬 라우트를 묶어 URL로 공유되는 모달을 설계할 수 있다",
+      "다른 페이지로 이동했는데 모달이 남아 있는 원인을 찾아 null을 돌려주는 슬롯 경로로 고칠 수 있다",
+      "역할별 조건부 슬롯도 모두 서버에서 실행된다는 점을 알고 권한 확인 위치를 정할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.next.routes-layouts"
+    ],
+    "related": [
+      "fe.html.dialog-element",
+      "fe.next.auth-check-placement"
+    ],
+    "aliases": [
+      "병렬 라우트",
+      "parallel routes",
+      "라우트 모달",
+      "@modal 슬롯"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+      "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes"
+    ]
+  },
+  {
     "id": "fe.internals.service-worker-caching",
     "title": "서비스 워커 캐싱 전략 고르기",
     "en": "Choosing Service Worker Caching Strategies",
@@ -8760,6 +8856,27 @@
     ],
     "refs": [
       "https://www.typescriptlang.org/tsconfig/"
+    ]
+  },
+  {
+    "id": "fe.next.redirect-function",
+    "title": "redirect와 permanentRedirect 함수",
+    "en": "redirect and permanentRedirect",
+    "kind": "term",
+    "level": 4,
+    "importance": 1,
+    "group": "Next.js",
+    "summary": "서버 컴포넌트·Server Action·Route Handler에서 오류를 던져 다른 주소로 보내는 Next.js 함수로, 임시면 307, 영구면 308을 쓴다.",
+    "parent": "fe.next.redirect-choice",
+    "aliases": [
+      "Next.js redirect 함수",
+      "permanentRedirect",
+      "next/navigation redirect",
+      "NEXT_REDIRECT"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/api-reference/functions/redirect",
+      "https://nextjs.org/docs/app/guides/redirecting"
     ]
   },
   {
@@ -9610,6 +9727,83 @@
     ],
     "refs": [
       "https://nextjs.org/docs/app/api-reference/config/next-config-js/serverExternalPackages"
+    ]
+  },
+  {
+    "id": "fe.react.use-effect-event",
+    "title": "useEffectEvent(Effect Event)",
+    "en": "useEffectEvent",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "React",
+    "summary": "Effect 안에서 최신 props·상태를 읽되 그 값이 바뀌어도 Effect를 다시 실행하지 않게 떼어 낸 함수다.",
+    "parent": "fe.react.effect-dependencies",
+    "aliases": [
+      "Effect Event",
+      "이펙트 이벤트",
+      "useEffectEvent 훅"
+    ],
+    "refs": [
+      "https://react.dev/reference/react/useEffectEvent"
+    ]
+  },
+  {
+    "id": "fe.next.intercepting-route",
+    "title": "가로채기 라우트((.)·(..) 폴더)",
+    "en": "Intercepting Route",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Next.js",
+    "summary": "(.)·(..)·(...)를 붙인 폴더로 다른 경로를 현재 레이아웃 안에 띄우고, 직접 접속이나 새로고침 때는 원래 페이지를 그리게 하는 Next.js 규칙이다.",
+    "parent": "fe.next.parallel-intercepting-routes",
+    "aliases": [
+      "가로채기 라우트",
+      "인터셉팅 라우트",
+      "(.) 폴더",
+      "(..) 폴더"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes"
+    ]
+  },
+  {
+    "id": "fe.next.default-file",
+    "title": "default.js(병렬 라우트 대체 화면)",
+    "en": "default.js",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Next.js",
+    "summary": "새로고침처럼 전체 페이지를 다시 불러올 때 현재 URL과 맞지 않는 슬롯 자리에 대신 그리는 파일이다.",
+    "parent": "fe.next.parallel-intercepting-routes",
+    "aliases": [
+      "default.tsx",
+      "슬롯 기본 화면",
+      "병렬 라우트 default"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/api-reference/file-conventions/default"
+    ]
+  },
+  {
+    "id": "fe.next.config-redirects",
+    "title": "next.config의 redirects 설정",
+    "en": "redirects in next.config.js",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Next.js",
+    "summary": "미리 아는 옛 주소를 새 주소로 보내도록 next.config에 source·destination·permanent를 적어 두는 설정으로, Proxy보다 먼저 실행된다.",
+    "parent": "fe.next.redirect-choice",
+    "aliases": [
+      "next.config redirects",
+      "next.config 리다이렉트"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects",
+      "https://nextjs.org/docs/app/guides/redirecting"
     ]
   },
   {

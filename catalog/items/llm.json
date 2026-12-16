@@ -8905,6 +8905,115 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "llm.tools.remote-mcp-api",
+    "title": "API 요청에서 원격 MCP 서버 도구 쓰기: 허용 도구와 승인 설계",
+    "en": "Using Remote MCP Servers from LLM APIs",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "도구 호출",
+    "summary": "MCP 클라이언트를 직접 만들지 않고 API 요청에 원격 MCP 서버를 붙일 때, 어떤 도구를 열고 어떤 호출에 사람 승인을 거칠지 정하는 설계다.",
+    "objectives": [
+      "허용 목록과 거부 목록 중 무엇으로 서버 도구를 좁힐지 읽기 전용·쓰기 도구의 위험을 근거로 고를 수 있다",
+      "민감한 도구 호출에 승인 단계를 두고 승인 요청과 응답을 다음 요청으로 이어 보내는 흐름을 설계할 수 있다",
+      "로컬 stdio 서버가 붙지 않거나 도구 목록이 대화 중 바뀌는 문제의 원인을 전송 방식과 목록 고정 여부로 찾을 수 있다",
+      "MCP 서버로 넘어간 데이터는 그 서버의 보존 정책을 따른다는 점을 보고 연결할 서버를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "llm.tools.function-calling",
+      "llm.security.prompt-injection"
+    ],
+    "related": [
+      "rag.agent.mcp-connect",
+      "ax.security.third-party-mcp-risks"
+    ],
+    "aliases": [
+      "Claude MCP connector",
+      "원격 MCP 도구",
+      "remote MCP tool",
+      "mcp_servers 파라미터"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+      "https://developers.openai.com/api/docs/guides/tools-connectors-mcp"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.api.vision-resize-coordinates",
+    "title": "이미지 입력의 축소와 좌표 어긋남 진단",
+    "en": "Diagnosing Image Downscaling and Coordinate Drift in Vision Inputs",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM API",
+    "summary": "API가 큰 이미지를 몰래 줄이고 덧대는 규칙을 알고 미리 크기를 맞추거나 좌표를 되돌려, 비전 입력의 비용과 위치 정확도를 함께 잡는 설계다.",
+    "objectives": [
+      "모델이 돌려준 상자 좌표가 원본과 어긋나는 원인을 서버 쪽 축소와 패딩으로 설명하고 바로잡을 수 있다",
+      "미리 줄여 보내기와 받은 좌표 되돌리기 중 이미지 출처를 바꿀 수 있는지를 근거로 고를 수 있다",
+      "해상도 등급이나 상세도 설정을 바꿀 때 늘어나는 이미지 토큰 비용과 작은 글자 인식 정확도를 저울질할 수 있다",
+      "이미지 수가 많은 요청이나 지나치게 큰 이미지가 거부되는 오류를 읽고 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "llm.api.vision-input"
+    ],
+    "related": [
+      "llm.api.visual-token",
+      "llm.internals.vlm-internals"
+    ],
+    "aliases": [
+      "이미지 좌표 어긋남",
+      "비전 좌표 보정",
+      "vision coordinates",
+      "이미지 자동 축소"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates",
+      "https://platform.claude.com/docs/en/build-with-claude/vision",
+      "https://developers.openai.com/api/docs/guides/images-vision"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.api.skills-in-messages",
+    "title": "Messages API에서 에이전트 스킬 운영하기: 버전·컨테이너·격리",
+    "en": "Running Agent Skills Through the Claude Messages API",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM API",
+    "summary": "API 요청에 스킬을 실어 문서 생성 같은 일을 맡길 때, 스킬 버전을 고정할지와 실행 컨테이너를 어떻게 이어 쓸지, 여러 고객을 어떻게 나눌지 정하는 운영 설계다.",
+    "objectives": [
+      "운영 환경에서 스킬 버전을 latest로 둘지 특정 버전으로 고정할지 안정성과 갱신 부담을 근거로 고를 수 있다",
+      "pause_turn으로 멈춘 응답이나 다음 턴에서 앞서 만든 파일이 사라지는 원인을 컨테이너 id 누락으로 찾아 고칠 수 있다",
+      "스킬이 만든 파일을 Files API로 내려받는 흐름을 코드 실행 도구 결과와 이어 설계할 수 있다",
+      "커스텀 스킬이 작업 공간 전체에 열린다는 점을 보고 여러 고객을 쓰는 서비스에서 작업 공간을 나눌 수 있다"
+    ],
+    "prerequisites": [
+      "llm.tools.function-calling",
+      "rag.basics.agent-skills-idea"
+    ],
+    "related": [
+      "ax.coding.skills",
+      "llm.tools.code-execution-tool",
+      "llm.api.files-api"
+    ],
+    "aliases": [
+      "Skills API",
+      "API 스킬",
+      "container.skills",
+      "커스텀 스킬 업로드",
+      "skill_id"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "llm.basics.hub-model-load-errors",
     "title": "Hub 모델 불러오기와 추론 오류 읽기",
     "en": "Debugging Hub Model Loading and Pipeline Errors",
@@ -10521,6 +10630,113 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-15"
+  },
+  {
+    "id": "llm.tools.mcp-toolset",
+    "title": "mcp_toolset(Claude MCP 도구 묶음 설정)",
+    "en": "Claude MCP Toolset",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "도구 호출",
+    "summary": "Claude 요청의 tools 배열에서 MCP 서버 하나에 딸린 도구를 켜고 끄며 기본값과 도구별 설정을 겹쳐 정하는 항목이다.",
+    "parent": "llm.tools.remote-mcp-api",
+    "aliases": [
+      "MCPToolset",
+      "mcp_toolset 설정",
+      "MCP 도구 묶음"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.tools.mcp-approval-request",
+    "title": "MCP 승인 요청(OpenAI mcp_approval_request)",
+    "en": "MCP Approval Request",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "도구 호출",
+    "summary": "OpenAI가 원격 MCP 도구에 데이터를 보내기 전에 돌려주는 항목으로, 앱이 승인 응답을 다음 요청에 넣어야 그 호출 하나가 실행된다.",
+    "parent": "llm.tools.remote-mcp-api",
+    "aliases": [
+      "mcp_approval_request",
+      "mcp_approval_response",
+      "require_approval"
+    ],
+    "refs": [
+      "https://developers.openai.com/api/docs/guides/tools-connectors-mcp"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.api.oversized-image-error",
+    "title": "oversized_image 설정(이미지 축소 대신 오류 받기)",
+    "en": "oversized_image Transformation Setting",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "Claude 이미지 블록의 transformations에 넣어, 모델 한도를 넘는 이미지를 조용히 줄이지 않고 줄일 목표 크기를 알려 주는 400 오류로 돌려받게 하는 설정이다.",
+    "parent": "llm.api.vision-resize-coordinates",
+    "aliases": [
+      "oversized_image",
+      "oversized_image error",
+      "이미지 자동 축소 끄기"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.api.image-detail-level",
+    "title": "이미지 상세도(OpenAI detail 파라미터)",
+    "en": "Image Detail Level",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "OpenAI 이미지 입력에서 low·high·original·auto로 처리 해상도를 골라 이미지 토큰 비용과 작은 글자·물체 인식 정확도를 맞바꾸는 설정이다.",
+    "parent": "llm.api.vision-resize-coordinates",
+    "aliases": [
+      "OpenAI detail 파라미터",
+      "image detail",
+      "detail: low",
+      "detail original"
+    ],
+    "refs": [
+      "https://developers.openai.com/api/docs/guides/images-vision"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.api.skill-version-pinning",
+    "title": "스킬 버전 고정(skill version)",
+    "en": "Skill Version Pinning",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "API 요청의 스킬 항목에 latest 대신 날짜나 버전 id를 적어, 스킬이 새 판으로 바뀌어도 운영 중인 동작이 그대로 유지되게 하는 방법이다.",
+    "parent": "llm.api.skills-in-messages",
+    "aliases": [
+      "스킬 버전 고정",
+      "skill version pinning",
+      "skver 버전 id",
+      "스킬 latest 버전"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "llm.internals.tokenization-sampling",

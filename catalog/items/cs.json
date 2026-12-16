@@ -8312,6 +8312,76 @@
     ]
   },
   {
+    "id": "cs.net.close-wait-leak",
+    "title": "CLOSE_WAIT 쌓임과 반쪽 닫기",
+    "en": "CLOSE_WAIT Accumulation and TCP Half-Close",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "네트워크",
+    "summary": "상대가 연결을 닫았는데 내 프로그램이 소켓을 닫지 않으면 CLOSE_WAIT이 쌓인다는 것을 알고, 닫기 누락과 반쪽 닫기를 구분해 고친다.",
+    "objectives": [
+      "CLOSE_WAIT 소켓이 쌓인 쪽이 상대의 FIN을 받고도 close를 부르지 않은 쪽이라는 근거로 고칠 프로그램을 정할 수 있다",
+      "ss의 상태 필터로 CLOSE_WAIT 소켓을 세고 프로세스별로 묶어 닫기 누락이 있는 코드 경로를 찾을 수 있다",
+      "shutdown의 쓰기 방향 닫기와 close의 차이를 근거로 요청을 다 보냈다고 알리면서 응답은 계속 받는 설계를 고를 수 있다",
+      "TIME_WAIT 누적과 CLOSE_WAIT 누적을 먼저 닫은 쪽과 닫지 않은 쪽으로 구분해 원인을 다르게 진단할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.net.tcp-vs-udp",
+      "cs.net.connection-errors"
+    ],
+    "related": [
+      "cs.net.time-wait-addr-in-use",
+      "cs.os.fd-exhaustion"
+    ],
+    "aliases": [
+      "CLOSE_WAIT 누적",
+      "close-wait 소켓",
+      "CLOSE_WAIT leak",
+      "CLOSE_WAIT 쌓임"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc9293",
+      "https://man7.org/linux/man-pages/man2/shutdown.2.html",
+      "https://man7.org/linux/man-pages/man8/ss.8.html"
+    ]
+  },
+  {
+    "id": "cs.net.name-resolution-errors",
+    "title": "이름 풀기 실패 가르기: getaddrinfo 오류",
+    "en": "Diagnosing Name Resolution Failures with getaddrinfo Errors",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "네트워크",
+    "summary": "호스트 이름을 주소로 바꾸다 실패했을 때 getaddrinfo 오류가 이름이 없는 것인지, 리졸버가 잠시 답을 못 한 것인지 가려 다음 조치를 정한다.",
+    "objectives": [
+      "EAI_NONAME과 EAI_AGAIN을 구분해 이름이 틀렸는지 DNS 서버가 일시적으로 실패했는지 판단할 수 있다",
+      "/etc/hosts와 DNS를 묻는 순서가 nsswitch.conf의 hosts 줄로 정해진다는 근거로 한 기계에서만 이름이 다르게 풀리는 원인을 찾을 수 있다",
+      "resolv.conf의 timeout과 attempts 값으로 이름 풀기가 수 초씩 걸리는 이유를 설명하고 재시도 여부를 고를 수 있다",
+      "일시적 실패에만 재시도를 두고 영구적 실패는 바로 오류로 알리는 처리 방식을 설계할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.net.connection-errors"
+    ],
+    "related": [
+      "ops.network.dns-resolution",
+      "cs.net.dual-stack-connect"
+    ],
+    "aliases": [
+      "이름 풀기 오류",
+      "DNS 조회 실패",
+      "Name or service not known",
+      "호스트 이름 해석 실패",
+      "getaddrinfo 오류"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man3/getaddrinfo.3.html",
+      "https://man7.org/linux/man-pages/man5/nsswitch.conf.5.html",
+      "https://man7.org/linux/man-pages/man5/resolv.conf.5.html"
+    ]
+  },
+  {
     "id": "cs.net.nagle-delayed-ack",
     "title": "Nagle 알고리즘과 지연 ACK의 지연",
     "en": "Nagle's Algorithm, Delayed ACK, and TCP_NODELAY",
@@ -8503,6 +8573,39 @@
     ],
     "refs": [
       "https://www.rfc-editor.org/rfc/rfc9293.html"
+    ]
+  },
+  {
+    "id": "cs.os.thread-safe-functions",
+    "title": "스레드 안전 함수 가리기: MT-Safe 표시와 _r 함수",
+    "en": "Identifying Thread-Safe Library Functions",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "매뉴얼의 스레드 안전성 표시를 읽어 여러 스레드에서 불러도 되는 함수인지 가리고, 정적 버퍼나 환경 변수를 건드리는 함수 때문에 생기는 오류를 찾는다.",
+    "objectives": [
+      "매뉴얼 ATTRIBUTES 표의 MT-Safe와 MT-Unsafe 표시로 멀티스레드 코드에서 불러도 되는 함수인지 판단할 수 있다",
+      "localtime처럼 정적 버퍼를 돌려주는 함수가 다른 스레드의 결과를 덮어쓰는 원인을 설명하고 localtime_r 같은 재진입 버전으로 바꿀 수 있다",
+      "setenv가 const:env로 표시된 이유를 근거로 스레드를 띄운 뒤 환경 변수를 바꾸는 코드를 시작 단계로 옮길 수 있다",
+      "MT-Safe 함수 여러 개를 이어 부른 동작은 따로 원자적이지 않다는 점을 근거로 추가 잠금이 필요한 곳을 고를 수 있다"
+    ],
+    "prerequisites": [
+      "cs.os.mutex-lock"
+    ],
+    "related": [
+      "cs.os.async-signal-safe",
+      "be.async.race-condition"
+    ],
+    "aliases": [
+      "스레드 안전 함수",
+      "thread-safe function",
+      "localtime_r"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man7/attributes.7.html",
+      "https://man7.org/linux/man-pages/man3/localtime.3.html",
+      "https://man7.org/linux/man-pages/man3/setenv.3.html"
     ]
   },
   {
@@ -9121,6 +9224,71 @@
     "refs": [
       "https://man7.org/linux/man-pages/man1/ps.1.html",
       "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html"
+    ]
+  },
+  {
+    "id": "cs.net.close-wait",
+    "title": "CLOSE_WAIT 상태",
+    "en": "TCP CLOSE-WAIT State",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "네트워크",
+    "summary": "상대의 FIN을 받아 확인 응답을 보낸 뒤 자기 쪽 응용이 소켓을 닫기를 기다리는 TCP 연결 상태다.",
+    "parent": "cs.net.close-wait-leak",
+    "related": [
+      "cs.net.time-wait"
+    ],
+    "aliases": [
+      "CLOSE-WAIT",
+      "close-wait 상태",
+      "TCP CLOSE_WAIT"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc9293"
+    ]
+  },
+  {
+    "id": "cs.net.eai-again",
+    "title": "EAI_AGAIN(일시적 이름 풀기 실패)",
+    "en": "EAI_AGAIN Temporary Name Resolution Failure",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "네트워크",
+    "summary": "이름 서버가 일시적 실패를 돌려줬다는 getaddrinfo 오류로, 이름이 틀린 EAI_NONAME과 달리 잠시 뒤 다시 시도할 수 있다.",
+    "parent": "cs.net.name-resolution-errors",
+    "aliases": [
+      "Temporary failure in name resolution",
+      "일시적 DNS 실패",
+      "EAI_AGAIN 오류"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man3/getaddrinfo.3.html"
+    ]
+  },
+  {
+    "id": "cs.os.o-cloexec",
+    "title": "close-on-exec(O_CLOEXEC)",
+    "en": "Close-on-Exec Flag (O_CLOEXEC)",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "운영체제",
+    "summary": "exec로 새 프로그램을 실행할 때 그 파일 디스크립터를 커널이 자동으로 닫게 하는 표시로, 열 때 함께 주면 다른 스레드의 fork와 경쟁하지 않는다.",
+    "parent": "cs.os.fd-exhaustion",
+    "related": [
+      "cs.os.exec-family",
+      "cs.os.fork-with-threads"
+    ],
+    "aliases": [
+      "O_CLOEXEC",
+      "FD_CLOEXEC",
+      "close-on-exec 플래그",
+      "디스크립터 상속 막기"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man2/open.2.html"
     ]
   },
   {
@@ -9811,6 +9979,53 @@
     "refs": [
       "https://man7.org/linux/man-pages/man1/ps.1.html",
       "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html"
+    ]
+  },
+  {
+    "id": "cs.net.tcp-half-close",
+    "title": "TCP 반쪽 닫기(shutdown SHUT_WR)",
+    "en": "TCP Half-Close",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "연결의 보내는 방향만 닫아 상대에게 FIN을 보내고, 받는 방향은 열어 두어 남은 응답을 계속 읽는 방식이다.",
+    "parent": "cs.net.close-wait-leak",
+    "related": [
+      "cs.net.tcp-reset"
+    ],
+    "aliases": [
+      "half-close",
+      "반쪽 닫힌 연결",
+      "half-closed connection",
+      "SHUT_WR"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man2/shutdown.2.html",
+      "https://www.rfc-editor.org/rfc/rfc9293"
+    ]
+  },
+  {
+    "id": "cs.os.mt-safe",
+    "title": "MT-Safe(다중 스레드 안전) 표시",
+    "en": "MT-Safe Attribute",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "다른 스레드가 도는 중에도 불러도 된다는 매뉴얼의 함수 속성 표시로, 여러 호출을 묶은 동작까지 원자적이라는 뜻은 아니다.",
+    "parent": "cs.os.thread-safe-functions",
+    "related": [
+      "cs.os.async-signal-safe"
+    ],
+    "aliases": [
+      "MT-Safe",
+      "MT-Unsafe 표시",
+      "스레드 안전성 속성",
+      "thread safety attribute"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man7/attributes.7.html"
     ]
   },
   {

@@ -1,5 +1,5 @@
 {
- "version": "0.114.0",
+ "version": "0.115.0",
  "domains": [
   {
    "prefix": "dev",
@@ -8736,6 +8736,79 @@
    "domain": "dev"
   },
   {
+   "id": "dev.git.lost-commit-recovery",
+   "title": "잃어버린 커밋 되찾기: reflog와 fsck",
+   "en": "Recovering Lost Commits with Reflog and fsck",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "Git",
+   "summary": "reset --hard나 브랜치 삭제로 사라진 것 같은 커밋을 reflog와 fsck로 찾아 브랜치를 다시 달아 살려 낸다.",
+   "objectives": [
+    "reflog와 git log -g에서 사라진 커밋의 해시를 찾아 새 브랜치로 되살릴 수 있다",
+    "reflog에도 남지 않은 커밋을 git fsck로 매달린 객체에서 찾아낼 수 있다",
+    "reflog 보존 기간과 gc가 지난 뒤에는 되찾을 수 없다는 점을 알고 복구 가능 여부를 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.git.undo-commits"
+   ],
+   "related": [
+    "dev.git.reflog",
+    "dev.git.dangling-object"
+   ],
+   "aliases": [
+    "커밋 복구",
+    "사라진 커밋 복구",
+    "lost commit",
+    "git log -g"
+   ],
+   "refs": [
+    "https://git-scm.com/book/en/v2/Git-Internals-Maintenance-and-Data-Recovery",
+    "https://git-scm.com/docs/git-fsck",
+    "https://git-scm.com/docs/git-reflog"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.pypi-trusted-publishing",
+   "title": "토큰 없이 PyPI에 배포하기: 신뢰할 수 있는 게시자",
+   "en": "PyPI Trusted Publishing",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "개발 환경",
+   "summary": "CI가 내주는 OIDC 신원으로 PyPI에서 짧게 쓰고 사라지는 업로드 토큰을 받아, 오래 사는 API 토큰을 저장하지 않고 패키지를 배포한다.",
+   "objectives": [
+    "오래 사는 PyPI API 토큰과 신뢰할 수 있는 게시자의 위험 차이를 설명하고 배포 방식을 고를 수 있다",
+    "PyPI 프로젝트에 CI 워크플로를 신뢰할 수 있는 게시자로 등록하고, 아직 없는 프로젝트는 대기 중인 게시자로 준비할 수 있다",
+    "업로드가 거절될 때 등록한 저장소·워크플로·환경 이름이 실제 실행과 맞는지 확인해 원인을 찾을 수 있다",
+    "배포 파일에 붙는 디지털 증명이 파일 내용과 그 파일을 올린 신뢰할 수 있는 게시자를 묶어 준다는 점을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "dev.basics.uv-project"
+   ],
+   "related": [
+    "ops.ci.oidc-cloud-deploy",
+    "dev.basics.pip-hash-checking"
+   ],
+   "aliases": [
+    "trusted publisher",
+    "trusted publishing",
+    "PyPI OIDC 배포",
+    "PyPI 신뢰할 수 있는 게시자"
+   ],
+   "refs": [
+    "https://docs.pypi.org/trusted-publishers/",
+    "https://docs.pypi.org/trusted-publishers/adding-a-publisher/",
+    "https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/",
+    "https://docs.pypi.org/trusted-publishers/troubleshooting/",
+    "https://docs.pypi.org/attestations/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "dev"
+  },
+  {
    "id": "dev.git.large-repo-clone",
    "title": "큰 저장소 가볍게 받기: 얕은·부분 클론과 sparse-checkout",
    "en": "Shallow Clone, Partial Clone, and Sparse Checkout for Large Repositories",
@@ -9028,6 +9101,40 @@
    ],
    "refs": [
     "https://pip.pypa.io/en/stable/topics/secure-installs/"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.debug.exception-groups",
+   "title": "여러 실패 함께 다루기: ExceptionGroup과 except*",
+   "en": "Handling Multiple Failures with ExceptionGroup and except*",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "디버깅",
+   "summary": "동시에 돌린 작업들이 함께 실패할 때 생기는 예외 그룹을 읽고, 종류별로 나눠 처리하며, 메모를 붙여 어느 작업이 실패했는지 남긴다.",
+   "objectives": [
+    "asyncio.TaskGroup 등에서 올라온 예외 그룹의 traceback을 읽고 각 실패의 원인을 찾을 수 있다",
+    "except*로 예외 그룹 안의 오류를 종류별로 나눠 처리하고 나머지는 다시 올라가게 둘 수 있다",
+    "첫 실패에서 멈출지, 실패를 모아 한꺼번에 알릴지 고르고 그 근거를 말할 수 있다",
+    "add_note로 예외에 어느 입력·반복에서 났는지 덧붙일 수 있다"
+   ],
+   "prerequisites": [
+    "dev.robust.report-failure"
+   ],
+   "related": [
+    "be.error.handling-design"
+   ],
+   "aliases": [
+    "예외 그룹",
+    "exception group",
+    "TaskGroup 예외",
+    "BaseExceptionGroup"
+   ],
+   "refs": [
+    "https://docs.python.org/3/tutorial/errors.html",
+    "https://docs.python.org/3/library/exceptions.html#exception-groups",
+    "https://docs.python.org/3/library/asyncio-task.html#task-groups"
    ],
    "domain": "dev"
   },
@@ -10333,6 +10440,116 @@
    "refs": [
     "https://pip.pypa.io/en/stable/topics/secure-installs/"
    ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.reflog-expire",
+   "title": "reflog 보존 기간(gc.reflogExpire)",
+   "en": "Reflog Expiry",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Git",
+   "summary": "reflog 기록이 지워지기까지의 기간으로, 기본은 도달 가능한 기록 90일·도달 불가 기록 30일이며 이 기간이 커밋 복구의 마감이 된다.",
+   "parent": "dev.git.lost-commit-recovery",
+   "aliases": [
+    "gc.reflogExpire",
+    "gc.reflogExpireUnreachable",
+    "git reflog expire",
+    "reflog 만료"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/git-reflog"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.git.fsck-lost-found",
+   "title": "git fsck --lost-found",
+   "en": "git fsck --lost-found",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Git",
+   "summary": "어떤 참조도 가리키지 않는 매달린 커밋과 파일 내용을 .git/lost-found 폴더에 꺼내 두어 손으로 살펴보게 하는 옵션이다.",
+   "parent": "dev.git.lost-commit-recovery",
+   "aliases": [
+    "lost-found",
+    "--lost-found",
+    "fsck lost-found",
+    ".git/lost-found"
+   ],
+   "refs": [
+    "https://git-scm.com/docs/git-fsck"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.debug.except-star",
+   "title": "except* 절",
+   "en": "except* Clause",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "디버깅",
+   "summary": "예외 그룹 안에서 지정한 종류의 예외만 골라 처리하고, 맞지 않는 예외는 남겨 다시 올려 보내는 except 문의 형태다.",
+   "parent": "dev.debug.exception-groups",
+   "aliases": [
+    "except star",
+    "except 별표",
+    "except*절"
+   ],
+   "refs": [
+    "https://docs.python.org/3/tutorial/errors.html"
+   ],
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.pypi-pending-publisher",
+   "title": "대기 중인 게시자(pending publisher)",
+   "en": "Pending Publisher",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "개발 환경",
+   "summary": "아직 없는 PyPI 프로젝트에 미리 걸어 두는 신뢰할 수 있는 게시자로, 첫 배포 때 프로젝트가 만들어지지만 그 전에는 이름을 맡아 두지 못한다.",
+   "parent": "dev.basics.pypi-trusted-publishing",
+   "aliases": [
+    "pending publisher",
+    "PyPI 대기 게시자"
+   ],
+   "refs": [
+    "https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "dev"
+  },
+  {
+   "id": "dev.basics.pypi-attestations",
+   "title": "PyPI 디지털 증명(attestation)",
+   "en": "PyPI Digital Attestations",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "개발 환경",
+   "summary": "배포 파일의 해시에 서명해 어느 신뢰할 수 있는 게시자 워크플로가 그 파일을 올렸는지 누구나 확인하게 하는 PyPI의 증명이다.",
+   "parent": "dev.basics.pypi-trusted-publishing",
+   "related": [
+    "ops.ci.artifact-attestations"
+   ],
+   "aliases": [
+    "PyPI attestation",
+    "PEP 740",
+    "게시 증명",
+    "publish attestation"
+   ],
+   "refs": [
+    "https://docs.pypi.org/attestations/",
+    "https://peps.python.org/pep-0740/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "dev"
   },
   {
@@ -21501,6 +21718,78 @@
    "domain": "cs"
   },
   {
+   "id": "cs.net.close-wait-leak",
+   "title": "CLOSE_WAIT 쌓임과 반쪽 닫기",
+   "en": "CLOSE_WAIT Accumulation and TCP Half-Close",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "네트워크",
+   "summary": "상대가 연결을 닫았는데 내 프로그램이 소켓을 닫지 않으면 CLOSE_WAIT이 쌓인다는 것을 알고, 닫기 누락과 반쪽 닫기를 구분해 고친다.",
+   "objectives": [
+    "CLOSE_WAIT 소켓이 쌓인 쪽이 상대의 FIN을 받고도 close를 부르지 않은 쪽이라는 근거로 고칠 프로그램을 정할 수 있다",
+    "ss의 상태 필터로 CLOSE_WAIT 소켓을 세고 프로세스별로 묶어 닫기 누락이 있는 코드 경로를 찾을 수 있다",
+    "shutdown의 쓰기 방향 닫기와 close의 차이를 근거로 요청을 다 보냈다고 알리면서 응답은 계속 받는 설계를 고를 수 있다",
+    "TIME_WAIT 누적과 CLOSE_WAIT 누적을 먼저 닫은 쪽과 닫지 않은 쪽으로 구분해 원인을 다르게 진단할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.net.tcp-vs-udp",
+    "cs.net.connection-errors"
+   ],
+   "related": [
+    "cs.net.time-wait-addr-in-use",
+    "cs.os.fd-exhaustion"
+   ],
+   "aliases": [
+    "CLOSE_WAIT 누적",
+    "close-wait 소켓",
+    "CLOSE_WAIT leak",
+    "CLOSE_WAIT 쌓임"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9293",
+    "https://man7.org/linux/man-pages/man2/shutdown.2.html",
+    "https://man7.org/linux/man-pages/man8/ss.8.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.name-resolution-errors",
+   "title": "이름 풀기 실패 가르기: getaddrinfo 오류",
+   "en": "Diagnosing Name Resolution Failures with getaddrinfo Errors",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "네트워크",
+   "summary": "호스트 이름을 주소로 바꾸다 실패했을 때 getaddrinfo 오류가 이름이 없는 것인지, 리졸버가 잠시 답을 못 한 것인지 가려 다음 조치를 정한다.",
+   "objectives": [
+    "EAI_NONAME과 EAI_AGAIN을 구분해 이름이 틀렸는지 DNS 서버가 일시적으로 실패했는지 판단할 수 있다",
+    "/etc/hosts와 DNS를 묻는 순서가 nsswitch.conf의 hosts 줄로 정해진다는 근거로 한 기계에서만 이름이 다르게 풀리는 원인을 찾을 수 있다",
+    "resolv.conf의 timeout과 attempts 값으로 이름 풀기가 수 초씩 걸리는 이유를 설명하고 재시도 여부를 고를 수 있다",
+    "일시적 실패에만 재시도를 두고 영구적 실패는 바로 오류로 알리는 처리 방식을 설계할 수 있다"
+   ],
+   "prerequisites": [
+    "cs.net.connection-errors"
+   ],
+   "related": [
+    "ops.network.dns-resolution",
+    "cs.net.dual-stack-connect"
+   ],
+   "aliases": [
+    "이름 풀기 오류",
+    "DNS 조회 실패",
+    "Name or service not known",
+    "호스트 이름 해석 실패",
+    "getaddrinfo 오류"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man3/getaddrinfo.3.html",
+    "https://man7.org/linux/man-pages/man5/nsswitch.conf.5.html",
+    "https://man7.org/linux/man-pages/man5/resolv.conf.5.html"
+   ],
+   "domain": "cs"
+  },
+  {
    "id": "cs.net.nagle-delayed-ack",
    "title": "Nagle 알고리즘과 지연 ACK의 지연",
    "en": "Nagle's Algorithm, Delayed ACK, and TCP_NODELAY",
@@ -21697,6 +21986,40 @@
    ],
    "refs": [
     "https://www.rfc-editor.org/rfc/rfc9293.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.thread-safe-functions",
+   "title": "스레드 안전 함수 가리기: MT-Safe 표시와 _r 함수",
+   "en": "Identifying Thread-Safe Library Functions",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "매뉴얼의 스레드 안전성 표시를 읽어 여러 스레드에서 불러도 되는 함수인지 가리고, 정적 버퍼나 환경 변수를 건드리는 함수 때문에 생기는 오류를 찾는다.",
+   "objectives": [
+    "매뉴얼 ATTRIBUTES 표의 MT-Safe와 MT-Unsafe 표시로 멀티스레드 코드에서 불러도 되는 함수인지 판단할 수 있다",
+    "localtime처럼 정적 버퍼를 돌려주는 함수가 다른 스레드의 결과를 덮어쓰는 원인을 설명하고 localtime_r 같은 재진입 버전으로 바꿀 수 있다",
+    "setenv가 const:env로 표시된 이유를 근거로 스레드를 띄운 뒤 환경 변수를 바꾸는 코드를 시작 단계로 옮길 수 있다",
+    "MT-Safe 함수 여러 개를 이어 부른 동작은 따로 원자적이지 않다는 점을 근거로 추가 잠금이 필요한 곳을 고를 수 있다"
+   ],
+   "prerequisites": [
+    "cs.os.mutex-lock"
+   ],
+   "related": [
+    "cs.os.async-signal-safe",
+    "be.async.race-condition"
+   ],
+   "aliases": [
+    "스레드 안전 함수",
+    "thread-safe function",
+    "localtime_r"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man7/attributes.7.html",
+    "https://man7.org/linux/man-pages/man3/localtime.3.html",
+    "https://man7.org/linux/man-pages/man3/setenv.3.html"
    ],
    "domain": "cs"
   },
@@ -22344,6 +22667,74 @@
    "refs": [
     "https://man7.org/linux/man-pages/man1/ps.1.html",
     "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.close-wait",
+   "title": "CLOSE_WAIT 상태",
+   "en": "TCP CLOSE-WAIT State",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "네트워크",
+   "summary": "상대의 FIN을 받아 확인 응답을 보낸 뒤 자기 쪽 응용이 소켓을 닫기를 기다리는 TCP 연결 상태다.",
+   "parent": "cs.net.close-wait-leak",
+   "related": [
+    "cs.net.time-wait"
+   ],
+   "aliases": [
+    "CLOSE-WAIT",
+    "close-wait 상태",
+    "TCP CLOSE_WAIT"
+   ],
+   "refs": [
+    "https://www.rfc-editor.org/rfc/rfc9293"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.eai-again",
+   "title": "EAI_AGAIN(일시적 이름 풀기 실패)",
+   "en": "EAI_AGAIN Temporary Name Resolution Failure",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "네트워크",
+   "summary": "이름 서버가 일시적 실패를 돌려줬다는 getaddrinfo 오류로, 이름이 틀린 EAI_NONAME과 달리 잠시 뒤 다시 시도할 수 있다.",
+   "parent": "cs.net.name-resolution-errors",
+   "aliases": [
+    "Temporary failure in name resolution",
+    "일시적 DNS 실패",
+    "EAI_AGAIN 오류"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man3/getaddrinfo.3.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.o-cloexec",
+   "title": "close-on-exec(O_CLOEXEC)",
+   "en": "Close-on-Exec Flag (O_CLOEXEC)",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "운영체제",
+   "summary": "exec로 새 프로그램을 실행할 때 그 파일 디스크립터를 커널이 자동으로 닫게 하는 표시로, 열 때 함께 주면 다른 스레드의 fork와 경쟁하지 않는다.",
+   "parent": "cs.os.fd-exhaustion",
+   "related": [
+    "cs.os.exec-family",
+    "cs.os.fork-with-threads"
+   ],
+   "aliases": [
+    "O_CLOEXEC",
+    "FD_CLOEXEC",
+    "close-on-exec 플래그",
+    "디스크립터 상속 막기"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man2/open.2.html"
    ],
    "domain": "cs"
   },
@@ -23068,6 +23459,55 @@
    "refs": [
     "https://man7.org/linux/man-pages/man1/ps.1.html",
     "https://man7.org/linux/man-pages/man5/proc_loadavg.5.html"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.net.tcp-half-close",
+   "title": "TCP 반쪽 닫기(shutdown SHUT_WR)",
+   "en": "TCP Half-Close",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "네트워크",
+   "summary": "연결의 보내는 방향만 닫아 상대에게 FIN을 보내고, 받는 방향은 열어 두어 남은 응답을 계속 읽는 방식이다.",
+   "parent": "cs.net.close-wait-leak",
+   "related": [
+    "cs.net.tcp-reset"
+   ],
+   "aliases": [
+    "half-close",
+    "반쪽 닫힌 연결",
+    "half-closed connection",
+    "SHUT_WR"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man2/shutdown.2.html",
+    "https://www.rfc-editor.org/rfc/rfc9293"
+   ],
+   "domain": "cs"
+  },
+  {
+   "id": "cs.os.mt-safe",
+   "title": "MT-Safe(다중 스레드 안전) 표시",
+   "en": "MT-Safe Attribute",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "운영체제",
+   "summary": "다른 스레드가 도는 중에도 불러도 된다는 매뉴얼의 함수 속성 표시로, 여러 호출을 묶은 동작까지 원자적이라는 뜻은 아니다.",
+   "parent": "cs.os.thread-safe-functions",
+   "related": [
+    "cs.os.async-signal-safe"
+   ],
+   "aliases": [
+    "MT-Safe",
+    "MT-Unsafe 표시",
+    "스레드 안전성 속성",
+    "thread safety attribute"
+   ],
+   "refs": [
+    "https://man7.org/linux/man-pages/man7/attributes.7.html"
    ],
    "domain": "cs"
   },
@@ -46472,6 +46912,42 @@
    "domain": "be"
   },
   {
+   "id": "be.security.security-logging",
+   "title": "보안 이벤트 로깅과 경보 설계",
+   "en": "Security Event Logging and Alerting",
+   "kind": "topic",
+   "level": 4,
+   "importance": 1,
+   "group": "웹 보안",
+   "summary": "로그인 실패·권한 거부 같은 보안 사건을 빠짐없이 남기되 비밀값은 빼고, 수상한 흐름에 경보가 울리게 짜는 일이다.",
+   "objectives": [
+    "인증·인가 실패와 관리자 작업처럼 반드시 남길 보안 이벤트를 고를 수 있다",
+    "보안 이벤트 로그를 감사 기록·운영 로그와 따로 두고 읽기 권한을 좁혀야 하는 이유를 설명할 수 있다",
+    "로그 변조와 로그 주입을 막는 저장·인코딩 방법을 고를 수 있다",
+    "오탐을 줄이면서 공격 징후를 알리는 경보 기준을 근거와 함께 정할 수 있다"
+   ],
+   "prerequisites": [
+    "be.error.structured-logging",
+    "be.auth.authn-authz"
+   ],
+   "related": [
+    "be.error.structured-logging",
+    "be.security.logging-alerting-failures",
+    "ops.observe.symptom-alerting"
+   ],
+   "aliases": [
+    "보안 로깅",
+    "security logging",
+    "보안 이벤트 로그",
+    "A09 대응"
+   ],
+   "refs": [
+    "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+   ],
+   "domain": "be"
+  },
+  {
    "id": "be.auth.oauth2-social",
    "title": "OAuth2 소셜 로그인 구현",
    "en": "OAuth2 Social Login",
@@ -47353,6 +47829,77 @@
    "domain": "be"
   },
   {
+   "id": "be.security.open-redirect",
+   "title": "열린 리다이렉트 막기",
+   "en": "Preventing Open Redirects",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "웹 보안",
+   "summary": "로그인 후 이동처럼 사용자가 준 주소로 보내는 기능이 피싱 통로가 되지 않게 이동할 곳을 서버가 정하는 방법이다.",
+   "objectives": [
+    "next·returnUrl 같은 매개변수로 리다이렉트하는 코드에서 열린 리다이렉트 위험을 찾을 수 있다",
+    "서버 쪽 ID 매핑, 허용 목록, 같은 사이트 경로만 허용 중 상황에 맞는 방어를 골라 근거를 말할 수 있다",
+    "문자열 앞부분 비교처럼 우회되는 검사가 왜 위험한지 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "be.http.redirect",
+    "be.security.input-output"
+   ],
+   "related": [
+    "be.auth.redirect-uri",
+    "be.security.ssrf"
+   ],
+   "aliases": [
+    "오픈 리다이렉트",
+    "open redirect",
+    "unvalidated redirect",
+    "검증되지 않은 리다이렉트",
+    "returnUrl 검증"
+   ],
+   "refs": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.compression",
+   "title": "HTTP 응답 압축 설계",
+   "en": "HTTP Response Compression",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "HTTP",
+   "summary": "Accept-Encoding으로 협상해 gzip·Brotli로 응답을 줄이되 어떤 응답을 얼마나 압축할지 손익을 따져 정하는 일이다.",
+   "objectives": [
+    "Accept-Encoding·Content-Encoding·Vary가 함께 움직이는 협상 흐름으로 압축이 안 되는 원인을 찾을 수 있다",
+    "이미 압축된 파일과 작은 응답을 압축에서 빼야 하는 이유를 설명할 수 있다",
+    "GZipMiddleware의 최소 크기와 압축 수준을 압축 속도와 응답 크기의 손익으로 정할 수 있다"
+   ],
+   "prerequisites": [
+    "be.http.headers-body",
+    "be.fastapi.middleware"
+   ],
+   "related": [
+    "be.http.caching",
+    "be.http.header-compression"
+   ],
+   "aliases": [
+    "응답 압축",
+    "gzip 응답 압축",
+    "Brotli 응답 압축",
+    "GZipMiddleware",
+    "HTTP compression",
+    "Accept-Encoding"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression",
+    "https://fastapi.tiangolo.com/advanced/middleware/"
+   ],
+   "domain": "be"
+  },
+  {
    "id": "be.arch.reusable-starter",
    "title": "재사용 가능한 스타터킷 설계",
    "en": "Designing a Reusable Starter Kit",
@@ -48075,6 +48622,98 @@
    "aliases": [
     "테넌트",
     "Tenant"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.security.log-injection",
+   "title": "로그 주입",
+   "en": "Log Injection",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "웹 보안",
+   "summary": "입력에 줄바꿈 문자를 섞어 가짜 로그 줄을 만들거나 로그 도구를 속이는 공격이다.",
+   "parent": "be.security.security-logging",
+   "related": [
+    "be.security.response-splitting"
+   ],
+   "aliases": [
+    "log injection",
+    "로그 위조",
+    "log forging",
+    "CRLF 로그 주입"
+   ],
+   "refs": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.security.audit-trail",
+   "title": "감사 추적 기록",
+   "en": "Audit Trail",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "웹 보안",
+   "summary": "누가 언제 어떤 자료를 만들고 바꾸고 지웠는지를 지우거나 고칠 수 없게 남겨 두는 기록이다.",
+   "parent": "be.security.security-logging",
+   "aliases": [
+    "감사 로그",
+    "audit log",
+    "감사 기록",
+    "변경 이력 로그"
+   ],
+   "refs": [
+    "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.content-encoding",
+   "title": "Content-Encoding",
+   "en": "Content-Encoding",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "HTTP",
+   "summary": "응답 본문에 gzip·br 같은 어떤 압축을 걸었는지 알려 받는 쪽이 풀 수 있게 하는 HTTP 헤더다.",
+   "parent": "be.http.compression",
+   "related": [
+    "be.http.content-type"
+   ],
+   "aliases": [
+    "Content-Encoding 헤더",
+    "콘텐츠 인코딩",
+    "Content-Encoding: gzip",
+    "Content-Encoding: br"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.security.honeytoken",
+   "title": "허니토큰",
+   "en": "Honeytoken",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "웹 보안",
+   "summary": "정상 사용자는 절대 쓰지 않는 가짜 계정·키·자료를 심어 두고 누가 건드리면 바로 경보를 울리는 장치다.",
+   "parent": "be.security.security-logging",
+   "aliases": [
+    "honeytoken",
+    "허니 토큰",
+    "canary token",
+    "카나리 토큰",
+    "미끼 자격 증명"
+   ],
+   "refs": [
+    "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures"
    ],
    "domain": "be"
   },
@@ -71639,6 +72278,71 @@
    "domain": "fe"
   },
   {
+   "id": "fe.react.effect-dependencies",
+   "title": "Effect 의존성 줄이기와 무한 재실행 원인 찾기",
+   "en": "Removing Effect Dependencies",
+   "kind": "topic",
+   "level": 4,
+   "importance": 1,
+   "group": "React",
+   "summary": "린트를 끄지 않고 코드를 고쳐서 Effect가 너무 자주 다시 실행되거나 오래된 값을 읽는 문제를 없애는 방법이다.",
+   "objectives": [
+    "의존성 배열 경고를 끄면 오래된 값을 읽는 버그가 생기는 이유를 설명할 수 있다",
+    "Effect가 매 렌더마다 다시 실행될 때 객체·함수 의존성이 원인인지 찾아낼 수 있다",
+    "이벤트 핸들러로 옮기기·Effect 나누기·업데이터 함수·Effect Event 중 알맞은 고치는 방법을 고를 수 있다"
+   ],
+   "prerequisites": [
+    "fe.react.use-effect"
+   ],
+   "related": [
+    "fe.react.unnecessary-effects",
+    "fe.react.dependency-array"
+   ],
+   "aliases": [
+    "Effect 의존성 줄이기",
+    "useEffect 무한 루프",
+    "removing effect dependencies",
+    "Effect 의존성 경고"
+   ],
+   "refs": [
+    "https://react.dev/learn/removing-effect-dependencies"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.next.redirect-choice",
+   "title": "Next.js 리다이렉트 방식 고르기",
+   "en": "Choosing Redirects in Next.js",
+   "kind": "topic",
+   "level": 4,
+   "importance": 1,
+   "group": "Next.js",
+   "summary": "redirect 함수·useRouter·next.config의 redirects·Proxy 중 언제, 어디서, 어떤 상태 코드로 다른 주소로 보낼지 고르는 일이다.",
+   "objectives": [
+    "렌더링 전·렌더링 중·저장 후·클릭 뒤 중 리다이렉트가 일어날 시점에 맞는 API를 고를 수 있다",
+    "임시(307)·영구(308)·폼 제출 뒤(303) 리다이렉트를 구분해 고를 수 있다",
+    "try 블록 안에서 부른 redirect가 동작하지 않는 원인을 찾아 고칠 수 있다",
+    "리다이렉트가 많을 때 설정 파일과 Proxy 중 어느 쪽에 둘지 손익을 말할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.next.routes-layouts",
+    "fe.next.server-actions"
+   ],
+   "related": [
+    "fe.next.proxy-file",
+    "fe.next.auth-check-placement"
+   ],
+   "aliases": [
+    "Next.js 리다이렉트",
+    "Next.js redirect",
+    "Next.js 리디렉션"
+   ],
+   "refs": [
+    "https://nextjs.org/docs/app/guides/redirecting"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.internals.server-client-boundary",
    "title": "서버 컴포넌트와 클라이언트 컴포넌트 경계 정하기",
    "en": "Choosing the Server and Client Component Boundary",
@@ -72425,6 +73129,40 @@
    "domain": "fe"
   },
   {
+   "id": "fe.next.parallel-intercepting-routes",
+   "title": "병렬 라우트와 가로채기 라우트로 URL 있는 모달 만들기",
+   "en": "Parallel and Intercepting Routes",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "Next.js",
+   "summary": "@슬롯 폴더로 한 레이아웃에 여러 페이지를 함께 그리고, 다른 경로를 현재 화면 위에 띄워 공유·새로고침에도 버티는 모달을 만드는 Next.js 라우팅 방식이다.",
+   "objectives": [
+    "클라이언트 이동과 새로고침에서 슬롯이 다르게 그려지는 이유를 설명하고 default.js가 필요한 곳을 찾을 수 있다",
+    "가로채기 라우트와 병렬 라우트를 묶어 URL로 공유되는 모달을 설계할 수 있다",
+    "다른 페이지로 이동했는데 모달이 남아 있는 원인을 찾아 null을 돌려주는 슬롯 경로로 고칠 수 있다",
+    "역할별 조건부 슬롯도 모두 서버에서 실행된다는 점을 알고 권한 확인 위치를 정할 수 있다"
+   ],
+   "prerequisites": [
+    "fe.next.routes-layouts"
+   ],
+   "related": [
+    "fe.html.dialog-element",
+    "fe.next.auth-check-placement"
+   ],
+   "aliases": [
+    "병렬 라우트",
+    "parallel routes",
+    "라우트 모달",
+    "@modal 슬롯"
+   ],
+   "refs": [
+    "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.internals.service-worker-caching",
    "title": "서비스 워커 캐싱 전략 고르기",
    "en": "Choosing Service Worker Caching Strategies",
@@ -72567,6 +73305,28 @@
    ],
    "refs": [
     "https://www.typescriptlang.org/tsconfig/"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.next.redirect-function",
+   "title": "redirect와 permanentRedirect 함수",
+   "en": "redirect and permanentRedirect",
+   "kind": "term",
+   "level": 4,
+   "importance": 1,
+   "group": "Next.js",
+   "summary": "서버 컴포넌트·Server Action·Route Handler에서 오류를 던져 다른 주소로 보내는 Next.js 함수로, 임시면 307, 영구면 308을 쓴다.",
+   "parent": "fe.next.redirect-choice",
+   "aliases": [
+    "Next.js redirect 함수",
+    "permanentRedirect",
+    "next/navigation redirect",
+    "NEXT_REDIRECT"
+   ],
+   "refs": [
+    "https://nextjs.org/docs/app/api-reference/functions/redirect",
+    "https://nextjs.org/docs/app/guides/redirecting"
    ],
    "domain": "fe"
   },
@@ -73455,6 +74215,87 @@
    ],
    "refs": [
     "https://nextjs.org/docs/app/api-reference/config/next-config-js/serverExternalPackages"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.react.use-effect-event",
+   "title": "useEffectEvent(Effect Event)",
+   "en": "useEffectEvent",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "React",
+   "summary": "Effect 안에서 최신 props·상태를 읽되 그 값이 바뀌어도 Effect를 다시 실행하지 않게 떼어 낸 함수다.",
+   "parent": "fe.react.effect-dependencies",
+   "aliases": [
+    "Effect Event",
+    "이펙트 이벤트",
+    "useEffectEvent 훅"
+   ],
+   "refs": [
+    "https://react.dev/reference/react/useEffectEvent"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.next.intercepting-route",
+   "title": "가로채기 라우트((.)·(..) 폴더)",
+   "en": "Intercepting Route",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "Next.js",
+   "summary": "(.)·(..)·(...)를 붙인 폴더로 다른 경로를 현재 레이아웃 안에 띄우고, 직접 접속이나 새로고침 때는 원래 페이지를 그리게 하는 Next.js 규칙이다.",
+   "parent": "fe.next.parallel-intercepting-routes",
+   "aliases": [
+    "가로채기 라우트",
+    "인터셉팅 라우트",
+    "(.) 폴더",
+    "(..) 폴더"
+   ],
+   "refs": [
+    "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.next.default-file",
+   "title": "default.js(병렬 라우트 대체 화면)",
+   "en": "default.js",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "Next.js",
+   "summary": "새로고침처럼 전체 페이지를 다시 불러올 때 현재 URL과 맞지 않는 슬롯 자리에 대신 그리는 파일이다.",
+   "parent": "fe.next.parallel-intercepting-routes",
+   "aliases": [
+    "default.tsx",
+    "슬롯 기본 화면",
+    "병렬 라우트 default"
+   ],
+   "refs": [
+    "https://nextjs.org/docs/app/api-reference/file-conventions/default"
+   ],
+   "domain": "fe"
+  },
+  {
+   "id": "fe.next.config-redirects",
+   "title": "next.config의 redirects 설정",
+   "en": "redirects in next.config.js",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "Next.js",
+   "summary": "미리 아는 옛 주소를 새 주소로 보내도록 next.config에 source·destination·permanent를 적어 두는 설정으로, Proxy보다 먼저 실행된다.",
+   "parent": "fe.next.redirect-choice",
+   "aliases": [
+    "next.config redirects",
+    "next.config 리다이렉트"
+   ],
+   "refs": [
+    "https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects",
+    "https://nextjs.org/docs/app/guides/redirecting"
    ],
    "domain": "fe"
   },
@@ -85669,6 +86510,118 @@
    "domain": "llm"
   },
   {
+   "id": "llm.tools.remote-mcp-api",
+   "title": "API 요청에서 원격 MCP 서버 도구 쓰기: 허용 도구와 승인 설계",
+   "en": "Using Remote MCP Servers from LLM APIs",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "도구 호출",
+   "summary": "MCP 클라이언트를 직접 만들지 않고 API 요청에 원격 MCP 서버를 붙일 때, 어떤 도구를 열고 어떤 호출에 사람 승인을 거칠지 정하는 설계다.",
+   "objectives": [
+    "허용 목록과 거부 목록 중 무엇으로 서버 도구를 좁힐지 읽기 전용·쓰기 도구의 위험을 근거로 고를 수 있다",
+    "민감한 도구 호출에 승인 단계를 두고 승인 요청과 응답을 다음 요청으로 이어 보내는 흐름을 설계할 수 있다",
+    "로컬 stdio 서버가 붙지 않거나 도구 목록이 대화 중 바뀌는 문제의 원인을 전송 방식과 목록 고정 여부로 찾을 수 있다",
+    "MCP 서버로 넘어간 데이터는 그 서버의 보존 정책을 따른다는 점을 보고 연결할 서버를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "llm.tools.function-calling",
+    "llm.security.prompt-injection"
+   ],
+   "related": [
+    "rag.agent.mcp-connect",
+    "ax.security.third-party-mcp-risks"
+   ],
+   "aliases": [
+    "Claude MCP connector",
+    "원격 MCP 도구",
+    "remote MCP tool",
+    "mcp_servers 파라미터"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+    "https://developers.openai.com/api/docs/guides/tools-connectors-mcp"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.api.vision-resize-coordinates",
+   "title": "이미지 입력의 축소와 좌표 어긋남 진단",
+   "en": "Diagnosing Image Downscaling and Coordinate Drift in Vision Inputs",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "LLM API",
+   "summary": "API가 큰 이미지를 몰래 줄이고 덧대는 규칙을 알고 미리 크기를 맞추거나 좌표를 되돌려, 비전 입력의 비용과 위치 정확도를 함께 잡는 설계다.",
+   "objectives": [
+    "모델이 돌려준 상자 좌표가 원본과 어긋나는 원인을 서버 쪽 축소와 패딩으로 설명하고 바로잡을 수 있다",
+    "미리 줄여 보내기와 받은 좌표 되돌리기 중 이미지 출처를 바꿀 수 있는지를 근거로 고를 수 있다",
+    "해상도 등급이나 상세도 설정을 바꿀 때 늘어나는 이미지 토큰 비용과 작은 글자 인식 정확도를 저울질할 수 있다",
+    "이미지 수가 많은 요청이나 지나치게 큰 이미지가 거부되는 오류를 읽고 원인을 찾을 수 있다"
+   ],
+   "prerequisites": [
+    "llm.api.vision-input"
+   ],
+   "related": [
+    "llm.api.visual-token",
+    "llm.internals.vlm-internals"
+   ],
+   "aliases": [
+    "이미지 좌표 어긋남",
+    "비전 좌표 보정",
+    "vision coordinates",
+    "이미지 자동 축소"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates",
+    "https://platform.claude.com/docs/en/build-with-claude/vision",
+    "https://developers.openai.com/api/docs/guides/images-vision"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.api.skills-in-messages",
+   "title": "Messages API에서 에이전트 스킬 운영하기: 버전·컨테이너·격리",
+   "en": "Running Agent Skills Through the Claude Messages API",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "LLM API",
+   "summary": "API 요청에 스킬을 실어 문서 생성 같은 일을 맡길 때, 스킬 버전을 고정할지와 실행 컨테이너를 어떻게 이어 쓸지, 여러 고객을 어떻게 나눌지 정하는 운영 설계다.",
+   "objectives": [
+    "운영 환경에서 스킬 버전을 latest로 둘지 특정 버전으로 고정할지 안정성과 갱신 부담을 근거로 고를 수 있다",
+    "pause_turn으로 멈춘 응답이나 다음 턴에서 앞서 만든 파일이 사라지는 원인을 컨테이너 id 누락으로 찾아 고칠 수 있다",
+    "스킬이 만든 파일을 Files API로 내려받는 흐름을 코드 실행 도구 결과와 이어 설계할 수 있다",
+    "커스텀 스킬이 작업 공간 전체에 열린다는 점을 보고 여러 고객을 쓰는 서비스에서 작업 공간을 나눌 수 있다"
+   ],
+   "prerequisites": [
+    "llm.tools.function-calling",
+    "rag.basics.agent-skills-idea"
+   ],
+   "related": [
+    "ax.coding.skills",
+    "llm.tools.code-execution-tool",
+    "llm.api.files-api"
+   ],
+   "aliases": [
+    "Skills API",
+    "API 스킬",
+    "container.skills",
+    "커스텀 스킬 업로드",
+    "skill_id"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
    "id": "llm.basics.hub-model-load-errors",
    "title": "Hub 모델 불러오기와 추론 오류 읽기",
    "en": "Debugging Hub Model Loading and Pipeline Errors",
@@ -87351,6 +88304,118 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-15",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.tools.mcp-toolset",
+   "title": "mcp_toolset(Claude MCP 도구 묶음 설정)",
+   "en": "Claude MCP Toolset",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "도구 호출",
+   "summary": "Claude 요청의 tools 배열에서 MCP 서버 하나에 딸린 도구를 켜고 끄며 기본값과 도구별 설정을 겹쳐 정하는 항목이다.",
+   "parent": "llm.tools.remote-mcp-api",
+   "aliases": [
+    "MCPToolset",
+    "mcp_toolset 설정",
+    "MCP 도구 묶음"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.tools.mcp-approval-request",
+   "title": "MCP 승인 요청(OpenAI mcp_approval_request)",
+   "en": "MCP Approval Request",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "도구 호출",
+   "summary": "OpenAI가 원격 MCP 도구에 데이터를 보내기 전에 돌려주는 항목으로, 앱이 승인 응답을 다음 요청에 넣어야 그 호출 하나가 실행된다.",
+   "parent": "llm.tools.remote-mcp-api",
+   "aliases": [
+    "mcp_approval_request",
+    "mcp_approval_response",
+    "require_approval"
+   ],
+   "refs": [
+    "https://developers.openai.com/api/docs/guides/tools-connectors-mcp"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.api.oversized-image-error",
+   "title": "oversized_image 설정(이미지 축소 대신 오류 받기)",
+   "en": "oversized_image Transformation Setting",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM API",
+   "summary": "Claude 이미지 블록의 transformations에 넣어, 모델 한도를 넘는 이미지를 조용히 줄이지 않고 줄일 목표 크기를 알려 주는 400 오류로 돌려받게 하는 설정이다.",
+   "parent": "llm.api.vision-resize-coordinates",
+   "aliases": [
+    "oversized_image",
+    "oversized_image error",
+    "이미지 자동 축소 끄기"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.api.image-detail-level",
+   "title": "이미지 상세도(OpenAI detail 파라미터)",
+   "en": "Image Detail Level",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM API",
+   "summary": "OpenAI 이미지 입력에서 low·high·original·auto로 처리 해상도를 골라 이미지 토큰 비용과 작은 글자·물체 인식 정확도를 맞바꾸는 설정이다.",
+   "parent": "llm.api.vision-resize-coordinates",
+   "aliases": [
+    "OpenAI detail 파라미터",
+    "image detail",
+    "detail: low",
+    "detail original"
+   ],
+   "refs": [
+    "https://developers.openai.com/api/docs/guides/images-vision"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
+   "domain": "llm"
+  },
+  {
+   "id": "llm.api.skill-version-pinning",
+   "title": "스킬 버전 고정(skill version)",
+   "en": "Skill Version Pinning",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM API",
+   "summary": "API 요청의 스킬 항목에 latest 대신 날짜나 버전 id를 적어, 스킬이 새 판으로 바뀌어도 운영 중인 동작이 그대로 유지되게 하는 방법이다.",
+   "parent": "llm.api.skills-in-messages",
+   "aliases": [
+    "스킬 버전 고정",
+    "skill version pinning",
+    "skver 버전 id",
+    "스킬 latest 버전"
+   ],
+   "refs": [
+    "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-16",
    "domain": "llm"
   },
   {

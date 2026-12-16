@@ -8050,6 +8050,41 @@
     "checked_at": "2026-11-03"
   },
   {
+    "id": "be.security.security-logging",
+    "title": "보안 이벤트 로깅과 경보 설계",
+    "en": "Security Event Logging and Alerting",
+    "kind": "topic",
+    "level": 4,
+    "importance": 1,
+    "group": "웹 보안",
+    "summary": "로그인 실패·권한 거부 같은 보안 사건을 빠짐없이 남기되 비밀값은 빼고, 수상한 흐름에 경보가 울리게 짜는 일이다.",
+    "objectives": [
+      "인증·인가 실패와 관리자 작업처럼 반드시 남길 보안 이벤트를 고를 수 있다",
+      "보안 이벤트 로그를 감사 기록·운영 로그와 따로 두고 읽기 권한을 좁혀야 하는 이유를 설명할 수 있다",
+      "로그 변조와 로그 주입을 막는 저장·인코딩 방법을 고를 수 있다",
+      "오탐을 줄이면서 공격 징후를 알리는 경보 기준을 근거와 함께 정할 수 있다"
+    ],
+    "prerequisites": [
+      "be.error.structured-logging",
+      "be.auth.authn-authz"
+    ],
+    "related": [
+      "be.error.structured-logging",
+      "be.security.logging-alerting-failures",
+      "ops.observe.symptom-alerting"
+    ],
+    "aliases": [
+      "보안 로깅",
+      "security logging",
+      "보안 이벤트 로그",
+      "A09 대응"
+    ],
+    "refs": [
+      "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+    ]
+  },
+  {
     "id": "be.auth.oauth2-social",
     "title": "OAuth2 소셜 로그인 구현",
     "en": "OAuth2 Social Login",
@@ -8903,6 +8938,75 @@
     ]
   },
   {
+    "id": "be.security.open-redirect",
+    "title": "열린 리다이렉트 막기",
+    "en": "Preventing Open Redirects",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "로그인 후 이동처럼 사용자가 준 주소로 보내는 기능이 피싱 통로가 되지 않게 이동할 곳을 서버가 정하는 방법이다.",
+    "objectives": [
+      "next·returnUrl 같은 매개변수로 리다이렉트하는 코드에서 열린 리다이렉트 위험을 찾을 수 있다",
+      "서버 쪽 ID 매핑, 허용 목록, 같은 사이트 경로만 허용 중 상황에 맞는 방어를 골라 근거를 말할 수 있다",
+      "문자열 앞부분 비교처럼 우회되는 검사가 왜 위험한지 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "be.http.redirect",
+      "be.security.input-output"
+    ],
+    "related": [
+      "be.auth.redirect-uri",
+      "be.security.ssrf"
+    ],
+    "aliases": [
+      "오픈 리다이렉트",
+      "open redirect",
+      "unvalidated redirect",
+      "검증되지 않은 리다이렉트",
+      "returnUrl 검증"
+    ],
+    "refs": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections"
+    ]
+  },
+  {
+    "id": "be.http.compression",
+    "title": "HTTP 응답 압축 설계",
+    "en": "HTTP Response Compression",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "HTTP",
+    "summary": "Accept-Encoding으로 협상해 gzip·Brotli로 응답을 줄이되 어떤 응답을 얼마나 압축할지 손익을 따져 정하는 일이다.",
+    "objectives": [
+      "Accept-Encoding·Content-Encoding·Vary가 함께 움직이는 협상 흐름으로 압축이 안 되는 원인을 찾을 수 있다",
+      "이미 압축된 파일과 작은 응답을 압축에서 빼야 하는 이유를 설명할 수 있다",
+      "GZipMiddleware의 최소 크기와 압축 수준을 압축 속도와 응답 크기의 손익으로 정할 수 있다"
+    ],
+    "prerequisites": [
+      "be.http.headers-body",
+      "be.fastapi.middleware"
+    ],
+    "related": [
+      "be.http.caching",
+      "be.http.header-compression"
+    ],
+    "aliases": [
+      "응답 압축",
+      "gzip 응답 압축",
+      "Brotli 응답 압축",
+      "GZipMiddleware",
+      "HTTP compression",
+      "Accept-Encoding"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression",
+      "https://fastapi.tiangolo.com/advanced/middleware/"
+    ]
+  },
+  {
     "id": "be.arch.reusable-starter",
     "title": "재사용 가능한 스타터킷 설계",
     "en": "Designing a Reusable Starter Kit",
@@ -9585,6 +9689,94 @@
     "aliases": [
       "테넌트",
       "Tenant"
+    ]
+  },
+  {
+    "id": "be.security.log-injection",
+    "title": "로그 주입",
+    "en": "Log Injection",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "입력에 줄바꿈 문자를 섞어 가짜 로그 줄을 만들거나 로그 도구를 속이는 공격이다.",
+    "parent": "be.security.security-logging",
+    "related": [
+      "be.security.response-splitting"
+    ],
+    "aliases": [
+      "log injection",
+      "로그 위조",
+      "log forging",
+      "CRLF 로그 주입"
+    ],
+    "refs": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "id": "be.security.audit-trail",
+    "title": "감사 추적 기록",
+    "en": "Audit Trail",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "누가 언제 어떤 자료를 만들고 바꾸고 지웠는지를 지우거나 고칠 수 없게 남겨 두는 기록이다.",
+    "parent": "be.security.security-logging",
+    "aliases": [
+      "감사 로그",
+      "audit log",
+      "감사 기록",
+      "변경 이력 로그"
+    ],
+    "refs": [
+      "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "id": "be.http.content-encoding",
+    "title": "Content-Encoding",
+    "en": "Content-Encoding",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "HTTP",
+    "summary": "응답 본문에 gzip·br 같은 어떤 압축을 걸었는지 알려 받는 쪽이 풀 수 있게 하는 HTTP 헤더다.",
+    "parent": "be.http.compression",
+    "related": [
+      "be.http.content-type"
+    ],
+    "aliases": [
+      "Content-Encoding 헤더",
+      "콘텐츠 인코딩",
+      "Content-Encoding: gzip",
+      "Content-Encoding: br"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding"
+    ]
+  },
+  {
+    "id": "be.security.honeytoken",
+    "title": "허니토큰",
+    "en": "Honeytoken",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "웹 보안",
+    "summary": "정상 사용자는 절대 쓰지 않는 가짜 계정·키·자료를 심어 두고 누가 건드리면 바로 경보를 울리는 장치다.",
+    "parent": "be.security.security-logging",
+    "aliases": [
+      "honeytoken",
+      "허니 토큰",
+      "canary token",
+      "카나리 토큰",
+      "미끼 자격 증명"
+    ],
+    "refs": [
+      "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures"
     ]
   },
   {
