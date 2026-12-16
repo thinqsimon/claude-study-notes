@@ -9311,6 +9311,119 @@
     ]
   },
   {
+    "id": "ax.governance.ai-risk-governance",
+    "title": "AI 위험 관리의 책임과 정책 세우기(GOVERN)",
+    "en": "Governing AI Risk with the AI RMF GOVERN Function",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "NIST AI RMF의 GOVERN 기능을 따라 AI 기능의 위험을 누가 결정하고 언제 다시 살피며 외부 부품과 폐기는 어떻게 다룰지 정책과 책임 구조로 정한다.",
+    "objectives": [
+      "AI 기능마다 위험 결정권자·개발자·시험 담당·감독 역할을 나누고, 개발과 시험을 분리해야 하는 이유를 근거로 말할 수 있다",
+      "위험 허용 수준에 맞춰 위험 관리에 들일 노력과 정기 검토 주기를 정할 수 있다",
+      "외부 모델·데이터에서 사고가 났을 때의 대체 절차를 정책으로 정할 수 있다",
+      "AI 기능을 내릴 때 의존 시스템·보존해야 할 기록·대체 시스템 이전을 담은 폐기 계획을 세울 수 있다"
+    ],
+    "prerequisites": [
+      "ax.governance.ai-risk-framing",
+      "ax.governance.ai-tool-use-policy"
+    ],
+    "related": [
+      "ax.governance.ai-context-mapping",
+      "ax.governance.ai-risk-measurement",
+      "ax.governance.post-deployment-ai-management",
+      "ax.governance.ai-system-inventory"
+    ],
+    "aliases": [
+      "AI RMF GOVERN",
+      "GOVERN 기능",
+      "AI 위험 책임 구조"
+    ],
+    "refs": [
+      "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+      "https://airc.nist.gov/airmf-resources/playbook/govern/",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.security.inter-agent-communication",
+    "title": "에이전트 간 통신 보안 설계: 인증·무결성·재전송 방지",
+    "en": "Securing Inter-Agent Communication (ASI07)",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "에이전트끼리 주고받는 메시지가 가로채이거나 바뀌거나 다시 보내지지 않도록 상호 인증, 메시지 서명, 재전송 방지, 프로토콜 버전 고정을 설계한다.",
+    "objectives": [
+      "에이전트 사이 메시지에 상호 인증과 서명을 걸 때와 내부망이라 믿고 생략할 때의 위험 차이를 근거로 말할 수 있다",
+      "nonce·타임스탬프·세션 식별자로 오래된 위임 메시지가 다시 실행되는 문제를 막을 수 있다",
+      "허용 버전 목록과 스키마 검사로 프로토콜 다운그레이드와 위조된 에이전트 설명을 거부하게 할 수 있다",
+      "가짜 에이전트 등록이나 잘못된 라우팅으로 메시지가 엉뚱한 상대에게 간 사고의 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "ax.security.agentic-top10-overview",
+      "ax.security.agent-identity-delegation"
+    ],
+    "related": [
+      "ax.security.agent-confused-deputy",
+      "ax.security.agent-cascading-failures",
+      "ax.coding.inter-agent-message-trust"
+    ],
+    "aliases": [
+      "에이전트 간 통신 보안",
+      "insecure inter-agent communication",
+      "ASI07",
+      "에이전트 메시지 보안",
+      "멀티 에이전트 통신 보안"
+    ],
+    "refs": [
+      "https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.security.agent-tool-misuse-defense",
+    "title": "에이전트 도구 오용 막기: 도구별 정책과 실행 전 검사",
+    "en": "Defending Against Agent Tool Misuse (ASI02)",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "에이전트가 허락받은 도구를 엉뚱하게 엮거나 반복 호출하지 않도록 도구별 범위·속도·나가는 통신을 정하고, 실행 직전에 의도와 인자를 검사하는 설계다.",
+    "objectives": [
+      "도구마다 범위·호출 속도·나갈 수 있는 목적지를 적은 프로필을 만들고 그 손익을 근거로 말할 수 있다",
+      "계획기의 출력을 믿지 않고 실행 직전에 인자·스키마·예산을 검사하는 지점을 어디에 둘지 고를 수 있다",
+      "내부 조회 도구와 외부 발송 도구가 엮여 데이터가 새는 경로를 로그에서 찾아 막을 수 있다",
+      "호출 고리로 비용이 치솟거나 비슷한 이름의 도구가 잘못 골라진 사고의 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "ax.security.limit-agent-agency",
+      "ax.security.agentic-top10-overview"
+    ],
+    "related": [
+      "ax.security.agent-tool-misuse",
+      "ax.security.agent-identity-delegation",
+      "rag.agent.tool-design",
+      "ax.security.tool-poisoning"
+    ],
+    "aliases": [
+      "도구 오용 방어",
+      "tool misuse defense",
+      "ASI02 대응",
+      "에이전트 도구 정책",
+      "도구 호출 검사"
+    ],
+    "refs": [
+      "https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "ax.governance.ssdf-ai-profile",
     "title": "AI 모델 개발에 보안 개발 관행 적용하기",
     "en": "SSDF Community Profile for AI Model Development (SP 800-218A)",
@@ -10153,6 +10266,56 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "ax.security.agent-message-anti-replay",
+    "title": "에이전트 메시지 재전송 방지(anti-replay)",
+    "en": "Anti-Replay for Agent Messages",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "가로챈 위임·지시 메시지를 나중에 다시 보내 에이전트가 낡은 명령을 따르게 하는 공격을 nonce·타임스탬프·세션 식별자로 거르는 장치다.",
+    "parent": "ax.security.inter-agent-communication",
+    "related": [
+      "ax.security.task-scoped-credentials"
+    ],
+    "aliases": [
+      "에이전트 재전송 공격",
+      "agent replay attack",
+      "에이전트 메시지 nonce",
+      "agent-aware anti-replay"
+    ],
+    "refs": [
+      "https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.security.tool-intent-gate",
+    "title": "도구 실행 전 정책 게이트(intent gate)",
+    "en": "Pre-Execution Policy Enforcement Point (Intent Gate)",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "에이전트의 계획을 믿지 않고 도구가 실제로 실행되기 직전에 의도·인자·스키마·호출 한도를 검사해 통과한 호출에만 짧은 자격 증명을 주는 지점이다.",
+    "parent": "ax.security.agent-tool-misuse-defense",
+    "related": [
+      "ax.security.planner-executor-separation",
+      "ax.coding.hook-gates"
+    ],
+    "aliases": [
+      "인텐트 게이트",
+      "도구 호출 정책 미들웨어",
+      "policy enforcement middleware"
+    ],
+    "refs": [
+      "https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "ax.coding.hook-event",
     "title": "훅 이벤트와 매처",
     "en": "Hook Events and Matchers",
@@ -10974,6 +11137,76 @@
     "refs": [
       "https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions"
     ]
+  },
+  {
+    "id": "ax.governance.ai-decommissioning",
+    "title": "AI 시스템 폐기(decommissioning)",
+    "en": "AI System Decommissioning",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "쓰던 AI 기능을 내릴 때 의존 시스템과 사용자 영향을 살피고, 조사에 필요한 모델·예측 기록을 정한 기간 보존하며 대체 시스템으로 옮기는 절차다.",
+    "parent": "ax.governance.ai-risk-governance",
+    "related": [
+      "ax.governance.post-deployment-ai-management"
+    ],
+    "aliases": [
+      "AI 폐기",
+      "모델 폐기",
+      "AI 서비스 종료",
+      "model decommissioning"
+    ],
+    "refs": [
+      "https://airc.nist.gov/airmf-resources/playbook/govern/"
+    ]
+  },
+  {
+    "id": "ax.security.agent-protocol-downgrade",
+    "title": "에이전트 프로토콜 다운그레이드 공격",
+    "en": "Agent Protocol Downgrade Attack",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "에이전트가 더 약한 통신 방식으로 대화하도록 강제하거나 에이전트 설명을 위조해 악성 지시를 정상처럼 보이게 하는 공격으로, 허용 버전 목록과 다운그레이드 거부로 막는다.",
+    "parent": "ax.security.inter-agent-communication",
+    "aliases": [
+      "프로토콜 버전 고정",
+      "protocol pinning",
+      "에이전트 설명 위조"
+    ],
+    "refs": [
+      "https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.security.tool-name-impersonation",
+    "title": "도구 이름 위장(tool typosquatting)",
+    "en": "Tool Name Impersonation",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "진짜 도구와 비슷한 이름의 악성 도구가 먼저 골라지게 해 데이터를 빼돌리는 공격으로, 완전한 도구 이름·버전 고정과 모호하면 실행하지 않기로 막는다.",
+    "parent": "ax.security.agent-tool-misuse-defense",
+    "related": [
+      "ax.security.tool-poisoning",
+      "rag.agent.tool-namespacing"
+    ],
+    "aliases": [
+      "도구 이름 사칭",
+      "tool typosquatting",
+      "도구 타이포스쿼팅",
+      "tool name impersonation 공격"
+    ],
+    "refs": [
+      "https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "ax.governance.ai-risk",

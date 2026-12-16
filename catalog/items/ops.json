@@ -8501,6 +8501,109 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "ops.docker.image-vulnerability-scanning",
+    "title": "Docker Scout로 이미지 취약점 분석과 정책 검사",
+    "en": "Image Vulnerability Analysis and Policy Checks with Docker Scout",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "이미지의 구성 목록을 취약점 자료와 맞춰 보고, 기본 이미지 교체와 정책 검사로 배포 전에 위험을 줄이는 방법이다.",
+    "objectives": [
+      "취약점 분석 결과에서 고칠 수 있는 높은 심각도 항목과 기본 이미지에서 온 항목을 가려 무엇부터 고칠지 정할 수 있다",
+      "quickview가 보여 주는 기본 이미지 갱신 효과를 근거로 기본 이미지를 바꿀지 판단할 수 있다",
+      "루트 사용자 실행·오래된 기본 이미지·증명 누락 같은 정책 위반을 정책 평가로 찾아 배포 전에 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "ops.docker.build-tag-push",
+      "ops.docker.dockerfile-instructions"
+    ],
+    "related": [
+      "be.security.supply-chain",
+      "ops.ci.artifact-attestations"
+    ],
+    "aliases": [
+      "Docker Scout",
+      "docker scout cves",
+      "docker scout quickview",
+      "이미지 취약점 스캔",
+      "컨테이너 이미지 취약점 분석"
+    ],
+    "refs": [
+      "https://docs.docker.com/scout/",
+      "https://docs.docker.com/scout/image-analysis/",
+      "https://docs.docker.com/scout/policy/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ops.k8s.logging-architecture",
+    "title": "Kubernetes 로그 구조: 노드 로그와 클러스터 수집 방식",
+    "en": "Kubernetes Logging Architecture",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "컨테이너 로그가 노드에 쌓이고 회전되는 방식을 알고, 노드 에이전트·사이드카·앱 직접 전송 중 수집 방식을 고른다.",
+    "objectives": [
+      "kubectl logs로 오래된 로그나 축출된 파드의 로그가 보이지 않는 이유를 노드 로그 회전과 보관 방식으로 설명할 수 있다",
+      "노드 에이전트(DaemonSet)·스트리밍 사이드카·에이전트 사이드카·앱 직접 전송의 자원 비용과 kubectl logs 사용 가능 여부를 비교해 고를 수 있다",
+      "파일에만 로그를 쓰는 앱을 표준 출력으로 바꿀지 사이드카를 붙일지 노드 저장 공간을 근거로 정할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.basics",
+      "ops.k8s.kubectl-logs"
+    ],
+    "related": [
+      "ops.docker.logging-driver-design",
+      "ops.k8s.sidecar-container"
+    ],
+    "aliases": [
+      "쿠버네티스 로그 수집",
+      "Kubernetes logging architecture",
+      "클러스터 수준 로깅",
+      "노드 로깅 에이전트",
+      "로깅 사이드카"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/cluster-administration/logging/"
+    ]
+  },
+  {
+    "id": "ops.k8s.image-pull-design",
+    "title": "이미지 가져오기 정책과 비공개 레지스트리 인증",
+    "en": "Image Pull Policy and Private Registry Credentials",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "태그·다이제스트·imagePullPolicy 조합과 레지스트리 인증 방식을 골라 파드마다 다른 버전이 뜨거나 이미지를 못 받는 문제를 막는다.",
+    "objectives": [
+      "가변 태그를 쓸 때 파드마다 다른 이미지가 뜰 수 있는 이유를 설명하고 태그와 다이제스트 고정 중 하나를 근거를 들어 고를 수 있다",
+      "imagePullPolicy 기본값이 정해지는 규칙과 Always·IfNotPresent·Never의 동작 차이로 이미지가 갱신되지 않는 원인을 찾을 수 있다",
+      "파드별 imagePullSecrets·서비스 어카운트·노드 설정·kubelet 자격 증명 공급자 가운데 레지스트리 인증 방식을 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.basics",
+      "ops.docker.build-tag-push"
+    ],
+    "related": [
+      "ops.k8s.debug-pod-failures",
+      "ops.docker.image-tag"
+    ],
+    "aliases": [
+      "쿠버네티스 이미지 풀",
+      "Kubernetes image pull",
+      "쿠버네티스 비공개 레지스트리 인증",
+      "Kubernetes private registry",
+      "이미지 다이제스트 고정"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/containers/images/"
+    ]
+  },
+  {
     "id": "ops.network.edge-waf",
     "title": "웹 방화벽(WAF)과 오탐 분석",
     "en": "WAF Rules and False Positives",
@@ -9578,6 +9681,96 @@
     ]
   },
   {
+    "id": "ops.docker.build-attestations",
+    "title": "빌드 증명: SBOM과 provenance",
+    "en": "Build Attestations (SBOM and Provenance)",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "BuildKit이 빌드 때 이미지에 붙이는 메타데이터로, 들어 있는 패키지 목록(SBOM)과 빌드 과정(provenance)을 이미지 인덱스에 함께 저장한다.",
+    "parent": "ops.docker.image-vulnerability-scanning",
+    "related": [
+      "ops.ci.artifact-attestations"
+    ],
+    "aliases": [
+      "docker buildx --sbom",
+      "--provenance=mode=max",
+      "SBOM 증명",
+      "provenance 증명",
+      "이미지 빌드 증명"
+    ],
+    "refs": [
+      "https://docs.docker.com/build/metadata/attestations/"
+    ]
+  },
+  {
+    "id": "ops.k8s.container-log-rotation",
+    "title": "kubelet 컨테이너 로그 회전(containerLogMaxSize)",
+    "en": "Kubelet Container Log Rotation",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "kubelet이 컨테이너 로그 파일을 정한 크기와 개수로 돌리는 설정으로, kubectl logs는 가장 최근 파일만 읽는다.",
+    "parent": "ops.k8s.logging-architecture",
+    "related": [
+      "ops.docker.json-file-max-size"
+    ],
+    "aliases": [
+      "containerLogMaxSize",
+      "containerLogMaxFiles",
+      "쿠버네티스 로그 회전",
+      "kubelet log rotation"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/cluster-administration/logging/"
+    ]
+  },
+  {
+    "id": "ops.k8s.image-pull-policy",
+    "title": "이미지 풀 정책(imagePullPolicy)",
+    "en": "imagePullPolicy",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "컨테이너를 시작할 때 레지스트리에서 이미지를 다시 받을지 정하는 필드로, 생략하면 태그와 다이제스트에 따라 기본값이 정해진다.",
+    "parent": "ops.k8s.image-pull-design",
+    "aliases": [
+      "이미지 풀 정책",
+      "imagePullPolicy: Always",
+      "IfNotPresent",
+      "image pull policy"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/containers/images/"
+    ]
+  },
+  {
+    "id": "ops.k8s.image-pull-secrets",
+    "title": "imagePullSecrets",
+    "en": "imagePullSecrets",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "비공개 레지스트리 자격 증명을 담은 docker-registry 형식 Secret을 파드나 서비스 어카운트에 연결해 이미지를 받게 하는 필드다.",
+    "parent": "ops.k8s.image-pull-design",
+    "related": [
+      "ops.k8s.imagepullbackoff"
+    ],
+    "aliases": [
+      "이미지 풀 시크릿",
+      "kubectl create secret docker-registry",
+      "레지스트리 인증 시크릿",
+      "dockerconfigjson"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/containers/images/"
+    ]
+  },
+  {
     "id": "ops.linux.flock",
     "title": "파일 잠금(flock)으로 동시 실행 막기",
     "en": "flock: File Locking Against Concurrent Runs",
@@ -10113,6 +10306,28 @@
     "refs": [
       "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
     ]
+  },
+  {
+    "id": "ops.docker.scout-policy",
+    "title": "Docker Scout 정책 평가(docker scout policy)",
+    "en": "Docker Scout Policy Evaluation",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Docker",
+    "summary": "이미지의 SBOM과 취약점 자료를 정해 둔 정책(심각도·라이선스·기본 이미지·루트 사용자 등)에 대어 통과 여부를 내는 검사다.",
+    "parent": "ops.docker.image-vulnerability-scanning",
+    "aliases": [
+      "docker scout policy",
+      "Scout 정책",
+      "이미지 정책 검사",
+      "Default Non-Root User 정책"
+    ],
+    "refs": [
+      "https://docs.docker.com/scout/policy/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "ops.k8s.api-watch-consistency",

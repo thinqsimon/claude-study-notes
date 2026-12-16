@@ -9014,6 +9014,83 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "llm.security.keyless-auth-choice",
+    "title": "키 없는 Claude API 인증: 워크로드 ID 연동과 앱 증명",
+    "en": "Choosing Keyless Authentication for the Claude API",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 보안",
+    "summary": "코드가 도는 곳에 따라 오래 사는 API 키 대신 짧게 사는 토큰을 받는 방식을 골라, 새거나 버려진 키로 생기는 위험을 줄이는 설계다.",
+    "objectives": [
+      "개인 컴퓨터·CI·서버·iOS·macOS 앱마다 CLI 로그인·워크로드 ID 연동·App Attest·개발자 API 키 중 무엇이 맞는지 근거를 들어 고를 수 있다",
+      "워크로드 ID 연동이 신원 제공자의 JWT를 짧은 토큰으로 바꾸는 흐름과 그 보안이 신원 제공자에 기대는 한계를 설명할 수 있다",
+      "환경 변수 ANTHROPIC_API_KEY가 남아 있어 연동 토큰 대신 키가 쓰이는 원인을 찾고 무중단으로 키를 걷어 낼 수 있다",
+      "브라우저나 앱에 키를 넣지 않고 백엔드나 앱 증명을 거쳐 호출하도록 구조를 정할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.api.api-key-create"
+    ],
+    "related": [
+      "llm.api.service-account-key",
+      "llm.api.browser-direct-access",
+      "llm.security.abuse-prevention"
+    ],
+    "aliases": [
+      "Claude 워크로드 ID 연동",
+      "Claude Workload Identity Federation",
+      "Claude App Attest",
+      "Claude API 인증 방식",
+      "Claude 키 없는 인증"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/manage-claude/authentication",
+      "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+      "https://platform.claude.com/docs/en/manage-claude/app-attest"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.tools.tool-context-strategy",
+    "title": "도구가 많은 에이전트의 컨텍스트 부담 줄이기 방법 고르기",
+    "en": "Choosing How to Manage Tool Context",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "도구 호출",
+    "summary": "도구 정의와 쌓인 도구 결과 중 어디서 토큰이 새는지 찾아 도구 검색·프로그램 방식 호출·프롬프트 캐싱·컨텍스트 편집을 골라 조합하는 설계다.",
+    "objectives": [
+      "요청의 토큰이 도구 정의·도구 결과 왕복·지난 결과 중 어디에 쌓이는지 측정해 원인을 짚을 수 있다",
+      "도구 검색·프로그램 방식 도구 호출·프롬프트 캐싱·컨텍스트 편집이 각각 줄이는 것을 구분해 상황에 맞는 방법을 고를 수 있다",
+      "캐싱은 토큰 수가 아니라 비용을 줄인다는 점을 들어 컨텍스트 창 초과 문제에 맞는 방법인지 판단할 수 있다",
+      "에이전트가 커지는 단계에 따라 방법을 더해 가는 순서를 근거를 들어 정할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.tools.function-calling",
+      "llm.internals.context-management"
+    ],
+    "related": [
+      "llm.tools.tool-search-tradeoffs",
+      "llm.tools.programmatic-calling-tradeoffs",
+      "llm.internals.prompt-caching",
+      "llm.api.agent-token-budget"
+    ],
+    "aliases": [
+      "도구 컨텍스트 관리",
+      "manage tool context",
+      "도구 정의 토큰 줄이기",
+      "도구 결과 정리",
+      "tool context bloat"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context",
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "llm.basics.hub-model-load-errors",
     "title": "Hub 모델 불러오기와 추론 오류 읽기",
     "en": "Debugging Hub Model Loading and Pipeline Errors",
@@ -9188,6 +9265,42 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-15"
+  },
+  {
+    "id": "llm.api.message-threads-design",
+    "title": "메시지 스레드로 긴 에이전트 루프 요청 줄이기",
+    "en": "Designing with Claude Message Threads",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "대화를 서버에 잠시 맡기고 새 메시지만 보내 첫 토큰 지연을 줄이되, 스레드가 언제든 사라질 수 있다는 전제로 다시 보내는 길을 함께 설계한다.",
+    "objectives": [
+      "매 턴 전체 대화를 보내는 방식과 메시지 스레드를 지연·보존·지원 기능 기준으로 비교해 쓸지 말지 고를 수 있다",
+      "create에만 보내는 필드, 매번 같은 값이어야 하는 필드, 바꿔도 되는 필드를 구분해 400 오류의 원인을 찾을 수 있다",
+      "thread_not_found를 받았을 때 내 쪽 대화 사본으로 새 스레드를 만들어 이어 가는 복구 흐름을 짤 수 있다",
+      "거절 응답이나 대체 모델이 쓴 응답 뒤에는 스레드를 이어 가지 않고 새 create 요청으로 대화를 다시 보내며, 끊긴 스트림은 같은 continue 요청을 먼저 다시 보내는 처리 순서를 정할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.api.multi-turn",
+      "llm.internals.prompt-caching"
+    ],
+    "related": [
+      "llm.api.conversation-state-tradeoffs",
+      "llm.internals.context-management",
+      "llm.api.latency-design"
+    ],
+    "aliases": [
+      "Claude 메시지 스레드",
+      "Claude message threads",
+      "Claude 스레드 API",
+      "서버 대화 보관"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/message-threads"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "llm.api.spend-limit",
@@ -10734,6 +10847,116 @@
     ],
     "refs": [
       "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.security.federation-rule",
+    "title": "Claude WIF 페더레이션 규칙",
+    "en": "Claude Workload Identity Federation Rule",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 보안",
+    "summary": "어떤 신원 제공자가 서명한 어떤 조건의 JWT를 어느 서비스 계정 토큰으로 바꿔 줄지, 권한 범위와 수명까지 정해 두는 규칙이다.",
+    "parent": "llm.security.keyless-auth-choice",
+    "aliases": [
+      "fdrl_",
+      "Claude federation rule",
+      "Claude WIF 규칙"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.security.claude-ip-allowlist",
+    "title": "Claude API IP 허용 목록",
+    "en": "Claude API IP Allowlisting",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 보안",
+    "summary": "조직이 정한 IP 대역에서 온 요청만 받아, 새어 나간 키나 토큰을 다른 곳에서 쓰지 못하게 막는 조직 설정이다.",
+    "parent": "llm.security.keyless-auth-choice",
+    "related": [
+      "plan.figma.ip-allowlist"
+    ],
+    "aliases": [
+      "Claude IP 허용 목록",
+      "IP 허용 목록 403",
+      "allowed range 오류"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/manage-claude/ip-allowlist"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.api.thread-replay",
+    "title": "스레드 재전송(thread_not_found 복구)",
+    "en": "Message Thread Replay",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "메시지 스레드를 더 이어 갈 수 없을 때 내 쪽에 둔 대화 사본 전체를 새 create 요청으로 다시 보내 스레드를 새로 여는 복구 방법이다.",
+    "parent": "llm.api.message-threads-design",
+    "aliases": [
+      "thread_not_found",
+      "스레드 다시 만들기",
+      "thread replay",
+      "스레드 만료 복구"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/message-threads"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.api.thread-fingerprint-mismatch",
+    "title": "스레드 고정 필드 불일치",
+    "en": "Thread Fingerprint Mismatch",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "스레드를 이어 가는 요청에서 모델·thinking·tool_choice 같은 고정 필드 값이 처음과 달라 400으로 거절되는 오류다.",
+    "parent": "llm.api.message-threads-design",
+    "aliases": [
+      "thread_fingerprint_mismatch",
+      "스레드 지문 불일치",
+      "스레드 고정 필드"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/message-threads"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.tools.mcp-tunnel",
+    "title": "MCP 터널(MCP tunnels)",
+    "en": "MCP Tunnels",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "도구 호출",
+    "summary": "사내망 MCP 서버를 인바운드 포트를 열지 않고 바깥으로만 나가는 연결로 Claude에 이어 주는 터널 방식이다.",
+    "parent": "llm.tools.remote-mcp-api",
+    "aliases": [
+      "MCP tunnels",
+      "MCP 터널",
+      "사내 MCP 서버 연결",
+      "cloudflared MCP"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview"
     ],
     "volatile": true,
     "checked_at": "2026-12-16"

@@ -8586,6 +8586,74 @@
     ]
   },
   {
+    "id": "db.sql.trigram-search",
+    "title": "pg_trgm으로 부분 문자열·비슷한 글자 검색 빠르게 하기",
+    "en": "Fast Substring and Fuzzy Search with pg_trgm",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "세 글자 조각(트라이그램) 인덱스를 걸어 앞이 열린 LIKE 검색과 오타를 견디는 유사 검색을 빠르게 만들고, GIN과 GiST 중 알맞은 인덱스를 고른다.",
+    "objectives": [
+      "'%단어%' 꼴 LIKE·ILIKE 검색이 느릴 때 트라이그램 GIN·GiST 인덱스를 걸어 빠르게 만들 수 있다",
+      "GIN과 GiST 트라이그램 인덱스 중 거리순 상위 N개 조회 여부를 근거로 하나를 고를 수 있다",
+      "유사도 임계값을 바꿔 검색 결과가 너무 많거나 적은 원인을 조정할 수 있다",
+      "전문 검색이 오타 섞인 입력을 찾지 못할 때 트라이그램으로 비슷한 낱말을 제안해 보완하는 방식을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.index-design",
+      "db.sql.full-text-search"
+    ],
+    "related": [
+      "db.sql.full-text-search",
+      "db.sql.like-ilike"
+    ],
+    "aliases": [
+      "pg_trgm",
+      "트라이그램 인덱스",
+      "trigram index",
+      "유사 문자열 검색",
+      "fuzzy search PostgreSQL",
+      "부분 문자열 검색 인덱스"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/pgtrgm.html"
+    ]
+  },
+  {
+    "id": "db.orm.disconnect-handling",
+    "title": "끊긴 DB 연결 다루기: 미리 검사와 연결 재활용",
+    "en": "Dealing with Database Disconnects",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "DB 재시작이나 유휴 연결 끊김 뒤에 풀에 남은 죽은 연결로 요청이 실패하지 않도록, 꺼낼 때 검사할지 오류 뒤에 버릴지를 손익을 따져 고른다.",
+    "objectives": [
+      "DB 재시작 뒤 첫 요청들이 연결 오류로 실패하는 원인을 풀에 남은 끊긴 연결에서 찾을 수 있다",
+      "꺼낼 때마다 검사하는 비관적 방식과 오류 뒤 버리는 낙관적 방식의 비용과 실패 범위를 비교해 고를 수 있다",
+      "서버의 유휴 연결 제한보다 짧게 재활용 시간을 정한 근거를 말할 수 있다",
+      "트랜잭션 도중 끊긴 작업은 검사로 막을 수 없어 다시 시도해야 함을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "db.orm.core-connection"
+    ],
+    "related": [
+      "db.orm.connection-pool",
+      "db.sql.transaction-retry"
+    ],
+    "aliases": [
+      "DB 연결 끊김",
+      "끊긴 커넥션 처리",
+      "dealing with disconnects",
+      "stale DB connection",
+      "pessimistic disconnect handling"
+    ],
+    "refs": [
+      "https://docs.sqlalchemy.org/en/20/core/pooling.html#dealing-with-disconnects"
+    ]
+  },
+  {
     "id": "db.cache.redis-sentinel",
     "title": "Redis Sentinel로 장애 조치하기",
     "en": "Redis High Availability with Sentinel",
@@ -9506,6 +9574,46 @@
     ]
   },
   {
+    "id": "db.sql.gin-trgm-ops",
+    "title": "트라이그램 연산자 클래스: gin_trgm_ops",
+    "en": "gin_trgm_ops and gist_trgm_ops",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "글자 열에 GIN이나 GiST 인덱스를 걸 때 트라이그램으로 쪼개 저장하라고 지정하는 연산자 클래스로, 이것으로 만든 인덱스가 LIKE·ILIKE·정규식·% 검색을 빠르게 한다.",
+    "parent": "db.sql.trigram-search",
+    "aliases": [
+      "gin_trgm_ops",
+      "gist_trgm_ops",
+      "트라이그램 연산자 클래스",
+      "trigram operator class"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/pgtrgm.html"
+    ]
+  },
+  {
+    "id": "db.orm.pool-recycle",
+    "title": "pool_recycle: 오래된 연결 바꿔 쓰기",
+    "en": "pool_recycle",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "정한 시간보다 오래된 풀 연결을 꺼낼 때 새 연결로 바꿔, 서버가 유휴 연결을 먼저 끊어 생기는 오류를 줄이는 SQLAlchemy 엔진 설정이다.",
+    "parent": "db.orm.disconnect-handling",
+    "aliases": [
+      "pool_recycle",
+      "연결 재활용",
+      "connection recycle",
+      "풀 연결 재활용"
+    ],
+    "refs": [
+      "https://docs.sqlalchemy.org/en/20/core/pooling.html#setting-pool-recycle"
+    ]
+  },
+  {
     "id": "db.cache.aof-rewrite",
     "title": "AOF 다시 쓰기(BGREWRITEAOF)",
     "en": "Redis AOF Rewrite",
@@ -10152,6 +10260,67 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "db.sql.trgm-similarity-threshold",
+    "title": "pg_trgm 유사도와 % 연산자 임계값",
+    "en": "pg_trgm Similarity Threshold",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "SQL",
+    "summary": "두 글자열이 공유하는 트라이그램 비율로 0~1 유사도를 내고, 설정한 임계값을 넘을 때만 % 연산자가 참이 되게 하는 기준이다.",
+    "parent": "db.sql.trigram-search",
+    "aliases": [
+      "pg_trgm.similarity_threshold",
+      "similarity()",
+      "trigram similarity",
+      "트라이그램 유사도"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/pgtrgm.html"
+    ]
+  },
+  {
+    "id": "db.orm.join-transaction-mode",
+    "title": "join_transaction_mode: 바깥 트랜잭션에 세션 얹는 방식",
+    "en": "Session join_transaction_mode",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "ORM",
+    "summary": "이미 트랜잭션이 열린 연결에 Session을 묶을 때 세션의 commit·rollback·close가 그 트랜잭션을 어디까지 건드릴지 정하는 SQLAlchemy 2.0 옵션이다.",
+    "parent": "be.test.db-isolation",
+    "aliases": [
+      "join_transaction_mode",
+      "create_savepoint",
+      "conditional_savepoint",
+      "control_fully"
+    ],
+    "refs": [
+      "https://docs.sqlalchemy.org/en/20/orm/session_api.html"
+    ]
+  },
+  {
+    "id": "db.orm.connection-invalidated",
+    "title": "연결 무효화와 connection_invalidated",
+    "en": "Connection Invalidation",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "ORM",
+    "summary": "끊김으로 판정된 DB 연결을 풀에서 버리고 남은 유휴 연결도 새로 만들게 하는 동작으로, 잡은 DBAPIError의 connection_invalidated로 다시 시도할지 판단한다.",
+    "parent": "db.orm.disconnect-handling",
+    "aliases": [
+      "connection_invalidated",
+      "connection invalidation",
+      "Connection.invalidate",
+      "연결 무효화",
+      "is_disconnect"
+    ],
+    "refs": [
+      "https://docs.sqlalchemy.org/en/20/core/pooling.html#more-on-invalidation"
+    ]
   },
   {
     "id": "db.internals.query-planner",

@@ -8718,6 +8718,78 @@
     ]
   },
   {
+    "id": "fe.next.content-security-policy",
+    "title": "Next.js CSP 적용 방식 고르기: nonce와 해시",
+    "en": "Choosing a Content Security Policy Approach in Next.js",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Next.js",
+    "summary": "요청마다 nonce를 만들어 동적 렌더링을 받아들일지, 빌드 때 해시를 넣어 정적 렌더링을 지킬지 견주어 Next.js 앱에 CSP를 붙이는 설계다.",
+    "objectives": [
+      "nonce 방식이 모든 페이지를 동적 렌더링으로 바꾸어 정적 최적화·ISR·CDN 캐시를 잃는 손익을 근거로 nonce와 해시(SRI) 방식 중 하나를 고를 수 있다",
+      "Proxy에서 요청마다 nonce를 만들어 CSP 헤더에 넣고 서버 컴포넌트에서 읽어 서드파티 Script에 넘길 수 있다",
+      "운영에서 스크립트가 막힐 때 matcher가 그 경로를 빠뜨렸는지, 정적으로 렌더링되어 nonce가 없는지, 서드파티 도메인이 정책에 없는지에서 원인을 찾을 수 있다",
+      "개발 서버에만 'unsafe-eval'이 필요한 이유를 말하고 운영 정책에서 뺄 수 있다"
+    ],
+    "prerequisites": [
+      "fe.internals.rendering-strategy",
+      "fe.next.auth-check-placement"
+    ],
+    "related": [
+      "fe.security.browser-model",
+      "be.security.headers-config",
+      "fe.security.subresource-integrity"
+    ],
+    "aliases": [
+      "Next.js CSP",
+      "Next.js Content Security Policy",
+      "Next.js 콘텐츠 보안 정책",
+      "CSP nonce 설정",
+      "x-nonce"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/guides/content-security-policy",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "fe.next.backend-for-frontend",
+    "title": "Next.js를 BFF로 쓰기: 백엔드 중계 설계",
+    "en": "Using Next.js as a Backend for Frontend",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Next.js",
+    "summary": "Route Handler와 Proxy를 화면 전용 API 층으로 삼아 백엔드 요청을 중계·가공하되, 공개 엔드포인트라는 점과 서버리스 제약을 감안해 경계를 정하는 설계다.",
+    "objectives": [
+      "백엔드로 넘길 요청을 rewrites로 보낼지, 검증·인증·응답 가공이 필요해 Route Handler로 중계할지 근거를 들어 고를 수 있다",
+      "Route Handler를 누구나 부를 수 있는 공개 엔드포인트로 보고 입력 검증·권한 확인·요청 횟수 제한·전달할 헤더 고르기를 넣을 수 있다",
+      "서버 컴포넌트에서 자기 Route Handler를 fetch해 빌드가 실패하거나 느려지는 원인을 찾고 데이터 원천을 직접 부르도록 고칠 수 있다",
+      "서버리스 배포에서 메모리 속 카운터·파일 쓰기·웹소켓이 기대대로 동작하지 않는 원인을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.next.route-handlers",
+      "fe.next.auth-check-placement"
+    ],
+    "related": [
+      "fe.next.server-actions",
+      "fe.next.deployment-options"
+    ],
+    "aliases": [
+      "Next.js BFF",
+      "Next.js API 중계",
+      "Next.js 백엔드 프록시"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/guides/backend-for-frontend"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
     "id": "fe.internals.service-worker-caching",
     "title": "서비스 워커 캐싱 전략 고르기",
     "en": "Choosing Service Worker Caching Strategies",
@@ -8783,6 +8855,40 @@
     "refs": [
       "https://www.typescriptlang.org/docs/handbook/project-references.html"
     ]
+  },
+  {
+    "id": "fe.next.multi-zones",
+    "title": "멀티 존으로 Next.js 앱 나누기",
+    "en": "Splitting a Next.js App with Multi-Zones",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "Next.js",
+    "summary": "한 도메인의 경로를 여러 Next.js 앱이 나눠 맡게 해 따로 빌드·배포하되, 존을 넘는 이동이 전체 새로고침이 되는 손익을 따져 나누는 마이크로 프런트엔드 방식이다.",
+    "objectives": [
+      "함께 자주 오가는 페이지를 한 존에 두어야 하는 근거를 들어 경로를 존으로 나눌지, 한 앱에 둘지 정할 수 있다",
+      "각 존에 assetPrefix를 주고 rewrites로 경로와 정적 파일 요청을 알맞은 존에 보낼 수 있다",
+      "존을 넘는 링크가 깨지거나 JS·CSS가 404일 때 Link 대신 a 태그를 써야 하는지, assetPrefix나 rewrite가 빠졌는지에서 원인을 찾을 수 있다",
+      "여러 앱이 한 도메인을 쓸 때 Server Action이 출처 검사에서 거부되는 원인을 찾아 허용 출처를 설정할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.next.deployment-options"
+    ],
+    "related": [
+      "fe.next.prefetching"
+    ],
+    "aliases": [
+      "Next.js 멀티 존",
+      "Next.js Multi-Zones",
+      "Next.js 마이크로 프런트엔드",
+      "micro-frontends Next.js",
+      "Next.js zones"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/guides/multi-zones"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
   },
   {
     "id": "fe.next.data-access-layer",
@@ -9807,6 +9913,28 @@
     ]
   },
   {
+    "id": "fe.next.csp-nonce",
+    "title": "CSP nonce",
+    "en": "CSP Nonce",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Next.js",
+    "summary": "응답마다 새로 만든 예측할 수 없는 값을 CSP 헤더와 script·style 태그에 함께 넣어, 그 값이 맞는 인라인 코드만 실행을 허락하는 방식이다.",
+    "parent": "fe.next.content-security-policy",
+    "related": [
+      "fe.security.subresource-integrity"
+    ],
+    "aliases": [
+      "nonce 속성",
+      "nonce attribute",
+      "'nonce-' 값"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce"
+    ]
+  },
+  {
     "id": "fe.internals.server-only",
     "title": "server-only와 client-only",
     "en": "server-only and client-only",
@@ -10282,6 +10410,98 @@
     ],
     "refs": [
       "https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals"
+    ]
+  },
+  {
+    "id": "fe.next.strict-dynamic",
+    "title": "CSP 'strict-dynamic'",
+    "en": "CSP strict-dynamic Source Expression",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Next.js",
+    "summary": "nonce나 해시로 허락된 스크립트가 불러오는 다른 스크립트에도 신뢰를 넘겨 주고, 대신 도메인 허용 목록과 'self'는 무시하게 하는 CSP 값이다.",
+    "parent": "fe.next.content-security-policy",
+    "related": [
+      "fe.next.csp-nonce"
+    ],
+    "aliases": [
+      "strict-dynamic",
+      "CSP 신뢰 전파"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src#strict-dynamic"
+    ]
+  },
+  {
+    "id": "fe.next.asset-prefix",
+    "title": "assetPrefix",
+    "en": "assetPrefix",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Next.js",
+    "summary": "Next.js가 /_next/static에서 불러오는 JS·CSS 주소 앞에 붙일 경로나 CDN 주소를 정하는 설정으로, public 폴더 파일에는 적용되지 않는다.",
+    "parent": "fe.next.multi-zones",
+    "related": [
+      "fe.next.deployment-options"
+    ],
+    "aliases": [
+      "asset prefix",
+      "에셋 접두사",
+      "Next.js CDN 접두사"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/api-reference/config/next-config-js/assetPrefix"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "fe.next.server-actions-allowed-origins",
+    "title": "serverActions.allowedOrigins",
+    "en": "Server Actions allowedOrigins",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Next.js",
+    "summary": "Server Action 요청의 Origin 호스트가 서버가 보는 호스트와 다를 때 받아 줄 추가 호스트 목록으로, 리버스 프록시·멀티 존·터널 환경에서 쓴다.",
+    "parent": "fe.next.multi-zones",
+    "related": [
+      "be.security.csrf-samesite",
+      "fe.next.server-actions"
+    ],
+    "aliases": [
+      "Server Action 허용 출처",
+      "Server Actions allowed origins"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/api-reference/config/next-config-js/serverActions"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-16"
+  },
+  {
+    "id": "fe.next.route-announcer",
+    "title": "Next.js 경로 안내기",
+    "en": "Next.js Route Announcer",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Next.js",
+    "summary": "클라이언트 쪽 페이지 이동 때 페이지 제목, 없으면 h1, 그다음 주소를 스크린 리더에 읽어 주도록 Next.js가 기본으로 넣는 장치다.",
+    "related": [
+      "fe.html.aria-live",
+      "fe.html.accessibility-audit"
+    ],
+    "aliases": [
+      "route announcer",
+      "라우트 안내",
+      "경로 변경 안내",
+      "route announcements"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/architecture/accessibility"
     ]
   },
   {
