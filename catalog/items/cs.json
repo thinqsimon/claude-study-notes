@@ -766,6 +766,66 @@
     ]
   },
   {
+    "id": "cs.arch.memory-hierarchy-idea",
+    "title": "메모리 계층 입문: 손안·책상·창고",
+    "en": "Memory Hierarchy for Beginners",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "컴퓨터 구조",
+    "summary": "컴퓨터는 작고 빠른 기억 장치와 크고 느린 기억 장치를 층층이 겹쳐 써서, 자주 쓰는 것은 가까이 두고 나머지는 멀리 보관한다.",
+    "objectives": [
+      "손에 든 메모·책상 위 책·창고의 상자에 빗대어 레지스터·메모리·저장장치의 차이를 설명할 수 있다",
+      "빠른 기억 장치일수록 작고 비싼 까닭을 비유로 말할 수 있다",
+      "전원이 꺼지면 사라지는 곳과 남는 곳을 구분해 말할 수 있다"
+    ],
+    "related": [
+      "cs.arch.memory-hierarchy",
+      "db.cache.cache-idea"
+    ],
+    "aliases": [
+      "메모리 계층 입문",
+      "기억 장치 계층",
+      "memory hierarchy basics",
+      "메모리 피라미드"
+    ],
+    "refs": [
+      "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/"
+    ]
+  },
+  {
+    "id": "cs.os.deadlock-idea",
+    "title": "서로 기다리다 멈춤: 교착 상태 입문",
+    "en": "Deadlock for Beginners",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "운영체제",
+    "summary": "두 일꾼이 각자 하나씩 쥔 채 상대가 쥔 것을 기다리면 아무도 앞으로 못 가고 멈추는데, 이것이 교착 상태다.",
+    "objectives": [
+      "좁은 골목에서 마주 선 두 차에 빗대어 교착 상태를 설명할 수 있다",
+      "교착 상태와 프로그램이 느린 것의 차이를 말할 수 있다",
+      "잠금을 늘 같은 순서로 잡으면 서로 기다리는 고리가 생기지 않는 이유를 비유로 말할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.os.race-condition-idea"
+    ],
+    "related": [
+      "cs.os.deadlock",
+      "db.internals.locks"
+    ],
+    "aliases": [
+      "교착 상태 입문",
+      "데드락 입문",
+      "deadlock basics",
+      "서로 기다리다 멈춤"
+    ],
+    "refs": [
+      "https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html",
+      "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf"
+    ]
+  },
+  {
     "id": "cs.data.digital-audio-idea",
     "title": "디지털 소리: 소리를 잘게 재어 숫자로 담기",
     "en": "Digital Audio Basics",
@@ -1744,6 +1804,53 @@
     ]
   },
   {
+    "id": "cs.arch.volatile-memory",
+    "title": "휘발성 메모리",
+    "en": "Volatile Memory",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "컴퓨터 구조",
+    "summary": "전원이 꺼지면 담긴 내용이 사라지는 기억 장치로, 레지스터와 RAM이 여기에 들고 저장장치는 꺼져도 내용이 남는다.",
+    "parent": "cs.arch.memory-hierarchy-idea",
+    "related": [
+      "cs.arch.storage-device",
+      "db.basics.persistence"
+    ],
+    "aliases": [
+      "휘발성 기억 장치",
+      "volatile memory",
+      "전원 꺼지면 사라지는 메모리"
+    ],
+    "refs": [
+      "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/"
+    ]
+  },
+  {
+    "id": "cs.os.starvation",
+    "title": "기아 상태(차례가 끝내 오지 않음)",
+    "en": "Starvation",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "운영체제",
+    "summary": "다른 쪽이 계속 먼저 차지하는 바람에 어떤 일꾼은 기다리기만 하고 자기 차례를 끝내 받지 못하는 상태다.",
+    "parent": "cs.os.deadlock-idea",
+    "related": [
+      "cs.os.writer-starvation",
+      "cs.os.livelock"
+    ],
+    "aliases": [
+      "기아 상태",
+      "기아 현상",
+      "starvation",
+      "자원 기아"
+    ],
+    "refs": [
+      "https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html"
+    ]
+  },
+  {
     "id": "cs.net.robustness-principle",
     "title": "견고성 원칙(포스텔의 법칙)",
     "en": "Robustness Principle",
@@ -2425,6 +2532,92 @@
     "refs": [
       "https://docs.python.org/3/glossary.html#term-reference-count",
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+    ]
+  },
+  {
+    "id": "cs.arch.cpu-register",
+    "title": "레지스터(CPU 안의 기억 칸)",
+    "en": "CPU Register",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "컴퓨터 구조",
+    "summary": "CPU 안에 있는 몇 개뿐인 아주 작은 기억 칸으로, 지금 계산 중인 값을 가장 빠르게 꺼내 쓰는 곳이다.",
+    "parent": "cs.arch.memory-hierarchy-idea",
+    "aliases": [
+      "레지스터",
+      "CPU 레지스터",
+      "processor register"
+    ],
+    "refs": [
+      "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/"
+    ]
+  },
+  {
+    "id": "cs.arch.flash-memory",
+    "title": "플래시 메모리",
+    "en": "Flash Memory",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "컴퓨터 구조",
+    "summary": "전원 없이도 내용을 지키는 반도체 기억 칩으로, SSD·USB 메모리·휴대폰 저장 공간에 쓰이며 같은 칸에 너무 많이 쓰면 닳는다.",
+    "parent": "cs.arch.memory-hierarchy-idea",
+    "related": [
+      "cs.arch.storage-device",
+      "cs.arch.volatile-memory"
+    ],
+    "aliases": [
+      "플래시 메모리 칩",
+      "NAND 플래시",
+      "NAND flash"
+    ],
+    "refs": [
+      "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/"
+    ]
+  },
+  {
+    "id": "cs.os.livelock",
+    "title": "라이브락(바쁘게 양보만 하는 멈춤)",
+    "en": "Livelock",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "서로 비켜 주려다 계속 같은 쪽으로 움직이는 두 사람처럼, 쉬지 않고 움직이는데도 일은 전혀 진행되지 않는 상태다.",
+    "parent": "cs.os.deadlock-idea",
+    "related": [
+      "cs.os.deadlock"
+    ],
+    "aliases": [
+      "라이브락",
+      "livelock",
+      "활동 교착"
+    ],
+    "refs": [
+      "https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html"
+    ]
+  },
+  {
+    "id": "cs.os.dining-philosophers",
+    "title": "식사하는 철학자 문제",
+    "en": "Dining Philosophers Problem",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "운영체제",
+    "summary": "둥근 식탁의 철학자들이 양옆 포크 두 개를 집어야 먹을 수 있을 때, 모두 한쪽 포크만 쥐고 기다리면 멈춰 버리는 교착 상태의 대표 비유다.",
+    "parent": "cs.os.deadlock-idea",
+    "related": [
+      "cs.os.starvation"
+    ],
+    "aliases": [
+      "식사하는 철학자",
+      "dining philosophers",
+      "철학자 포크 문제"
+    ],
+    "refs": [
+      "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf"
     ]
   },
   {

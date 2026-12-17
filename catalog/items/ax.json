@@ -870,6 +870,72 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "ax.security.secure-ai-lifecycle",
+    "title": "안전한 AI 시스템 만들기의 네 단계",
+    "en": "Secure AI System Development Lifecycle",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "AI 시스템의 보안은 다 만든 뒤 덧붙이는 것이 아니라 설계·개발·배포·운영의 네 단계마다 챙겨야 하는 일이다.",
+    "objectives": [
+      "설계·개발·배포·운영 네 단계를 집 짓기의 설계도·공사·입주·관리에 빗대어 설명할 수 있다",
+      "단계마다 챙길 보안 일을 하나씩 예로 들 수 있다",
+      "AI를 내놓은 뒤에도 감시와 업데이트가 계속 필요한 이유를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.basics.fullstack-path"
+    ],
+    "related": [
+      "ax.governance.ssdf-ai-profile",
+      "ax.governance.ai-lifecycle"
+    ],
+    "aliases": [
+      "안전한 AI 개발 지침",
+      "secure AI system development",
+      "AI 시스템 보안 개발",
+      "AI 보안 개발 수명주기"
+    ],
+    "refs": [
+      "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development",
+      "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/guidelines/secure-design"
+    ]
+  },
+  {
+    "id": "ax.security.ai-attacks-big-picture",
+    "title": "AI를 노리는 공격의 큰 그림: 멈추기·틀리게 하기·캐내기·악용",
+    "en": "Overview of Attacks on AI Systems",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "공격자는 AI를 멈추게 하거나, 틀리게 하거나, 숨긴 정보를 캐내거나, 나쁜 일에 쓰려고 학습 데이터와 입력을 건드린다.",
+    "objectives": [
+      "AI를 노리는 공격이 멈추기·틀리게 하기·캐내기·악용의 네 목표로 나뉜다는 점을 일상 예로 설명할 수 있다",
+      "학습할 때 데이터를 건드리는 공격과 다 만든 모델에 입력을 넣어 건드리는 공격을 교과서 바꿔치기와 시험장 부정행위에 빗대어 구분할 수 있다",
+      "보통 프로그램 해킹과 달리 AI는 데이터와 입력만으로도 공격받을 수 있다는 점을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.governance.ai-vs-software-risk"
+    ],
+    "related": [
+      "ax.security.aml-attack-taxonomy",
+      "ax.security.jailbreak-idea",
+      "ax.security.data-poisoning"
+    ],
+    "aliases": [
+      "AI 공격 종류",
+      "AI 시스템 공격",
+      "attacks on AI",
+      "AI 보안 공격 유형",
+      "AI 해킹 큰 그림"
+    ],
+    "refs": [
+      "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+      "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+    ]
+  },
+  {
     "id": "ax.governance.ai-value-chain",
     "title": "AI 가치사슬: 남이 만든 부품으로 짓는 AI",
     "en": "The AI Value Chain and Third-Party Components",
@@ -1780,6 +1846,100 @@
     ]
   },
   {
+    "id": "ax.security.secure-by-design",
+    "title": "설계부터 보안(secure by design)",
+    "en": "Secure by Design",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "보안을 나중에 덧대지 않고 만들기 전 설계 단계부터 기본 요구로 넣어, 고객이 따로 애쓰지 않아도 안전하게 만드는 원칙이다.",
+    "parent": "ax.security.secure-ai-lifecycle",
+    "aliases": [
+      "보안 내재화 설계",
+      "설계 단계 보안",
+      "시큐어 바이 디자인",
+      "secure-by-design"
+    ],
+    "refs": [
+      "https://www.cisa.gov/securebydesign",
+      "https://www.cisa.gov/resources-tools/resources/secure-by-design"
+    ]
+  },
+  {
+    "id": "ax.security.secure-by-default",
+    "title": "기본값부터 안전하게(secure by default)",
+    "en": "Secure by Default",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "사용자가 설정을 바꾸거나 전문 지식을 갖추지 않아도 처음 켠 상태 그대로 안전하게 동작하도록 만드는 원칙이다.",
+    "parent": "ax.security.secure-ai-lifecycle",
+    "related": [
+      "ax.security.secure-by-design"
+    ],
+    "aliases": [
+      "안전한 기본값",
+      "보안 기본 설정",
+      "시큐어 바이 디폴트",
+      "secure-by-default"
+    ],
+    "refs": [
+      "https://www.ncsc.gov.uk/information/secure-default",
+      "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/guidelines/secure-design"
+    ]
+  },
+  {
+    "id": "ax.security.evasion-attack",
+    "title": "회피 공격(evasion attack)",
+    "en": "Evasion Attack",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "사람 눈에는 거의 그대로인 입력을 살짝 바꿔, 다 학습된 AI가 엉뚱한 답을 내게 만드는 공격이다.",
+    "parent": "ax.security.ai-attacks-big-picture",
+    "related": [
+      "ax.security.evasion-defense-tradeoffs",
+      "mlops.guardrail.adversarial-input"
+    ],
+    "aliases": [
+      "적대적 예제",
+      "adversarial example",
+      "AI 속이기 공격",
+      "적대적 예제 공격"
+    ],
+    "refs": [
+      "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+    ]
+  },
+  {
+    "id": "ax.security.ai-privacy-attack",
+    "title": "AI에서 숨긴 정보 캐내기(privacy attack)",
+    "en": "Privacy Attacks on AI",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "AI에 이것저것 물어 학습 데이터 속 개인정보, 숨겨 둔 지시문, 모델 자체를 알아내려는 공격을 묶어 부르는 말이다.",
+    "parent": "ax.security.ai-attacks-big-picture",
+    "related": [
+      "ax.security.training-data-privacy-attacks",
+      "ax.security.membership-inference",
+      "ax.security.system-prompt-leakage"
+    ],
+    "aliases": [
+      "AI 프라이버시 공격",
+      "privacy compromise",
+      "AI 정보 캐내기",
+      "학습 데이터 캐내기"
+    ],
+    "refs": [
+      "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+    ]
+  },
+  {
     "id": "ax.governance.oecd-ai-principles",
     "title": "OECD AI 원칙",
     "en": "OECD AI Principles",
@@ -2623,6 +2783,54 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.security.responsible-ai-release",
+    "title": "AI를 책임 있게 내놓기(responsible release)",
+    "en": "Responsible AI Release",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "AI 모델이나 서비스를 공개하기 전에 보안 시험을 거치고, 알려진 한계와 실패할 수 있는 방식을 사용자에게 미리 알리는 일이다.",
+    "parent": "ax.security.secure-ai-lifecycle",
+    "related": [
+      "mlops.guardrail.red-teaming-picture",
+      "ax.governance.system-card"
+    ],
+    "aliases": [
+      "책임 있는 출시",
+      "AI 책임 있는 공개",
+      "release AI responsibly",
+      "AI 한계 공개"
+    ],
+    "refs": [
+      "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/guidelines/secure-deployment"
+    ]
+  },
+  {
+    "id": "ax.security.training-vs-deployment-attack",
+    "title": "학습 때 공격과 사용 때 공격",
+    "en": "Training-Time vs Deployment-Time Attacks",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "AI 공격은 모델이 배우는 동안 데이터를 건드리는 쪽과 다 만든 모델에 입력을 넣어 건드리는 쪽으로 나뉜다.",
+    "parent": "ax.security.ai-attacks-big-picture",
+    "related": [
+      "ax.security.data-poisoning",
+      "ax.security.evasion-attack"
+    ],
+    "aliases": [
+      "학습 단계 공격",
+      "배포 단계 공격",
+      "training-time attack",
+      "deployment-time attack"
+    ],
+    "refs": [
+      "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf"
+    ]
   },
   {
     "id": "ax.coding.agent-first",
