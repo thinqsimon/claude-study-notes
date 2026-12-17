@@ -3597,6 +3597,105 @@
     ]
   },
   {
+    "id": "cs.net.dhcp-basics",
+    "title": "DHCP: 네트워크에 붙으면 주소를 자동으로 받기",
+    "en": "DHCP Basics",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "네트워크",
+    "summary": "와이파이에 붙자마자 IP 주소와 게이트웨이 같은 설정을 DHCP 서버에게서 정해진 기간 동안 빌려 쓰는 방식이다.",
+    "objectives": [
+      "기기가 IP 주소를 직접 적지 않아도 통신할 수 있는 까닭을 DHCP로 설명할 수 있다",
+      "주소를 받는 네 단계 메시지 교환을 순서대로 말할 수 있다",
+      "임대 기간이 끝나기 전에 갱신하지 못하면 주소를 더는 쓸 수 없다는 것을 설명할 수 있다",
+      "169.254로 시작하는 주소가 보이면 DHCP로 주소를 받지 못한 상태임을 알아챌 수 있다"
+    ],
+    "prerequisites": [
+      "cs.net.ipv4-address",
+      "cs.net.protocol-layers"
+    ],
+    "related": [
+      "cs.net.default-gateway"
+    ],
+    "aliases": [
+      "DHCP",
+      "동적 호스트 설정 프로토콜",
+      "IP 자동 할당",
+      "Dynamic Host Configuration Protocol"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc2131",
+      "https://www.rfc-editor.org/rfc/rfc3927"
+    ]
+  },
+  {
+    "id": "cs.net.icmp-basics",
+    "title": "ICMP: 네트워크가 보내는 확인·오류 메시지",
+    "en": "ICMP Basics",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "네트워크",
+    "summary": "ICMP는 IP 패킷을 나르다 생긴 문제를 보낸 쪽에 알리고 상대가 살아 있는지 묻는 데 쓰는 IP의 짝꿍 프로토콜이다.",
+    "objectives": [
+      "ICMP가 데이터를 나르지 않고 IP 전달의 상황을 알려 주는 역할이라는 것을 설명할 수 있다",
+      "ping이 ICMP 에코 요청과 응답으로 상대의 응답 여부를 확인한다는 것을 말할 수 있다",
+      "목적지 도달 불가와 시간 초과 메시지가 각각 어떤 상황에서 오는지 구분할 수 있다",
+      "ICMP가 전달을 보장하지 않아 응답이 없다고 꼭 상대가 꺼진 것은 아님을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.net.protocol-layers",
+      "cs.net.routing"
+    ],
+    "related": [
+      "ops.network.ping-tracepath"
+    ],
+    "aliases": [
+      "ICMP",
+      "ICMP 메시지",
+      "인터넷 제어 메시지 프로토콜",
+      "Internet Control Message Protocol"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc792",
+      "https://man7.org/linux/man-pages/man7/icmp.7.html",
+      "https://man7.org/linux/man-pages/man8/ping.8.html"
+    ]
+  },
+  {
+    "id": "cs.net.unicast-broadcast-multicast",
+    "title": "유니캐스트·브로드캐스트·멀티캐스트: 받는 쪽의 범위",
+    "en": "Unicast, Broadcast, and Multicast",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "IP 패킷은 한 대에게(유니캐스트), 같은 네트워크 모두에게(브로드캐스트), 가입한 무리에게(멀티캐스트) 보낼 수 있고 받는 주소가 그 범위를 정한다.",
+    "objectives": [
+      "유니캐스트·브로드캐스트·멀티캐스트가 받는 쪽을 어떻게 정하는지 구분할 수 있다",
+      "ARP와 DHCP가 상대를 모를 때 브로드캐스트로 묻는 까닭을 설명할 수 있다",
+      "255.255.255.255와 224.0.0.0~239.255.255.255 주소를 보고 어떤 전송인지 알아볼 수 있다",
+      "브로드캐스트가 라우터를 넘지 않아 같은 네트워크 안에만 퍼진다는 것을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.net.ipv4-address",
+      "cs.net.link-layer-arp"
+    ],
+    "aliases": [
+      "IP 브로드캐스트",
+      "IP broadcast",
+      "IP 멀티캐스트",
+      "IP multicast",
+      "유니캐스트",
+      "unicast"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc919",
+      "https://www.rfc-editor.org/rfc/rfc1112"
+    ]
+  },
+  {
     "id": "cs.dsa.data-structure",
     "title": "자료구조",
     "en": "Data Structure",
@@ -4545,6 +4644,75 @@
     ]
   },
   {
+    "id": "cs.net.dhcp-lease",
+    "title": "DHCP 임대(lease)",
+    "en": "DHCP Lease",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "네트워크",
+    "summary": "DHCP 서버가 IP 주소를 빌려주는 기간으로, 클라이언트는 끝나기 전에 갱신해야 같은 주소를 계속 쓸 수 있다.",
+    "parent": "cs.net.dhcp-basics",
+    "aliases": [
+      "DHCP 임대",
+      "DHCP lease",
+      "IP 임대 기간",
+      "lease time",
+      "임대 갱신"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc2131"
+    ]
+  },
+  {
+    "id": "cs.net.ipv4-link-local",
+    "title": "IPv4 링크 로컬 주소(169.254.x.x)",
+    "en": "IPv4 Link-Local Address",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "네트워크",
+    "summary": "DHCP로도 손으로도 주소를 못 받은 기기가 스스로 고르는 169.254.0.0/16 대역 주소로, 같은 링크 안에서만 통하고 라우터를 넘지 못한다.",
+    "parent": "cs.net.dhcp-basics",
+    "related": [
+      "cs.net.private-ip-address"
+    ],
+    "aliases": [
+      "169.254 주소",
+      "링크 로컬 주소",
+      "link-local address",
+      "169.254.0.0/16"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc3927"
+    ]
+  },
+  {
+    "id": "cs.net.icmp-echo",
+    "title": "ICMP 에코 요청과 에코 응답",
+    "en": "ICMP Echo Request and Echo Reply",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "네트워크",
+    "summary": "상대에게 에코 요청(타입 8)을 보내면 같은 데이터를 담은 에코 응답(타입 0)이 돌아오는 ICMP 메시지 짝으로, ping이 이것을 쓴다.",
+    "parent": "cs.net.icmp-basics",
+    "related": [
+      "ops.network.ping-statistics"
+    ],
+    "aliases": [
+      "echo request",
+      "echo reply",
+      "에코 요청",
+      "에코 응답",
+      "핑 패킷"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc792",
+      "https://man7.org/linux/man-pages/man8/ping.8.html"
+    ]
+  },
+  {
     "id": "cs.data.binary-prefix",
     "title": "이진 접두어(KiB·MiB·GiB)",
     "en": "Binary Prefixes",
@@ -5058,6 +5226,112 @@
     ],
     "refs": [
       "https://pubs.opengroup.org/onlinepubs/9799919799/functions/inet_addr.html"
+    ]
+  },
+  {
+    "id": "cs.net.dhcp-dora",
+    "title": "DHCP 주소 받기 네 단계(DORA)",
+    "en": "DHCP DORA Exchange",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "클라이언트가 서버를 찾고(Discover) 제안을 받고(Offer) 하나를 골라 요청하면(Request) 서버가 확정(Ack)하는 주소 받기 순서다.",
+    "parent": "cs.net.dhcp-basics",
+    "aliases": [
+      "DHCP DORA",
+      "DHCPDISCOVER",
+      "DHCPOFFER",
+      "DHCPREQUEST",
+      "DHCPACK"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc2131"
+    ]
+  },
+  {
+    "id": "cs.net.icmp-destination-unreachable",
+    "title": "목적지 도달 불가 메시지(ICMP)",
+    "en": "ICMP Destination Unreachable",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "네트워크·호스트·포트에 닿을 수 없을 때 라우터나 받는 쪽이 보낸 쪽에 돌려주는 ICMP 타입 3 메시지다.",
+    "parent": "cs.net.icmp-basics",
+    "aliases": [
+      "Destination Unreachable",
+      "Destination Host Unreachable",
+      "Port Unreachable",
+      "도달 불가 메시지"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc792"
+    ]
+  },
+  {
+    "id": "cs.net.icmp-time-exceeded",
+    "title": "시간 초과 메시지(ICMP Time Exceeded)",
+    "en": "ICMP Time Exceeded",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "패킷의 TTL이 0이 되어 라우터가 버렸거나 조각을 제때 다시 맞추지 못했을 때 보낸 쪽에 알려 주는 ICMP 타입 11 메시지다.",
+    "parent": "cs.net.icmp-basics",
+    "related": [
+      "cs.net.ip-ttl",
+      "ops.network.tracepath-hops"
+    ],
+    "aliases": [
+      "Time Exceeded",
+      "TTL exceeded",
+      "Time to live exceeded",
+      "TTL 초과 메시지"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc792"
+    ]
+  },
+  {
+    "id": "cs.net.limited-broadcast-address",
+    "title": "제한 브로드캐스트 주소(255.255.255.255)",
+    "en": "Limited Broadcast Address",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "자기가 붙은 네트워크의 모든 기기에게 보내는 IPv4 목적지 주소로, 라우터가 다른 네트워크로 넘기지 않는다.",
+    "parent": "cs.net.unicast-broadcast-multicast",
+    "aliases": [
+      "255.255.255.255",
+      "limited broadcast",
+      "제한된 브로드캐스트",
+      "로컬 브로드캐스트 주소"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc919"
+    ]
+  },
+  {
+    "id": "cs.net.multicast-address",
+    "title": "IPv4 멀티캐스트 주소(224.0.0.0~239.255.255.255)",
+    "en": "IPv4 Multicast Address",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "앞 네 비트가 1110인 IPv4 주소로, 기기 한 대가 아니라 그 주소에 가입한 호스트 무리를 가리킨다.",
+    "parent": "cs.net.unicast-broadcast-multicast",
+    "aliases": [
+      "멀티캐스트 그룹 주소",
+      "multicast group address",
+      "D 클래스 주소",
+      "class D address",
+      "IP 호스트 그룹"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc1112"
     ]
   },
   {

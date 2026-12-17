@@ -3319,6 +3319,72 @@
     ]
   },
   {
+    "id": "be.python.enum",
+    "title": "Enum으로 정해진 값만 받기",
+    "en": "Enumerations with Enum",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "Python",
+    "summary": "고를 수 있는 값이 몇 개로 정해져 있을 때 Enum 클래스로 묶어 오타와 잘못된 값을 막는다.",
+    "objectives": [
+      "Enum 클래스를 만들고 멤버의 name과 value를 꺼낼 수 있다",
+      "FastAPI 경로 매개변수에 Enum을 써서 정해진 값만 받게 할 수 있다",
+      "요청으로 들어온 값이 어느 멤버인지 비교해 처리를 나눌 수 있다"
+    ],
+    "prerequisites": [
+      "be.python.classes",
+      "be.fastapi.path-query"
+    ],
+    "related": [
+      "db.sql.enum-type",
+      "fe.ts.enums"
+    ],
+    "aliases": [
+      "파이썬 Enum",
+      "enum 클래스",
+      "Python enum",
+      "enum.Enum",
+      "파이썬 열거형"
+    ],
+    "refs": [
+      "https://docs.python.org/3/howto/enum.html",
+      "https://fastapi.tiangolo.com/tutorial/path-params/#predefined-values"
+    ]
+  },
+  {
+    "id": "be.fastapi.form-data",
+    "title": "폼 데이터 받기: Form",
+    "en": "Form Data in FastAPI",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "FastAPI",
+    "summary": "HTML 폼이 보낸 입력칸 값을 JSON이 아닌 폼 형식으로 받아 함수 매개변수로 쓰는 방법이다.",
+    "objectives": [
+      "python-multipart를 설치하고 Form()으로 폼 필드를 받을 수 있다",
+      "폼 데이터와 JSON 본문을 한 요청에서 함께 받을 수 없는 이유를 말할 수 있다",
+      "폼에 파일이 들어가면 본문 형식이 multipart/form-data로 바뀐다는 것을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "be.fastapi.first-app",
+      "be.fastapi.body-model"
+    ],
+    "related": [
+      "be.fastapi.file-upload",
+      "fe.js.form-submit-fetch"
+    ],
+    "aliases": [
+      "FastAPI Form",
+      "폼 필드 받기",
+      "FastAPI 폼 데이터",
+      "fastapi.Form"
+    ],
+    "refs": [
+      "https://fastapi.tiangolo.com/tutorial/request-forms/"
+    ]
+  },
+  {
     "id": "be.python.pep8-style",
     "title": "읽기 좋은 파이썬 코드 쓰기",
     "en": "Readable Python Style",
@@ -4186,6 +4252,69 @@
     ]
   },
   {
+    "id": "be.fastapi.python-multipart",
+    "title": "python-multipart",
+    "en": "python-multipart",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "FastAPI",
+    "summary": "FastAPI가 폼 데이터와 업로드 파일을 읽으려면 따로 설치해야 하는 파이썬 패키지다.",
+    "parent": "be.fastapi.form-data",
+    "aliases": [
+      "multipart 패키지",
+      "pip install python-multipart"
+    ],
+    "refs": [
+      "https://fastapi.tiangolo.com/tutorial/request-forms/"
+    ]
+  },
+  {
+    "id": "be.http.multipart-form-data",
+    "title": "multipart/form-data",
+    "en": "multipart/form-data",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "HTTP",
+    "summary": "폼 값과 파일을 경계 문자열로 나눈 여러 조각에 담아 보내는 요청 본문 형식이다.",
+    "parent": "be.fastapi.form-data",
+    "related": [
+      "cs.data.form-urlencoded-plus"
+    ],
+    "aliases": [
+      "멀티파트 폼",
+      "multipart form",
+      "multipart 요청"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types#multipartform-data"
+    ]
+  },
+  {
+    "id": "be.fastapi.status-code-param",
+    "title": "status_code 매개변수",
+    "en": "status_code Parameter",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "FastAPI",
+    "summary": "FastAPI 데코레이터에 넣어 성공했을 때 돌려줄 상태 코드를 정하고 문서에도 드러내는 값이다.",
+    "related": [
+      "be.http.status-code",
+      "be.rest.status-choice"
+    ],
+    "aliases": [
+      "fastapi status_code",
+      "fastapi.status",
+      "status.HTTP_201_CREATED",
+      "응답 상태 코드 지정"
+    ],
+    "refs": [
+      "https://fastapi.tiangolo.com/tutorial/response-status-code/"
+    ]
+  },
+  {
     "id": "be.python.top-level-code",
     "title": "최상위 코드 환경",
     "en": "Top-level Code Environment",
@@ -4352,6 +4481,44 @@
     ],
     "refs": [
       "https://docs.python.org/3/tutorial/controlflow.html#pass-statements"
+    ]
+  },
+  {
+    "id": "be.python.str-enum",
+    "title": "StrEnum(문자열 열거형)",
+    "en": "StrEnum",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "Python",
+    "summary": "멤버가 문자열이기도 해서 문자열과 바로 비교하고 JSON에 그대로 담을 수 있는 열거형이다.",
+    "parent": "be.python.enum",
+    "aliases": [
+      "enum.StrEnum",
+      "str Enum",
+      "파이썬 StrEnum",
+      "StrEnum 클래스"
+    ],
+    "refs": [
+      "https://docs.python.org/3/howto/enum.html#strenum",
+      "https://fastapi.tiangolo.com/tutorial/path-params/#predefined-values"
+    ]
+  },
+  {
+    "id": "be.http.octet-stream",
+    "title": "application/octet-stream",
+    "en": "application/octet-stream",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "HTTP",
+    "summary": "종류를 모르는 바이너리 데이터에 붙는 기본 MIME 타입으로, 브라우저는 보통 열지 않고 내려받는다.",
+    "aliases": [
+      "octet-stream",
+      "바이너리 기본 타입"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types#applicationoctet-stream"
     ]
   },
   {
