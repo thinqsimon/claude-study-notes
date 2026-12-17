@@ -9520,6 +9520,42 @@
     ]
   },
   {
+    "id": "cs.data.decode-error-handlers",
+    "title": "디코딩 오류 처리기: 조용한 글자 손실과 무손실 왕복",
+    "en": "Codec Error Handlers: Silent Data Loss and Lossless Round-Trips",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "데이터 표현",
+    "summary": "ignore·replace 같은 오류 처리기가 바이트를 조용히 지우거나 바꾸는 원인을 찾고, 바이트를 지켜야 할 때 surrogateescape로 무손실 왕복을 설계한다.",
+    "objectives": [
+      "strict·ignore·replace·backslashreplace·surrogateescape가 잘못된 바이트를 각각 어떻게 다루는지 비교하고 원래 바이트가 사라지는 처리기를 짚을 수 있다",
+      "로그나 외부 입력에서 글자가 조용히 빠지거나 U+FFFD로 바뀐 원인을 ignore·replace 처리기 사용에서 찾을 수 있다",
+      "인코딩을 모르는 파일이나 POSIX 파일 이름처럼 바이트를 그대로 보존해야 할 때 surrogateescape로 무손실 왕복을 설계하고 그 근거를 말할 수 있다",
+      "입력을 받자마자 디코딩하고 출력 직전에 인코딩하도록 바이트와 문자열의 경계를 정할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.data.utf8-encoding",
+      "be.python.unicode"
+    ],
+    "related": [
+      "cs.data.utf8-validation",
+      "cs.data.replacement-character"
+    ],
+    "aliases": [
+      "디코딩 errors 인자",
+      "codec error handler",
+      "UnicodeDecodeError 처리",
+      "decode errors='ignore'",
+      "디코딩 오류 처리"
+    ],
+    "refs": [
+      "https://docs.python.org/3/library/codecs.html#error-handlers",
+      "https://docs.python.org/3/howto/unicode.html",
+      "https://peps.python.org/pep-0383/"
+    ]
+  },
+  {
     "id": "cs.net.nagle-delayed-ack",
     "title": "Nagle 알고리즘과 지연 ACK의 지연",
     "en": "Nagle's Algorithm, Delayed ACK, and TCP_NODELAY",
@@ -11347,6 +11383,30 @@
     "refs": [
       "https://docs.python.org/3/library/json.html",
       "https://www.rfc-editor.org/rfc/rfc8259"
+    ]
+  },
+  {
+    "id": "cs.data.surrogateescape",
+    "title": "surrogateescape 오류 처리기",
+    "en": "surrogateescape Error Handler",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "데이터 표현",
+    "summary": "디코딩 못 한 0x80~0xFF 바이트를 U+DC80~U+DCFF 대리 코드 포인트로 바꿔 두었다가 인코딩할 때 원래 바이트로 되돌리는 파이썬 오류 처리기다.",
+    "parent": "cs.data.decode-error-handlers",
+    "related": [
+      "cs.data.lone-surrogate"
+    ],
+    "aliases": [
+      "surrogateescape",
+      "PEP 383",
+      "errors='surrogateescape'",
+      "서로게이트 이스케이프"
+    ],
+    "refs": [
+      "https://peps.python.org/pep-0383/",
+      "https://docs.python.org/3/library/codecs.html#error-handlers"
     ]
   },
   {
