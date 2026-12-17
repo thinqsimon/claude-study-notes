@@ -1,5 +1,5 @@
 {
- "version": "0.140.0",
+ "version": "0.141.0",
  "domains": [
   {
    "prefix": "dev",
@@ -75484,6 +75484,31 @@
    "domain": "fe"
   },
   {
+   "id": "fe.basics.index-html",
+   "title": "index.html: 웹사이트의 첫 화면 파일",
+   "en": "index.html as the Homepage File",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "웹 기초",
+   "summary": "주소 끝에 파일 이름이 없을 때 웹 서버가 대신 보여 주는 첫 화면 파일로, 건물의 정문 안내판처럼 사이트에 들어서면 가장 먼저 보인다.",
+   "related": [
+    "fe.basics.web-file-naming",
+    "be.basics.directory-listing"
+   ],
+   "aliases": [
+    "홈페이지 파일",
+    "기본 문서 파일",
+    "인덱스 페이지",
+    "directory index file"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files",
+    "https://nginx.org/en/docs/http/ngx_http_index_module.html"
+   ],
+   "domain": "fe"
+  },
+  {
    "id": "fe.basics.whatwg",
    "title": "WHATWG",
    "en": "Web Hypertext Application Technology Working Group",
@@ -105486,6 +105511,45 @@
    "domain": "rag"
   },
   {
+   "id": "rag.basics.human-approval-idea",
+   "title": "사람 승인: 에이전트가 위험한 일 앞에서 멈춰 묻기",
+   "en": "Human Approval in Agent Runs",
+   "kind": "topic",
+   "level": 1,
+   "importance": 2,
+   "group": "에이전트 기초",
+   "summary": "에이전트가 파일 쓰기나 결제처럼 되돌리기 어려운 일을 하기 전에 잠시 멈추고, 사람이 보고 허락해야 이어 가게 하는 흐름이다.",
+   "objectives": [
+    "에이전트가 어떤 일 앞에서 멈춰 사람에게 물어야 하는지 예를 들어 말할 수 있다",
+    "멈춘 에이전트가 사람의 답을 받은 뒤 그 자리에서 이어 가는 흐름을 비유로 설명할 수 있다",
+    "위험이 낮은 도구는 묻지 않고 넘기고 위험한 도구만 멈춰 묻게 나누는 까닭을 예를 들어 말할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.basics.agent-big-picture",
+    "rag.basics.tool-use-idea"
+   ],
+   "related": [
+    "rag.agent.interrupt",
+    "rag.agent.hitl-middleware",
+    "ax.security.human-approval-step",
+    "ax.governance.human-oversight",
+    "rag.agent.mcp-elicitation-idea",
+    "rag.basics.save-points-idea"
+   ],
+   "aliases": [
+    "에이전트 사람 승인",
+    "도구 실행 승인",
+    "실행 전 사람 검토",
+    "agent human approval",
+    "tool call approval"
+   ],
+   "refs": [
+    "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
+    "https://docs.langchain.com/oss/python/langgraph/interrupts"
+   ],
+   "domain": "rag"
+  },
+  {
    "id": "rag.agent.a2a-idea",
    "title": "A2A: 에이전트끼리 일을 맡기는 공용 규격",
    "en": "A2A at a Glance",
@@ -106361,6 +106425,30 @@
     "검색 결과 관련성",
     "retrieval relevance 평가",
     "찾은 문서 관련성"
+   ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.basics.approval-decision-types",
+   "title": "사람 승인 결정: 승인·수정·거절",
+   "en": "Approve, Edit, and Reject Decisions",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "에이전트 기초",
+   "summary": "멈춘 도구 호출을 그대로 실행하게 하는 승인, 내용을 고쳐 실행하게 하는 수정, 실행하지 않고 이유를 알려 주는 거절이 대표적인 사람의 결정이다.",
+   "parent": "rag.basics.human-approval-idea",
+   "related": [
+    "rag.agent.elicitation-response-actions"
+   ],
+   "aliases": [
+    "승인 수정 거절",
+    "approve edit reject",
+    "도구 호출 승인 결정",
+    "HITL 결정 유형"
+   ],
+   "refs": [
+    "https://docs.langchain.com/oss/python/langchain/human-in-the-loop"
    ],
    "domain": "rag"
   },
@@ -122075,6 +122163,34 @@
    "refs": [
     "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/AITradingBots.html",
     "https://www.asa.org.uk/advice-online/artificial-intelligence-powered-ai-powered-products.html"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.security.ai-availability-attack",
+   "title": "AI를 못 쓰게 만드는 공격(availability attack)",
+   "en": "Availability Attacks on AI",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "AI가 느려지거나 쓸모없는 답만 내거나 일부 기능을 못 쓰게 만들어 다른 사람이 제때 쓰지 못하게 하는 공격을 묶어 부르는 말이다.",
+   "parent": "ax.security.ai-attacks-big-picture",
+   "related": [
+    "ax.security.evasion-attack",
+    "ax.security.ai-privacy-attack",
+    "mlops.guardrail.unbounded-consumption",
+    "be.security.dos"
+   ],
+   "aliases": [
+    "AI 가용성 공격",
+    "availability breakdown",
+    "AI 서비스 마비 공격",
+    "AI 먹통 만들기"
+   ],
+   "refs": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+    "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
    ],
    "domain": "ax"
   },
@@ -168037,6 +168153,35 @@
    "refs": [
     "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html"
    ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.guardrail.safety-classifier-model",
+   "title": "안전 분류 모델(가드 모델)",
+   "en": "Safety Classifier Model",
+   "kind": "term",
+   "level": 1,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "사용자 질문과 AI 답을 정해 둔 안전 정책에 비춰 안전한지 판정하고 위험한 쪽을 걸러 내도록 AI 앱에 함께 붙여 쓰는 검사용 모델이다.",
+   "related": [
+    "mlops.guardrail.guardrail",
+    "llm.api.moderation-api"
+   ],
+   "aliases": [
+    "가드 모델",
+    "안전 분류기",
+    "safeguard model",
+    "Llama Guard",
+    "ShieldGemma",
+    "라마 가드"
+   ],
+   "refs": [
+    "https://gemma.ai/models/shieldgemma/",
+    "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama-guard-4/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
    "domain": "mlops"
   },
   {
