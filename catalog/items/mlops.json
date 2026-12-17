@@ -3066,6 +3066,103 @@
     ]
   },
   {
+    "id": "mlops.observe.opik-tracing-quickstart",
+    "title": "Opik으로 LLM 호출 추적 시작하기",
+    "en": "Getting Started with Opik Tracing",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "Opik을 설치하고 함수에 @track을 붙여 LLM 앱 실행을 트레이스로 남기고 화면에서 열어 본다.",
+    "objectives": [
+      "opik configure로 기록을 보낼 서버나 계정을 설정할 수 있다",
+      "@track 데코레이터를 붙여 함수 호출을 트레이스와 스팬으로 남길 수 있다",
+      "Opik 화면에서 트레이스의 스팬 트리와 입력·출력을 찾아볼 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.observe.trace-picture"
+    ],
+    "related": [
+      "mlops.observe.langfuse-tracing-quickstart",
+      "mlops.observe.weave-tracing-quickstart"
+    ],
+    "aliases": [
+      "Opik",
+      "오픽",
+      "Opik 트레이싱",
+      "opik configure"
+    ],
+    "refs": [
+      "https://www.comet.com/docs/opik/quickstart",
+      "https://www.comet.com/docs/opik/tracing/log_traces"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.llm-guard-first-scan",
+    "title": "LLM Guard로 프롬프트와 답 검사하기",
+    "en": "Scanning Prompts and Outputs with LLM Guard",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "LLM Guard의 입력 스캐너와 출력 스캐너를 골라 사용자 프롬프트와 모델 답을 검사하고 정리된 글과 결과를 받는다.",
+    "objectives": [
+      "입력 스캐너와 출력 스캐너가 각각 무엇을 검사하는지 구분할 수 있다",
+      "scan_prompt와 scan_output에 스캐너 목록을 넘겨 검사를 돌릴 수 있다",
+      "돌려받은 통과 여부와 위험 점수를 보고 요청을 막을지 정할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.guardrail.llm-top10-overview"
+    ],
+    "related": [
+      "mlops.guardrail.guardrails-ai-first-guard",
+      "mlops.guardrail.nemo-guardrails-first-rail"
+    ],
+    "aliases": [
+      "LLM Guard",
+      "llm-guard",
+      "엘엘엠 가드",
+      "LLM Guard 스캐너",
+      "scan_prompt"
+    ],
+    "refs": [
+      "https://protectai.github.io/llm-guard/get_started/quickstart/",
+      "https://protectai.github.io/llm-guard/input_scanners/anonymize/"
+    ]
+  },
+  {
+    "id": "mlops.basics.zenml-first-pipeline",
+    "title": "ZenML로 첫 ML 파이프라인 만들기",
+    "en": "Building a First Pipeline with ZenML",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "ZenML을 설치하고 @step 함수들을 @pipeline으로 엮어 로컬에서 돌린 뒤 실행 기록과 결과물을 화면에서 확인한다.",
+    "objectives": [
+      "pip로 ZenML을 설치하고 zenml login으로 화면에 연결할 수 있다",
+      "@step과 @pipeline으로 간단한 파이프라인을 만들어 실행할 수 있다",
+      "ZenML 화면이나 명령으로 실행 기록과 저장된 아티팩트를 찾아볼 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.basics.automation-levels"
+    ],
+    "related": [
+      "mlops.basics.kfp-first-pipeline",
+      "mlops.basics.metaflow-first-flow"
+    ],
+    "aliases": [
+      "ZenML",
+      "젠ML",
+      "ZenML 파이프라인",
+      "zenml login"
+    ],
+    "refs": [
+      "https://docs.zenml.io/getting-started/hello-world",
+      "https://docs.zenml.io/stacks"
+    ]
+  },
+  {
     "id": "mlops.observe.ai-assistant",
     "title": "MLflow AI 어시스턴트에게 트레이스 물어보기",
     "en": "Using the MLflow AI Assistant",
@@ -5375,6 +5472,142 @@
     ],
     "refs": [
       "https://docs.metaflow.org/metaflow/basics"
+    ]
+  },
+  {
+    "id": "mlops.observe.opik-track-decorator",
+    "title": "Opik @track 데코레이터",
+    "en": "Opik @track Decorator",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "파이썬 함수에 붙이면 그 호출의 입력과 출력을 Opik 스팬으로 남기고, 안쪽 호출은 자식 스팬으로 엮는 표시다.",
+    "parent": "mlops.observe.opik-tracing-quickstart",
+    "related": [
+      "mlops.observe.langfuse-observe-decorator",
+      "mlops.observe.weave-op"
+    ],
+    "aliases": [
+      "@track",
+      "opik track",
+      "track 데코레이터"
+    ],
+    "refs": [
+      "https://www.comet.com/docs/opik/tracing/log_traces"
+    ]
+  },
+  {
+    "id": "mlops.observe.opik-track-openai",
+    "title": "track_openai(Opik OpenAI 연동 래퍼)",
+    "en": "Opik track_openai Wrapper",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "OpenAI 클라이언트를 한 번 감싸 두면 그 클라이언트로 한 모든 호출이 Opik에 자동으로 기록되게 하는 연동 함수다.",
+    "parent": "mlops.observe.opik-tracing-quickstart",
+    "related": [
+      "mlops.observe.langfuse-openai-dropin",
+      "mlops.observe.autolog"
+    ],
+    "aliases": [
+      "track_openai",
+      "trackOpenAI",
+      "Opik OpenAI 연동"
+    ],
+    "refs": [
+      "https://www.comet.com/docs/opik/tracing/log_traces"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.llm-guard-scan-results",
+    "title": "LLM Guard 검사 결과(통과 여부·위험 점수)",
+    "en": "LLM Guard Scan Results",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "LLM Guard가 돌려주는 정리된 글, 스캐너별 통과 여부, 스캐너별 위험 점수 세 가지 결과다.",
+    "parent": "mlops.guardrail.llm-guard-first-scan",
+    "related": [
+      "mlops.guardrail.guardrails-on-fail-action"
+    ],
+    "aliases": [
+      "results_valid",
+      "results_score",
+      "LLM Guard 위험 점수",
+      "LLM Guard 통과 여부"
+    ],
+    "refs": [
+      "https://protectai.github.io/llm-guard/get_started/quickstart/"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.llm-guard-vault",
+    "title": "LLM Guard Vault(Anonymize·Deanonymize)",
+    "en": "LLM Guard Vault",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "Anonymize 스캐너가 가린 개인정보 원문을 보관해 두었다가 Deanonymize 스캐너가 답에서 되돌릴 수 있게 하는 보관함이다.",
+    "parent": "mlops.guardrail.llm-guard-first-scan",
+    "related": [
+      "mlops.guardrail.presidio-operator"
+    ],
+    "aliases": [
+      "LLM Guard Vault",
+      "Anonymize 스캐너",
+      "Deanonymize 스캐너",
+      "개인정보 가렸다 되돌리기"
+    ],
+    "refs": [
+      "https://protectai.github.io/llm-guard/input_scanners/anonymize/"
+    ]
+  },
+  {
+    "id": "mlops.basics.zenml-step-pipeline",
+    "title": "ZenML @step과 @pipeline",
+    "en": "ZenML @step and @pipeline",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "함수 하나를 작업 단위로 만드는 @step과, 그 단계들을 불러 흐름을 정하는 @pipeline이라는 ZenML의 두 데코레이터다.",
+    "parent": "mlops.basics.zenml-first-pipeline",
+    "related": [
+      "mlops.basics.kfp-component"
+    ],
+    "aliases": [
+      "ZenML @step",
+      "ZenML @pipeline",
+      "ZenML step",
+      "ZenML 데코레이터"
+    ],
+    "refs": [
+      "https://docs.zenml.io/getting-started/hello-world"
+    ]
+  },
+  {
+    "id": "mlops.basics.zenml-stack",
+    "title": "ZenML 스택(오케스트레이터·아티팩트 저장소)",
+    "en": "ZenML Stack",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "파이프라인을 어디서 돌리고 결과물을 어디에 둘지 정한 ZenML의 실행 환경 묶음으로, 오케스트레이터와 아티팩트 저장소가 꼭 들어간다.",
+    "parent": "mlops.basics.zenml-first-pipeline",
+    "aliases": [
+      "ZenML stack",
+      "zenml stack set",
+      "ZenML 스택 컴포넌트",
+      "ZenML stack component"
+    ],
+    "refs": [
+      "https://docs.zenml.io/stacks",
+      "https://docs.zenml.io/getting-started/hello-world"
     ]
   },
   {

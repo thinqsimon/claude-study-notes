@@ -3704,6 +3704,71 @@
     ]
   },
   {
+    "id": "ml.nn.keras-pretrained-prediction",
+    "title": "Keras 사전 학습 모델로 사진 분류해 보기",
+    "en": "Classifying Images with a Pretrained Keras Model",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "Keras Applications에서 이미 학습된 ResNet50 같은 모델을 불러와, 학습 없이 내 사진 한 장의 종류를 바로 예측해 본다.",
+    "objectives": [
+      "weights='imagenet'으로 사전 학습 가중치가 담긴 모델을 불러올 수 있다",
+      "사진을 모델 입력 크기로 읽어 배열로 바꾸고 배치 차원을 붙일 수 있다",
+      "모델에 맞는 preprocess_input을 거쳐 predict를 호출할 수 있다",
+      "decode_predictions로 가장 가능성 높은 클래스 이름과 확률을 읽을 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.keras-first-classifier",
+      "ml.data.numpy-array-basics"
+    ],
+    "related": [
+      "ml.nn.transfer-learning"
+    ],
+    "aliases": [
+      "Keras Applications",
+      "keras.applications",
+      "사전 학습 모델 예측",
+      "pretrained model inference",
+      "ResNet50 예측"
+    ],
+    "refs": [
+      "https://keras.io/api/applications/"
+    ]
+  },
+  {
+    "id": "ml.nn.keras-text-classification",
+    "title": "Keras로 영화 리뷰 긍정·부정 분류하기",
+    "en": "Binary Text Classification with Keras",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "TensorFlow 튜토리얼을 따라 영화 리뷰 글을 숫자로 바꾸고, 임베딩 층과 출력 하나짜리 Dense 층으로 긍정·부정을 가르는 첫 텍스트 분류 모델을 만든다.",
+    "objectives": [
+      "폴더 이름이 레이블이 되도록 텍스트 파일을 불러와 학습·검증·테스트 묶음을 만들 수 있다",
+      "TextVectorization 층으로 리뷰 글을 정수 시퀀스로 바꿀 수 있다",
+      "Embedding과 출력 1개짜리 Dense 층을 쌓아 이진 분류 모델을 학습시킬 수 있다",
+      "학습한 모델에 새 문장을 넣어 긍정일 확률을 읽을 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.keras-first-classifier"
+    ],
+    "related": [
+      "llm.basics.sentiment-analysis",
+      "ml.nn.keras-preprocessing-layers"
+    ],
+    "aliases": [
+      "Keras 텍스트 분류",
+      "keras text classification",
+      "IMDB 리뷰 분류",
+      "영화 리뷰 분류 튜토리얼"
+    ],
+    "refs": [
+      "https://www.tensorflow.org/tutorials/keras/text_classification"
+    ]
+  },
+  {
     "id": "ml.data.sklearn-synthetic-datasets",
     "title": "scikit-learn으로 연습용 데이터 만들기",
     "en": "Generating Practice Data with scikit-learn",
@@ -3767,6 +3832,38 @@
     "refs": [
       "https://keras.io/api/datasets/",
       "https://keras.io/api/datasets/mnist/"
+    ]
+  },
+  {
+    "id": "ml.data.tfds-load",
+    "title": "TensorFlow Datasets로 공개 데이터 불러오기",
+    "en": "Loading Public Datasets with TensorFlow Datasets",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "tfds.load 한 줄로 MNIST 같은 공개 데이터셋을 내려받아 학습용·테스트용 묶음으로 바로 꺼내 쓰는 방법이다.",
+    "objectives": [
+      "tfds.load에 데이터셋 이름과 split을 넣어 데이터를 불러올 수 있다",
+      "as_supervised=True로 (특성, 레이블) 쌍을 받아 반복문으로 확인할 수 있다",
+      "with_info=True로 받은 정보에서 클래스 수와 예시 개수를 읽을 수 있다",
+      "tfds.as_numpy로 NumPy 배열을 꺼내 다른 도구에 넘길 수 있다"
+    ],
+    "prerequisites": [
+      "ml.data.keras-builtin-datasets",
+      "ml.data.numpy-array-basics"
+    ],
+    "related": [
+      "ml.data.keras-builtin-datasets"
+    ],
+    "aliases": [
+      "TFDS",
+      "tensorflow_datasets",
+      "tfds.load",
+      "텐서플로 데이터셋"
+    ],
+    "refs": [
+      "https://www.tensorflow.org/datasets/overview"
     ]
   },
   {
@@ -4942,6 +5039,44 @@
     ]
   },
   {
+    "id": "ml.data.imagenet",
+    "title": "ImageNet 데이터셋",
+    "en": "ImageNet",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "Keras Applications 모델의 사전 학습 가중치가 나온 대규모 이미지 데이터셋으로, 모델 표의 Top-1·Top-5 정확도도 이 데이터의 검증 세트로 잰 값이다.",
+    "parent": "ml.nn.keras-pretrained-prediction",
+    "aliases": [
+      "이미지넷",
+      "ImageNet 가중치",
+      "imagenet weights"
+    ],
+    "refs": [
+      "https://keras.io/api/applications/"
+    ]
+  },
+  {
+    "id": "ml.nn.keras-preprocess-input",
+    "title": "preprocess_input(모델별 입력 전처리)",
+    "en": "preprocess_input",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "사전 학습 모델에 넣기 전에 이미지 배열을 그 모델이 받는 형태로 바꾸는 함수로, resnet50·vgg16처럼 쓰는 모델의 모듈에서 불러 쓴다.",
+    "parent": "ml.nn.keras-pretrained-prediction",
+    "aliases": [
+      "preprocess_input",
+      "Keras 입력 전처리",
+      "applications 전처리 함수"
+    ],
+    "refs": [
+      "https://keras.io/api/applications/"
+    ]
+  },
+  {
     "id": "ml.supervised.bunch",
     "title": "Bunch(사이킷런 결과 묶음)",
     "en": "Bunch",
@@ -5432,6 +5567,83 @@
     ],
     "refs": [
       "https://keras.io/api/datasets/cifar10/"
+    ]
+  },
+  {
+    "id": "ml.nn.keras-decode-predictions",
+    "title": "decode_predictions(예측 결과를 클래스 이름으로)",
+    "en": "decode_predictions",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "딥러닝",
+    "summary": "ImageNet 모델의 predict 결과를 클래스 이름과 확률 목록으로 바꾸고, top 값만큼 가장 가능성 높은 것만 보여 주는 함수다.",
+    "parent": "ml.nn.keras-pretrained-prediction",
+    "aliases": [
+      "decode_predictions",
+      "상위 예측 클래스 보기",
+      "top-k 예측 해석"
+    ],
+    "refs": [
+      "https://keras.io/api/applications/"
+    ]
+  },
+  {
+    "id": "ml.data.tfds-as-supervised",
+    "title": "as_supervised(특성·레이블 쌍으로 받기)",
+    "en": "as_supervised",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "tfds.load에 이 옵션을 켜면 예시가 사전 대신 (특성, 레이블) 튜플로 나와 for image, label in ds처럼 바로 풀어 쓸 수 있다.",
+    "parent": "ml.data.tfds-load",
+    "aliases": [
+      "as_supervised=True",
+      "TFDS as_supervised",
+      "tfds 지도 학습 튜플"
+    ],
+    "refs": [
+      "https://www.tensorflow.org/datasets/overview"
+    ]
+  },
+  {
+    "id": "ml.data.tfds-split-slicing",
+    "title": "TFDS split 자르기(train[:80%])",
+    "en": "TFDS Split Slicing",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "split 문자열에 퍼센트나 개수 범위를 적고 +로 이어 붙여, 원하는 부분만 학습용·검증용으로 떼어 불러오는 표기다.",
+    "parent": "ml.data.tfds-load",
+    "aliases": [
+      "TFDS 슬라이싱",
+      "tfds split",
+      "train[:80%]",
+      "서브 split"
+    ],
+    "refs": [
+      "https://www.tensorflow.org/datasets/splits"
+    ]
+  },
+  {
+    "id": "ml.nn.keras-text-dataset-from-directory",
+    "title": "text_dataset_from_directory(폴더별 글 불러오기)",
+    "en": "text_dataset_from_directory",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "딥러닝",
+    "summary": "클래스마다 폴더를 나눠 둔 텍스트 파일들을 읽어, 폴더 이름을 레이블로 삼은 학습용 데이터셋을 만들어 주는 Keras 함수다.",
+    "parent": "ml.nn.keras-text-classification",
+    "aliases": [
+      "text_dataset_from_directory",
+      "폴더 구조로 레이블 달기",
+      "Keras 텍스트 데이터 불러오기"
+    ],
+    "refs": [
+      "https://www.tensorflow.org/tutorials/keras/text_classification"
     ]
   },
   {
