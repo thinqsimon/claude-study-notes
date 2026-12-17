@@ -9868,6 +9868,118 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "fe.js.streaming-response-ui",
+    "title": "스트리밍 응답을 받아 화면에 이어 그리기",
+    "en": "Rendering Streamed Responses in the Browser",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "JavaScript",
+    "summary": "서버가 조각으로 보내는 응답을 fetch 본문 스트림이나 EventSource로 받아 화면에 이어 붙이고, 끊김과 취소를 다루는 방식을 고르는 설계다.",
+    "objectives": [
+      "EventSource가 URL과 자격 증명 옵션만 받는 단방향 연결이라는 점과 자동 재연결 필요 여부를 근거로 fetch 스트림과 EventSource 중 하나를 고를 수 있다",
+      "조각 경계에서 한글이 깨지거나 줄 단위 메시지가 잘려 보일 때 디코딩과 버퍼링에서 원인을 찾을 수 있다",
+      "사용자가 멈추기를 누르거나 화면을 떠날 때 AbortController로 요청과 읽기를 함께 끝낼 수 있다",
+      "HTTP/1.1에서 탭 여러 개가 SSE 연결을 열면 새 요청이 멈추는 원인을 연결 수 제한으로 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "fe.js.promises-async",
+      "fe.js.form-submit-fetch"
+    ],
+    "related": [
+      "llm.api.response-streaming",
+      "be.fastapi.streaming",
+      "fe.js.abort-controller"
+    ],
+    "aliases": [
+      "스트리밍 UI",
+      "streaming UI",
+      "fetch 스트리밍",
+      "응답 스트림 읽기",
+      "response.body 스트림",
+      "for await 스트림"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "https://developer.mozilla.org/en-US/docs/Web/API/EventSource",
+      "https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/decode"
+    ]
+  },
+  {
+    "id": "fe.html.dialog-popover-choice",
+    "title": "모달 dialog와 popover 중 고르기",
+    "en": "Choosing Between Modal Dialogs and Popovers",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "HTML",
+    "summary": "사용자가 답해야 다음으로 갈 수 있는 창은 showModal로, 페이지를 막지 않는 메뉴·도움말·툴팁은 popover로 만들어 포커스와 닫기 동작을 브라우저에 맡기는 설계다.",
+    "objectives": [
+      "배경을 비활성으로 만들어야 하는지를 근거로 showModal 대화 상자와 popover 중 하나를 고를 수 있다",
+      "popover의 auto·manual·hint 값이 바깥 클릭과 Esc, 다른 팝오버 닫기에 주는 차이를 비교해 고를 수 있다",
+      "div로 직접 만든 모달에서 포커스가 배경으로 새거나 Esc가 듣지 않는 원인을 찾아 기본 요소로 바꿀 수 있다",
+      "popover에 역할을 주지 않아 스크린 리더가 그룹으로만 읽는 문제를 알맞은 요소나 role로 고칠 수 있다"
+    ],
+    "prerequisites": [
+      "fe.html.accessible-markup"
+    ],
+    "related": [
+      "fe.html.dialog-element",
+      "fe.css.top-layer-rendering",
+      "fe.css.popover-stacks"
+    ],
+    "aliases": [
+      "popover API",
+      "팝오버 API",
+      "popover 속성",
+      "popovertarget",
+      "모달과 팝오버",
+      "비모달 대화 상자"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using",
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "fe.ts.transpile-typecheck-split",
+    "title": "트랜스파일과 타입 검사 나누기",
+    "en": "Separating Transpilation from Type Checking",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "TypeScript",
+    "summary": "esbuild·SWC·Babel 같은 파일 단위 변환기에 JavaScript 생성을 맡기고 tsc는 타입 검사만 하도록 나눌 때 필요한 설정과 빠지기 쉬운 틈을 다루는 설계다.",
+    "objectives": [
+      "개발 서버와 번들러가 타입을 검사하지 않는다는 점을 근거로 빌드나 CI에 tsc --noEmit 단계를 둘 수 있다",
+      "파일 하나만 보고 변환하는 도구에 맞추려고 isolatedModules나 verbatimModuleSyntax를 켜야 하는 이유를 말할 수 있다",
+      "타입만 다시 내보내거나 const enum을 쓴 코드가 번들에서 깨지는 원인을 찾아 export type 등으로 고칠 수 있다",
+      "라이브러리라면 .d.ts를 만들기 위해 tsc에 emitDeclarationOnly를 맡겨야 하는 경우를 가릴 수 있다"
+    ],
+    "prerequisites": [
+      "fe.ts.module-settings"
+    ],
+    "related": [
+      "fe.ts.tsconfig",
+      "fe.ts.declaration-files"
+    ],
+    "aliases": [
+      "tsc --noEmit",
+      "타입 검사 분리",
+      "type check only",
+      "트랜스파일만 하는 빌드",
+      "transpile only"
+    ],
+    "refs": [
+      "https://www.typescriptlang.org/docs/handbook/babel-with-typescript.html",
+      "https://vite.dev/guide/features",
+      "https://www.typescriptlang.org/tsconfig/isolatedModules.html"
+    ]
+  },
+  {
     "id": "fe.internals.service-worker-caching",
     "title": "서비스 워커 캐싱 전략 고르기",
     "en": "Choosing Service Worker Caching Strategies",
@@ -9967,6 +10079,41 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "fe.internals.client-storage-choice",
+    "title": "브라우저 저장소 고르기와 용량 초과 대응",
+    "en": "Choosing Browser Storage and Handling Quota Errors",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "프론트엔드 내부",
+    "summary": "남길 데이터의 크기·형태·접근 위치에 맞춰 IndexedDB·Cache API·Web Storage·쿠키 중 저장소를 고르고, 용량 초과와 자동 삭제에 대비하는 설계다.",
+    "objectives": [
+      "동기 API라 메인 스레드를 막고 워커에서 쓸 수 없다는 점을 근거로 큰 데이터를 localStorage 대신 IndexedDB나 Cache API에 둘 수 있다",
+      "쿠키는 모든 요청에 실려 가므로 저장 용도로 쓰지 말아야 하는 이유를 말할 수 있다",
+      "쓰기 실패를 잡아 QuotaExceededError이면 오래된 데이터를 지우는 처리를 넣을 수 있다",
+      "오래 방문하지 않은 사용자의 오프라인 데이터가 사라질 때 브라우저의 최선 노력 저장과 자동 삭제 규칙에서 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "fe.js.web-storage"
+    ],
+    "related": [
+      "fe.basics.client-storage-idea",
+      "fe.internals.storage-quota-eviction",
+      "fe.internals.service-worker-caching"
+    ],
+    "aliases": [
+      "브라우저 저장소 선택",
+      "클라이언트 저장소 고르기",
+      "storage for the web",
+      "IndexedDB vs localStorage",
+      "저장소 용량 초과"
+    ],
+    "refs": [
+      "https://web.dev/articles/storage-for-the-web",
+      "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB"
+    ]
   },
   {
     "id": "fe.next.data-access-layer",
@@ -11013,6 +11160,96 @@
     ]
   },
   {
+    "id": "fe.js.event-source",
+    "title": "EventSource",
+    "en": "EventSource",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "JavaScript",
+    "summary": "서버가 text/event-stream으로 보내는 이벤트를 받는 단방향 브라우저 API로, 끊기면 스스로 다시 연결하며 HTTP/1.1에서는 브라우저·도메인당 연결이 6개로 묶인다.",
+    "parent": "fe.js.streaming-response-ui",
+    "related": [
+      "be.fastapi.sse",
+      "be.async.sse-processing-model"
+    ],
+    "aliases": [
+      "이벤트 소스",
+      "new EventSource",
+      "SSE 클라이언트",
+      "서버 전송 이벤트 수신"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/EventSource",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+    ]
+  },
+  {
+    "id": "fe.js.text-decoder-stream",
+    "title": "스트림 디코딩: TextDecoder의 stream 옵션",
+    "en": "Streaming Text Decoding",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "JavaScript",
+    "summary": "바이트 조각 경계에서 잘린 여러 바이트 문자를 다음 조각과 이어 붙여 디코딩하도록 TextDecoder에 stream 옵션을 주거나 TextDecoderStream을 거치는 방법이다.",
+    "parent": "fe.js.streaming-response-ui",
+    "aliases": [
+      "TextDecoderStream",
+      "TextDecoder stream 옵션",
+      "decode stream true",
+      "스트리밍 한글 깨짐",
+      "UTF-8 조각 디코딩"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream",
+      "https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/decode"
+    ]
+  },
+  {
+    "id": "fe.ts.isolated-modules",
+    "title": "isolatedModules",
+    "en": "isolatedModules",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "TypeScript",
+    "summary": "파일 하나씩만 보고 변환하는 도구가 잘못 바꿀 수 있는 코드를 tsc가 미리 오류로 알려 주게 하는 컴파일러 옵션이다.",
+    "parent": "fe.ts.transpile-typecheck-split",
+    "aliases": [
+      "isolatedModules 옵션",
+      "격리 모듈",
+      "TS1205",
+      "re-exporting a type"
+    ],
+    "refs": [
+      "https://www.typescriptlang.org/tsconfig/isolatedModules.html"
+    ]
+  },
+  {
+    "id": "fe.ts.verbatim-module-syntax",
+    "title": "verbatimModuleSyntax",
+    "en": "verbatimModuleSyntax",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "TypeScript",
+    "summary": "type 표시가 없는 import·export는 그대로 남기고 type 표시가 있는 것만 지워, 출력 모듈 코드를 쓴 그대로 예측할 수 있게 하는 컴파일러 옵션이다.",
+    "parent": "fe.ts.transpile-typecheck-split",
+    "related": [
+      "fe.ts.isolated-modules"
+    ],
+    "aliases": [
+      "verbatimModuleSyntax 옵션",
+      "import 생략",
+      "import elision",
+      "TS verbatim module syntax"
+    ],
+    "refs": [
+      "https://www.typescriptlang.org/tsconfig/verbatimModuleSyntax.html"
+    ]
+  },
+  {
     "id": "fe.internals.server-only",
     "title": "server-only와 client-only",
     "en": "server-only and client-only",
@@ -11581,6 +11818,75 @@
     "refs": [
       "https://nextjs.org/docs/architecture/accessibility"
     ]
+  },
+  {
+    "id": "fe.html.dialog-closedby",
+    "title": "dialog closedby 속성과 라이트 디스미스",
+    "en": "The closedby Attribute and Light Dismiss",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "HTML",
+    "summary": "바깥 클릭, Esc 같은 닫기 요청, 코드 호출 중 무엇으로 dialog를 닫을 수 있게 할지 any·closerequest·none으로 정하는 속성이다.",
+    "parent": "fe.html.dialog-popover-choice",
+    "aliases": [
+      "closedby",
+      "dialog closedby",
+      "dialog light dismiss",
+      "closedby any",
+      "바깥 클릭으로 dialog 닫기"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "fe.next.after-function",
+    "title": "after 함수",
+    "en": "Next.js after()",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Next.js",
+    "summary": "응답을 다 보낸 뒤에 로그·분석 같은 부수 작업을 돌리도록 예약하는 Next.js 함수로, 재시도 없는 최선 노력 실행이라 꼭 끝나야 하는 일에는 맞지 않는다.",
+    "aliases": [
+      "Next.js after",
+      "next/server after",
+      "응답 후 작업",
+      "unstable_after"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/api-reference/functions/after"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "fe.next.draft-mode",
+    "title": "Next.js Draft Mode",
+    "en": "Next.js Draft Mode",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Next.js",
+    "summary": "쿠키를 가진 편집자의 요청만 캐시와 사전 렌더링을 건너뛰게 해, 헤드리스 CMS의 미발행 글을 실제 페이지 모양으로 미리 보게 하는 기능이다.",
+    "related": [
+      "fe.next.caching-revalidation"
+    ],
+    "aliases": [
+      "드래프트 모드",
+      "draftMode",
+      "CMS 미리 보기",
+      "__prerender_bypass"
+    ],
+    "refs": [
+      "https://nextjs.org/docs/app/guides/draft-mode",
+      "https://nextjs.org/docs/app/api-reference/functions/draft-mode"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "fe.internals.render-pipeline",

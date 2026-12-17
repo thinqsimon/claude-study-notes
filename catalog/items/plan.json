@@ -9683,6 +9683,75 @@
     ]
   },
   {
+    "id": "plan.figma.mcp-design-to-code",
+    "title": "Figma MCP 서버로 디자인을 코드로 옮기는 흐름",
+    "en": "Design-to-code with the Figma MCP server",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Figma와 디자인 시스템",
+    "summary": "Figma MCP 서버가 넘기는 디자인 맥락으로 코딩 에이전트가 코드를 쓰게 하고, 결과가 나쁠 때 파일·설정·프롬프트 중 어디가 문제인지 가려낸다.",
+    "objectives": [
+      "원격 서버를 권하는 이유와 데스크톱 서버에 연결되어 원격 전용 도구가 빠지는 문제를 구분할 수 있다",
+      "컴포넌트·변수·오토 레이아웃·레이어 이름을 정리해 에이전트에 넘어가는 맥락을 좋게 만들 수 있다",
+      "생성된 코드가 기대와 다를 때 디자인 파일 구조, Code Connect·변수·규칙, 프롬프트, 모델 가운데 어디서 맥락이 빠졌는지 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "plan.figma.dev-mode-handoff",
+      "plan.figma.auto-layout"
+    ],
+    "related": [
+      "plan.figma.codegen-plugin",
+      "plan.figma.code-connect"
+    ],
+    "aliases": [
+      "Figma MCP",
+      "피그마 MCP",
+      "Figma MCP server",
+      "피그마 MCP 서버"
+    ],
+    "refs": [
+      "https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server",
+      "https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/",
+      "https://developers.figma.com/docs/figma-mcp-server/mcp-vs-agent/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "plan.figma.make-backend-secrets",
+    "title": "Figma Make 앱의 백엔드 고르기와 비밀값 보관",
+    "en": "Figma Make backends and secrets",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Figma와 디자인 시스템",
+    "summary": "Figma Make로 만든 시안에 데이터 저장·로그인을 붙일 때 Payload 백엔드와 Supabase 중 하나를 고르고 API 키를 방문자에게 드러내지 않게 둔다.",
+    "objectives": [
+      "Payload 백엔드와 Supabase 연결의 제공 기능·관리 위치·제약을 비교해 고를 수 있다",
+      "API 키를 채팅이 아닌 비밀값 칸에 넣어 게시된 앱에서 드러나지 않게 할 수 있다",
+      "조직 관리자가 백엔드 연동을 끄면 새 연결만 막히고 기존 연결은 남는다는 점을 보고 정리 절차를 정할 수 있다"
+    ],
+    "prerequisites": [
+      "plan.figma.make-first-app"
+    ],
+    "related": [
+      "plan.figma.make-publish"
+    ],
+    "aliases": [
+      "Figma Make 백엔드",
+      "Figma Make Supabase",
+      "Figma Make 비밀값",
+      "Figma Make backend"
+    ],
+    "refs": [
+      "https://help.figma.com/hc/en-us/articles/32640822050199-Add-a-backend-to-a-functional-prototype-or-web-app",
+      "https://help.figma.com/hc/en-us/articles/34162517434007-Manage-backend-integration-for-an-organization"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
     "id": "plan.figma.design-token-architecture",
     "title": "디자인 토큰 표준과 별칭 계층 설계",
     "en": "Design Token Standard and Alias Layers",
@@ -10126,6 +10195,72 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "plan.figma.canvas-write-vs-capture",
+    "title": "Figma write to canvas와 code to canvas 비교",
+    "en": "Choosing write to canvas vs code to canvas",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "Figma와 디자인 시스템",
+    "summary": "코딩 에이전트가 Figma에 화면을 그리게 할 때 디자인 시스템으로 새로 짓는 방식과 실행 중인 화면을 떠 오는 방식의 쓰임과 한계를 비교한다.",
+    "objectives": [
+      "디자인 시스템 컴포넌트로 지을지 실행 중인 UI를 평평한 레이어로 떠 올지 목적에 맞게 고를 수 있다",
+      "두 방식을 이어 최신 화면을 떠 온 뒤 디자인 시스템으로 다듬는 흐름을 짤 수 있다",
+      "요금제·편집 권한·원격 서버 요구와 이미지·글꼴 제약 때문에 작업이 막히는 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "plan.figma.dev-mode-handoff"
+    ],
+    "related": [
+      "plan.figma.library-swap"
+    ],
+    "aliases": [
+      "write to canvas vs code to canvas",
+      "Figma 캔버스 쓰기 비교",
+      "에이전트 디자인 생성",
+      "agent canvas writing"
+    ],
+    "refs": [
+      "https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/",
+      "https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "plan.figma.custom-mcp-connectors",
+    "title": "Figma 에이전트·Make에 외부 MCP 커넥터 연결하기",
+    "en": "Custom MCP connectors in Figma",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "Figma와 디자인 시스템",
+    "summary": "Figma 에이전트와 Make가 외부 MCP 서버의 자료를 읽고 쓰게 연결할 때 인증 방식, 도구별 실행 권한, 프롬프트 주입 위험을 따져 설정한다.",
+    "objectives": [
+      "OAuth·클라이언트 자격 증명·고정 헤더·무인증 가운데 데이터 민감도에 맞는 인증 방식을 고를 수 있다",
+      "쓰기 도구를 기본으로 꺼 두고 도구마다 실행 권한을 정할 수 있다",
+      "로컬 서버 미지원, 켜진 도구 없음, 자동 호출 안 됨 같은 이유로 커넥터가 응답하지 않는 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "plan.figma.make-first-app"
+    ],
+    "related": [
+      "plan.figma.plugin-network-access",
+      "rag.agent.custom-connector"
+    ],
+    "aliases": [
+      "Figma MCP 커넥터",
+      "Figma custom connector",
+      "Figma Make 커넥터",
+      "Figma Make MCP 커넥터"
+    ],
+    "refs": [
+      "https://help.figma.com/hc/en-us/articles/38147204302743-Create-and-use-custom-MCP-connectors-in-Figma-Make"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "plan.figma.variables-modes",
@@ -10749,6 +10884,45 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "plan.figma.mcp-custom-rules",
+    "title": "Figma MCP용 디자인 시스템 규칙(custom rules)",
+    "en": "Custom rules for the Figma MCP server",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Figma와 디자인 시스템",
+    "summary": "에이전트가 Figma 디자인을 코드로 옮길 때마다 따르도록 컴포넌트 위치·토큰 사용·작업 순서를 적어 둔 프로젝트 지시문이다.",
+    "parent": "plan.figma.mcp-design-to-code",
+    "aliases": [
+      "Figma MCP 규칙",
+      "create_design_system_rules",
+      "MCP 커스텀 규칙",
+      "Figma design system rules"
+    ],
+    "refs": [
+      "https://developers.figma.com/docs/figma-mcp-server/add-custom-rules/"
+    ]
+  },
+  {
+    "id": "plan.figma.make-secret",
+    "title": "Figma Make 비밀값(secret)",
+    "en": "Figma Make secrets",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Figma와 디자인 시스템",
+    "summary": "Make 앱이 외부 API를 부를 때 쓰는 키를 채팅 대신 설정 칸에 넣어 백엔드에 보관하고 게시된 앱 방문자에게 숨기는 값이다.",
+    "parent": "plan.figma.make-backend-secrets",
+    "aliases": [
+      "Figma Make 시크릿",
+      "Figma Make API 키",
+      "Figma Make 환경 변수"
+    ],
+    "refs": [
+      "https://help.figma.com/hc/en-us/articles/32640822050199-Add-a-backend-to-a-functional-prototype-or-web-app"
+    ]
   },
   {
     "id": "plan.figma.ready-for-dev",
@@ -11598,6 +11772,115 @@
     ],
     "refs": [
       "https://www.gov.uk/service-manual/service-assessments/how-service-assessments-work"
+    ]
+  },
+  {
+    "id": "plan.figma.mcp-rate-limits",
+    "title": "Figma MCP 서버 호출 한도",
+    "en": "Figma MCP server rate limits",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Figma와 디자인 시스템",
+    "summary": "Figma MCP 서버의 읽기 도구는 좌석과 요금제에 따라 하루나 한 달 호출 수가 정해져 있고 쓰기 쪽 일부 도구는 한도에서 빠진다.",
+    "parent": "plan.figma.mcp-design-to-code",
+    "related": [
+      "plan.figma.rate-limit-tier"
+    ],
+    "aliases": [
+      "Figma MCP 호출 한도",
+      "Figma MCP 한도",
+      "Figma MCP rate limit"
+    ],
+    "refs": [
+      "https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "plan.figma.write-to-canvas",
+    "title": "Write to canvas(에이전트가 Figma에 직접 그리기)",
+    "en": "Write to canvas",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Figma와 디자인 시스템",
+    "summary": "코딩 에이전트가 플러그인 API를 거쳐 기존 컴포넌트와 변수로 편집 가능한 프레임·변형·오토 레이아웃을 Figma 파일에 만드는 기능이다.",
+    "parent": "plan.figma.canvas-write-vs-capture",
+    "aliases": [
+      "캔버스에 쓰기",
+      "use_figma",
+      "에이전트 캔버스 편집"
+    ],
+    "refs": [
+      "https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "plan.figma.code-to-canvas",
+    "title": "Code to canvas(실행 화면을 레이어로 가져오기)",
+    "en": "Code to canvas",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Figma와 디자인 시스템",
+    "summary": "브라우저에서 돌아가는 앱 화면이나 여러 단계 흐름을 라이브러리와 연결되지 않은 편집 가능한 레이어로 Figma에 옮겨 오는 기능이다.",
+    "parent": "plan.figma.canvas-write-vs-capture",
+    "aliases": [
+      "코드에서 캔버스로",
+      "화면 캡처 레이어",
+      "generate_figma_design"
+    ],
+    "refs": [
+      "https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "plan.figma.connector-tool-permissions",
+    "title": "커넥터 도구 실행 권한(Ask·Always·Never)",
+    "en": "Connector tool permissions",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Figma와 디자인 시스템",
+    "summary": "Figma 커넥터의 도구마다 실행 전에 묻기·항상 실행·실행 안 함을 정하는 설정으로 쓰기 도구는 처음에 꺼져 있다.",
+    "parent": "plan.figma.custom-mcp-connectors",
+    "aliases": [
+      "Figma 커넥터 도구 권한",
+      "Ask to run",
+      "Never run",
+      "Figma connector tool permissions"
+    ],
+    "refs": [
+      "https://help.figma.com/hc/en-us/articles/38147204302743-Create-and-use-custom-MCP-connectors-in-Figma-Make"
+    ]
+  },
+  {
+    "id": "plan.ai-ux.hax-playbook",
+    "title": "HAX 플레이북(AI 실패 시나리오 생성 도구)",
+    "en": "HAX Playbook",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI UX 설계",
+    "summary": "만들 AI 기능에 관한 질문에 답하면 사람과 AI 사이에서 생길 법한 성공·실패 상황을 뽑아 주어 만들기 전에 시험 목록을 세우게 돕는 도구다.",
+    "related": [
+      "plan.ai-ux.hax-guidelines",
+      "plan.ai-ux.errors-graceful-failure"
+    ],
+    "aliases": [
+      "HAX 플레이북",
+      "AI 실패 시나리오",
+      "HAX failure scenarios"
+    ],
+    "refs": [
+      "https://www.microsoft.com/en-us/haxtoolkit/playbook/",
+      "https://github.com/microsoft/HAXPlaybook"
     ]
   },
   {

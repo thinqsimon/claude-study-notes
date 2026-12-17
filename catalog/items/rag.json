@@ -10171,6 +10171,171 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "rag.agent.assistants-versioning-design",
+    "title": "Agent Server 어시스턴트 설계: 설정 분리와 버전 되돌리기",
+    "en": "Agent Server Assistants: Configuration and Versioning",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "그래프 코드는 하나로 두고 프롬프트·모델·도구 설정을 어시스턴트로 나눠 고객별·환경별로 운영하고 버전으로 되돌리는 설계다.",
+    "objectives": [
+      "같은 그래프를 어시스턴트로 나눌지 그래프를 새로 만들지 근거를 들어 고를 수 있다",
+      "환경별·고객별·A/B 실험용 어시스턴트 구성을 설계할 수 있다",
+      "설정 갱신 뒤 값이 사라진 원인이 전체 덮어쓰기임을 찾아 고칠 수 있다",
+      "문제가 생긴 설정을 이전 버전을 활성화해 다시 배포 없이 되돌릴 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.agent-server-deploy"
+    ],
+    "related": [
+      "rag.agent.configurable-model"
+    ],
+    "aliases": [
+      "LangGraph 어시스턴트",
+      "LangSmith assistants",
+      "assistant versioning",
+      "어시스턴트 버전"
+    ],
+    "refs": [
+      "https://docs.langchain.com/langsmith/assistants"
+    ]
+  },
+  {
+    "id": "rag.agent.agent-server-ttl-design",
+    "title": "Agent Server 데이터 수명 설계: 체크포인트·스토어 TTL",
+    "en": "Agent Server Data Retention with Checkpoint and Store TTL",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "쌓여 가는 스레드 체크포인트와 장기 기억 항목을 TTL로 언제 어떻게 지울지 정해 저장소 크기와 기록 보존을 맞추는 설계다.",
+    "objectives": [
+      "스레드 전체 삭제와 최신 체크포인트만 남기기 중 서비스에 맞는 전략을 고를 수 있다",
+      "장기 기억 항목의 만료를 읽기로도 늦출지 쓰기로만 늦출지 정할 수 있다",
+      "TTL을 켰는데 오래된 스레드나 항목이 남아 있는 원인을 찾을 수 있다",
+      "스레드별·항목별 TTL 덮어쓰기로 예외 데이터를 다룰 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.checkpoint-persistence",
+      "rag.agent.long-term-memory-design"
+    ],
+    "related": [
+      "rag.agent.stateless-cron-cleanup"
+    ],
+    "aliases": [
+      "체크포인트 TTL",
+      "checkpoint TTL",
+      "LangGraph store TTL",
+      "스레드 만료",
+      "thread expiration"
+    ],
+    "refs": [
+      "https://docs.langchain.com/langsmith/configure-ttl"
+    ]
+  },
+  {
+    "id": "rag.agent.mcp-apps-design",
+    "title": "MCP Apps 설계: 도구 결과에 대화형 UI 붙이기",
+    "en": "MCP Apps Design: Interactive UI for Tools",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "MCP 도구가 ui:// 리소스로 HTML 화면을 내놓고 호스트가 샌드박스 iframe에 띄워 대화 안에서 주고받게 하는 확장의 설계와 보안이다.",
+    "objectives": [
+      "글 응답, 별도 웹앱, MCP Apps 중 어느 쪽이 맞는지 근거를 들어 고를 수 있다",
+      "모델만 쓰는 도구와 화면만 부르는 도구를 나눠 노출 범위를 설계할 수 있다",
+      "외부 출처 접근이 막혀 화면이 깨질 때 CSP 선언에서 원인을 찾을 수 있다",
+      "샌드박스와 postMessage 통신이 호스트를 어떻게 보호하는지 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.mcp-connect"
+    ],
+    "related": [
+      "rag.agent.headless-tools-design"
+    ],
+    "aliases": [
+      "MCP Apps 설계",
+      "MCP Apps extension",
+      "ext-apps",
+      "MCP 앱 보안"
+    ],
+    "refs": [
+      "https://modelcontextprotocol.io/docs/extensions/apps",
+      "https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "rag.agent.a2a-vs-mcp-choice",
+    "title": "에이전트 연결 프로토콜 고르기: MCP와 A2A",
+    "en": "Choosing Between MCP and A2A",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "에이전트가 쓰는 도구는 MCP로, 다른 팀·조직의 자율 에이전트와 일을 나눌 때는 A2A로 잇는 기준과 둘을 함께 쓰는 구조다.",
+    "objectives": [
+      "상대가 상태 없는 도구인지 대화가 필요한 자율 에이전트인지로 MCP와 A2A를 고를 수 있다",
+      "한 시스템 안에서 A2A로 에이전트끼리, MCP로 각 에이전트의 도구를 잇는 구조를 그릴 수 있다",
+      "상대 에이전트를 찾는 방법(잘 알려진 경로·레지스트리·직접 설정)의 손익을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.mcp-connect",
+      "rag.agent.multi-agent-choice"
+    ],
+    "related": [
+      "rag.agent.a2a-protocol-internals"
+    ],
+    "aliases": [
+      "A2A vs MCP",
+      "MCP와 A2A 비교",
+      "A2A 에이전트 발견",
+      "A2A agent discovery"
+    ],
+    "refs": [
+      "https://a2a-protocol.org/latest/topics/a2a-and-mcp/",
+      "https://a2a-protocol.org/latest/topics/agent-discovery/"
+    ]
+  },
+  {
+    "id": "rag.agent.mcp-url-elicitation-design",
+    "title": "MCP 서버의 외부 서비스 인가 설계: URL 모드 일리시테이션",
+    "en": "Third-Party Authorization via MCP URL Mode Elicitation",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "MCP 서버가 외부 API 자격 증명이나 OAuth 동의를 받을 때 클라이언트와 모델을 거치지 않도록 URL 모드로 사용자를 보내고 결과를 사용자에 묶는 설계다.",
+    "objectives": [
+      "폼 모드와 URL 모드 중 무엇을 써야 하는지 요청하는 정보의 민감도로 고를 수 있다",
+      "외부 서비스 토큰을 MCP 서버가 사용자 신원에 묶어 저장하는 흐름을 설계할 수 있다",
+      "링크를 남에게 넘겨 계정을 가로채는 피싱을 연결 페이지의 사용자 일치 확인으로 막을 수 있다",
+      "MCP 인가와 외부 서비스 인가를 구분해 토큰 패스스루를 피할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.mcp-auth-design",
+      "rag.agent.mcp-security-threats"
+    ],
+    "related": [
+      "rag.agent.mcp-elicitation",
+      "rag.agent.mcp-token-passthrough"
+    ],
+    "aliases": [
+      "URL 모드 일리시테이션 설계",
+      "MCP 외부 OAuth 연결",
+      "MCP third-party authorization",
+      "MCP 외부 서비스 인가"
+    ],
+    "refs": [
+      "https://modelcontextprotocol.io/specification/latest/client/elicitation"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
     "id": "rag.agent.agent-server-cron-webhook",
     "title": "Agent Server 예약 실행과 웹훅 설계: 스레드·정리·완료 알림",
     "en": "Designing Agent Server Cron Jobs and Webhooks",
@@ -10772,6 +10937,44 @@
     ],
     "refs": [
       "https://docs.langchain.com/oss/python/langgraph/interrupts"
+    ]
+  },
+  {
+    "id": "rag.agent.assistant-active-version",
+    "title": "어시스턴트 버전과 활성 버전",
+    "en": "Assistant Versions and Active Version",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "어시스턴트를 고칠 때마다 새 버전이 쌓이고 그중 하나를 활성으로 지정해 실행에 쓰며, 갱신은 이전 설정과 합쳐지지 않는다.",
+    "parent": "rag.agent.assistants-versioning-design",
+    "aliases": [
+      "어시스턴트 활성 버전",
+      "어시스턴트 롤백",
+      "assistant rollback"
+    ],
+    "refs": [
+      "https://docs.langchain.com/langsmith/assistants"
+    ]
+  },
+  {
+    "id": "rag.agent.checkpoint-ttl-strategy",
+    "title": "체크포인트 TTL 전략(delete·keep_latest)",
+    "en": "Checkpoint TTL Strategy",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "만료된 스레드를 실행 기록까지 통째로 지우는 delete와 스레드와 마지막 체크포인트만 남기는 keep_latest 중 하나를 고르는 설정이다.",
+    "parent": "rag.agent.agent-server-ttl-design",
+    "aliases": [
+      "keep_latest",
+      "checkpointer TTL strategy",
+      "체크포인트 만료 전략"
+    ],
+    "refs": [
+      "https://docs.langchain.com/langsmith/configure-ttl"
     ]
   },
   {
@@ -11832,6 +12035,126 @@
       "pytest-recording",
       "녹화 재생 테스트"
     ]
+  },
+  {
+    "id": "rag.agent.store-ttl-refresh-on-read",
+    "title": "스토어 TTL 읽기 갱신(refresh_on_read)",
+    "en": "Store TTL Refresh on Read",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "장기 기억 항목을 읽기만 해도 만료 시계를 다시 맞출지, 새로 쓸 때만 다시 맞출지 정하는 스토어 TTL 설정이다.",
+    "parent": "rag.agent.agent-server-ttl-design",
+    "aliases": [
+      "refresh_ttl",
+      "스토어 만료 갱신",
+      "store TTL refresh"
+    ],
+    "refs": [
+      "https://docs.langchain.com/langsmith/configure-ttl"
+    ]
+  },
+  {
+    "id": "rag.agent.mcp-apps-tool-visibility",
+    "title": "MCP Apps 도구 노출 범위(visibility model·app)",
+    "en": "MCP Apps Tool Visibility",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "도구를 모델이 부를 수 있게 할지, 같은 서버의 앱 화면만 부를 수 있게 할지 _meta.ui.visibility로 정하는 설정이다.",
+    "parent": "rag.agent.mcp-apps-design",
+    "aliases": [
+      "app-only tool",
+      "앱 전용 도구",
+      "_meta.ui.visibility"
+    ],
+    "refs": [
+      "https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "rag.agent.mcp-apps-csp",
+    "title": "MCP Apps 콘텐츠 보안 정책(_meta.ui.csp)",
+    "en": "MCP Apps Content Security Policy",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "앱 화면이 연결하거나 불러올 외부 도메인을 미리 선언하는 칸으로, 선언하지 않으면 호스트가 외부 연결을 모두 막는다.",
+    "parent": "rag.agent.mcp-apps-design",
+    "aliases": [
+      "connectDomains",
+      "resourceDomains",
+      "MCP 앱 CSP"
+    ],
+    "refs": [
+      "https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "rag.agent.mcp-elicitation-user-binding",
+    "title": "일리시테이션 연결 URL의 사용자 일치 확인",
+    "en": "Elicitation Connect URL User Binding",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "URL 모드 요청을 만든 사용자와 링크를 열어 인가를 마친 사용자가 같은지 서버가 세션과 sub 값을 비교해 확인하는 방어다.",
+    "parent": "rag.agent.mcp-url-elicitation-design",
+    "aliases": [
+      "MCP connect URL",
+      "elicitation phishing",
+      "일리시테이션 피싱"
+    ],
+    "refs": [
+      "https://modelcontextprotocol.io/specification/latest/client/elicitation"
+    ]
+  },
+  {
+    "id": "rag.agent.a2a-extended-agent-card",
+    "title": "A2A 인증 확장 에이전트 카드",
+    "en": "A2A Authenticated Extended Agent Card",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "공개 카드에는 최소 정보만 두고, 내부 주소나 민감한 스킬 설명은 인증한 클라이언트에게만 더 자세한 카드로 보여 주는 방식이다.",
+    "parent": "rag.agent.a2a-vs-mcp-choice",
+    "aliases": [
+      "extended agent card",
+      "A2A 확장 에이전트 카드",
+      "authenticated extended card"
+    ],
+    "refs": [
+      "https://a2a-protocol.org/latest/topics/agent-discovery/"
+    ]
+  },
+  {
+    "id": "rag.agent.mcp-apps-update-model-context",
+    "title": "MCP Apps 모델 컨텍스트 갱신 메시지",
+    "en": "MCP Apps Model Context Update",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "앱 화면에서 사용자가 한 일을 다음 턴의 모델 입력에 넣도록 호스트에 알리는 메시지로, 새 요청이 이전 내용을 덮어쓴다.",
+    "parent": "rag.agent.mcp-apps-design",
+    "aliases": [
+      "update-model-context",
+      "앱 컨텍스트 갱신",
+      "MCP 앱 컨텍스트"
+    ],
+    "refs": [
+      "https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "rag.vector-index.internals",

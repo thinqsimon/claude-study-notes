@@ -9961,6 +9961,148 @@
     ]
   },
   {
+    "id": "ml.data.scaler-choice-outliers",
+    "title": "이상치가 있을 때 스케일러 고르기",
+    "en": "Choosing Scalers for Data with Outliers",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "이상치가 섞인 특성에서 표준화·최소최대 스케일링이 정상값을 한쪽으로 몰아넣는 문제를 보고, 로버스트·분위수·거듭제곱 변환 중 맞는 것을 고른다.",
+    "objectives": [
+      "이상치 몇 개 때문에 StandardScaler와 MinMaxScaler 결과에서 정상값의 범위가 좁게 눌린 원인을 설명할 수 있다",
+      "이상치를 남겨 둘지 경계로 눌러 둘지에 따라 RobustScaler와 QuantileTransformer 중 하나를 근거를 들어 고를 수 있다",
+      "치우친 분포에 PowerTransformer를 쓸 때 데이터에 0이나 음수가 있으면 Yeo-Johnson을 골라야 하는 이유를 말할 수 있다",
+      "트리 기반 모델에는 스케일링을 바꿔도 결과가 거의 달라지지 않는 이유를 들어 전처리 수고를 줄일 수 있다"
+    ],
+    "prerequisites": [
+      "ml.data.sklearn-standard-scaler",
+      "ml.data.numeric-categorical-preprocessing"
+    ],
+    "related": [
+      "ml.data.feature-normalization",
+      "ml.data.clipping",
+      "ml.data.log-scaling",
+      "ml.data.outlier"
+    ],
+    "aliases": [
+      "스케일러 선택",
+      "scaler 선택",
+      "이상치 스케일링",
+      "scaling with outliers"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/auto_examples/preprocessing/plot_all_scaling.html",
+      "https://scikit-learn.org/stable/modules/preprocessing.html#scaling-data-with-outliers",
+      "https://scikit-learn.org/stable/modules/preprocessing.html#non-linear-transformation"
+    ]
+  },
+  {
+    "id": "ml.eval.statistical-model-comparison",
+    "title": "모델 성능 차이의 통계적 비교",
+    "en": "Statistical Comparison of Models",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "모델 평가",
+    "summary": "교차 검증 평균 점수가 조금 높다고 바로 더 나은 모델로 고르지 않고, 폴드끼리 얽힌 점수를 보정한 검정으로 그 차이가 우연인지 따져 본다.",
+    "objectives": [
+      "같은 폴드에서 잰 두 모델의 점수가 서로 독립이 아니라서 단순 t-검정이 차이를 과장하는 이유를 설명할 수 있다",
+      "반복 교차 검증 점수 차이에 보정된 t-검정을 적용해 두 모델의 차이가 의미 있는지 판단할 수 있다",
+      "실질적으로 같다고 볼 점수 차이 범위를 정하고 두 모델이 사실상 같은지까지 근거를 들어 말할 수 있다",
+      "모델 여러 개를 한꺼번에 비교할 때 다중 비교 보정이 필요한 이유를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.eval.data-splitting-cv",
+      "ml.supervised.hyperparameter-search"
+    ],
+    "related": [
+      "ml.eval.nested-cross-validation",
+      "ml.eval.cross-validation"
+    ],
+    "aliases": [
+      "모델 비교 검정",
+      "model comparison test",
+      "교차 검증 점수 비교",
+      "통계적 유의성 검정",
+      "statistical significance of models"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/auto_examples/model_selection/plot_grid_search_stats.html"
+    ]
+  },
+  {
+    "id": "ml.eval.multimetric-search-refit",
+    "title": "여러 지표로 튜닝하고 최종 모델 고르기: scoring과 refit",
+    "en": "Multi-Metric Hyperparameter Search and Refit Strategy",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "모델 평가",
+    "summary": "GridSearchCV에 여러 평가 지표를 함께 걸어 기록하고, 최종 모델을 어느 지표나 어떤 규칙으로 고를지 refit으로 정한다.",
+    "objectives": [
+      "scoring에 지표 이름 목록이나 이름과 scorer를 짝지은 dict를 넘겨 한 번의 탐색에서 여러 지표를 기록할 수 있다",
+      "여러 지표를 쓸 때 refit에 기준 지표를 정하지 않으면 생기는 오류와 best_score_가 어느 지표를 따르는지 설명할 수 있다",
+      "cv_results_의 지표별 열을 읽어 한 지표의 최고 설정이 다른 지표에서는 얼마나 손해인지 비교할 수 있다",
+      "최고 점수 대신 표준편차 안에서 가장 단순한 모델을 고르는 refit 함수를 쓸지 근거를 들어 정할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.hyperparameter-search",
+      "ml.eval.metrics-tradeoffs"
+    ],
+    "related": [
+      "ml.eval.scoring-function-choice",
+      "ml.eval.nested-cross-validation"
+    ],
+    "aliases": [
+      "다중 지표 튜닝",
+      "multi-metric evaluation",
+      "multimetric scoring",
+      "refit 전략",
+      "GridSearchCV refit"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/grid_search.html#specifying-multiple-metrics-for-evaluation",
+      "https://scikit-learn.org/stable/auto_examples/model_selection/plot_multi_metric_evaluation.html",
+      "https://scikit-learn.org/stable/auto_examples/model_selection/plot_grid_search_refit_callable.html"
+    ]
+  },
+  {
+    "id": "ml.nn.keras-fine-tuning-pitfalls",
+    "title": "미세 조정 실패 원인 찾기: 학습률·재컴파일·BatchNorm",
+    "en": "Fine-Tuning Pitfalls in Keras Transfer Learning",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "사전 학습 모델의 층을 풀어 다시 학습할 때 성능이 오히려 떨어지면 순서·학습률·재컴파일·BatchNorm 모드를 점검해 원인을 좁힌다.",
+    "objectives": [
+      "새로 붙인 층이 수렴하기 전에 바탕 모델을 풀면 큰 기울기가 사전 학습 특성을 망가뜨리는 이유를 설명할 수 있다",
+      "미세 조정 단계에서 학습률을 크게 낮춰야 하는 근거를 모델 크기와 데이터 양으로 말할 수 있다",
+      "trainable을 바꾼 뒤 compile을 다시 하지 않아 변경이 반영되지 않은 문제를 찾아낼 수 있다",
+      "바탕 모델을 training=False로 호출해 BatchNorm 통계가 덮어써지지 않게 할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.transfer-learning",
+      "ml.nn.keras-functional-api"
+    ],
+    "related": [
+      "ml.nn.batchnorm-running-stats",
+      "ml.nn.normalization-layer-choice",
+      "ml.nn.freeze-parameters"
+    ],
+    "aliases": [
+      "미세 조정 디버깅",
+      "fine-tuning pitfalls",
+      "Keras 미세 조정",
+      "Keras fine-tuning",
+      "trainable False"
+    ],
+    "refs": [
+      "https://keras.io/guides/transfer_learning/"
+    ]
+  },
+  {
     "id": "ml.eval.partial-dependence-ice",
     "title": "부분 의존 그래프와 ICE로 모델 동작 점검",
     "en": "Partial Dependence and ICE Plots",
@@ -10189,6 +10331,42 @@
     ],
     "refs": [
       "https://scikit-learn.org/stable/modules/multiclass.html"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.similarity-measure-design",
+    "title": "군집화용 유사도 설계: 수동 유사도와 임베딩 유사도",
+    "en": "Designing Similarity Measures: Manual vs Supervised",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "특성을 손으로 묶어 만드는 유사도와 지도 학습 신경망의 임베딩 거리로 재는 유사도를 데이터 크기·해석 가능성·유지 비용으로 견주어 고른다.",
+    "objectives": [
+      "특성 수가 적고 묶기 쉬운 데이터와 특성이 많고 묶기 어려운 데이터에 각각 어느 유사도 방식을 쓸지 근거를 말할 수 있다",
+      "오토인코더와 예측기 중 어느 신경망으로 임베딩을 만들지, 특정 특성이 닮음을 더 잘 나타낼 때를 기준으로 고를 수 있다",
+      "예측기의 정답으로 쓴 특성을 입력에서 빼지 않으면 생기는 레이블 누수를 찾아낼 수 있다",
+      "임베딩 유사도에 내적과 코사인 중 무엇을 쓸지 벡터 길이의 영향을 들어 정할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.unsupervised.kmeans-clustering",
+      "ml.nn.embedding-layer"
+    ],
+    "related": [
+      "ml.unsupervised.similarity-measure",
+      "ml.basics.recsys-mf-vs-softmax-dnn"
+    ],
+    "aliases": [
+      "지도 유사도",
+      "supervised similarity measure",
+      "수동 유사도",
+      "manual similarity measure",
+      "임베딩 기반 군집화"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/clustering/dnn-clustering/supervised-similarity",
+      "https://developers.google.com/machine-learning/clustering/dnn-clustering/overview",
+      "https://developers.google.com/machine-learning/recommendation/overview/candidate-generation"
     ]
   },
   {
@@ -10978,6 +11156,50 @@
     ]
   },
   {
+    "id": "ml.data.robust-scaler",
+    "title": "RobustScaler(중앙값·사분위 범위 스케일링)",
+    "en": "RobustScaler",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "평균·표준편차 대신 중앙값과 사분위 범위로 특성을 옮기고 나눠, 큰 이상치 몇 개에 눈금이 흔들리지 않게 하는 선형 스케일러다.",
+    "parent": "ml.data.scaler-choice-outliers",
+    "aliases": [
+      "로버스트 스케일러",
+      "robust scaling",
+      "사분위 범위 스케일링",
+      "IQR 스케일링",
+      "quantile_range"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/preprocessing.html#scaling-data-with-outliers"
+    ]
+  },
+  {
+    "id": "ml.unsupervised.dot-product-vs-cosine",
+    "title": "내적과 코사인 유사도의 차이(벡터 길이 효과)",
+    "en": "Dot Product vs Cosine Similarity",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "내적은 벡터 길이가 클수록 점수가 커져 자주 본 항목을 앞세우고, 코사인은 방향만 보므로 길이 영향을 지운다는 차이로, 정규화한 임베딩에서는 둘의 순위가 같아진다.",
+    "parent": "ml.unsupervised.similarity-measure-design",
+    "related": [
+      "rag.embedding.similarity-search"
+    ],
+    "aliases": [
+      "내적 대 코사인",
+      "dot product vs cosine",
+      "임베딩 노름 효과",
+      "내적 유사도"
+    ],
+    "refs": [
+      "https://developers.google.com/machine-learning/recommendation/overview/candidate-generation"
+    ]
+  },
+  {
     "id": "ml.eval.roc-auc",
     "title": "ROC 곡선과 AUC",
     "en": "ROC Curve and AUC",
@@ -11696,6 +11918,135 @@
     ],
     "refs": [
       "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.SplineTransformer.html"
+    ]
+  },
+  {
+    "id": "ml.data.quantile-transformer",
+    "title": "QuantileTransformer(분위수 변환)",
+    "en": "QuantileTransformer",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "값을 순위로 바꿔 균등분포나 정규분포 모양으로 옮기는 비선형 변환으로, 이상치의 영향은 줄지만 특성 사이의 거리와 상관은 비틀어진다.",
+    "parent": "ml.data.scaler-choice-outliers",
+    "aliases": [
+      "분위수 변환",
+      "quantile transform",
+      "순위 변환",
+      "output_distribution",
+      "rank transformation"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/preprocessing.html#mapping-to-a-uniform-distribution"
+    ]
+  },
+  {
+    "id": "ml.eval.corrected-paired-t-test",
+    "title": "보정된 반복 교차 검증 t-검정",
+    "en": "Corrected Repeated k-Fold t-Test",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "모델 평가",
+    "summary": "교차 검증 폴드끼리 학습 데이터가 겹쳐 점수 분산이 작게 잡히는 것을 테스트·학습 크기 비율만큼 키워 보정하는 Nadeau·Bengio 방식의 짝 t-검정이다.",
+    "parent": "ml.eval.statistical-model-comparison",
+    "aliases": [
+      "보정된 t-검정",
+      "corrected t-test",
+      "Nadeau-Bengio 보정",
+      "corrected paired t-test",
+      "보정된 짝 t-검정"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/auto_examples/model_selection/plot_grid_search_stats.html"
+    ]
+  },
+  {
+    "id": "ml.eval.rope",
+    "title": "실질적 동등 구간(ROPE)",
+    "en": "Region of Practical Equivalence (ROPE)",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "모델 평가",
+    "summary": "점수 차이가 이 범위 안이면 두 모델을 실질적으로 같다고 보기로 미리 정해 두는 구간으로, 베이즈 비교에서 동등할 확률을 구하는 데 쓴다.",
+    "parent": "ml.eval.statistical-model-comparison",
+    "aliases": [
+      "실질적 동등 영역",
+      "region of practical equivalence",
+      "ROPE 구간",
+      "모델 동등성 판단"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/auto_examples/model_selection/plot_grid_search_stats.html"
+    ]
+  },
+  {
+    "id": "ml.eval.permutation-test-score",
+    "title": "permutation_test_score(정답 섞기 유의성 검정)",
+    "en": "permutation_test_score",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "모델 평가",
+    "summary": "정답 열을 여러 번 섞어 다시 교차 검증한 점수와 원래 점수를 견주어, 모델 점수가 특성과 정답의 진짜 관계에서 나온 것인지 우연인지 p-값으로 알려 준다.",
+    "related": [
+      "ml.eval.permutation-importance"
+    ],
+    "aliases": [
+      "순열 검정 점수",
+      "sklearn permutation test",
+      "레이블 섞기 검정",
+      "분류 점수 유의성 검정"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.permutation_test_score.html",
+      "https://scikit-learn.org/stable/auto_examples/model_selection/plot_permutation_tests_for_classification.html"
+    ]
+  },
+  {
+    "id": "ml.eval.refit-callable",
+    "title": "refit 함수로 단순한 모델 고르기(1-표준오차 규칙)",
+    "en": "Callable refit and the One-Standard-Error Rule",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "모델 평가",
+    "summary": "refit에 cv_results_를 받아 후보 번호를 돌려주는 함수를 넘겨, 최고 점수에서 표준편차 하나 안에 드는 후보 중 가장 단순한 설정을 최종 모델로 삼는 방법이다.",
+    "parent": "ml.eval.multimetric-search-refit",
+    "aliases": [
+      "refit callable",
+      "1-표준오차 규칙",
+      "one standard error rule",
+      "best_index_ 직접 고르기",
+      "단순한 모델 우선 선택"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/auto_examples/model_selection/plot_grid_search_refit_callable.html"
+    ]
+  },
+  {
+    "id": "ml.nn.batchnorm-frozen-inference-mode",
+    "title": "고정한 BatchNorm 층의 추론 모드(Keras)",
+    "en": "Frozen BatchNormalization Runs in Inference Mode",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "딥러닝",
+    "summary": "Keras에서 BatchNormalization 층의 trainable을 끄면 그 층은 추론 모드로 돌아 이동 평균·분산을 더 고치지 않는 특례로, 다른 층과 달리 학습 가능 여부와 모드가 묶여 있다.",
+    "parent": "ml.nn.keras-fine-tuning-pitfalls",
+    "related": [
+      "ml.nn.batchnorm-running-stats"
+    ],
+    "aliases": [
+      "BatchNorm trainable False",
+      "배치 정규화 고정",
+      "BatchNormalization inference mode",
+      "training=False 호출"
+    ],
+    "refs": [
+      "https://keras.io/guides/transfer_learning/"
     ]
   },
   {

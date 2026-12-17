@@ -10744,6 +10744,79 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "llm.basics.inference-engine-choice",
+    "title": "오픈 모델 추론 엔진 고르기: TGI·vLLM·llama.cpp",
+    "en": "Choosing an Open-Model Inference Engine",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 기초",
+    "summary": "오픈 모델을 서비스로 띄울 때 운영 기능·처리량·실행 환경과 엔진의 유지 보수 상태를 따져 vLLM, llama.cpp, TGI 가운데 하나를 고르는 설계다.",
+    "objectives": [
+      "세 엔진이 GPU 활용과 메모리를 아끼는 방식의 차이를 설명할 수 있다",
+      "모니터링·확장 기능, 처리량, CPU·엣지 실행 필요와 TGI가 유지 보수 모드라는 점을 따져 엔진을 고를 수 있다",
+      "양자화한 GGUF 모델이 필요한 상황과 그 대가를 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.basics.local-model-ollama"
+    ],
+    "related": [
+      "mlops.serve.vllm-openai-server",
+      "mlops.serve.gguf"
+    ],
+    "aliases": [
+      "추론 엔진 비교",
+      "LLM 서빙 프레임워크 고르기",
+      "inference framework",
+      "TGI vs vLLM",
+      "vLLM vs llama.cpp"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter2/8",
+      "https://github.com/huggingface/text-generation-inference"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "llm.api.workspace-separation",
+    "title": "작업 공간으로 LLM API 사용 나누기: 환경·팀별 키와 한도",
+    "en": "Separating LLM API Usage with Workspaces and Projects",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM API",
+    "summary": "개발·스테이징·운영이나 팀마다 Claude 작업 공간·OpenAI 프로젝트를 나누고 키 범위와 지출·속도 한도를 따로 걸어 사고가 번지지 않게 하는 설계다.",
+    "objectives": [
+      "환경이나 팀별로 작업 공간을 나눌 기준을 정하고 그 이유를 말할 수 있다",
+      "작업 공간마다 지출 한도와 속도 한도를 정해 한쪽 폭주가 운영 트래픽을 막지 않게 할 수 있다",
+      "키 종류와 범위를 골라 사람이 떠나도 서비스가 멈추지 않게 할 수 있다",
+      "응답 헤더로 요청이 어느 작업 공간의 사용량과 한도에 잡혔는지 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.api.api-key-create"
+    ],
+    "related": [
+      "llm.api.spend-limit",
+      "llm.api.workspace-geo-controls",
+      "ax.coding.claude-code-workspace"
+    ],
+    "aliases": [
+      "Claude 워크스페이스 설계",
+      "Claude workspaces",
+      "OpenAI 프로젝트 분리",
+      "스테이징 운영 키 분리",
+      "API 환경 분리"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "https://platform.claude.com/docs/en/manage-claude/api-keys",
+      "https://developers.openai.com/api/docs/guides/production-best-practices"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
     "id": "llm.basics.hub-model-load-errors",
     "title": "Hub 모델 불러오기와 추론 오류 읽기",
     "en": "Debugging Hub Model Loading and Pipeline Errors",
@@ -10954,6 +11027,41 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.api.aws-claude-choice",
+    "title": "AWS에서 Claude 쓰는 방식 고르기: 직접 플랫폼과 Bedrock",
+    "en": "Choosing How to Use Claude on AWS",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "AWS 계정으로 Claude를 쓸 때 운영 주체·데이터 처리자·기능 출시 속도·인증과 엔드포인트 차이를 따져 Claude Platform on AWS와 Amazon Bedrock 중에서 고르는 설계다.",
+    "objectives": [
+      "두 방식에서 추론을 운영하는 쪽과 데이터 처리자가 누구인지 구분할 수 있다",
+      "필요한 베타 기능과 규제 요건에 따라 알맞은 방식을 고를 수 있다",
+      "방식마다 다른 기본 주소·SDK 클라이언트·작업 공간 헤더를 맞춰 요청 오류를 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "llm.basics.model-selection"
+    ],
+    "related": [
+      "llm.api.google-cloud-claude-choice",
+      "ax.coding.claude-code-bedrock"
+    ],
+    "aliases": [
+      "Claude Platform on AWS",
+      "Bedrock Claude 비교",
+      "AWS Claude 선택",
+      "AWS에서 Claude API",
+      "AnthropicAWS"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws",
+      "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "llm.api.spend-limit",
@@ -11464,6 +11572,33 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-12"
+  },
+  {
+    "id": "llm.internals.context-editing",
+    "title": "컨텍스트 편집(Claude context editing)",
+    "en": "Context Editing",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 내부",
+    "summary": "대화가 정한 길이를 넘으면 서버가 오래된 도구 결과를 자리표시로 바꾸거나 이전 thinking 블록을 지워 주는 Claude 베타 기능으로, 지울 때마다 프롬프트 캐시가 깨진다.",
+    "parent": "llm.internals.context-management",
+    "related": [
+      "llm.internals.compaction",
+      "llm.internals.prompt-caching"
+    ],
+    "aliases": [
+      "clear_tool_uses",
+      "clear_thinking",
+      "도구 결과 지우기",
+      "context_management edits",
+      "tool result clearing"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "llm.api.usage-tier",
@@ -12613,6 +12748,157 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "llm.api.org-scoped-key",
+    "title": "조직 범위 API 키",
+    "en": "Organization-Scoped API Key",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "여러 작업 공간에서 쓸 수 있는 Claude API 키로, 요청마다 anthropic-workspace-id 헤더로 작업 공간을 지정해야 하며 빠뜨리면 400 오류가 난다.",
+    "parent": "llm.api.workspace-separation",
+    "related": [
+      "llm.api.workspace-id-header"
+    ],
+    "aliases": [
+      "조직 범위 키",
+      "organization-scoped key",
+      "organization scoped API key",
+      "조직 단위 API 키"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/manage-claude/api-keys"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "llm.api.legacy-workspace-key",
+    "title": "레거시 작업 공간 키",
+    "en": "Legacy Workspace Key",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "어느 사람이나 서비스 계정에도 묶이지 않고 만든 작업 공간에서만 쓰이는 옛 Claude API 키로, 새 연동은 개인 키나 서비스 계정 키로 바꾸길 권한다.",
+    "parent": "llm.api.workspace-separation",
+    "related": [
+      "llm.api.service-account-key"
+    ],
+    "aliases": [
+      "작업 공간 키",
+      "workspace key",
+      "legacy workspace key",
+      "워크스페이스 API 키"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/manage-claude/api-keys"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "llm.api.openai-webhook-verify",
+    "title": "OpenAI 웹훅 서명 확인과 중복 처리",
+    "en": "OpenAI Webhook Verification and Deduplication",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "배치나 background 응답이 끝났다는 OpenAI 웹훅을 받을 때 원본 본문으로 Standard Webhooks 서명을 확인하고 webhook-id로 중복 전달을 걸러 내는 처리다.",
+    "parent": "llm.api.deferred-processing-choice",
+    "related": [
+      "llm.api.background-mode",
+      "be.integrate.webhook"
+    ],
+    "aliases": [
+      "OpenAI webhooks",
+      "OpenAI 웹훅",
+      "response.completed 웹훅",
+      "OpenAI 웹훅 서명",
+      "client.webhooks.unwrap"
+    ],
+    "refs": [
+      "https://developers.openai.com/api/docs/guides/webhooks"
+    ]
+  },
+  {
+    "id": "llm.basics.tgi",
+    "title": "TGI(Text Generation Inference)",
+    "en": "Text Generation Inference",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "Hugging Face의 LLM 추론 서버로 연속 배칭과 모니터링·자동 확장 같은 운영 기능을 갖췄지만, 지금은 유지 보수 모드라 vLLM·SGLang 쪽을 권한다.",
+    "parent": "llm.basics.inference-engine-choice",
+    "related": [
+      "mlops.serve.vllm-openai-server"
+    ],
+    "aliases": [
+      "Text Generation Inference",
+      "허깅페이스 TGI",
+      "HF TGI",
+      "TGI 서버"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter2/8",
+      "https://github.com/huggingface/text-generation-inference"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "llm.basics.llama-cpp",
+    "title": "llama.cpp",
+    "en": "llama.cpp",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 기초",
+    "summary": "C/C++로 짠 가벼운 LLM 추론 엔진으로, 양자화한 GGUF 모델을 CPU 중심으로 돌려 자원이 적은 기기나 로컬·엣지 배포에 쓴다.",
+    "parent": "llm.basics.inference-engine-choice",
+    "related": [
+      "mlops.serve.gguf",
+      "llm.basics.local-model-ollama"
+    ],
+    "aliases": [
+      "라마 cpp",
+      "llama-cpp",
+      "llama-server",
+      "llama.cpp 서버"
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/chapter2/8"
+    ]
+  },
+  {
+    "id": "llm.api.bedrock-mantle",
+    "title": "bedrock-mantle 엔드포인트",
+    "en": "Amazon Bedrock Mantle Endpoint",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM API",
+    "summary": "Amazon Bedrock이 Claude Messages API 모양 그대로 요청을 받는 엔드포인트로, Converse·InvokeModel을 쓰는 옛 bedrock-runtime과 주소·SDK 클라이언트가 다르다.",
+    "parent": "llm.api.aws-claude-choice",
+    "related": [
+      "ax.coding.claude-code-bedrock"
+    ],
+    "aliases": [
+      "bedrock-mantle",
+      "AnthropicBedrockMantle",
+      "Bedrock Messages API",
+      "bedrock-runtime 차이"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws",
+      "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "llm.internals.tokenization-sampling",
