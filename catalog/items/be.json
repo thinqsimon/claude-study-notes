@@ -542,6 +542,39 @@
     ]
   },
   {
+    "id": "be.error.logging-idea",
+    "title": "로그의 큰 그림: 서버가 쓰는 업무 일지",
+    "en": "Why Servers Keep Logs",
+    "kind": "topic",
+    "level": 1,
+    "importance": 1,
+    "group": "오류·로깅",
+    "summary": "가게가 하루 일을 장부에 적듯, 서버도 무슨 일이 언제 일어났는지 로그로 남겨 문제를 나중에 찾게 한다.",
+    "objectives": [
+      "업무 일지에 빗대어 서버가 로그를 남기는 이유를 설명할 수 있다",
+      "로그에 중요도(정보·경고·오류) 구분이 있다는 것을 말할 수 있다",
+      "비밀번호나 API 키를 로그에 남기면 안 되는 이유를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "be.error.what-errors-say",
+      "be.basics.what-is-backend"
+    ],
+    "related": [
+      "be.error.logging-basics",
+      "ops.observe.log-entry"
+    ],
+    "aliases": [
+      "로그 남기기",
+      "로그 기록",
+      "서버 기록 남기기",
+      "로그를 남기는 이유"
+    ],
+    "refs": [
+      "https://docs.python.org/3/howto/logging.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+    ]
+  },
+  {
     "id": "be.basics.web-framework-idea",
     "title": "웹 프레임워크: 서버를 빨리 만드는 도구 상자",
     "en": "What a Web Framework Does",
@@ -871,6 +904,104 @@
     "refs": [
       "https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/",
       "https://cwe.mitre.org/data/definitions/636.html"
+    ]
+  },
+  {
+    "id": "be.async.async-server-idea",
+    "title": "서버의 비동기: 기다리는 동안 다른 손님 받기",
+    "en": "Asynchronous Servers: Serving Others While Waiting",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "비동기·실시간",
+    "summary": "주문을 받아 두고 음식이 나오는 동안 다음 손님을 받는 가게처럼, 서버도 기다리는 시간에 다른 요청을 처리한다.",
+    "objectives": [
+      "햄버거 가게 비유로 서버가 기다리는 동안 다른 요청을 받는 모습을 설명할 수 있다",
+      "서버가 주로 무엇을 기다리는지(데이터베이스, 외부 API, 파일) 예로 들 수 있다",
+      "하나씩 끝내고 넘어가는 방식과 기다리는 동안 다른 일을 하는 방식의 차이를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "be.basics.web-server-idea",
+      "be.run.busy-server-idea"
+    ],
+    "related": [
+      "cs.os.concurrency-parallelism-idea",
+      "fe.basics.async-idea",
+      "be.async.await-basics"
+    ],
+    "aliases": [
+      "비동기 서버",
+      "서버 비동기 처리",
+      "async server",
+      "비동기 웹 서버"
+    ],
+    "refs": [
+      "https://fastapi.tiangolo.com/async/"
+    ]
+  },
+  {
+    "id": "be.async.realtime-idea",
+    "title": "실시간 통신의 큰 그림: 서버가 먼저 말 걸기",
+    "en": "Real-time Communication Big Picture",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "비동기·실시간",
+    "summary": "묻고 답하는 편지 대신 전화선을 열어 두듯, 연결을 유지해 서버가 새 소식을 바로 보내는 통신 방식이다.",
+    "objectives": [
+      "편지와 전화 통화에 빗대어 보통 요청·응답과 실시간 통신의 차이를 설명할 수 있다",
+      "채팅·알림·주가처럼 실시간 통신이 필요한 화면을 예로 들 수 있다",
+      "서버만 보내는 방식(SSE)과 양쪽이 다 보내는 방식(WebSocket)이 있다는 것을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "be.http.web-conversation"
+    ],
+    "related": [
+      "be.integrate.polling",
+      "be.integrate.webhook-idea",
+      "be.async.realtime-choice"
+    ],
+    "aliases": [
+      "실시간 통신 입문",
+      "real-time communication",
+      "realtime 통신",
+      "실시간 웹 통신"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"
+    ]
+  },
+  {
+    "id": "be.rest.api-docs-idea",
+    "title": "API 문서의 큰 그림: API 사용 설명서",
+    "en": "API Documentation Big Picture",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "REST API",
+    "summary": "식당 메뉴판처럼 API가 어떤 주소에서 무엇을 받고 무엇을 돌려주는지 적어 둔 안내서다.",
+    "objectives": [
+      "메뉴판에 빗대어 API 문서가 알려 주는 것(주소, 보낼 값, 받을 값)을 설명할 수 있다",
+      "사람이 읽는 문서와 프로그램이 읽는 설명 파일(OpenAPI)이 함께 있다는 것을 말할 수 있다",
+      "FastAPI가 /docs 주소에 문서를 자동으로 만들어 준다는 것을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "be.basics.what-is-api"
+    ],
+    "related": [
+      "be.fastapi.swagger",
+      "be.rest.openapi-docs"
+    ],
+    "aliases": [
+      "API 사용 설명서",
+      "API documentation",
+      "API 레퍼런스",
+      "API reference"
+    ],
+    "refs": [
+      "https://learn.openapis.org/introduction.html",
+      "https://fastapi.tiangolo.com/tutorial/first-steps/"
     ]
   },
   {
@@ -1334,6 +1465,49 @@
     ],
     "refs": [
       "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+    ]
+  },
+  {
+    "id": "be.http.ok",
+    "title": "200 OK",
+    "en": "200 OK",
+    "kind": "term",
+    "level": 1,
+    "importance": 1,
+    "group": "HTTP",
+    "summary": "요청이 잘 처리되었다는 가장 흔한 성공 응답이다.",
+    "parent": "be.http.web-conversation",
+    "aliases": [
+      "200 응답",
+      "200 status",
+      "HTTP 200",
+      "200 상태 코드"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/200"
+    ]
+  },
+  {
+    "id": "be.http.internal-server-error",
+    "title": "500 Internal Server Error",
+    "en": "500 Internal Server Error",
+    "kind": "term",
+    "level": 1,
+    "importance": 1,
+    "group": "HTTP",
+    "summary": "서버 안에서 예상하지 못한 문제가 생겨 요청을 끝내지 못했다는 응답이다.",
+    "parent": "be.error.what-errors-say",
+    "related": [
+      "be.http.service-unavailable"
+    ],
+    "aliases": [
+      "500 에러",
+      "500 error",
+      "서버 내부 오류",
+      "HTTP 500"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/500"
     ]
   },
   {
@@ -2100,6 +2274,136 @@
     ]
   },
   {
+    "id": "be.http.forbidden",
+    "title": "403 Forbidden",
+    "en": "403 Forbidden",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "HTTP",
+    "summary": "서버가 누구인지는 알지만 그 일을 할 자격이 없어 거절한다는 응답이다.",
+    "parent": "be.auth.access-control-idea",
+    "related": [
+      "be.http.unauthorized"
+    ],
+    "aliases": [
+      "403 에러",
+      "403 error",
+      "접근 금지 응답",
+      "HTTP 403"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403"
+    ]
+  },
+  {
+    "id": "be.http.too-many-requests",
+    "title": "429 Too Many Requests",
+    "en": "429 Too Many Requests",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "HTTP",
+    "summary": "짧은 시간에 요청을 너무 많이 보냈으니 잠시 뒤에 다시 하라는 응답이다.",
+    "parent": "be.run.request-limit-idea",
+    "aliases": [
+      "429 에러",
+      "429 error",
+      "요청 과다 응답",
+      "HTTP 429"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429"
+    ]
+  },
+  {
+    "id": "be.async.synchronous",
+    "title": "동기 처리",
+    "en": "Synchronous Processing",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "비동기·실시간",
+    "summary": "한 일이 끝날 때까지 기다렸다가 다음 일로 넘어가는 순서대로의 처리 방식이다.",
+    "parent": "be.async.async-server-idea",
+    "related": [
+      "be.async.async"
+    ],
+    "aliases": [
+      "동기 방식",
+      "synchronous",
+      "동기식 처리",
+      "sync 처리"
+    ],
+    "refs": [
+      "https://fastapi.tiangolo.com/async/"
+    ]
+  },
+  {
+    "id": "be.error.log-file",
+    "title": "로그 파일",
+    "en": "Log File",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "오류·로깅",
+    "summary": "프로그램이 남긴 기록을 시간 순서대로 쌓아 두는 파일이다.",
+    "parent": "be.error.logging-idea",
+    "related": [
+      "ops.observe.log-entry",
+      "ops.linux.var-log-directory"
+    ],
+    "aliases": [
+      "log file",
+      ".log 파일",
+      "로그 저장 파일"
+    ],
+    "refs": [
+      "https://docs.python.org/3/howto/logging.html"
+    ]
+  },
+  {
+    "id": "be.error.access-log",
+    "title": "접근 로그",
+    "en": "Access Log",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "오류·로깅",
+    "summary": "서버가 받은 요청마다 언제, 어느 주소로, 어떤 결과를 돌려줬는지 한 줄씩 적는 기록이다.",
+    "parent": "be.error.logging-idea",
+    "aliases": [
+      "access log",
+      "액세스 로그",
+      "요청 로그",
+      "접속 기록"
+    ],
+    "refs": [
+      "https://httpd.apache.org/docs/current/logs.html",
+      "https://uvicorn.dev/settings/"
+    ]
+  },
+  {
+    "id": "be.integrate.sdk",
+    "title": "SDK(API를 쉽게 부르는 꾸러미)",
+    "en": "SDK (Software Development Kit)",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "외부 연동",
+    "summary": "API 호출을 보통 함수처럼 쓸 수 있게 묶어 준 언어별 도구 꾸러미다.",
+    "aliases": [
+      "SDK",
+      "software development kit",
+      "클라이언트 라이브러리",
+      "client library",
+      "API SDK"
+    ],
+    "refs": [
+      "https://fastapi.tiangolo.com/advanced/generate-clients/"
+    ]
+  },
+  {
     "id": "be.run.capacity-buffer",
     "title": "여유 용량",
     "en": "Capacity Buffer (Headroom)",
@@ -2312,6 +2616,28 @@
     ],
     "refs": [
       "https://developer.mozilla.org/en-US/docs/Web/API/FedCM_API"
+    ]
+  },
+  {
+    "id": "be.async.bidirectional",
+    "title": "양방향 통신",
+    "en": "Bidirectional Communication",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "비동기·실시간",
+    "summary": "연결을 열어 둔 채 브라우저와 서버가 서로 아무 때나 메시지를 보낼 수 있는 통신이다.",
+    "parent": "be.async.realtime-idea",
+    "related": [
+      "be.async.websocket-term"
+    ],
+    "aliases": [
+      "쌍방향 통신",
+      "two-way communication",
+      "양방향 연결"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
     ]
   },
   {

@@ -752,6 +752,111 @@
     ]
   },
   {
+    "id": "mlops.serve.gpu-picture",
+    "title": "GPU의 큰 그림: AI가 GPU에서 도는 이유",
+    "en": "The Big Picture of GPUs for AI",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "수많은 작은 계산 단위가 같은 계산을 한꺼번에 처리하는 GPU가 왜 AI 모델 학습과 서빙에 쓰이는지 보여 주는 큰 그림이다.",
+    "objectives": [
+      "GPU를 같은 계산을 여럿이 나눠 한꺼번에 푸는 많은 일꾼(계산 단위)에 빗대어 설명할 수 있다",
+      "AI 모델의 계산이 대부분 큰 표(행렬) 곱셈이라 GPU에 잘 맞는다는 것을 말할 수 있다",
+      "계산이 빨라도 메모리에서 숫자를 가져오는 속도가 느리면 GPU가 놀게 된다는 것을 예로 들어 말할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.basics.model-size"
+    ],
+    "related": [
+      "llm.basics.npu",
+      "llm.basics.model-memory",
+      "ml.basics.colab-runtime-type"
+    ],
+    "aliases": [
+      "GPU 입문",
+      "그래픽 처리 장치",
+      "AI용 GPU",
+      "GPU 큰 그림"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/index.html"
+    ]
+  },
+  {
+    "id": "mlops.basics.cloud-ml-platform-picture",
+    "title": "클라우드 ML 플랫폼의 큰 그림",
+    "en": "The Big Picture of Managed Cloud ML Platforms",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "데이터 준비·학습·배포·감시에 드는 서버를 클라우드 회사가 맡아 주는 관리형 ML 플랫폼이 무엇을 대신해 주는지 보여 주는 큰 그림이다.",
+    "objectives": [
+      "관리형 ML 플랫폼을 주방 설비를 갖춘 공유 주방 빌리기에 빗대어 설명할 수 있다",
+      "데이터 준비, 학습, 배포, 감시와 재학습으로 도는 ML 작업 고리에서 플랫폼이 맡는 부분을 말할 수 있다",
+      "AWS의 SageMaker AI와 Google Cloud의 관리형 ML 플랫폼이 같은 종류의 서비스라는 것을 알아볼 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.basics.what-is-mlops"
+    ],
+    "related": [
+      "mlops.basics.kubeflow-picture",
+      "ops.basics.serverless-idea"
+    ],
+    "aliases": [
+      "관리형 ML 서비스",
+      "managed ML platform",
+      "SageMaker AI",
+      "ML 클라우드 플랫폼",
+      "클라우드 ML 서비스"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-mlconcepts.html",
+      "https://docs.cloud.google.com/vertex-ai/docs/start/introduction-unified-platform"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "mlops.observe.llm-cost-picture",
+    "title": "LLM 서비스 비용의 큰 그림: 토큰이 곧 요금",
+    "en": "The Big Picture of LLM Service Costs",
+    "kind": "topic",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "LLM 앱을 운영하면 요청마다 들어간 글과 나온 글의 토큰 수로 요금이 쌓이므로, 어디서 비용이 생기고 무엇으로 줄이는지 보여 주는 큰 그림이다.",
+    "objectives": [
+      "LLM 요금을 전기 요금처럼 쓴 양(토큰 수)에 따라 붙는 값에 빗대어 설명할 수 있다",
+      "같은 길이라도 들어간 글보다 나온 글이 더 비싸고, 매번 다시 보내는 긴 지시문과 대화 기록도 요금에 들어간다는 것을 말할 수 있다",
+      "작은 모델 쓰기, 반복되는 앞부분 캐싱, 급하지 않은 일 몰아 보내기처럼 비용을 줄이는 손잡이를 세 가지 말할 수 있다",
+      "트레이스로 요청별 토큰과 비용을 기록해 두어야 어디서 새는지 찾을 수 있다는 것을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.observe.why-monitor"
+    ],
+    "related": [
+      "llm.basics.model-choices",
+      "ax.basics.ai-coding-cost",
+      "mlops.observe.token-usage-cost",
+      "ops.basics.cloud-cost-idea"
+    ],
+    "aliases": [
+      "LLM 운영 비용",
+      "LLM cost",
+      "LLM 서비스 비용",
+      "LLM 요금 구조"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/pricing",
+      "https://mlflow.org/docs/latest/genai/tracing/token-usage-cost/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
     "id": "mlops.prompt.optimization-picture",
     "title": "프롬프트 최적화의 큰 그림: 채점하며 고쳐 쓰기",
     "en": "The Big Picture of Prompt Optimization",
@@ -908,6 +1013,42 @@
     "refs": [
       "https://docs.ray.io/en/latest/ray-overview/index.html"
     ]
+  },
+  {
+    "id": "mlops.serve.on-device-deploy-picture",
+    "title": "온디바이스 배포의 큰 그림: 앱 안에 모델 싣기",
+    "en": "The Big Picture of On-device Model Deployment",
+    "kind": "topic",
+    "level": 1,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "학습한 모델을 서버 대신 휴대폰 앱·웹 페이지·작은 기기 안에 실어 내놓는 배포 방식과, 그러려면 모델을 기기용 파일로 바꾸고 줄여야 하는 까닭을 보여 주는 큰 그림이다.",
+    "objectives": [
+      "온디바이스 배포를 본사 주방에서 만들어 배달하는 대신 손님 집에 밀키트를 보내는 것에 빗대어 설명할 수 있다",
+      "추론이 서버가 아니라 기기 안에서 모두 이루어져 휴대폰·웹·작은 기기에서 모델이 돈다는 것을 예로 들어 말할 수 있다",
+      "기기 안에 넣으려면 학습한 모델을 기기용 파일로 바꾸고 양자화로 줄인다는 흐름을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.quantization-picture"
+    ],
+    "related": [
+      "llm.basics.local-ai",
+      "mlops.serve.model-serving",
+      "llm.basics.npu"
+    ],
+    "aliases": [
+      "온디바이스 배포",
+      "on-device deployment",
+      "엣지 배포",
+      "edge AI",
+      "모바일 모델 배포"
+    ],
+    "refs": [
+      "https://developers.google.com/edge",
+      "https://developers.google.com/edge/litert/overview"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "mlops.guardrail.guardrail",
@@ -1610,6 +1751,53 @@
     ],
     "refs": [
       "https://docs.nvidia.com/nim/benchmarking/llm/latest/parameters.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.cuda",
+    "title": "CUDA(NVIDIA GPU 계산 플랫폼)",
+    "en": "CUDA",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "NVIDIA가 만든 GPU 병렬 계산 플랫폼이자 프로그래밍 모델로, 딥러닝처럼 계산이 많은 일을 GPU로 빠르게 돌리는 데 널리 쓰인다.",
+    "parent": "mlops.serve.gpu-picture",
+    "related": [
+      "ml.nn.tensor-device"
+    ],
+    "aliases": [
+      "쿠다",
+      "CUDA 툴킷",
+      "CUDA toolkit",
+      "CUDA 플랫폼"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.realtime-endpoint",
+    "title": "관리형 실시간 추론 엔드포인트",
+    "en": "Managed Real-time Inference Endpoint",
+    "kind": "term",
+    "level": 1,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "모델을 클라우드에 올리면 받는 주소로, 앱이 여기로 요청을 보내면 곧바로 답을 받고 서버 관리와 늘리기는 클라우드가 맡는다.",
+    "parent": "mlops.basics.cloud-ml-platform-picture",
+    "related": [
+      "mlops.serve.model-serving",
+      "mlops.serve.hf-inference-endpoints"
+    ],
+    "aliases": [
+      "SageMaker 엔드포인트",
+      "SageMaker real-time endpoint",
+      "관리형 추론 엔드포인트",
+      "SageMaker 실시간 추론"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html"
     ]
   },
   {
@@ -2637,6 +2825,122 @@
     "refs": [
       "https://developers.google.com/machine-learning/crash-course/production-ml-systems/deployment-testing"
     ]
+  },
+  {
+    "id": "mlops.serve.tensor-core",
+    "title": "텐서 코어(행렬 계산 전용 회로)",
+    "en": "Tensor Core",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "GPU 안에서 작은 행렬 곱셈과 덧셈만 아주 빠르게 하도록 따로 만든 계산 회로다.",
+    "parent": "mlops.serve.gpu-picture",
+    "aliases": [
+      "텐서 코어",
+      "Tensor Cores",
+      "행렬 연산 코어"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/index.html"
+    ]
+  },
+  {
+    "id": "mlops.serve.tpu",
+    "title": "TPU(구글의 AI 전용 칩)",
+    "en": "Tensor Processing Unit (TPU)",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "구글이 큰 행렬 계산에 맞춰 직접 설계한 AI 전용 칩으로, 구글 클라우드에서 빌려 학습과 추론에 쓴다.",
+    "parent": "mlops.serve.gpu-picture",
+    "related": [
+      "llm.basics.npu",
+      "ml.basics.colab-runtime-type"
+    ],
+    "aliases": [
+      "텐서 처리 장치",
+      "Cloud TPU",
+      "구글 TPU"
+    ],
+    "refs": [
+      "https://docs.cloud.google.com/tpu/docs/intro-to-tpu"
+    ]
+  },
+  {
+    "id": "mlops.basics.cloud-model-catalog",
+    "title": "클라우드 모델 카탈로그(Model Garden·JumpStart)",
+    "en": "Cloud Model Catalog",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "클라우드 ML 플랫폼 안에서 미리 학습된 여러 회사·공개 모델을 골라 시험하고 바로 배포하거나 조정할 수 있게 모아 둔 진열대다.",
+    "parent": "mlops.basics.cloud-ml-platform-picture",
+    "related": [
+      "llm.basics.hub-download"
+    ],
+    "aliases": [
+      "Model Garden",
+      "모델 가든",
+      "SageMaker JumpStart",
+      "점프스타트",
+      "모델 진열대"
+    ],
+    "refs": [
+      "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models",
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-mlconcepts.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "mlops.observe.tool-definition-tokens",
+    "title": "도구 정의 토큰(숨은 입력 비용)",
+    "en": "Tool Definition Tokens",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "모델에 도구를 쓰게 하면 도구 이름·설명·입력 형식이 요청마다 입력 토큰으로 더해져, 사용자가 쓴 글보다 요금이 많이 나오는 까닭이 된다.",
+    "parent": "mlops.observe.llm-cost-picture",
+    "aliases": [
+      "도구 토큰 비용",
+      "tool use tokens",
+      "도구 사용 시스템 프롬프트",
+      "도구 설명 토큰"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/pricing"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "mlops.serve.tflite-model",
+    "title": "LiteRT 모델 파일(.tflite)",
+    "en": "LiteRT Model File (.tflite)",
+    "kind": "term",
+    "level": 1,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "PyTorch·TensorFlow·JAX로 만든 모델을 휴대폰 같은 기기에서 돌리도록 바꿔 담은 가볍고 옮기기 쉬운 파일 형식이다.",
+    "parent": "mlops.serve.on-device-deploy-picture",
+    "related": [
+      "mlops.serve.gguf"
+    ],
+    "aliases": [
+      "tflite 파일",
+      "TensorFlow Lite 모델",
+      "LiteRT 모델",
+      "티에프라이트"
+    ],
+    "refs": [
+      "https://developers.google.com/edge/litert/overview"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "mlops.eval.first-eval",
