@@ -3382,6 +3382,68 @@
     ]
   },
   {
+    "id": "db.nosql.firebase-rtdb-first-run",
+    "title": "Firebase Realtime Database 시작하기",
+    "en": "Getting Started with Firebase Realtime Database",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "콘솔에서 Realtime Database를 만들고 웹 SDK로 JSON 트리의 한 경로에 값을 쓰고 읽어 보는 첫 실습이다.",
+    "objectives": [
+      "콘솔에서 데이터베이스를 만들 때 테스트 모드와 잠금 모드의 차이를 말할 수 있다",
+      "databaseURL을 넣어 앱을 초기화하고 getDatabase로 DB를 열 수 있다",
+      "ref로 경로를 정해 set으로 값을 쓰고 onValue로 읽어 화면에 보일 수 있다"
+    ],
+    "prerequisites": [
+      "db.nosql.nosql-types-idea"
+    ],
+    "related": [
+      "db.nosql.firestore-quickstart"
+    ],
+    "aliases": [
+      "Realtime Database",
+      "Firebase 실시간 데이터베이스",
+      "Firebase RTDB",
+      "파이어베이스 리얼타임 DB"
+    ],
+    "refs": [
+      "https://firebase.google.com/docs/database/web/start",
+      "https://firebase.google.com/docs/database/web/read-and-write"
+    ]
+  },
+  {
+    "id": "db.postgres.supabase-local-dev",
+    "title": "Supabase CLI로 내 컴퓨터에 Supabase 띄우기",
+    "en": "Running Supabase Locally with the CLI",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "Docker 위에서 supabase init과 supabase start로 PostgreSQL과 Studio를 내 컴퓨터에 띄워 클라우드 프로젝트를 건드리지 않고 연습한다.",
+    "objectives": [
+      "Supabase CLI와 Docker를 준비하고 supabase init으로 프로젝트 폴더를 만들 수 있다",
+      "supabase start가 알려 주는 API 주소·DB 주소·Studio 주소를 찾아 접속할 수 있다",
+      "로컬 Studio에서 DB를 살펴보고 supabase stop으로 스택을 멈출 수 있다"
+    ],
+    "prerequisites": [
+      "db.postgres.supabase-table-editor"
+    ],
+    "related": [
+      "db.postgres.docker-first-run"
+    ],
+    "aliases": [
+      "Supabase 로컬 개발",
+      "supabase local",
+      "로컬 Supabase",
+      "supabase init"
+    ],
+    "refs": [
+      "https://supabase.com/docs/guides/local-development",
+      "https://supabase.com/docs/guides/local-development/cli/getting-started"
+    ]
+  },
+  {
     "id": "db.nosql.mongosh-first-run",
     "title": "MongoDB 셸 mongosh로 첫 문서 넣기",
     "en": "Getting Started with the MongoDB Shell (mongosh)",
@@ -3681,6 +3743,37 @@
     "refs": [
       "https://developers.cloudflare.com/d1/get-started/",
       "https://developers.cloudflare.com/d1/worker-api/"
+    ]
+  },
+  {
+    "id": "db.sql.turso-first-db",
+    "title": "Turso CLI로 첫 클라우드 SQLite DB 만들기",
+    "en": "Creating Your First Database with the Turso CLI",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "SQL",
+    "summary": "Turso CLI를 설치하고 로그인한 뒤 turso db create로 DB를 만들고 셸에서 SQLite 문법으로 표를 다뤄 본다.",
+    "objectives": [
+      "Turso CLI를 설치하고 turso auth로 로그인할 수 있다",
+      "turso db create로 DB를 만들고 turso db show로 정보를 볼 수 있다",
+      "turso db shell에서 표를 만들고 조회할 수 있다"
+    ],
+    "prerequisites": [
+      "db.sql.sqlite-cli"
+    ],
+    "related": [
+      "db.sql.cloudflare-d1-first-db"
+    ],
+    "aliases": [
+      "Turso",
+      "터소",
+      "turso db create",
+      "Turso CLI"
+    ],
+    "refs": [
+      "https://docs.turso.tech/quickstart",
+      "https://docs.turso.tech/cli/db/show"
     ]
   },
   {
@@ -4624,6 +4717,85 @@
     ]
   },
   {
+    "id": "db.nosql.firebase-rtdb-set-update",
+    "title": "Realtime Database set()과 update()",
+    "en": "Realtime Database set() vs update()",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "set()은 그 경로 아래를 통째로 바꾸고 update()는 적은 자식만 바꾸며, null을 쓰면 그 자리가 지워진다.",
+    "parent": "db.nosql.firebase-rtdb-first-run",
+    "aliases": [
+      "RTDB set",
+      "RTDB update",
+      "Firebase set 덮어쓰기"
+    ],
+    "refs": [
+      "https://firebase.google.com/docs/database/web/read-and-write"
+    ]
+  },
+  {
+    "id": "db.nosql.firebase-rtdb-onvalue-get",
+    "title": "Realtime Database onValue와 get()",
+    "en": "Realtime Database onValue vs get()",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "onValue는 붙인 순간과 값이 바뀔 때마다 알려 주고 get()은 지금 값을 한 번만 읽어 온다.",
+    "parent": "db.nosql.firebase-rtdb-first-run",
+    "aliases": [
+      "onValue 리스너",
+      "RTDB get",
+      "Firebase 실시간 읽기"
+    ],
+    "refs": [
+      "https://firebase.google.com/docs/database/web/read-and-write"
+    ]
+  },
+  {
+    "id": "db.postgres.supabase-start-stop",
+    "title": "supabase start와 stop: 로컬 스택 켜고 끄기",
+    "en": "supabase start and supabase stop",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "start는 로컬 컨테이너를 띄워 접속 주소와 키를 보여 주고, stop은 자료를 남긴 채 멈추지만 --no-backup을 붙이면 로컬 변경을 지운다.",
+    "parent": "db.postgres.supabase-local-dev",
+    "aliases": [
+      "supabase start",
+      "supabase stop",
+      "--no-backup"
+    ],
+    "refs": [
+      "https://supabase.com/docs/guides/local-development/cli/getting-started"
+    ]
+  },
+  {
+    "id": "db.postgres.supabase-db-reset",
+    "title": "supabase db reset: 로컬 DB 처음부터 다시 만들기",
+    "en": "supabase db reset",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "로컬 DB를 새로 만들고 supabase/migrations의 마이그레이션을 다시 적용한 뒤 seed.sql이 있으면 넣는 명령이다.",
+    "parent": "db.postgres.supabase-local-dev",
+    "related": [
+      "db.orm.seed-data"
+    ],
+    "aliases": [
+      "Supabase DB 초기화",
+      "Supabase 로컬 DB 리셋",
+      "supabase db reset --no-seed"
+    ],
+    "refs": [
+      "https://supabase.com/docs/reference/cli/supabase-db-reset"
+    ]
+  },
+  {
     "id": "db.sql.sqlite-dot-commands",
     "title": "SQLite 점 명령: .tables·.schema·.mode",
     "en": "SQLite Dot-Commands",
@@ -5209,6 +5381,66 @@
     ],
     "refs": [
       "https://dev.mysql.com/doc/workbench/en/wb-mysql-connections-vault.html"
+    ]
+  },
+  {
+    "id": "db.nosql.firebase-rtdb-push",
+    "title": "Realtime Database push(): 목록에 새 항목 더하기",
+    "en": "Realtime Database push()",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "NoSQL",
+    "summary": "push()는 경로 아래에 겹치지 않는 고유 키를 새로 만들어 주어 게시글처럼 쌓이는 목록에 항목을 더할 때 쓴다.",
+    "parent": "db.nosql.firebase-rtdb-first-run",
+    "aliases": [
+      "RTDB push",
+      "push 키",
+      "Firebase 고유 키"
+    ],
+    "refs": [
+      "https://firebase.google.com/docs/database/web/read-and-write",
+      "https://firebase.google.com/docs/database/web/lists-of-data"
+    ]
+  },
+  {
+    "id": "db.sql.turso-db-shell",
+    "title": "turso db shell: 원격 DB에 SQL 셸 열기",
+    "en": "turso db shell",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "SQL",
+    "summary": "DB 이름을 주어 클라우드에 있는 Turso DB에 대화형 SQL 셸을 열고 .quit로 빠져나오는 명령이다.",
+    "parent": "db.sql.turso-first-db",
+    "aliases": [
+      "turso db shell",
+      "Turso 셸"
+    ],
+    "refs": [
+      "https://docs.turso.tech/quickstart"
+    ]
+  },
+  {
+    "id": "db.sql.turso-url-auth-token",
+    "title": "Turso DB URL과 인증 토큰",
+    "en": "Turso Database URL and Auth Token",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "SQL",
+    "summary": "앱이 Turso DB에 붙으려면 turso db show --url로 얻은 주소와 turso db tokens create로 만든 토큰을 환경 변수에 넣어야 한다.",
+    "parent": "db.sql.turso-first-db",
+    "aliases": [
+      "TURSO_DATABASE_URL",
+      "TURSO_AUTH_TOKEN",
+      "turso db tokens create",
+      "Turso 토큰"
+    ],
+    "refs": [
+      "https://docs.turso.tech/cli/db/tokens/create",
+      "https://docs.turso.tech/cli/db/show",
+      "https://docs.turso.tech/sdk/ts/quickstart"
     ]
   },
   {

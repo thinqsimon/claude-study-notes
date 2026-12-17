@@ -3000,6 +3000,72 @@
     ]
   },
   {
+    "id": "mlops.basics.gx-first-validation",
+    "title": "Great Expectations로 데이터 첫 검사하기",
+    "en": "First Data Validation with Great Expectations",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "GX Core에 판다스 데이터프레임을 연결하고 '이 열 값은 이 범위 안'같은 기대 규칙을 걸어 데이터가 규칙을 지키는지 처음 검사해 보는 실습이다.",
+    "objectives": [
+      "gx.get_context()로 시작해 데이터 소스·데이터 자산·배치 정의를 차례로 만들 수 있다",
+      "ExpectColumnValuesToBeBetween 같은 내장 Expectation을 골라 batch.validate()로 검사할 수 있다",
+      "검사 결과에서 규칙을 통과했는지와 어긋난 값을 읽을 수 있다",
+      "여러 Expectation을 스위트로 묶어 Checkpoint로 한 번에 돌릴 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.basics.data-checks"
+    ],
+    "related": [
+      "mlops.basics.data-schema-check"
+    ],
+    "aliases": [
+      "Great Expectations 시작하기",
+      "GX Core",
+      "그레이트 익스펙테이션",
+      "gx 데이터 검사"
+    ],
+    "refs": [
+      "https://docs.greatexpectations.io/docs/core/introduction/try_gx/",
+      "https://docs.greatexpectations.io/docs/core/define_expectations/create_an_expectation"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.presidio-pii-first",
+    "title": "Presidio로 글 속 개인정보 찾아 가리기",
+    "en": "Detecting and Anonymizing PII with Presidio",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "presidio-analyzer로 글에서 전화번호·이메일 같은 개인정보 위치를 찾고 presidio-anonymizer로 그 자리를 바꾸거나 지워, LLM에 보내거나 기록하기 전에 가리는 첫 실습이다.",
+    "objectives": [
+      "presidio-analyzer·presidio-anonymizer와 spaCy 언어 모델을 설치할 수 있다",
+      "AnalyzerEngine.analyze에 글과 찾을 개체 종류, 언어를 넣어 개인정보 위치와 점수를 받을 수 있다",
+      "AnonymizerEngine.anonymize에 분석 결과를 넘겨 개인정보를 가린 글을 얻을 수 있다",
+      "개체 종류마다 replace·mask·redact 중 다른 처리 방식을 지정할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.guardrail.llm-top10-overview"
+    ],
+    "related": [
+      "ax.security.pii-redaction",
+      "rag.agent.pii-strategy"
+    ],
+    "aliases": [
+      "Presidio 시작하기",
+      "presidio-analyzer",
+      "presidio-anonymizer",
+      "Presidio PII 탐지",
+      "Presidio 비식별화"
+    ],
+    "refs": [
+      "https://presidio.dataprivacystack.org/getting_started/getting_started_text/",
+      "https://presidio.dataprivacystack.org/anonymizer/"
+    ]
+  },
+  {
     "id": "mlops.observe.ai-assistant",
     "title": "MLflow AI 어시스턴트에게 트레이스 물어보기",
     "en": "Using the MLflow AI Assistant",
@@ -3666,6 +3732,39 @@
     ]
   },
   {
+    "id": "mlops.basics.metaflow-first-flow",
+    "title": "Metaflow로 첫 ML 플로우 만들기",
+    "en": "Building a First Flow with Metaflow",
+    "kind": "topic",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "FlowSpec을 상속한 파이썬 클래스에 @step 메서드를 이어 붙여 start에서 end까지 가는 작업 흐름을 만들고 명령줄로 실행해 보는 첫 실습이다.",
+    "objectives": [
+      "FlowSpec을 상속하고 start·end 단계를 가진 플로우 파일을 쓸 수 있다",
+      "각 단계에서 self.next로 다음 단계를 이어 줄 수 있다",
+      "python 파일.py show와 run으로 흐름을 확인하고 실행할 수 있다",
+      "self에 담은 값이 다음 단계로 넘어가는 것을 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.basics.automation-levels"
+    ],
+    "related": [
+      "mlops.basics.kfp-first-pipeline",
+      "mlops.basics.ml-pipeline"
+    ],
+    "aliases": [
+      "Metaflow 시작하기",
+      "메타플로우",
+      "metaflow hello world",
+      "metaflow flow"
+    ],
+    "refs": [
+      "https://docs.metaflow.org/metaflow/basics",
+      "https://docs.metaflow.org/getting-started/tutorials/season-1-the-local-experience/episode00"
+    ]
+  },
+  {
     "id": "mlops.eval.eval-dataset",
     "title": "평가 세트(evaluation dataset)",
     "en": "Evaluation Dataset",
@@ -4108,6 +4207,30 @@
     ],
     "refs": [
       "https://langfuse.com/docs/observability/sdk/instrumentation"
+    ]
+  },
+  {
+    "id": "mlops.basics.gx-expectation",
+    "title": "GX Expectation(데이터에 거는 기대 규칙)",
+    "en": "Great Expectations Expectation",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "열 값 범위·빈 값 없음처럼 데이터가 지켜야 할 조건을 확인 가능한 문장으로 적은 GX의 규칙 객체로, 갤러리에서 내장 규칙을 골라 쓴다.",
+    "parent": "mlops.basics.gx-first-validation",
+    "related": [
+      "mlops.eval.expectation"
+    ],
+    "aliases": [
+      "GX Expectation",
+      "gx.expectations",
+      "GX 기대 규칙",
+      "Expectation Gallery",
+      "ExpectColumnValuesToBeBetween"
+    ],
+    "refs": [
+      "https://docs.greatexpectations.io/docs/core/define_expectations/create_an_expectation"
     ]
   },
   {
@@ -5148,6 +5271,110 @@
     ],
     "refs": [
       "https://docs.garak.ai/garak/llm-scanning-basics/reading-the-results"
+    ]
+  },
+  {
+    "id": "mlops.basics.gx-checkpoint",
+    "title": "GX Checkpoint와 Validation Definition",
+    "en": "Great Expectations Checkpoint and Validation Definition",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "검사할 데이터 배치와 규칙 묶음을 짝지은 것이 Validation Definition이고, 이를 여러 개 돌린 뒤 결과에 따라 알림 같은 동작까지 하는 실행 단위가 Checkpoint다.",
+    "parent": "mlops.basics.gx-first-validation",
+    "aliases": [
+      "gx checkpoint",
+      "ValidationDefinition",
+      "checkpoint.run",
+      "GX 검사 실행 묶음"
+    ],
+    "refs": [
+      "https://docs.greatexpectations.io/docs/core/trigger_actions_based_on_results/create_a_checkpoint_with_actions",
+      "https://docs.greatexpectations.io/docs/core/introduction/try_gx/"
+    ]
+  },
+  {
+    "id": "mlops.basics.gx-batch-definition",
+    "title": "GX 데이터 소스·데이터 자산·배치 정의",
+    "en": "Great Expectations Data Source, Data Asset and Batch Definition",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "GX가 데이터를 찾아가는 세 단계 이름표로, 어디에 있는지(데이터 소스), 어떤 표인지(데이터 자산), 그중 어느 묶음을 검사할지(배치 정의)를 차례로 정한다.",
+    "parent": "mlops.basics.gx-first-validation",
+    "aliases": [
+      "GX data source",
+      "GX data asset",
+      "GX batch definition",
+      "add_pandas",
+      "GX 배치 정의"
+    ],
+    "refs": [
+      "https://docs.greatexpectations.io/docs/core/introduction/try_gx/"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.presidio-recognizer",
+    "title": "Presidio 인식기와 인식 결과(RecognizerResult)",
+    "en": "Presidio Recognizer and RecognizerResult",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "정규식·규칙·ML 모델로 한 가지 이상의 개인정보 종류를 찾아내는 Presidio의 부품으로, 찾은 결과마다 개체 종류·시작과 끝 위치·점수를 돌려준다.",
+    "parent": "mlops.guardrail.presidio-pii-first",
+    "aliases": [
+      "Presidio recognizer",
+      "PatternRecognizer",
+      "RecognizerResult",
+      "Presidio 인식기"
+    ],
+    "refs": [
+      "https://presidio.dataprivacystack.org/analyzer/"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.presidio-operator",
+    "title": "Presidio 익명화 연산자(replace·mask 등)",
+    "en": "Presidio Anonymizer Operators",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "찾은 개인정보를 다른 값으로 바꾸거나 일부 글자를 가리거나 지우거나 해시·암호화하는 처리 방식으로, OperatorConfig로 개체 종류마다 고른다.",
+    "parent": "mlops.guardrail.presidio-pii-first",
+    "aliases": [
+      "OperatorConfig",
+      "Presidio operator",
+      "Presidio 익명화 연산자",
+      "presidio mask"
+    ],
+    "refs": [
+      "https://presidio.dataprivacystack.org/anonymizer/"
+    ]
+  },
+  {
+    "id": "mlops.basics.metaflow-artifact",
+    "title": "Metaflow 데이터 아티팩트(self 변수)",
+    "en": "Metaflow Data Artifact",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "단계 안에서 self.이름에 담은 값으로, Metaflow가 자동으로 저장해 다음 단계에 넘겨주고 실행이 끝난 뒤에도 다시 꺼내 볼 수 있다.",
+    "parent": "mlops.basics.metaflow-first-flow",
+    "related": [
+      "mlops.track.params-metrics-artifacts"
+    ],
+    "aliases": [
+      "metaflow artifact",
+      "메타플로우 아티팩트",
+      "merge_artifacts"
+    ],
+    "refs": [
+      "https://docs.metaflow.org/metaflow/basics"
     ]
   },
   {
