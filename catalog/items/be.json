@@ -10012,6 +10012,110 @@
     ]
   },
   {
+    "id": "be.auth.mfa-design",
+    "title": "다중 인증(MFA) 설계",
+    "en": "Multi-Factor Authentication Design",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "어떤 인증 요소를 받을지, 어느 순간에 추가 확인을 요구할지, 요소를 잃은 사용자를 어떻게 되돌릴지 정해 로그인을 비밀번호 하나에 맡기지 않는 설계다.",
+    "objectives": [
+      "TOTP·패스키·SMS 같은 요소의 약점을 비교해 서비스에 맞는 조합을 고를 수 있다",
+      "로그인 외에 이메일 변경·MFA 해제 같은 민감한 작업에 추가 확인을 걸 위치를 정할 수 있다",
+      "복구 경로가 MFA를 우회하는 구멍이 되지 않도록 복구 절차를 설계할 수 있다",
+      "API·모바일 로그인 경로에 MFA가 빠져 있는지 점검할 수 있다"
+    ],
+    "prerequisites": [
+      "be.auth.mfa-idea",
+      "be.auth.login-abuse"
+    ],
+    "related": [
+      "be.auth.passkey-flow"
+    ],
+    "aliases": [
+      "MFA 설계",
+      "2단계 인증 구현",
+      "MFA design",
+      "2FA 구현",
+      "다중 인증 구현"
+    ],
+    "refs": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
+      "https://datatracker.ietf.org/doc/html/rfc6238"
+    ]
+  },
+  {
+    "id": "be.security.file-upload-attacks",
+    "title": "파일 업로드 공격 막기",
+    "en": "Securing File Uploads",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "사용자가 올린 파일이 서버에서 실행되거나 다른 사용자 브라우저를 공격하지 못하게 검사·이름·저장 위치·내려받기 방식을 함께 정하는 방어 설계다.",
+    "objectives": [
+      "확장자·Content-Type·파일 시그니처 검사가 각각 무엇을 막고 무엇을 못 막는지 설명할 수 있다",
+      "웹 루트 밖이나 별도 호스트에 저장하고 업로드 폴더의 설정 파일 덮어쓰기를 막는 이유를 말할 수 있다",
+      "압축 해제 후 크기까지 포함한 업로드 한도를 정해 서비스 거부를 막을 수 있다",
+      "올라온 파일을 내려줄 때 첨부로 내려 브라우저 실행을 막는 응답을 구성할 수 있다"
+    ],
+    "prerequisites": [
+      "be.fastapi.file-upload",
+      "be.security.input-output"
+    ],
+    "related": [
+      "be.rest.upload-large"
+    ],
+    "aliases": [
+      "업로드 보안",
+      "file upload security",
+      "악성 파일 업로드",
+      "unrestricted file upload",
+      "웹셸 업로드"
+    ],
+    "refs": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition"
+    ]
+  },
+  {
+    "id": "be.auth.api-key-design",
+    "title": "API 키 발급과 관리 설계",
+    "en": "API Key Issuance and Management",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "다른 서버나 개발자에게 API 키를 내줄 때 어디로 받고 어떻게 저장·제한·교체·폐기할지 정하고, 키만으로 지키면 안 되는 범위를 가리는 설계다.",
+    "objectives": [
+      "API 키가 사용자 로그인 토큰을 대신할 수 없는 경우를 구분할 수 있다",
+      "키를 쿼리 문자열이 아니라 헤더로 받고 클라이언트 코드나 저장소에 넣지 않는 이유를 말할 수 있다",
+      "키별 사용 범위와 요청 한도를 걸고 유출 시 폐기·교체하는 절차를 세울 수 있다",
+      "FastAPI의 API 키 보안 스킴으로 키 검사를 의존성으로 붙일 수 있다"
+    ],
+    "prerequisites": [
+      "be.auth.authn-authz",
+      "be.security.secrets-handling",
+      "be.rest.rate-limit"
+    ],
+    "related": [
+      "be.auth.oauth2-scopes"
+    ],
+    "aliases": [
+      "API 키 관리",
+      "API key management",
+      "API 키 발급",
+      "APIKeyHeader",
+      "API 키 설계"
+    ],
+    "refs": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+      "https://docs.cloud.google.com/docs/authentication/api-keys-best-practices",
+      "https://fastapi.tiangolo.com/reference/security/"
+    ]
+  },
+  {
     "id": "be.arch.reusable-starter",
     "title": "재사용 가능한 스타터킷 설계",
     "en": "Designing a Reusable Starter Kit",
@@ -10882,6 +10986,90 @@
     ]
   },
   {
+    "id": "be.auth.totp",
+    "title": "TOTP",
+    "en": "Time-Based One-Time Password",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "공유한 비밀값과 보통 30초 단위의 현재 시각으로 코드를 만들어 서버가 허용 창 안에서 한 번만 받아 주는 일회용 비밀번호 방식이다.",
+    "parent": "be.auth.mfa-design",
+    "aliases": [
+      "시간 기반 OTP",
+      "RFC 6238",
+      "TOTP 검증",
+      "OTP 코드 재사용"
+    ],
+    "refs": [
+      "https://datatracker.ietf.org/doc/html/rfc6238"
+    ]
+  },
+  {
+    "id": "be.http.content-disposition",
+    "title": "Content-Disposition 헤더",
+    "en": "Content-Disposition Header",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "HTTP",
+    "summary": "응답을 브라우저 안에서 보여 줄지 파일로 내려받게 할지와 저장할 파일 이름을 알려 주는 응답 헤더다.",
+    "parent": "be.security.file-upload-attacks",
+    "aliases": [
+      "attachment 헤더",
+      "다운로드 파일명 헤더",
+      "filename*",
+      "Content-Disposition attachment"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition"
+    ]
+  },
+  {
+    "id": "be.http.method-preserving-redirect",
+    "title": "307과 308 리다이렉트",
+    "en": "307 and 308 Redirects",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "HTTP",
+    "summary": "301·302와 달리 POST 같은 원래 메서드와 본문을 그대로 유지한 채 새 주소로 보내는 임시·영구 리다이렉트 상태 코드다.",
+    "related": [
+      "be.http.redirect"
+    ],
+    "aliases": [
+      "307 Temporary Redirect",
+      "308 Permanent Redirect",
+      "307 리다이렉트",
+      "308 리다이렉트",
+      "메서드 유지 리다이렉트"
+    ],
+    "refs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/308"
+    ]
+  },
+  {
+    "id": "be.auth.api-key-rotation",
+    "title": "API 키 회전",
+    "en": "API Key Rotation",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "새 키를 먼저 발급해 클라이언트를 옮긴 뒤 옛 키를 폐기해, 서비스를 끊지 않고 오래된 키나 유출된 키를 바꾸는 절차다.",
+    "parent": "be.auth.api-key-design",
+    "aliases": [
+      "API key rotation",
+      "API 키 교체",
+      "API 키 회전",
+      "API 키 폐기"
+    ],
+    "refs": [
+      "https://docs.cloud.google.com/docs/authentication/api-keys-best-practices"
+    ]
+  },
+  {
     "id": "be.security.honeytoken",
     "title": "허니토큰",
     "en": "Honeytoken",
@@ -10985,6 +11173,26 @@
     ],
     "refs": [
       "https://pydantic.dev/docs/validation/latest/concepts/strict_mode/"
+    ]
+  },
+  {
+    "id": "be.auth.mfa-recovery-code",
+    "title": "MFA 복구 코드",
+    "en": "MFA Recovery Codes",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "인증·인가",
+    "summary": "MFA를 켤 때 한 번 보여 주고 각각 한 번만 쓸 수 있게 한 예비 코드로, 인증 요소를 잃은 사용자가 지원 창구 없이 계정에 다시 들어오게 한다.",
+    "parent": "be.auth.mfa-design",
+    "aliases": [
+      "복구 코드",
+      "백업 코드",
+      "recovery codes",
+      "backup codes"
+    ],
+    "refs": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html"
     ]
   },
   {

@@ -9816,6 +9816,73 @@
     ]
   },
   {
+    "id": "db.orm.session-request-scope",
+    "title": "웹 요청과 SQLAlchemy Session 수명 맞추기",
+    "en": "Scoping the SQLAlchemy Session to Web Requests",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "요청마다 Session을 하나 열고 끝에서 커밋이나 롤백 뒤 닫아, 트랜잭션 경계를 데이터 함수 밖 한곳에 두는 설계다.",
+    "objectives": [
+      "웹 요청, 백그라운드 작업, 명령행 스크립트에 맞는 Session 범위를 골라 그 근거를 말할 수 있다",
+      "메서드마다 Session을 열고 커밋하는 구조가 왜 트랜잭션 경계를 흩뜨리는지 설명하고 Session을 인자로 넘기는 구조로 고칠 수 있다",
+      "flush 실패 뒤 Session이 이후 작업을 모두 거부하는 원인을 찾아 바깥 단위에서 rollback과 close로 막을 수 있다"
+    ],
+    "prerequisites": [
+      "db.orm.sqlalchemy-basics",
+      "db.internals.transaction-basics"
+    ],
+    "related": [
+      "db.orm.session",
+      "db.orm.connection-pool"
+    ],
+    "aliases": [
+      "요청당 세션",
+      "session per request",
+      "SQLAlchemy 세션 범위",
+      "SQLAlchemy Session 수명"
+    ],
+    "refs": [
+      "https://docs.sqlalchemy.org/en/20/orm/session_basics.html#when-do-i-construct-a-session-when-do-i-commit-it-and-when-do-i-close-it",
+      "https://docs.sqlalchemy.org/en/20/faq/sessions.html#this-session-s-transaction-has-been-rolled-back-due-to-a-previous-exception-during-flush-or-similar"
+    ]
+  },
+  {
+    "id": "db.sql.case-insensitive-text",
+    "title": "대소문자 무시 비교와 고유성: 콜레이션과 citext",
+    "en": "Case-Insensitive Text in PostgreSQL: Nondeterministic Collations and citext",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "SQL",
+    "summary": "이메일·사용자 이름처럼 대소문자만 다른 값을 같게 보려 할 때 lower() 식 인덱스, citext, 비결정 콜레이션 가운데 하나를 고르는 설계다.",
+    "objectives": [
+      "lower() 비교, citext, 비결정 콜레이션의 차이와 손익을 비교해 하나를 고를 수 있다",
+      "대소문자만 다른 중복 가입이 UNIQUE 제약을 통과하는 원인을 설명하고 막을 수 있다",
+      "비결정 콜레이션에서 패턴 매칭 제한과 성능 비용이 생기는 지점을 알고 대비할 수 있다"
+    ],
+    "prerequisites": [
+      "db.sql.constraints",
+      "db.internals.index-design"
+    ],
+    "related": [
+      "db.sql.like-ilike",
+      "db.sql.unique-constraint",
+      "cs.data.identifier-comparison"
+    ],
+    "aliases": [
+      "PostgreSQL 대소문자 무시",
+      "Postgres case-insensitive",
+      "이메일 대소문자 중복",
+      "case insensitive unique"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/collation.html#COLLATION-NONDETERMINISTIC",
+      "https://www.postgresql.org/docs/current/citext.html"
+    ]
+  },
+  {
     "id": "db.cache.redis-sentinel",
     "title": "Redis Sentinel로 장애 조치하기",
     "en": "Redis High Availability with Sentinel",
@@ -9943,6 +10010,40 @@
     ],
     "refs": [
       "https://alembic.sqlalchemy.org/en/latest/offline.html"
+    ]
+  },
+  {
+    "id": "db.sql.deferrable-constraints",
+    "title": "지연 가능 제약: DEFERRABLE과 검사 시점",
+    "en": "Deferrable Constraints",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "SQL",
+    "summary": "외래 키·UNIQUE 검사를 문장 끝이나 커밋 때로 미뤄 순환 참조 넣기와 고유 값 맞바꾸기를 가능하게 하되 ON CONFLICT와 성능에서 대가를 치르는 설계다.",
+    "objectives": [
+      "부모보다 자식을 먼저 넣거나 고유 값을 맞바꿀 때 나는 제약 오류의 원인을 검사 시점으로 설명할 수 있다",
+      "NOT DEFERRABLE, INITIALLY IMMEDIATE, INITIALLY DEFERRED 가운데 상황에 맞는 것을 골라 근거를 말할 수 있다",
+      "지연 가능 제약이 ON CONFLICT 판정과 외래 키 대상에 쓰일 수 없는 제한을 알고 설계에 반영할 수 있다"
+    ],
+    "prerequisites": [
+      "db.sql.constraints",
+      "db.internals.transaction-basics"
+    ],
+    "related": [
+      "db.sql.upsert-on-conflict",
+      "db.sql.on-delete-cascade"
+    ],
+    "aliases": [
+      "DEFERRABLE 제약",
+      "INITIALLY DEFERRED",
+      "지연 제약",
+      "제약 지연 검사",
+      "deferred constraint"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/sql-createtable.html",
+      "https://www.postgresql.org/docs/current/sql-set-constraints.html"
     ]
   },
   {
@@ -10776,6 +10877,27 @@
     ]
   },
   {
+    "id": "db.orm.rolled-back-after-flush",
+    "title": "flush 실패 뒤 롤백 요구 오류",
+    "en": "Session Rolled Back Due to Previous Exception During Flush",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "ORM",
+    "summary": "flush가 실패하면 Session이 비활성 트랜잭션에 머물러 rollback이나 close를 부르기 전까지 모든 작업을 거부하는 SQLAlchemy 오류다.",
+    "parent": "db.orm.session-request-scope",
+    "aliases": [
+      "PendingRollbackError",
+      "previous exception during flush",
+      "flush 실패 롤백",
+      "세션 롤백 필요 오류"
+    ],
+    "refs": [
+      "https://docs.sqlalchemy.org/en/20/faq/sessions.html#this-session-s-transaction-has-been-rolled-back-due-to-a-previous-exception-during-flush-or-similar",
+      "https://docs.sqlalchemy.org/en/20/errors.html#this-session-s-transaction-has-been-rolled-back-due-to-a-previous-exception-during-flush"
+    ]
+  },
+  {
     "id": "db.cache.aof-rewrite",
     "title": "AOF 다시 쓰기(BGREWRITEAOF)",
     "en": "Redis AOF Rewrite",
@@ -11482,6 +11604,86 @@
     ],
     "refs": [
       "https://docs.sqlalchemy.org/en/20/core/pooling.html#more-on-invalidation"
+    ]
+  },
+  {
+    "id": "db.orm.scoped-session",
+    "title": "scoped_session: 스레드마다 Session 하나",
+    "en": "scoped_session",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "ORM",
+    "summary": "스레드나 지정한 범위마다 Session 하나를 돌려주는 SQLAlchemy 레지스트리로, 요청이 끝날 때 remove()를 불러 닫고 버린다.",
+    "parent": "db.orm.session-request-scope",
+    "aliases": [
+      "scoped_session",
+      "스레드 로컬 세션",
+      "contextual session",
+      "async_scoped_session",
+      "session.remove"
+    ],
+    "refs": [
+      "https://docs.sqlalchemy.org/en/20/orm/contextual.html"
+    ]
+  },
+  {
+    "id": "db.sql.citext",
+    "title": "citext: 대소문자 무시 문자열 자료형",
+    "en": "citext",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "SQL",
+    "summary": "비교할 때 안에서 lower()를 거쳐 대소문자를 무시하는 PostgreSQL 확장 자료형으로, 로캘에 묶여 유니코드 특수 경우는 바르게 다루지 못한다.",
+    "parent": "db.sql.case-insensitive-text",
+    "aliases": [
+      "citext",
+      "CITEXT 열",
+      "citext extension",
+      "대소문자 무시 자료형"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/citext.html"
+    ]
+  },
+  {
+    "id": "db.sql.nondeterministic-collation",
+    "title": "비결정 콜레이션: deterministic = false",
+    "en": "Nondeterministic Collation",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "SQL",
+    "summary": "바이트가 다른 문자열도 같다고 볼 수 있게 CREATE COLLATION에 deterministic = false를 준 ICU 콜레이션으로, 대소문자나 악센트를 무시한 비교에 쓴다.",
+    "parent": "db.sql.case-insensitive-text",
+    "aliases": [
+      "nondeterministic collation",
+      "deterministic = false",
+      "비결정적 콜레이션",
+      "und-u-ks-level2"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/collation.html#COLLATION-NONDETERMINISTIC"
+    ]
+  },
+  {
+    "id": "db.sql.set-constraints",
+    "title": "SET CONSTRAINTS: 트랜잭션 안에서 검사 시점 바꾸기",
+    "en": "SET CONSTRAINTS",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "SQL",
+    "summary": "지연 가능 제약을 현재 트랜잭션에서만 DEFERRED나 IMMEDIATE로 바꾸는 명령으로, IMMEDIATE로 돌리면 미뤄 둔 검사를 그 자리에서 한다.",
+    "parent": "db.sql.deferrable-constraints",
+    "aliases": [
+      "SET CONSTRAINTS ALL DEFERRED",
+      "SET CONSTRAINTS IMMEDIATE",
+      "제약 검사 시점 변경"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/sql-set-constraints.html"
     ]
   },
   {

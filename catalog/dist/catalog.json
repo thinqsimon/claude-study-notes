@@ -1,5 +1,5 @@
 {
- "version": "0.142.0",
+ "version": "0.143.0",
  "domains": [
   {
    "prefix": "dev",
@@ -55299,6 +55299,113 @@
    "domain": "be"
   },
   {
+   "id": "be.auth.mfa-design",
+   "title": "다중 인증(MFA) 설계",
+   "en": "Multi-Factor Authentication Design",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "인증·인가",
+   "summary": "어떤 인증 요소를 받을지, 어느 순간에 추가 확인을 요구할지, 요소를 잃은 사용자를 어떻게 되돌릴지 정해 로그인을 비밀번호 하나에 맡기지 않는 설계다.",
+   "objectives": [
+    "TOTP·패스키·SMS 같은 요소의 약점을 비교해 서비스에 맞는 조합을 고를 수 있다",
+    "로그인 외에 이메일 변경·MFA 해제 같은 민감한 작업에 추가 확인을 걸 위치를 정할 수 있다",
+    "복구 경로가 MFA를 우회하는 구멍이 되지 않도록 복구 절차를 설계할 수 있다",
+    "API·모바일 로그인 경로에 MFA가 빠져 있는지 점검할 수 있다"
+   ],
+   "prerequisites": [
+    "be.auth.mfa-idea",
+    "be.auth.login-abuse"
+   ],
+   "related": [
+    "be.auth.passkey-flow"
+   ],
+   "aliases": [
+    "MFA 설계",
+    "2단계 인증 구현",
+    "MFA design",
+    "2FA 구현",
+    "다중 인증 구현"
+   ],
+   "refs": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
+    "https://datatracker.ietf.org/doc/html/rfc6238"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.security.file-upload-attacks",
+   "title": "파일 업로드 공격 막기",
+   "en": "Securing File Uploads",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "웹 보안",
+   "summary": "사용자가 올린 파일이 서버에서 실행되거나 다른 사용자 브라우저를 공격하지 못하게 검사·이름·저장 위치·내려받기 방식을 함께 정하는 방어 설계다.",
+   "objectives": [
+    "확장자·Content-Type·파일 시그니처 검사가 각각 무엇을 막고 무엇을 못 막는지 설명할 수 있다",
+    "웹 루트 밖이나 별도 호스트에 저장하고 업로드 폴더의 설정 파일 덮어쓰기를 막는 이유를 말할 수 있다",
+    "압축 해제 후 크기까지 포함한 업로드 한도를 정해 서비스 거부를 막을 수 있다",
+    "올라온 파일을 내려줄 때 첨부로 내려 브라우저 실행을 막는 응답을 구성할 수 있다"
+   ],
+   "prerequisites": [
+    "be.fastapi.file-upload",
+    "be.security.input-output"
+   ],
+   "related": [
+    "be.rest.upload-large"
+   ],
+   "aliases": [
+    "업로드 보안",
+    "file upload security",
+    "악성 파일 업로드",
+    "unrestricted file upload",
+    "웹셸 업로드"
+   ],
+   "refs": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.auth.api-key-design",
+   "title": "API 키 발급과 관리 설계",
+   "en": "API Key Issuance and Management",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "인증·인가",
+   "summary": "다른 서버나 개발자에게 API 키를 내줄 때 어디로 받고 어떻게 저장·제한·교체·폐기할지 정하고, 키만으로 지키면 안 되는 범위를 가리는 설계다.",
+   "objectives": [
+    "API 키가 사용자 로그인 토큰을 대신할 수 없는 경우를 구분할 수 있다",
+    "키를 쿼리 문자열이 아니라 헤더로 받고 클라이언트 코드나 저장소에 넣지 않는 이유를 말할 수 있다",
+    "키별 사용 범위와 요청 한도를 걸고 유출 시 폐기·교체하는 절차를 세울 수 있다",
+    "FastAPI의 API 키 보안 스킴으로 키 검사를 의존성으로 붙일 수 있다"
+   ],
+   "prerequisites": [
+    "be.auth.authn-authz",
+    "be.security.secrets-handling",
+    "be.rest.rate-limit"
+   ],
+   "related": [
+    "be.auth.oauth2-scopes"
+   ],
+   "aliases": [
+    "API 키 관리",
+    "API key management",
+    "API 키 발급",
+    "APIKeyHeader",
+    "API 키 설계"
+   ],
+   "refs": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+    "https://docs.cloud.google.com/docs/authentication/api-keys-best-practices",
+    "https://fastapi.tiangolo.com/reference/security/"
+   ],
+   "domain": "be"
+  },
+  {
    "id": "be.arch.reusable-starter",
    "title": "재사용 가능한 스타터킷 설계",
    "en": "Designing a Reusable Starter Kit",
@@ -56218,6 +56325,94 @@
    "domain": "be"
   },
   {
+   "id": "be.auth.totp",
+   "title": "TOTP",
+   "en": "Time-Based One-Time Password",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "인증·인가",
+   "summary": "공유한 비밀값과 보통 30초 단위의 현재 시각으로 코드를 만들어 서버가 허용 창 안에서 한 번만 받아 주는 일회용 비밀번호 방식이다.",
+   "parent": "be.auth.mfa-design",
+   "aliases": [
+    "시간 기반 OTP",
+    "RFC 6238",
+    "TOTP 검증",
+    "OTP 코드 재사용"
+   ],
+   "refs": [
+    "https://datatracker.ietf.org/doc/html/rfc6238"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.content-disposition",
+   "title": "Content-Disposition 헤더",
+   "en": "Content-Disposition Header",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "HTTP",
+   "summary": "응답을 브라우저 안에서 보여 줄지 파일로 내려받게 할지와 저장할 파일 이름을 알려 주는 응답 헤더다.",
+   "parent": "be.security.file-upload-attacks",
+   "aliases": [
+    "attachment 헤더",
+    "다운로드 파일명 헤더",
+    "filename*",
+    "Content-Disposition attachment"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.http.method-preserving-redirect",
+   "title": "307과 308 리다이렉트",
+   "en": "307 and 308 Redirects",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "HTTP",
+   "summary": "301·302와 달리 POST 같은 원래 메서드와 본문을 그대로 유지한 채 새 주소로 보내는 임시·영구 리다이렉트 상태 코드다.",
+   "related": [
+    "be.http.redirect"
+   ],
+   "aliases": [
+    "307 Temporary Redirect",
+    "308 Permanent Redirect",
+    "307 리다이렉트",
+    "308 리다이렉트",
+    "메서드 유지 리다이렉트"
+   ],
+   "refs": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/308"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.auth.api-key-rotation",
+   "title": "API 키 회전",
+   "en": "API Key Rotation",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "인증·인가",
+   "summary": "새 키를 먼저 발급해 클라이언트를 옮긴 뒤 옛 키를 폐기해, 서비스를 끊지 않고 오래된 키나 유출된 키를 바꾸는 절차다.",
+   "parent": "be.auth.api-key-design",
+   "aliases": [
+    "API key rotation",
+    "API 키 교체",
+    "API 키 회전",
+    "API 키 폐기"
+   ],
+   "refs": [
+    "https://docs.cloud.google.com/docs/authentication/api-keys-best-practices"
+   ],
+   "domain": "be"
+  },
+  {
    "id": "be.security.honeytoken",
    "title": "허니토큰",
    "en": "Honeytoken",
@@ -56325,6 +56520,27 @@
    ],
    "refs": [
     "https://pydantic.dev/docs/validation/latest/concepts/strict_mode/"
+   ],
+   "domain": "be"
+  },
+  {
+   "id": "be.auth.mfa-recovery-code",
+   "title": "MFA 복구 코드",
+   "en": "MFA Recovery Codes",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "인증·인가",
+   "summary": "MFA를 켤 때 한 번 보여 주고 각각 한 번만 쓸 수 있게 한 예비 코드로, 인증 요소를 잃은 사용자가 지원 창구 없이 계정에 다시 들어오게 한다.",
+   "parent": "be.auth.mfa-design",
+   "aliases": [
+    "복구 코드",
+    "백업 코드",
+    "recovery codes",
+    "backup codes"
+   ],
+   "refs": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html"
    ],
    "domain": "be"
   },
@@ -69316,6 +69532,75 @@
    "domain": "db"
   },
   {
+   "id": "db.orm.session-request-scope",
+   "title": "웹 요청과 SQLAlchemy Session 수명 맞추기",
+   "en": "Scoping the SQLAlchemy Session to Web Requests",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "ORM",
+   "summary": "요청마다 Session을 하나 열고 끝에서 커밋이나 롤백 뒤 닫아, 트랜잭션 경계를 데이터 함수 밖 한곳에 두는 설계다.",
+   "objectives": [
+    "웹 요청, 백그라운드 작업, 명령행 스크립트에 맞는 Session 범위를 골라 그 근거를 말할 수 있다",
+    "메서드마다 Session을 열고 커밋하는 구조가 왜 트랜잭션 경계를 흩뜨리는지 설명하고 Session을 인자로 넘기는 구조로 고칠 수 있다",
+    "flush 실패 뒤 Session이 이후 작업을 모두 거부하는 원인을 찾아 바깥 단위에서 rollback과 close로 막을 수 있다"
+   ],
+   "prerequisites": [
+    "db.orm.sqlalchemy-basics",
+    "db.internals.transaction-basics"
+   ],
+   "related": [
+    "db.orm.session",
+    "db.orm.connection-pool"
+   ],
+   "aliases": [
+    "요청당 세션",
+    "session per request",
+    "SQLAlchemy 세션 범위",
+    "SQLAlchemy Session 수명"
+   ],
+   "refs": [
+    "https://docs.sqlalchemy.org/en/20/orm/session_basics.html#when-do-i-construct-a-session-when-do-i-commit-it-and-when-do-i-close-it",
+    "https://docs.sqlalchemy.org/en/20/faq/sessions.html#this-session-s-transaction-has-been-rolled-back-due-to-a-previous-exception-during-flush-or-similar"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.case-insensitive-text",
+   "title": "대소문자 무시 비교와 고유성: 콜레이션과 citext",
+   "en": "Case-Insensitive Text in PostgreSQL: Nondeterministic Collations and citext",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "SQL",
+   "summary": "이메일·사용자 이름처럼 대소문자만 다른 값을 같게 보려 할 때 lower() 식 인덱스, citext, 비결정 콜레이션 가운데 하나를 고르는 설계다.",
+   "objectives": [
+    "lower() 비교, citext, 비결정 콜레이션의 차이와 손익을 비교해 하나를 고를 수 있다",
+    "대소문자만 다른 중복 가입이 UNIQUE 제약을 통과하는 원인을 설명하고 막을 수 있다",
+    "비결정 콜레이션에서 패턴 매칭 제한과 성능 비용이 생기는 지점을 알고 대비할 수 있다"
+   ],
+   "prerequisites": [
+    "db.sql.constraints",
+    "db.internals.index-design"
+   ],
+   "related": [
+    "db.sql.like-ilike",
+    "db.sql.unique-constraint",
+    "cs.data.identifier-comparison"
+   ],
+   "aliases": [
+    "PostgreSQL 대소문자 무시",
+    "Postgres case-insensitive",
+    "이메일 대소문자 중복",
+    "case insensitive unique"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/collation.html#COLLATION-NONDETERMINISTIC",
+    "https://www.postgresql.org/docs/current/citext.html"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.cache.redis-sentinel",
    "title": "Redis Sentinel로 장애 조치하기",
    "en": "Redis High Availability with Sentinel",
@@ -69446,6 +69731,41 @@
    ],
    "refs": [
     "https://alembic.sqlalchemy.org/en/latest/offline.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.deferrable-constraints",
+   "title": "지연 가능 제약: DEFERRABLE과 검사 시점",
+   "en": "Deferrable Constraints",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "SQL",
+   "summary": "외래 키·UNIQUE 검사를 문장 끝이나 커밋 때로 미뤄 순환 참조 넣기와 고유 값 맞바꾸기를 가능하게 하되 ON CONFLICT와 성능에서 대가를 치르는 설계다.",
+   "objectives": [
+    "부모보다 자식을 먼저 넣거나 고유 값을 맞바꿀 때 나는 제약 오류의 원인을 검사 시점으로 설명할 수 있다",
+    "NOT DEFERRABLE, INITIALLY IMMEDIATE, INITIALLY DEFERRED 가운데 상황에 맞는 것을 골라 근거를 말할 수 있다",
+    "지연 가능 제약이 ON CONFLICT 판정과 외래 키 대상에 쓰일 수 없는 제한을 알고 설계에 반영할 수 있다"
+   ],
+   "prerequisites": [
+    "db.sql.constraints",
+    "db.internals.transaction-basics"
+   ],
+   "related": [
+    "db.sql.upsert-on-conflict",
+    "db.sql.on-delete-cascade"
+   ],
+   "aliases": [
+    "DEFERRABLE 제약",
+    "INITIALLY DEFERRED",
+    "지연 제약",
+    "제약 지연 검사",
+    "deferred constraint"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/sql-createtable.html",
+    "https://www.postgresql.org/docs/current/sql-set-constraints.html"
    ],
    "domain": "db"
   },
@@ -70321,6 +70641,28 @@
    "domain": "db"
   },
   {
+   "id": "db.orm.rolled-back-after-flush",
+   "title": "flush 실패 뒤 롤백 요구 오류",
+   "en": "Session Rolled Back Due to Previous Exception During Flush",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "ORM",
+   "summary": "flush가 실패하면 Session이 비활성 트랜잭션에 머물러 rollback이나 close를 부르기 전까지 모든 작업을 거부하는 SQLAlchemy 오류다.",
+   "parent": "db.orm.session-request-scope",
+   "aliases": [
+    "PendingRollbackError",
+    "previous exception during flush",
+    "flush 실패 롤백",
+    "세션 롤백 필요 오류"
+   ],
+   "refs": [
+    "https://docs.sqlalchemy.org/en/20/faq/sessions.html#this-session-s-transaction-has-been-rolled-back-due-to-a-previous-exception-during-flush-or-similar",
+    "https://docs.sqlalchemy.org/en/20/errors.html#this-session-s-transaction-has-been-rolled-back-due-to-a-previous-exception-during-flush"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.cache.aof-rewrite",
    "title": "AOF 다시 쓰기(BGREWRITEAOF)",
    "en": "Redis AOF Rewrite",
@@ -71061,6 +71403,90 @@
    ],
    "refs": [
     "https://docs.sqlalchemy.org/en/20/core/pooling.html#more-on-invalidation"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.orm.scoped-session",
+   "title": "scoped_session: 스레드마다 Session 하나",
+   "en": "scoped_session",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "ORM",
+   "summary": "스레드나 지정한 범위마다 Session 하나를 돌려주는 SQLAlchemy 레지스트리로, 요청이 끝날 때 remove()를 불러 닫고 버린다.",
+   "parent": "db.orm.session-request-scope",
+   "aliases": [
+    "scoped_session",
+    "스레드 로컬 세션",
+    "contextual session",
+    "async_scoped_session",
+    "session.remove"
+   ],
+   "refs": [
+    "https://docs.sqlalchemy.org/en/20/orm/contextual.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.citext",
+   "title": "citext: 대소문자 무시 문자열 자료형",
+   "en": "citext",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "SQL",
+   "summary": "비교할 때 안에서 lower()를 거쳐 대소문자를 무시하는 PostgreSQL 확장 자료형으로, 로캘에 묶여 유니코드 특수 경우는 바르게 다루지 못한다.",
+   "parent": "db.sql.case-insensitive-text",
+   "aliases": [
+    "citext",
+    "CITEXT 열",
+    "citext extension",
+    "대소문자 무시 자료형"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/citext.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.nondeterministic-collation",
+   "title": "비결정 콜레이션: deterministic = false",
+   "en": "Nondeterministic Collation",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "SQL",
+   "summary": "바이트가 다른 문자열도 같다고 볼 수 있게 CREATE COLLATION에 deterministic = false를 준 ICU 콜레이션으로, 대소문자나 악센트를 무시한 비교에 쓴다.",
+   "parent": "db.sql.case-insensitive-text",
+   "aliases": [
+    "nondeterministic collation",
+    "deterministic = false",
+    "비결정적 콜레이션",
+    "und-u-ks-level2"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/collation.html#COLLATION-NONDETERMINISTIC"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.sql.set-constraints",
+   "title": "SET CONSTRAINTS: 트랜잭션 안에서 검사 시점 바꾸기",
+   "en": "SET CONSTRAINTS",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "SQL",
+   "summary": "지연 가능 제약을 현재 트랜잭션에서만 DEFERRED나 IMMEDIATE로 바꾸는 명령으로, IMMEDIATE로 돌리면 미뤄 둔 검사를 그 자리에서 한다.",
+   "parent": "db.sql.deferrable-constraints",
+   "aliases": [
+    "SET CONSTRAINTS ALL DEFERRED",
+    "SET CONSTRAINTS IMMEDIATE",
+    "제약 검사 시점 변경"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/sql-set-constraints.html"
    ],
    "domain": "db"
   },
@@ -132321,6 +132747,111 @@
    "domain": "ax"
   },
   {
+   "id": "ax.governance.harmful-bias-measurement",
+   "title": "AI 기능의 편향 측정과 허용 격차 정하기",
+   "en": "Measuring Harmful Bias and Setting Gap Tolerances",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "피해 유형과 영향받을 집단을 먼저 정하고 집단별 오류율 차이를 재서, 미리 정한 허용 격차를 넘으면 대응하도록 운영하는 편향 관리 설계다.",
+   "objectives": [
+    "AI 기능이 낳을 수 있는 피해 유형과 영향받는 집단·교차 집단을 정리할 수 있다",
+    "집단별 거짓 양성·거짓 음성 비율 차이를 재고 대리 변수 같은 편향 원인을 찾을 수 있다",
+    "허용 격차와 넘었을 때의 대응을 배포 전에 정하고 운영 중 감시 계획을 세울 수 있다"
+   ],
+   "prerequisites": [
+    "ax.governance.trustworthy-ai",
+    "ax.governance.ai-risk-measurement"
+   ],
+   "related": [
+    "ml.eval.fairness-evaluation",
+    "ax.governance.harmful-bias",
+    "llm.basics.bias-limitations"
+   ],
+   "aliases": [
+    "AI 편향 측정",
+    "공정성 평가 계획",
+    "bias measurement",
+    "집단별 성능 격차",
+    "MEASURE 2.11"
+   ],
+   "refs": [
+    "https://airc.nist.gov/airmf-resources/playbook/measure/"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.trustworthiness-tradeoffs",
+   "title": "신뢰할 수 있는 AI 특성 사이의 손익 고르기",
+   "en": "Tradeoffs Among Trustworthy AI Characteristics",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "정확도와 해석 가능성, 프라이버시 보호와 정확도·공정성처럼 서로 당기는 신뢰성 특성을 사용 맥락에 맞춰 골라 근거와 함께 기록하는 일이다.",
+   "objectives": [
+    "정확도와 해석 가능성, 해석 가능성과 프라이버시, 프라이버시 기법과 정확도·공정성 사이에서 생기는 충돌을 예로 들어 말할 수 있다",
+    "한 특성만 높이고 다른 특성이 무너진 설계가 왜 위험한지 설명할 수 있다",
+    "측정 결과를 근거로 손익 선택을 정하고 그 이유를 문서로 남길 수 있다"
+   ],
+   "prerequisites": [
+    "ax.governance.trustworthy-ai",
+    "ax.governance.ai-risk-measurement"
+   ],
+   "related": [
+    "ax.governance.xai-method-tradeoffs",
+    "ax.security.evasion-defense-tradeoffs",
+    "ax.governance.ai-risk-response-options"
+   ],
+   "aliases": [
+    "신뢰성 특성 손익",
+    "trustworthiness trade-offs",
+    "정확도와 설명 가능성 손익",
+    "프라이버시와 정확도 손익"
+   ],
+   "refs": [
+    "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+    "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.ai-crawler-control",
+   "title": "AI 크롤러 막기 설계: 학습·검색·사용자 요청 구분",
+   "en": "Controlling AI Crawlers with robots.txt",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "AI 회사의 봇을 학습 수집·AI 검색·사용자 요청 가져오기로 나눠 robots.txt로 따로 허용하거나 막고, 그 한계와 반영 지연을 알고 운영하는 설계다.",
+   "objectives": [
+    "학습용 크롤러와 AI 검색 크롤러, 사용자 요청 봇을 구분해 사이트 목표에 맞는 robots.txt 규칙을 고를 수 있다",
+    "robots.txt가 접근 통제가 아니라는 점과 캐시·서버 오류가 규칙 적용에 주는 영향을 설명할 수 있다",
+    "막았는데도 요청이 오는 원인을 사용자 에이전트·IP 범위·반영 지연으로 나눠 찾을 수 있다"
+   ],
+   "related": [
+    "ax.governance.ai-training-opt-out",
+    "fe.basics.robots-txt"
+   ],
+   "aliases": [
+    "AI 크롤러 차단",
+    "AI 봇 차단",
+    "GPTBot 차단",
+    "ClaudeBot 차단",
+    "block AI crawlers"
+   ],
+   "refs": [
+    "https://developers.openai.com/api/docs/bots",
+    "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+    "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+    "https://www.rfc-editor.org/rfc/rfc9309.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
+   "domain": "ax"
+  },
+  {
    "id": "ax.governance.ssdf-ai-profile",
    "title": "AI 모델 개발에 보안 개발 관행 적용하기",
    "en": "SSDF Community Profile for AI Model Development (SP 800-218A)",
@@ -133247,6 +133778,51 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.proxy-feature",
+   "title": "대리 변수(집단 소속을 대신 드러내는 특성)",
+   "en": "Proxy Feature",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "우편번호나 신용 점수처럼 민감한 집단 정보를 빼도 그 소속을 사실상 드러내 편향을 되살리는 입력 특성이다.",
+   "parent": "ax.governance.harmful-bias-measurement",
+   "aliases": [
+    "대리 변수",
+    "대리 특성",
+    "편향 대리 변수",
+    "proxy for group membership"
+   ],
+   "refs": [
+    "https://airc.nist.gov/airmf-resources/playbook/measure/"
+   ],
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.user-initiated-fetcher",
+   "title": "사용자 요청 봇(ChatGPT-User·Claude-User)",
+   "en": "User-Initiated AI Fetcher",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "AI 보안과 윤리",
+   "summary": "AI 서비스 사용자가 질문할 때 그 자리에서 페이지를 가져오는 봇으로, ChatGPT-User처럼 자동 수집이 아니어서 robots.txt 규칙이 적용되지 않을 수 있다.",
+   "parent": "ax.governance.ai-crawler-control",
+   "aliases": [
+    "ChatGPT-User",
+    "Claude-User",
+    "사용자 요청 가져오기",
+    "user-initiated fetch"
+   ],
+   "refs": [
+    "https://developers.openai.com/api/docs/bots",
+    "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
    "domain": "ax"
   },
   {
@@ -134181,6 +134757,77 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-16",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.google-extended",
+   "title": "Google-Extended 제어 토큰",
+   "en": "Google-Extended",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "크롤링한 콘텐츠를 Google 생성형 AI 학습과 그라운딩에 쓸지 robots.txt로 정하는 이름으로, 검색 노출과 순위에는 영향이 없고 전용 사용자 에이전트가 없다.",
+   "parent": "ax.governance.ai-crawler-control",
+   "aliases": [
+    "Google-Extended",
+    "구글 익스텐디드",
+    "Google AI 학습 차단"
+   ],
+   "refs": [
+    "https://developers.google.com/crawling/docs/google-extended",
+    "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.crawler-ip-verification",
+   "title": "AI 크롤러 IP 범위 확인(bots.json)",
+   "en": "AI Crawler IP Range Verification",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "요청의 출처 IP를 AI 회사가 공개한 봇별 IP 목록과 대조해 그 회사 봇이 맞는지 확인하는 방법으로, IP로 막으면 robots.txt를 못 읽게 될 수 있다.",
+   "parent": "ax.governance.ai-crawler-control",
+   "aliases": [
+    "크롤러 IP 확인",
+    "gptbot.json",
+    "봇 IP 목록",
+    "crawler IP ranges"
+   ],
+   "refs": [
+    "https://developers.openai.com/api/docs/bots",
+    "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
+   "domain": "ax"
+  },
+  {
+   "id": "ax.governance.aipref-signal",
+   "title": "AI 사용 선호 신호(IETF AIPREF)",
+   "en": "AI Usage Preference Signals (AIPREF)",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "AI 보안과 윤리",
+   "summary": "콘텐츠를 AI 학습 등에 써도 되는지를 회사별 봇 이름 대신 공통 어휘로 robots.txt나 HTTP 헤더에 밝히려는 IETF 표준 작업으로, 강제 수단은 없다.",
+   "parent": "ax.governance.ai-crawler-control",
+   "aliases": [
+    "AIPREF",
+    "AI 선호 신호",
+    "AI preference vocabulary",
+    "공통 학습 거부 신호"
+   ],
+   "refs": [
+    "https://datatracker.ietf.org/wg/aipref/about/",
+    "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
    "domain": "ax"
   },
   {
@@ -147590,6 +148237,41 @@
    "domain": "ops"
   },
   {
+   "id": "ops.k8s.node-affinity",
+   "title": "nodeSelector와 노드 어피니티로 파드 놓을 노드 고르기",
+   "en": "nodeSelector and Node Affinity",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "노드 레이블을 조건으로 걸어 파드가 갈 수 있는 노드를 좁히거나 선호하게 만드는 배치 설정이다.",
+   "objectives": [
+    "nodeSelector, 노드 어피니티, nodeName 가운데 상황에 맞는 배치 방법을 근거를 들어 고를 수 있다",
+    "nodeSelectorTerms의 OR와 matchExpressions의 AND 규칙으로 조건이 어떻게 합쳐지는지 설명할 수 있다",
+    "필수 어피니티 조건 때문에 파드가 Pending에 머무는 원인을 찾을 수 있다",
+    "nodeSelector와 노드 어피니티를 함께 적으면 둘 다 만족해야 하고 nodeName은 스케줄러를 건너뛴다는 점으로 배치 실패를 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.basics"
+   ],
+   "related": [
+    "ops.k8s.taints-tolerations",
+    "ops.k8s.pod-anti-affinity",
+    "ops.k8s.topology-spread"
+   ],
+   "aliases": [
+    "nodeSelector",
+    "nodeAffinity",
+    "노드 어피니티",
+    "노드 친화성",
+    "node affinity"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+   ],
+   "domain": "ops"
+  },
+  {
    "id": "ops.network.edge-waf",
    "title": "웹 방화벽(WAF)과 오탐 분석",
    "en": "WAF Rules and False Positives",
@@ -147818,6 +148500,76 @@
    "refs": [
     "https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/",
     "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.vertical-pod-autoscaler",
+   "title": "VPA로 파드 자원 요청량 맞추기",
+   "en": "Vertical Pod Autoscaling",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "실제 사용량을 보고 파드의 CPU·메모리 요청량을 추천하거나 바꿔 주는 별도 설치형 오토스케일러다.",
+   "objectives": [
+    "Recommender·Updater·어드미션 컨트롤러가 각각 하는 일을 구분해 설명할 수 있다",
+    "추천값을 먼저 관찰할지 자동 적용할지 업데이트 모드를 근거를 들어 고를 수 있다",
+    "VPA가 Metrics Server 같은 지표 원천과 별도 설치를 필요로 한다는 점을 알고 도입 전에 점검할 수 있다",
+    "VPA 때문에 파드가 축출·재생성되는 원인을 PDB와 함께 따져 볼 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.hpa-tuning",
+    "ops.container.resource-limits"
+   ],
+   "related": [
+    "ops.k8s.hpa-tuning",
+    "ops.k8s.in-place-pod-resize",
+    "ops.k8s.metrics-server"
+   ],
+   "aliases": [
+    "VPA",
+    "VerticalPodAutoscaler",
+    "수직 파드 오토스케일러",
+    "파드 라이트사이징"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.ci.actions-runner-controller",
+   "title": "Actions Runner Controller로 러너 자동 확장하기",
+   "en": "Actions Runner Controller (ARC)",
+   "kind": "topic",
+   "level": 4,
+   "importance": 3,
+   "group": "CI/CD",
+   "summary": "Kubernetes 오퍼레이터로 GitHub Actions 자체 호스트 러너를 잡 수에 맞춰 만들고 지우는 운영 방식이다.",
+   "objectives": [
+    "리스너 파드가 잡 대기 메시지를 받아 러너 파드를 늘리고 잡이 끝나면 지우는 흐름을 설명할 수 있다",
+    "러너가 잡마다 새로 만들어지고 사라지는 일회용 컨테이너라는 점이 격리와 운영에 주는 이점을 설명할 수 있다",
+    "runs-on 값과 스케일 세트 이름이 맞지 않아 잡이 대기만 하는 원인을 찾을 수 있다",
+    "컨트롤러와 러너에 주는 Kubernetes 권한 범위를 네임스페이스 단위로 좁혀 설계할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.ci.self-hosted-runner-hardening",
+    "ops.k8s.basics"
+   ],
+   "related": [
+    "ops.ci.jit-runner",
+    "ops.ci.runner-group",
+    "ops.k8s.rbac-least-privilege"
+   ],
+   "aliases": [
+    "GitHub ARC",
+    "actions-runner-controller",
+    "ARC 러너",
+    "Kubernetes 러너 오토스케일링"
+   ],
+   "refs": [
+    "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
    ],
    "domain": "ops"
   },
@@ -148809,6 +149561,27 @@
    "domain": "ops"
   },
   {
+   "id": "ops.k8s.required-preferred-affinity",
+   "title": "필수·선호 노드 어피니티(required·preferred)",
+   "en": "Required vs Preferred Node Affinity",
+   "kind": "term",
+   "level": 4,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "맞는 노드가 없으면 배치하지 않는 필수 규칙과, 가중치로 점수만 더하는 선호 규칙을 나누는 어피니티의 두 형태다.",
+   "parent": "ops.k8s.node-affinity",
+   "aliases": [
+    "requiredDuringSchedulingIgnoredDuringExecution",
+    "preferredDuringSchedulingIgnoredDuringExecution",
+    "IgnoredDuringExecution",
+    "어피니티 weight"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#node-affinity"
+   ],
+   "domain": "ops"
+  },
+  {
    "id": "ops.linux.flock",
    "title": "파일 잠금(flock)으로 동시 실행 막기",
    "en": "flock: File Locking Against Concurrent Runs",
@@ -149391,6 +150164,96 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-16",
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.vpa-update-mode",
+   "title": "VPA 업데이트 모드(updateMode)",
+   "en": "VPA Update Modes",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "VPA 추천값을 기록만 할지, 새 파드에만 넣을지, 축출하거나 제자리에서 바꿔 적용할지 정하는 updatePolicy 값이다.",
+   "parent": "ops.k8s.vertical-pod-autoscaler",
+   "aliases": [
+    "updateMode",
+    "VPA updatePolicy",
+    "VPA Off 모드",
+    "InPlaceOrRecreate"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-17",
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.vpa-resource-policy",
+   "title": "VPA 자원 정책(minAllowed·maxAllowed)",
+   "en": "VPA Resource Policy",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "컨테이너별로 VPA 추천값의 아래·위 한계와 관리할 자원 종류를 정해 과한 추천을 막는 설정이다.",
+   "parent": "ops.k8s.vertical-pod-autoscaler",
+   "aliases": [
+    "VPA resourcePolicy",
+    "containerPolicies",
+    "minAllowed",
+    "maxAllowed",
+    "controlledValues"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.readiness-gates",
+   "title": "파드 준비 게이트(readinessGates)",
+   "en": "Pod Readiness Gates",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "외부 컨트롤러가 채우는 사용자 정의 조건까지 True여야 파드를 Ready로 보게 하는 파드 스펙 필드다.",
+   "parent": "ops.k8s.probe-design",
+   "related": [
+    "ops.deploy.zero-downtime"
+   ],
+   "aliases": [
+    "readinessGates",
+    "readiness gate",
+    "준비 게이트",
+    "파드 readiness gate"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-readiness-gate"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.ci.runner-scale-set",
+   "title": "러너 스케일 세트",
+   "en": "Runner Scale Set",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "CI/CD",
+   "summary": "같은 설정의 러너를 묶어 잡 수에 따라 늘고 줄게 하며 runs-on에 그 이름을 적어 잡을 받는 러너 무리다.",
+   "parent": "ops.ci.actions-runner-controller",
+   "aliases": [
+    "runner scale set",
+    "gha-runner-scale-set",
+    "스케일 세트 리스너",
+    "runnerScaleSetName"
+   ],
+   "refs": [
+    "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+   ],
    "domain": "ops"
   },
   {
@@ -178404,6 +179267,93 @@
    "domain": "mlops"
   },
   {
+   "id": "mlops.eval.inspect-sandboxing",
+   "title": "Inspect 에이전트 평가 샌드박스 설계: 격리와 네트워크",
+   "en": "Sandboxing Agent Evals in Inspect",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "모델이 명령을 실행하는 평가를 Docker 등 샌드박스에 가두고, 격리 수준·네트워크·마운트를 골라 호스트를 지키는 설계다.",
+   "objectives": [
+    "docker와 local 샌드박스의 격리 차이를 설명하고 평가 성격에 맞는 쪽을 고를 수 있다",
+    "compose 파일에서 네트워크 차단과 자원 상한을 직접 설정해야 하는 이유를 말할 수 있다",
+    "호스트 마운트와 데이터셋의 샌드박스 필드가 비밀 노출 경로가 되는 경우를 찾을 수 있다",
+    "동시 샌드박스 수와 정리 옵션을 조정해 느리거나 남는 컨테이너 문제를 해결할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.eval.inspect-quickstart"
+   ],
+   "aliases": [
+    "Inspect 샌드박스",
+    "inspect sandbox",
+    "에이전트 평가 격리",
+    "Inspect sandbox environment",
+    "평가 샌드박스"
+   ],
+   "refs": [
+    "https://inspect.aisi.org.uk/sandboxing.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.eval.promptfoo-ci-gate",
+   "title": "promptfoo를 CI에 붙여 프롬프트 변경 막기",
+   "en": "Gating Prompt Changes with promptfoo in CI",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "프롬프트나 설정이 바뀐 풀 리퀘스트마다 promptfoo 평가를 돌리고 결과 통계로 병합을 막을지 정하는 CI 구성이다.",
+   "objectives": [
+    "프롬프트 파일이 바뀔 때만 평가가 돌도록 CI 트리거와 캐시 키를 설계할 수 있다",
+    "결과 JSON의 통계로 실패 기준이나 통과율 문턱을 정해 빌드를 멈출 수 있다",
+    "레이트 리밋이나 시간 초과로 CI 평가가 실패할 때 원인을 찾아 동시성과 캐시를 조정할 수 있다",
+    "CI 결과물에 응답과 변수가 남지 않게 출력 범위를 줄일 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.eval.promptfoo-quickstart"
+   ],
+   "aliases": [
+    "promptfoo CI",
+    "프롬프트 CI 게이트",
+    "promptfoo GitHub Actions",
+    "promptfoo 품질 게이트"
+   ],
+   "refs": [
+    "https://www.promptfoo.dev/docs/integrations/ci-cd/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.basics.kfp-exit-handler",
+   "title": "KFP 실패 처리: ExitHandler와 상위 실패 무시",
+   "en": "Failure Handling in Kubeflow Pipelines",
+   "kind": "topic",
+   "level": 4,
+   "importance": 2,
+   "group": "LLM 운영",
+   "summary": "파이프라인 단계가 실패해도 정리·알림 작업을 반드시 돌리고, 일부 실패를 견디는 흐름을 ExitHandler와 상위 실패 무시로 짜는 방법이다.",
+   "objectives": [
+    "ExitHandler로 실패 여부와 상관없이 정리·알림 단계를 돌리는 파이프라인을 설계할 수 있다",
+    "종료 단계에서 최종 상태 값을 읽어 실패 원인을 알림에 담을 수 있다",
+    "상위 실패를 무시하는 단계와 ExitHandler 중 어느 쪽이 맞는지 근거를 들어 고를 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.basics.kfp-first-pipeline"
+   ],
+   "aliases": [
+    "KFP ExitHandler",
+    "dsl.ExitHandler",
+    "KFP 파이프라인 실패 처리",
+    "KFP 종료 핸들러"
+   ],
+   "refs": [
+    "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/control-flow/"
+   ],
+   "domain": "mlops"
+  },
+  {
    "id": "mlops.serve.kserve-canary-rollout",
    "title": "KServe로 모델 카나리 출시하고 되돌리기",
    "en": "Canary Rollout and Rollback with KServe",
@@ -180496,6 +181446,130 @@
    ],
    "refs": [
     "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/yaml-schema/streaming/output-rail-streaming.md"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.eval.inspect-max-sandboxes",
+   "title": "max_sandboxes(Inspect 동시 실행 상한)",
+   "en": "max_sandboxes and max_samples",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "Inspect가 한꺼번에 띄우는 샌드박스 수와 동시에 처리하는 표본 수의 상한으로, 모델 호출 동시성과 함께 맞춰야 한다.",
+   "parent": "mlops.eval.inspect-sandboxing",
+   "aliases": [
+    "max_sandboxes",
+    "max_samples",
+    "샌드박스 동시 실행 수"
+   ],
+   "refs": [
+    "https://inspect.aisi.org.uk/sandboxing.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.eval.inspect-sandbox-cleanup",
+   "title": "샌드박스 정리 끄기(--no-sandbox-cleanup)",
+   "en": "Disabling Sandbox Cleanup",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "평가가 끝나도 컨테이너를 지우지 않고 남겨 직접 들어가 원인을 살피게 하는 옵션과, 남은 환경을 치우는 정리 명령이다.",
+   "parent": "mlops.eval.inspect-sandboxing",
+   "aliases": [
+    "no-sandbox-cleanup",
+    "sandbox_cleanup",
+    "inspect sandbox cleanup"
+   ],
+   "refs": [
+    "https://inspect.aisi.org.uk/sandboxing.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.eval.promptfoo-ci-pass-rate",
+   "title": "promptfoo 결과 통계로 통과율 문턱 걸기",
+   "en": "Pass-Rate Threshold from promptfoo Results",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "결과 JSON의 성공·실패·오류 개수로 통과율을 계산해 정한 비율보다 낮으면 CI 작업을 실패시키는 판정 방식이다.",
+   "parent": "mlops.eval.promptfoo-ci-gate",
+   "aliases": [
+    "promptfoo 통과율",
+    "promptfoo pass rate",
+    "stats.failures",
+    "평가 통과율 문턱"
+   ],
+   "refs": [
+    "https://www.promptfoo.dev/docs/integrations/ci-cd/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.eval.promptfoo-ci-cache",
+   "title": "promptfoo CI 캐시(PROMPTFOO_CACHE_PATH)",
+   "en": "promptfoo Cache in CI",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "CI 실행 사이에 모델 응답 캐시를 보관할 위치와 수명을 정해, 같은 프롬프트를 다시 호출하는 비용과 레이트 리밋을 줄이는 설정이다.",
+   "parent": "mlops.eval.promptfoo-ci-gate",
+   "related": [
+    "mlops.eval.promptfoo-cache"
+   ],
+   "aliases": [
+    "PROMPTFOO_CACHE_PATH",
+    "PROMPTFOO_CACHE_TTL",
+    "promptfoo CI 캐시"
+   ],
+   "refs": [
+    "https://www.promptfoo.dev/docs/integrations/ci-cd/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.basics.kfp-pipeline-task-final-status",
+   "title": "PipelineTaskFinalStatus(KFP 최종 상태)",
+   "en": "PipelineTaskFinalStatus",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "ExitHandler의 종료 단계 인자에 붙이면 실행 시 백엔드가 상태·오류 코드·오류 메시지를 채워 주는 KFP 타입 표시다.",
+   "parent": "mlops.basics.kfp-exit-handler",
+   "aliases": [
+    "PipelineTaskFinalStatus",
+    "KFP 최종 상태",
+    "exit task status"
+   ],
+   "refs": [
+    "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/control-flow/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.basics.kfp-ignore-upstream-failure",
+   "title": "ignore_upstream_failure(KFP 상위 실패에도 실행)",
+   "en": "ignore_upstream_failure",
+   "kind": "term",
+   "level": 4,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "앞 단계가 실패해도 이 단계를 돌리게 하는 KFP 작업 메서드로, 앞 단계에서 받는 입력에는 기본값이 있어야 한다.",
+   "parent": "mlops.basics.kfp-exit-handler",
+   "aliases": [
+    "ignore_upstream_failure",
+    "상위 실패 무시",
+    "KFP 실패 무시"
+   ],
+   "refs": [
+    "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/control-flow/"
    ],
    "domain": "mlops"
   },

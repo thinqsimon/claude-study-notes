@@ -10035,6 +10035,40 @@
     ]
   },
   {
+    "id": "ops.k8s.node-affinity",
+    "title": "nodeSelector와 노드 어피니티로 파드 놓을 노드 고르기",
+    "en": "nodeSelector and Node Affinity",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "노드 레이블을 조건으로 걸어 파드가 갈 수 있는 노드를 좁히거나 선호하게 만드는 배치 설정이다.",
+    "objectives": [
+      "nodeSelector, 노드 어피니티, nodeName 가운데 상황에 맞는 배치 방법을 근거를 들어 고를 수 있다",
+      "nodeSelectorTerms의 OR와 matchExpressions의 AND 규칙으로 조건이 어떻게 합쳐지는지 설명할 수 있다",
+      "필수 어피니티 조건 때문에 파드가 Pending에 머무는 원인을 찾을 수 있다",
+      "nodeSelector와 노드 어피니티를 함께 적으면 둘 다 만족해야 하고 nodeName은 스케줄러를 건너뛴다는 점으로 배치 실패를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.basics"
+    ],
+    "related": [
+      "ops.k8s.taints-tolerations",
+      "ops.k8s.pod-anti-affinity",
+      "ops.k8s.topology-spread"
+    ],
+    "aliases": [
+      "nodeSelector",
+      "nodeAffinity",
+      "노드 어피니티",
+      "노드 친화성",
+      "node affinity"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+    ]
+  },
+  {
     "id": "ops.network.edge-waf",
     "title": "웹 방화벽(WAF)과 오탐 분석",
     "en": "WAF Rules and False Positives",
@@ -10257,6 +10291,74 @@
     "refs": [
       "https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/",
       "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
+    ]
+  },
+  {
+    "id": "ops.k8s.vertical-pod-autoscaler",
+    "title": "VPA로 파드 자원 요청량 맞추기",
+    "en": "Vertical Pod Autoscaling",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "실제 사용량을 보고 파드의 CPU·메모리 요청량을 추천하거나 바꿔 주는 별도 설치형 오토스케일러다.",
+    "objectives": [
+      "Recommender·Updater·어드미션 컨트롤러가 각각 하는 일을 구분해 설명할 수 있다",
+      "추천값을 먼저 관찰할지 자동 적용할지 업데이트 모드를 근거를 들어 고를 수 있다",
+      "VPA가 Metrics Server 같은 지표 원천과 별도 설치를 필요로 한다는 점을 알고 도입 전에 점검할 수 있다",
+      "VPA 때문에 파드가 축출·재생성되는 원인을 PDB와 함께 따져 볼 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.hpa-tuning",
+      "ops.container.resource-limits"
+    ],
+    "related": [
+      "ops.k8s.hpa-tuning",
+      "ops.k8s.in-place-pod-resize",
+      "ops.k8s.metrics-server"
+    ],
+    "aliases": [
+      "VPA",
+      "VerticalPodAutoscaler",
+      "수직 파드 오토스케일러",
+      "파드 라이트사이징"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/"
+    ]
+  },
+  {
+    "id": "ops.ci.actions-runner-controller",
+    "title": "Actions Runner Controller로 러너 자동 확장하기",
+    "en": "Actions Runner Controller (ARC)",
+    "kind": "topic",
+    "level": 4,
+    "importance": 3,
+    "group": "CI/CD",
+    "summary": "Kubernetes 오퍼레이터로 GitHub Actions 자체 호스트 러너를 잡 수에 맞춰 만들고 지우는 운영 방식이다.",
+    "objectives": [
+      "리스너 파드가 잡 대기 메시지를 받아 러너 파드를 늘리고 잡이 끝나면 지우는 흐름을 설명할 수 있다",
+      "러너가 잡마다 새로 만들어지고 사라지는 일회용 컨테이너라는 점이 격리와 운영에 주는 이점을 설명할 수 있다",
+      "runs-on 값과 스케일 세트 이름이 맞지 않아 잡이 대기만 하는 원인을 찾을 수 있다",
+      "컨트롤러와 러너에 주는 Kubernetes 권한 범위를 네임스페이스 단위로 좁혀 설계할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.ci.self-hosted-runner-hardening",
+      "ops.k8s.basics"
+    ],
+    "related": [
+      "ops.ci.jit-runner",
+      "ops.ci.runner-group",
+      "ops.k8s.rbac-least-privilege"
+    ],
+    "aliases": [
+      "GitHub ARC",
+      "actions-runner-controller",
+      "ARC 러너",
+      "Kubernetes 러너 오토스케일링"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
     ]
   },
   {
@@ -11202,6 +11304,26 @@
     ]
   },
   {
+    "id": "ops.k8s.required-preferred-affinity",
+    "title": "필수·선호 노드 어피니티(required·preferred)",
+    "en": "Required vs Preferred Node Affinity",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "맞는 노드가 없으면 배치하지 않는 필수 규칙과, 가중치로 점수만 더하는 선호 규칙을 나누는 어피니티의 두 형태다.",
+    "parent": "ops.k8s.node-affinity",
+    "aliases": [
+      "requiredDuringSchedulingIgnoredDuringExecution",
+      "preferredDuringSchedulingIgnoredDuringExecution",
+      "IgnoredDuringExecution",
+      "어피니티 weight"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#node-affinity"
+    ]
+  },
+  {
     "id": "ops.linux.flock",
     "title": "파일 잠금(flock)으로 동시 실행 막기",
     "en": "flock: File Locking Against Concurrent Runs",
@@ -11759,6 +11881,92 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ops.k8s.vpa-update-mode",
+    "title": "VPA 업데이트 모드(updateMode)",
+    "en": "VPA Update Modes",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "VPA 추천값을 기록만 할지, 새 파드에만 넣을지, 축출하거나 제자리에서 바꿔 적용할지 정하는 updatePolicy 값이다.",
+    "parent": "ops.k8s.vertical-pod-autoscaler",
+    "aliases": [
+      "updateMode",
+      "VPA updatePolicy",
+      "VPA Off 모드",
+      "InPlaceOrRecreate"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "ops.k8s.vpa-resource-policy",
+    "title": "VPA 자원 정책(minAllowed·maxAllowed)",
+    "en": "VPA Resource Policy",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "컨테이너별로 VPA 추천값의 아래·위 한계와 관리할 자원 종류를 정해 과한 추천을 막는 설정이다.",
+    "parent": "ops.k8s.vertical-pod-autoscaler",
+    "aliases": [
+      "VPA resourcePolicy",
+      "containerPolicies",
+      "minAllowed",
+      "maxAllowed",
+      "controlledValues"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/"
+    ]
+  },
+  {
+    "id": "ops.k8s.readiness-gates",
+    "title": "파드 준비 게이트(readinessGates)",
+    "en": "Pod Readiness Gates",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "외부 컨트롤러가 채우는 사용자 정의 조건까지 True여야 파드를 Ready로 보게 하는 파드 스펙 필드다.",
+    "parent": "ops.k8s.probe-design",
+    "related": [
+      "ops.deploy.zero-downtime"
+    ],
+    "aliases": [
+      "readinessGates",
+      "readiness gate",
+      "준비 게이트",
+      "파드 readiness gate"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-readiness-gate"
+    ]
+  },
+  {
+    "id": "ops.ci.runner-scale-set",
+    "title": "러너 스케일 세트",
+    "en": "Runner Scale Set",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "CI/CD",
+    "summary": "같은 설정의 러너를 묶어 잡 수에 따라 늘고 줄게 하며 runs-on에 그 이름을 적어 잡을 받는 러너 무리다.",
+    "parent": "ops.ci.actions-runner-controller",
+    "aliases": [
+      "runner scale set",
+      "gha-runner-scale-set",
+      "스케일 세트 리스너",
+      "runnerScaleSetName"
+    ],
+    "refs": [
+      "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+    ]
   },
   {
     "id": "ops.k8s.api-watch-consistency",

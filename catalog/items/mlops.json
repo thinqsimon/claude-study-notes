@@ -10120,6 +10120,90 @@
     ]
   },
   {
+    "id": "mlops.eval.inspect-sandboxing",
+    "title": "Inspect 에이전트 평가 샌드박스 설계: 격리와 네트워크",
+    "en": "Sandboxing Agent Evals in Inspect",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "모델이 명령을 실행하는 평가를 Docker 등 샌드박스에 가두고, 격리 수준·네트워크·마운트를 골라 호스트를 지키는 설계다.",
+    "objectives": [
+      "docker와 local 샌드박스의 격리 차이를 설명하고 평가 성격에 맞는 쪽을 고를 수 있다",
+      "compose 파일에서 네트워크 차단과 자원 상한을 직접 설정해야 하는 이유를 말할 수 있다",
+      "호스트 마운트와 데이터셋의 샌드박스 필드가 비밀 노출 경로가 되는 경우를 찾을 수 있다",
+      "동시 샌드박스 수와 정리 옵션을 조정해 느리거나 남는 컨테이너 문제를 해결할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.eval.inspect-quickstart"
+    ],
+    "aliases": [
+      "Inspect 샌드박스",
+      "inspect sandbox",
+      "에이전트 평가 격리",
+      "Inspect sandbox environment",
+      "평가 샌드박스"
+    ],
+    "refs": [
+      "https://inspect.aisi.org.uk/sandboxing.html"
+    ]
+  },
+  {
+    "id": "mlops.eval.promptfoo-ci-gate",
+    "title": "promptfoo를 CI에 붙여 프롬프트 변경 막기",
+    "en": "Gating Prompt Changes with promptfoo in CI",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "프롬프트나 설정이 바뀐 풀 리퀘스트마다 promptfoo 평가를 돌리고 결과 통계로 병합을 막을지 정하는 CI 구성이다.",
+    "objectives": [
+      "프롬프트 파일이 바뀔 때만 평가가 돌도록 CI 트리거와 캐시 키를 설계할 수 있다",
+      "결과 JSON의 통계로 실패 기준이나 통과율 문턱을 정해 빌드를 멈출 수 있다",
+      "레이트 리밋이나 시간 초과로 CI 평가가 실패할 때 원인을 찾아 동시성과 캐시를 조정할 수 있다",
+      "CI 결과물에 응답과 변수가 남지 않게 출력 범위를 줄일 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.eval.promptfoo-quickstart"
+    ],
+    "aliases": [
+      "promptfoo CI",
+      "프롬프트 CI 게이트",
+      "promptfoo GitHub Actions",
+      "promptfoo 품질 게이트"
+    ],
+    "refs": [
+      "https://www.promptfoo.dev/docs/integrations/ci-cd/"
+    ]
+  },
+  {
+    "id": "mlops.basics.kfp-exit-handler",
+    "title": "KFP 실패 처리: ExitHandler와 상위 실패 무시",
+    "en": "Failure Handling in Kubeflow Pipelines",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "LLM 운영",
+    "summary": "파이프라인 단계가 실패해도 정리·알림 작업을 반드시 돌리고, 일부 실패를 견디는 흐름을 ExitHandler와 상위 실패 무시로 짜는 방법이다.",
+    "objectives": [
+      "ExitHandler로 실패 여부와 상관없이 정리·알림 단계를 돌리는 파이프라인을 설계할 수 있다",
+      "종료 단계에서 최종 상태 값을 읽어 실패 원인을 알림에 담을 수 있다",
+      "상위 실패를 무시하는 단계와 ExitHandler 중 어느 쪽이 맞는지 근거를 들어 고를 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.basics.kfp-first-pipeline"
+    ],
+    "aliases": [
+      "KFP ExitHandler",
+      "dsl.ExitHandler",
+      "KFP 파이프라인 실패 처리",
+      "KFP 종료 핸들러"
+    ],
+    "refs": [
+      "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/control-flow/"
+    ]
+  },
+  {
     "id": "mlops.serve.kserve-canary-rollout",
     "title": "KServe로 모델 카나리 출시하고 되돌리기",
     "en": "Canary Rollout and Rollback with KServe",
@@ -12129,6 +12213,124 @@
     ],
     "refs": [
       "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/yaml-schema/streaming/output-rail-streaming.md"
+    ]
+  },
+  {
+    "id": "mlops.eval.inspect-max-sandboxes",
+    "title": "max_sandboxes(Inspect 동시 실행 상한)",
+    "en": "max_sandboxes and max_samples",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "Inspect가 한꺼번에 띄우는 샌드박스 수와 동시에 처리하는 표본 수의 상한으로, 모델 호출 동시성과 함께 맞춰야 한다.",
+    "parent": "mlops.eval.inspect-sandboxing",
+    "aliases": [
+      "max_sandboxes",
+      "max_samples",
+      "샌드박스 동시 실행 수"
+    ],
+    "refs": [
+      "https://inspect.aisi.org.uk/sandboxing.html"
+    ]
+  },
+  {
+    "id": "mlops.eval.inspect-sandbox-cleanup",
+    "title": "샌드박스 정리 끄기(--no-sandbox-cleanup)",
+    "en": "Disabling Sandbox Cleanup",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "평가가 끝나도 컨테이너를 지우지 않고 남겨 직접 들어가 원인을 살피게 하는 옵션과, 남은 환경을 치우는 정리 명령이다.",
+    "parent": "mlops.eval.inspect-sandboxing",
+    "aliases": [
+      "no-sandbox-cleanup",
+      "sandbox_cleanup",
+      "inspect sandbox cleanup"
+    ],
+    "refs": [
+      "https://inspect.aisi.org.uk/sandboxing.html"
+    ]
+  },
+  {
+    "id": "mlops.eval.promptfoo-ci-pass-rate",
+    "title": "promptfoo 결과 통계로 통과율 문턱 걸기",
+    "en": "Pass-Rate Threshold from promptfoo Results",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "결과 JSON의 성공·실패·오류 개수로 통과율을 계산해 정한 비율보다 낮으면 CI 작업을 실패시키는 판정 방식이다.",
+    "parent": "mlops.eval.promptfoo-ci-gate",
+    "aliases": [
+      "promptfoo 통과율",
+      "promptfoo pass rate",
+      "stats.failures",
+      "평가 통과율 문턱"
+    ],
+    "refs": [
+      "https://www.promptfoo.dev/docs/integrations/ci-cd/"
+    ]
+  },
+  {
+    "id": "mlops.eval.promptfoo-ci-cache",
+    "title": "promptfoo CI 캐시(PROMPTFOO_CACHE_PATH)",
+    "en": "promptfoo Cache in CI",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "CI 실행 사이에 모델 응답 캐시를 보관할 위치와 수명을 정해, 같은 프롬프트를 다시 호출하는 비용과 레이트 리밋을 줄이는 설정이다.",
+    "parent": "mlops.eval.promptfoo-ci-gate",
+    "related": [
+      "mlops.eval.promptfoo-cache"
+    ],
+    "aliases": [
+      "PROMPTFOO_CACHE_PATH",
+      "PROMPTFOO_CACHE_TTL",
+      "promptfoo CI 캐시"
+    ],
+    "refs": [
+      "https://www.promptfoo.dev/docs/integrations/ci-cd/"
+    ]
+  },
+  {
+    "id": "mlops.basics.kfp-pipeline-task-final-status",
+    "title": "PipelineTaskFinalStatus(KFP 최종 상태)",
+    "en": "PipelineTaskFinalStatus",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "ExitHandler의 종료 단계 인자에 붙이면 실행 시 백엔드가 상태·오류 코드·오류 메시지를 채워 주는 KFP 타입 표시다.",
+    "parent": "mlops.basics.kfp-exit-handler",
+    "aliases": [
+      "PipelineTaskFinalStatus",
+      "KFP 최종 상태",
+      "exit task status"
+    ],
+    "refs": [
+      "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/control-flow/"
+    ]
+  },
+  {
+    "id": "mlops.basics.kfp-ignore-upstream-failure",
+    "title": "ignore_upstream_failure(KFP 상위 실패에도 실행)",
+    "en": "ignore_upstream_failure",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "앞 단계가 실패해도 이 단계를 돌리게 하는 KFP 작업 메서드로, 앞 단계에서 받는 입력에는 기본값이 있어야 한다.",
+    "parent": "mlops.basics.kfp-exit-handler",
+    "aliases": [
+      "ignore_upstream_failure",
+      "상위 실패 무시",
+      "KFP 실패 무시"
+    ],
+    "refs": [
+      "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/control-flow/"
     ]
   },
   {

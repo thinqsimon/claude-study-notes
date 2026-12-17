@@ -10664,6 +10664,108 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "ax.governance.harmful-bias-measurement",
+    "title": "AI 기능의 편향 측정과 허용 격차 정하기",
+    "en": "Measuring Harmful Bias and Setting Gap Tolerances",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "피해 유형과 영향받을 집단을 먼저 정하고 집단별 오류율 차이를 재서, 미리 정한 허용 격차를 넘으면 대응하도록 운영하는 편향 관리 설계다.",
+    "objectives": [
+      "AI 기능이 낳을 수 있는 피해 유형과 영향받는 집단·교차 집단을 정리할 수 있다",
+      "집단별 거짓 양성·거짓 음성 비율 차이를 재고 대리 변수 같은 편향 원인을 찾을 수 있다",
+      "허용 격차와 넘었을 때의 대응을 배포 전에 정하고 운영 중 감시 계획을 세울 수 있다"
+    ],
+    "prerequisites": [
+      "ax.governance.trustworthy-ai",
+      "ax.governance.ai-risk-measurement"
+    ],
+    "related": [
+      "ml.eval.fairness-evaluation",
+      "ax.governance.harmful-bias",
+      "llm.basics.bias-limitations"
+    ],
+    "aliases": [
+      "AI 편향 측정",
+      "공정성 평가 계획",
+      "bias measurement",
+      "집단별 성능 격차",
+      "MEASURE 2.11"
+    ],
+    "refs": [
+      "https://airc.nist.gov/airmf-resources/playbook/measure/"
+    ]
+  },
+  {
+    "id": "ax.governance.trustworthiness-tradeoffs",
+    "title": "신뢰할 수 있는 AI 특성 사이의 손익 고르기",
+    "en": "Tradeoffs Among Trustworthy AI Characteristics",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "정확도와 해석 가능성, 프라이버시 보호와 정확도·공정성처럼 서로 당기는 신뢰성 특성을 사용 맥락에 맞춰 골라 근거와 함께 기록하는 일이다.",
+    "objectives": [
+      "정확도와 해석 가능성, 해석 가능성과 프라이버시, 프라이버시 기법과 정확도·공정성 사이에서 생기는 충돌을 예로 들어 말할 수 있다",
+      "한 특성만 높이고 다른 특성이 무너진 설계가 왜 위험한지 설명할 수 있다",
+      "측정 결과를 근거로 손익 선택을 정하고 그 이유를 문서로 남길 수 있다"
+    ],
+    "prerequisites": [
+      "ax.governance.trustworthy-ai",
+      "ax.governance.ai-risk-measurement"
+    ],
+    "related": [
+      "ax.governance.xai-method-tradeoffs",
+      "ax.security.evasion-defense-tradeoffs",
+      "ax.governance.ai-risk-response-options"
+    ],
+    "aliases": [
+      "신뢰성 특성 손익",
+      "trustworthiness trade-offs",
+      "정확도와 설명 가능성 손익",
+      "프라이버시와 정확도 손익"
+    ],
+    "refs": [
+      "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+      "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+    ]
+  },
+  {
+    "id": "ax.governance.ai-crawler-control",
+    "title": "AI 크롤러 막기 설계: 학습·검색·사용자 요청 구분",
+    "en": "Controlling AI Crawlers with robots.txt",
+    "kind": "topic",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "AI 회사의 봇을 학습 수집·AI 검색·사용자 요청 가져오기로 나눠 robots.txt로 따로 허용하거나 막고, 그 한계와 반영 지연을 알고 운영하는 설계다.",
+    "objectives": [
+      "학습용 크롤러와 AI 검색 크롤러, 사용자 요청 봇을 구분해 사이트 목표에 맞는 robots.txt 규칙을 고를 수 있다",
+      "robots.txt가 접근 통제가 아니라는 점과 캐시·서버 오류가 규칙 적용에 주는 영향을 설명할 수 있다",
+      "막았는데도 요청이 오는 원인을 사용자 에이전트·IP 범위·반영 지연으로 나눠 찾을 수 있다"
+    ],
+    "related": [
+      "ax.governance.ai-training-opt-out",
+      "fe.basics.robots-txt"
+    ],
+    "aliases": [
+      "AI 크롤러 차단",
+      "AI 봇 차단",
+      "GPTBot 차단",
+      "ClaudeBot 차단",
+      "block AI crawlers"
+    ],
+    "refs": [
+      "https://developers.openai.com/api/docs/bots",
+      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+      "https://www.rfc-editor.org/rfc/rfc9309.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
     "id": "ax.governance.ssdf-ai-profile",
     "title": "AI 모델 개발에 보안 개발 관행 적용하기",
     "en": "SSDF Community Profile for AI Model Development (SP 800-218A)",
@@ -11554,6 +11656,49 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.governance.proxy-feature",
+    "title": "대리 변수(집단 소속을 대신 드러내는 특성)",
+    "en": "Proxy Feature",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "우편번호나 신용 점수처럼 민감한 집단 정보를 빼도 그 소속을 사실상 드러내 편향을 되살리는 입력 특성이다.",
+    "parent": "ax.governance.harmful-bias-measurement",
+    "aliases": [
+      "대리 변수",
+      "대리 특성",
+      "편향 대리 변수",
+      "proxy for group membership"
+    ],
+    "refs": [
+      "https://airc.nist.gov/airmf-resources/playbook/measure/"
+    ]
+  },
+  {
+    "id": "ax.governance.user-initiated-fetcher",
+    "title": "사용자 요청 봇(ChatGPT-User·Claude-User)",
+    "en": "User-Initiated AI Fetcher",
+    "kind": "term",
+    "level": 4,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "AI 서비스 사용자가 질문할 때 그 자리에서 페이지를 가져오는 봇으로, ChatGPT-User처럼 자동 수집이 아니어서 robots.txt 규칙이 적용되지 않을 수 있다.",
+    "parent": "ax.governance.ai-crawler-control",
+    "aliases": [
+      "ChatGPT-User",
+      "Claude-User",
+      "사용자 요청 가져오기",
+      "user-initiated fetch"
+    ],
+    "refs": [
+      "https://developers.openai.com/api/docs/bots",
+      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "ax.coding.hook-event",
@@ -12447,6 +12592,74 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.governance.google-extended",
+    "title": "Google-Extended 제어 토큰",
+    "en": "Google-Extended",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "크롤링한 콘텐츠를 Google 생성형 AI 학습과 그라운딩에 쓸지 robots.txt로 정하는 이름으로, 검색 노출과 순위에는 영향이 없고 전용 사용자 에이전트가 없다.",
+    "parent": "ax.governance.ai-crawler-control",
+    "aliases": [
+      "Google-Extended",
+      "구글 익스텐디드",
+      "Google AI 학습 차단"
+    ],
+    "refs": [
+      "https://developers.google.com/crawling/docs/google-extended",
+      "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "ax.governance.crawler-ip-verification",
+    "title": "AI 크롤러 IP 범위 확인(bots.json)",
+    "en": "AI Crawler IP Range Verification",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "요청의 출처 IP를 AI 회사가 공개한 봇별 IP 목록과 대조해 그 회사 봇이 맞는지 확인하는 방법으로, IP로 막으면 robots.txt를 못 읽게 될 수 있다.",
+    "parent": "ax.governance.ai-crawler-control",
+    "aliases": [
+      "크롤러 IP 확인",
+      "gptbot.json",
+      "봇 IP 목록",
+      "crawler IP ranges"
+    ],
+    "refs": [
+      "https://developers.openai.com/api/docs/bots",
+      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "ax.governance.aipref-signal",
+    "title": "AI 사용 선호 신호(IETF AIPREF)",
+    "en": "AI Usage Preference Signals (AIPREF)",
+    "kind": "term",
+    "level": 4,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "콘텐츠를 AI 학습 등에 써도 되는지를 회사별 봇 이름 대신 공통 어휘로 robots.txt나 HTTP 헤더에 밝히려는 IETF 표준 작업으로, 강제 수단은 없다.",
+    "parent": "ax.governance.ai-crawler-control",
+    "aliases": [
+      "AIPREF",
+      "AI 선호 신호",
+      "AI preference vocabulary",
+      "공통 학습 거부 신호"
+    ],
+    "refs": [
+      "https://datatracker.ietf.org/wg/aipref/about/",
+      "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
   },
   {
     "id": "ax.governance.ai-risk",
