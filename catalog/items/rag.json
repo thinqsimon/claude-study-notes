@@ -3553,6 +3553,101 @@
     "checked_at": "2026-12-17"
   },
   {
+    "id": "rag.agent.langchain-web-search-tool",
+    "title": "LangChain 에이전트에 웹 검색 도구 붙이기: Tavily",
+    "en": "Adding a Web Search Tool to a LangChain Agent with Tavily",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "통합 패키지로 받은 웹 검색 도구를 에이전트에 넘겨 최신 정보를 찾아 답하게 하는 첫 실습이다.",
+    "objectives": [
+      "langchain-tavily를 설치하고 API 키를 환경 변수로 넣을 수 있다",
+      "검색 도구를 직접 불러 결과 모양을 확인할 수 있다",
+      "검색 도구를 create_agent에 넘겨 최신 정보를 묻는 에이전트를 만들 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.first-agent",
+      "rag.agent.install-setup"
+    ],
+    "related": [
+      "rag.basics.web-search-feature",
+      "llm.tools.web-search-tool"
+    ],
+    "aliases": [
+      "Tavily",
+      "타빌리",
+      "TavilySearch",
+      "LangChain 검색 도구",
+      "langchain-tavily"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/integrations/tools/tavily_search",
+      "https://docs.langchain.com/oss/python/integrations/tools/index"
+    ]
+  },
+  {
+    "id": "rag.agent.n8n-ai-agent",
+    "title": "n8n AI Agent 노드로 첫 채팅 에이전트 만들기",
+    "en": "Building a First Chat Agent with the n8n AI Agent Node",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "채팅 트리거에 AI Agent 노드를 잇고 채팅 모델과 도구를 꽂아 코드 없이 에이전트를 만드는 실습이다.",
+    "objectives": [
+      "Chat Trigger와 AI Agent 노드를 이어 채팅으로 시작하는 워크플로를 만들 수 있다",
+      "AI Agent 노드에 채팅 모델과 도구 서브 노드를 연결할 수 있다",
+      "편집기의 채팅 창으로 에이전트가 도구를 쓰는지 시험할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.basics.no-code-agents-idea"
+    ],
+    "related": [
+      "rag.agent.langflow-simple-agent"
+    ],
+    "aliases": [
+      "n8n 에이전트",
+      "n8n AI 에이전트",
+      "n8n AI Agent",
+      "Tools Agent"
+    ],
+    "refs": [
+      "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/",
+      "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.chattrigger/"
+    ]
+  },
+  {
+    "id": "rag.agent.langflow-simple-agent",
+    "title": "Langflow로 첫 에이전트 플로 만들기",
+    "en": "Building a First Agent Flow in Langflow",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "Simple Agent 템플릿으로 에이전트 컴포넌트를 띄우고 플레이그라운드와 API로 실행해 보는 화면 기반 실습이다.",
+    "objectives": [
+      "Simple Agent 템플릿으로 새 플로를 만들고 모델 제공사 키를 넣을 수 있다",
+      "Playground에서 계산기와 URL 도구를 쓰는 질문을 던져 동작을 확인할 수 있다",
+      "API 접근 코드 조각으로 바깥 프로그램에서 플로를 실행할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.basics.no-code-agents-idea"
+    ],
+    "related": [
+      "rag.agent.n8n-ai-agent"
+    ],
+    "aliases": [
+      "Langflow",
+      "랭플로우",
+      "Simple Agent 템플릿",
+      "Langflow 에이전트"
+    ],
+    "refs": [
+      "https://docs.langflow.org/get-started-quickstart"
+    ]
+  },
+  {
     "id": "rag.retrieval.llamaindex-install",
     "title": "LlamaIndex 설치와 패키지 구성",
     "en": "Installing LlamaIndex and Its Packages",
@@ -4599,6 +4694,67 @@
     ]
   },
   {
+    "id": "rag.agent.n8n-root-sub-node",
+    "title": "n8n 루트 노드와 서브 노드",
+    "en": "n8n Root Nodes and Sub-nodes",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "AI Agent 같은 중심 노드 하나에 모델·메모리·도구 노드를 매달아 한 덩어리로 쓰는 n8n의 클러스터 노드 구조다.",
+    "parent": "rag.agent.n8n-ai-agent",
+    "aliases": [
+      "n8n 클러스터 노드",
+      "n8n cluster node",
+      "n8n 서브 노드",
+      "n8n sub-node",
+      "n8n 루트 노드"
+    ],
+    "refs": [
+      "https://docs.n8n.io/integrations/builtin/cluster-nodes/"
+    ]
+  },
+  {
+    "id": "rag.agent.n8n-chat-trigger",
+    "title": "n8n Chat Trigger 노드",
+    "en": "n8n Chat Trigger Node",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "사용자가 채팅을 보낼 때마다 워크플로를 실행하고 메시지를 연결된 에이전트에 넘기는 n8n의 시작 노드다.",
+    "parent": "rag.agent.n8n-ai-agent",
+    "aliases": [
+      "Chat Trigger",
+      "채팅 트리거",
+      "n8n 채팅 트리거",
+      "When chat message received"
+    ],
+    "refs": [
+      "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.chattrigger/"
+    ]
+  },
+  {
+    "id": "rag.agent.langflow-component",
+    "title": "Langflow 컴포넌트와 플로",
+    "en": "Langflow Components and Flows",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "에이전트",
+    "summary": "Agent·Chat Input·Chat Output 같은 부품 블록을 선으로 이어 하나의 실행 흐름을 만드는 Langflow의 기본 단위다.",
+    "parent": "rag.agent.langflow-simple-agent",
+    "aliases": [
+      "Langflow 컴포넌트",
+      "Langflow component",
+      "Langflow 플로",
+      "Chat Input 컴포넌트"
+    ],
+    "refs": [
+      "https://docs.langflow.org/get-started-quickstart"
+    ]
+  },
+  {
     "id": "rag.agent.model-router",
     "title": "모델 라우터(OpenRouter·LiteLLM)",
     "en": "Model Router",
@@ -5496,6 +5652,87 @@
     ],
     "refs": [
       "https://developers.openai.com/api/docs/guides/tools-file-search"
+    ]
+  },
+  {
+    "id": "rag.agent.tavily-search-args",
+    "title": "TavilySearch 검색 인자",
+    "en": "TavilySearch Parameters",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "검색 결과 개수, 뉴스·금융 같은 검색 분류, 찾을 사이트를 정하는 Tavily 검색 도구의 설정값이다.",
+    "parent": "rag.agent.langchain-web-search-tool",
+    "aliases": [
+      "Tavily 검색 인자",
+      "Tavily topic",
+      "Tavily max_results",
+      "Tavily include_domains"
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/integrations/tools/tavily_search"
+    ]
+  },
+  {
+    "id": "rag.agent.n8n-public-chat",
+    "title": "n8n 공개 채팅: 호스팅 채팅과 임베디드 채팅",
+    "en": "n8n Hosted Chat and Embedded Chat",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "Chat Trigger를 공개로 켜서 n8n이 띄워 주는 채팅 화면이나 내 웹페이지에 넣은 채팅 위젯으로 에이전트를 내보이는 방법이다.",
+    "parent": "rag.agent.n8n-ai-agent",
+    "aliases": [
+      "Hosted Chat",
+      "Embedded Chat",
+      "n8n 채팅 위젯",
+      "Make Chat Publicly Available"
+    ],
+    "refs": [
+      "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.chattrigger/"
+    ]
+  },
+  {
+    "id": "rag.agent.langflow-run-api",
+    "title": "Langflow 플로 실행 API(flow_id·session_id)",
+    "en": "Langflow Flow Run API",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "Langflow API 키를 헤더에 넣고 플로 id와 입력을 보내 실행하며 session_id로 같은 대화를 이어 가는 호출 방식이다.",
+    "parent": "rag.agent.langflow-simple-agent",
+    "aliases": [
+      "Langflow API",
+      "Langflow API 키",
+      "x-api-key",
+      "Langflow API access"
+    ],
+    "refs": [
+      "https://docs.langflow.org/get-started-quickstart"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-17"
+  },
+  {
+    "id": "rag.agent.langflow-tweaks",
+    "title": "Langflow 트윅(tweaks)",
+    "en": "Langflow Tweaks",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "API로 플로를 부를 때 저장된 플로는 그대로 두고 그 실행 한 번에만 컴포넌트 설정값을 바꿔 넣는 기능이다.",
+    "parent": "rag.agent.langflow-simple-agent",
+    "aliases": [
+      "Langflow tweaks",
+      "Langflow 트윅",
+      "Langflow 임시 설정 덮어쓰기"
+    ],
+    "refs": [
+      "https://docs.langflow.org/get-started-quickstart"
     ]
   },
   {

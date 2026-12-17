@@ -3637,6 +3637,109 @@
     "checked_at": "2026-12-15"
   },
   {
+    "id": "llm.prompt.summarization-prompt",
+    "title": "LLM으로 긴 글 요약하기: 뽑을 항목 정해 주기",
+    "en": "Summarizing Documents with an LLM",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "요약에 꼭 들어갈 항목을 목록으로 정해 프롬프트에 넣고 항목별 형식을 지정해, 문서마다 같은 틀의 요약을 받는다.",
+    "objectives": [
+      "요약에 넣을 항목 목록을 먼저 적고 프롬프트에 끼워 넣을 수 있다",
+      "항목마다 제목과 글머리표로 나눈 출력 형식을 지시해 같은 틀의 요약을 받을 수 있다",
+      "요약을 자세하게 또는 짧게 바꾸는 지시를 고쳐 결과 차이를 비교할 수 있다",
+      "문서가 너무 길면 나눠 요약한 뒤 다시 합치는 방법이 있다는 것을 말할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.prompt.first-good-prompt",
+      "llm.api.prompt-template-app"
+    ],
+    "related": [
+      "llm.prompt.classification-prompt",
+      "llm.basics.summarization-fine-tune"
+    ],
+    "aliases": [
+      "요약 프롬프트",
+      "summarization prompt",
+      "문서 요약",
+      "LLM 요약",
+      "document summarization",
+      "계약서 요약"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization"
+    ]
+  },
+  {
+    "id": "llm.prompt.moderation-prompt",
+    "title": "LLM으로 글 검열하기: 위험 범주 주고 판정받기",
+    "en": "Content Moderation with an LLM Prompt",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "검사할 글과 위험 범주 목록을 태그로 나눠 넣고 위반 여부·범주·이유를 JSON으로만 답하게 해 사용자 글을 걸러 낸다.",
+    "objectives": [
+      "허용할 글과 막을 글의 예시를 모아 위험 범주 목록을 만들 수 있다",
+      "검사할 글과 범주 목록을 태그로 구분해 넣은 검열 프롬프트를 쓸 수 있다",
+      "위반 여부·위반 범주·이유를 담은 JSON만 돌려받게 지시하고 결과를 읽을 수 있다",
+      "양이 많은 검열에 작은 모델을 쓰는 이유를 비용으로 말할 수 있다"
+    ],
+    "prerequisites": [
+      "llm.prompt.classification-prompt"
+    ],
+    "related": [
+      "llm.api.moderation-api",
+      "llm.security.azure-content-safety",
+      "llm.api.gemini-safety-settings"
+    ],
+    "aliases": [
+      "LLM 콘텐츠 검열",
+      "content moderation prompt",
+      "LLM 모더레이션",
+      "유해 글 거르기",
+      "게시글 검열 프롬프트"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation"
+    ]
+  },
+  {
+    "id": "llm.prompt.support-chatbot-prompt",
+    "title": "고객 지원 챗봇 프롬프트 짜기: 대화 흐름·회사 정보·지킬 선",
+    "en": "Writing a Customer Support Chatbot Prompt",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "바라는 상담 대화를 먼저 그려 할 일로 나누고, 회사 소개·상품 정보·예시·하지 말 일을 조각별로 써서 한 프롬프트로 합친다.",
+    "objectives": [
+      "손님과 챗봇이 주고받을 이상적인 대화를 적고 그 안의 할 일을 나눌 수 있다",
+      "회사 소개와 상품 정보를 태그로 감싼 고정 자료 조각으로 쓸 수 있다",
+      "바라는 상담 대화를 보여 주는 좋은 예시 몇 개를 프롬프트에 넣어 답의 말투와 길이를 맞출 수 있다",
+      "조각들을 하나의 프롬프트로 합쳐 API 호출에 넣을 수 있다"
+    ],
+    "prerequisites": [
+      "llm.prompt.system-message-components",
+      "llm.api.first-call"
+    ],
+    "related": [
+      "llm.api.multi-turn",
+      "llm.tools.function-calling"
+    ],
+    "aliases": [
+      "고객 지원 챗봇",
+      "customer support chatbot",
+      "상담 챗봇 프롬프트",
+      "CS 챗봇",
+      "고객센터 챗봇"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
+    ]
+  },
+  {
     "id": "llm.prompt.metaprompt",
     "title": "메타프롬프트로 프롬프트 첫 초안 만들기",
     "en": "Drafting a First Prompt with a Metaprompt",
@@ -4763,6 +4866,99 @@
     ]
   },
   {
+    "id": "llm.prompt.unsafe-categories",
+    "title": "위험 범주 목록(unsafe categories)",
+    "en": "Unsafe Content Categories",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "검열 프롬프트에 넣는 막을 글의 종류 목록으로, 혐오·폭력·개인정보처럼 이름과 정의를 붙여 두면 모델이 경계를 더 또렷하게 가른다.",
+    "parent": "llm.prompt.moderation-prompt",
+    "related": [
+      "llm.api.harm-category",
+      "llm.prompt.intent-categories"
+    ],
+    "aliases": [
+      "위험 범주",
+      "unsafe category",
+      "검열 범주",
+      "유해 콘텐츠 범주",
+      "moderation categories"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation"
+    ]
+  },
+  {
+    "id": "llm.prompt.static-context",
+    "title": "고정 자료(static context)",
+    "en": "Static Context in a Prompt",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "회사 소개·상품 목록·영업시간처럼 대화마다 바뀌지 않는 정보를 태그로 감싸 프롬프트에 늘 넣어 두는 부분이다.",
+    "parent": "llm.prompt.support-chatbot-prompt",
+    "related": [
+      "llm.prompt.primary-content",
+      "llm.basics.project-knowledge"
+    ],
+    "aliases": [
+      "정적 컨텍스트",
+      "static context",
+      "고정 컨텍스트",
+      "프롬프트 배경 정보"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
+    ]
+  },
+  {
+    "id": "llm.prompt.topic-adherence",
+    "title": "주제 지키기(topic adherence)",
+    "en": "Topic Adherence",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "챗봇이 맡은 주제 밖 질문에는 다루지 않는다고 알리고 본래 주제로 되돌리는 성질로, 지시로 정하고 답의 몇 퍼센트가 주제 안인지로 잰다.",
+    "parent": "llm.prompt.support-chatbot-prompt",
+    "aliases": [
+      "주제 이탈 막기",
+      "topic adherence",
+      "off-topic 질문 처리",
+      "주제 밖 질문 되돌리기"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
+    ]
+  },
+  {
+    "id": "llm.prompt.human-escalation",
+    "title": "사람 상담원에게 넘기기(escalation)",
+    "en": "Escalation to a Human Agent",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "프롬프트",
+    "summary": "챗봇이 혼자 풀 수 없거나 사람이 판단해야 하는 문의를 알아보고 상담원에게 넘기는 일로, 넘겨야 할 때 제대로 넘겼는지로 품질을 잰다.",
+    "parent": "llm.prompt.support-chatbot-prompt",
+    "related": [
+      "rag.agent.handoffs"
+    ],
+    "aliases": [
+      "상담원 연결",
+      "human escalation",
+      "사람에게 넘기기",
+      "상담원 에스컬레이션",
+      "human handoff"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
+    ]
+  },
+  {
     "id": "llm.basics.encoder-decoder-model",
     "title": "인코더-디코더 모델(seq2seq)",
     "en": "Encoder-Decoder Model",
@@ -5721,6 +5917,93 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-17"
+  },
+  {
+    "id": "llm.prompt.meta-summarization",
+    "title": "메타 요약(meta-summarization)",
+    "en": "Meta-Summarization",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "프롬프트",
+    "summary": "컨텍스트 창에 다 들어가지 않는 긴 문서를 조각으로 나눠 각각 요약한 뒤, 그 요약들을 모아 다시 한 번 요약하는 방법이다.",
+    "parent": "llm.prompt.summarization-prompt",
+    "related": [
+      "rag.retrieval.chunking-idea",
+      "llm.basics.context-window"
+    ],
+    "aliases": [
+      "메타 요약",
+      "요약의 요약",
+      "나눠 요약하기",
+      "chunked summarization"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization"
+    ]
+  },
+  {
+    "id": "llm.prompt.moderation-risk-level",
+    "title": "위험 수준 점수(risk level)",
+    "en": "Moderation Risk Level",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "프롬프트",
+    "summary": "검열 결과를 위반·통과 둘로만 나누지 않고 0(위험 없음)부터 3(높음)까지 점수로 받아, 높으면 바로 막고 중간이면 사람이 보게 나누는 방식이다.",
+    "parent": "llm.prompt.moderation-prompt",
+    "aliases": [
+      "검열 위험 수준",
+      "moderation risk level",
+      "risk_level",
+      "검열 위험 점수"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation"
+    ]
+  },
+  {
+    "id": "llm.prompt.ideal-interaction-outline",
+    "title": "이상적인 대화 흐름 적기(ideal chat interaction)",
+    "en": "Ideal Chat Interaction Outline",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "프롬프트",
+    "summary": "챗봇을 만들기 전에 손님이 묻고 챗봇이 답하는 순서를 실제 말투로 적어 보는 일로, 필요한 기능과 답의 길이·말투를 정하는 바탕이 된다.",
+    "parent": "llm.prompt.support-chatbot-prompt",
+    "aliases": [
+      "대화 흐름 설계",
+      "ideal chat interaction",
+      "예상 대화 시나리오",
+      "챗봇 대화 시나리오"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
+    ]
+  },
+  {
+    "id": "llm.prompt.deflection-rate",
+    "title": "자동 해결률(deflection rate)",
+    "en": "Deflection Rate",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "프롬프트",
+    "summary": "고객 문의 가운데 사람 상담원 없이 챗봇만으로 끝난 비율로, 지원 챗봇이 일을 얼마나 덜어 주는지 보는 사업 지표다.",
+    "parent": "llm.prompt.support-chatbot-prompt",
+    "related": [
+      "llm.prompt.human-escalation"
+    ],
+    "aliases": [
+      "디플렉션 비율",
+      "deflection rate",
+      "챗봇 자체 해결률",
+      "셀프서비스 해결률"
+    ],
+    "refs": [
+      "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
+    ]
   },
   {
     "id": "llm.tools.function-calling",

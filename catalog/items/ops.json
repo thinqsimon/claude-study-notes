@@ -3425,6 +3425,139 @@
     ]
   },
   {
+    "id": "ops.docker.first-dockerfile-build",
+    "title": "첫 Dockerfile 써서 이미지 빌드하고 실행하기",
+    "en": "Writing Your First Dockerfile and Building an Image",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "예제 앱에 FROM·WORKDIR·COPY·RUN·CMD를 적은 Dockerfile을 만들고 docker build로 이미지를 만든 뒤 컨테이너로 띄워 응답을 확인한다.",
+    "objectives": [
+      "예제를 따라 FROM·WORKDIR·COPY·RUN·EXPOSE·CMD 줄을 적은 Dockerfile을 만들 수 있다",
+      "docker build -t 이름 .으로 이미지를 만들고 docker image ls로 만들어진 이미지를 확인할 수 있다",
+      "만든 이미지를 docker run -d -p로 띄우고 curl로 앱의 API 응답을 확인할 수 있다",
+      "RUN은 빌드할 때, CMD는 컨테이너가 시작할 때 실행된다는 차이를 말할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.docker.first-container"
+    ],
+    "related": [
+      "ops.docker.docker-init",
+      "ops.docker.dockerfile-instructions"
+    ],
+    "aliases": [
+      "첫 도커 이미지 만들기",
+      "도커 이미지 빌드 실습",
+      "build your first image",
+      "Dockerfile 작성 실습"
+    ],
+    "refs": [
+      "https://docs.docker.com/learn/content/write-your-first-dockerfile/"
+    ]
+  },
+  {
+    "id": "ops.docker.compose-first-app",
+    "title": "Docker Compose로 앱과 DB 함께 띄우기",
+    "en": "Running a Multi-Container App with Compose",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "앱과 MySQL 컨테이너를 손으로 이어 본 뒤 같은 설정을 compose.yaml에 옮겨 적고, 명령 하나로 함께 켜고 내린다.",
+    "objectives": [
+      "예제를 따라 앱과 데이터베이스 두 서비스를 적은 compose.yaml을 만들 수 있다",
+      "docker compose up -d로 네트워크·볼륨·컨테이너를 한 번에 만들고 띄울 수 있다",
+      "docker compose ps와 docker compose logs로 서비스 상태와 출력을 확인할 수 있다",
+      "docker compose down으로 내리고 이름 있는 볼륨의 데이터는 남는다는 것을 확인할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.docker.first-container",
+      "ops.docker.compose-idea"
+    ],
+    "related": [
+      "ops.docker.compose",
+      "ops.docker.compose-startup-order"
+    ],
+    "aliases": [
+      "컴포즈 첫 실습",
+      "멀티 컨테이너 실습",
+      "compose.yaml 작성",
+      "앱과 DB 같이 띄우기"
+    ],
+    "refs": [
+      "https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/"
+    ]
+  },
+  {
+    "id": "ops.k8s.update-app-image",
+    "title": "kubectl로 앱 새 버전 올리고 되돌리기",
+    "en": "Updating and Rolling Back an App with kubectl",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "Deployment의 컨테이너 이미지를 kubectl set image로 바꿔 새 버전을 올리고, 완료를 확인하고, 잘못된 버전이면 이전 버전으로 되돌려 본다.",
+    "objectives": [
+      "kubectl set image로 Deployment의 이미지를 새 태그로 바꿀 수 있다",
+      "kubectl rollout status와 kubectl describe pods로 새 버전이 다 올라갔는지 확인할 수 있다",
+      "없는 태그를 넣어 ImagePullBackOff가 나는 것을 보고 kubectl rollout undo로 이전 버전으로 되돌릴 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.minikube-first-cluster",
+      "ops.k8s.kubectl-inspect"
+    ],
+    "related": [
+      "ops.deploy.rollout-basics",
+      "ops.deploy.rolling-update",
+      "ops.deploy.deploy-rollback"
+    ],
+    "aliases": [
+      "쿠버네티스 앱 업데이트",
+      "파드 이미지 바꾸기",
+      "update app version kubectl",
+      "Kubernetes Basics 롤링 업데이트 실습"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/"
+    ]
+  },
+  {
+    "id": "ops.network.ip-addr-interfaces",
+    "title": "ip 명령으로 서버의 네트워크 인터페이스와 IP 보기",
+    "en": "Viewing Network Interfaces and Addresses with ip",
+    "kind": "topic",
+    "level": 2,
+    "importance": 2,
+    "group": "네트워크와 앞단",
+    "summary": "리눅스 서버에서 ip addr·ip link·ip route로 어떤 네트워크 장치가 있고 각 장치에 어떤 IP가 붙었는지, 기본 경로가 어디인지 확인한다.",
+    "objectives": [
+      "ip addr로 인터페이스 목록을 보고 lo와 이더넷 장치에 붙은 IPv4·IPv6 주소를 찾을 수 있다",
+      "ip address show dev 장치이름으로 한 장치의 주소만 골라 볼 수 있다",
+      "ip link show로 장치가 켜져 있는지(UP) 확인할 수 있다",
+      "ip route show 출력에서 default 줄을 찾아 기본 게이트웨이 주소를 읽을 수 있다"
+    ],
+    "prerequisites": [
+      "ops.linux.what-is-linux"
+    ],
+    "related": [
+      "ops.network.ping-tracepath",
+      "cs.net.routing-table"
+    ],
+    "aliases": [
+      "ip addr",
+      "ip a",
+      "ip address show",
+      "서버 IP 확인",
+      "네트워크 인터페이스 확인"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man8/ip-address.8.html",
+      "https://man7.org/linux/man-pages/man8/ip.8.html",
+      "https://ubuntu.com/server/docs/explanation/networking/configuring-networks/"
+    ]
+  },
+  {
     "id": "ops.k8s.minikube-first-cluster",
     "title": "minikube로 내 컴퓨터에 첫 클러스터 띄우기",
     "en": "Your First Local Cluster with minikube",
@@ -4472,6 +4605,91 @@
     ]
   },
   {
+    "id": "ops.docker.ps-all",
+    "title": "docker ps -a로 멈춘 컨테이너까지 보기",
+    "en": "Listing All Containers with docker ps -a",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "docker ps는 돌고 있는 컨테이너만 보여 주고, -a를 붙이면 멈춘 컨테이너까지 상태와 함께 모두 보여 준다.",
+    "parent": "ops.docker.first-container",
+    "aliases": [
+      "docker ps -a",
+      "docker ps --all",
+      "멈춘 컨테이너 목록",
+      "Exited 컨테이너"
+    ],
+    "refs": [
+      "https://docs.docker.com/learn/content/run-your-first-container/"
+    ]
+  },
+  {
+    "id": "ops.docker.compose-ps-logs",
+    "title": "docker compose ps와 logs로 서비스 상태 보기",
+    "en": "Checking Services with docker compose ps and logs",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "Compose 프로젝트의 서비스마다 상태와 헬스를 docker compose ps로, 서비스가 찍은 출력을 docker compose logs 서비스이름으로 본다.",
+    "parent": "ops.docker.compose-first-app",
+    "aliases": [
+      "docker compose ps",
+      "docker compose logs",
+      "컴포즈 로그 보기",
+      "컴포즈 서비스 상태"
+    ],
+    "refs": [
+      "https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/"
+    ]
+  },
+  {
+    "id": "ops.docker.compose-down-volumes",
+    "title": "docker compose down --volumes로 데이터까지 지우기",
+    "en": "Removing Volumes with docker compose down --volumes",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "Docker",
+    "summary": "docker compose down은 컨테이너와 네트워크만 지우고 이름 있는 볼륨은 남기며, --volumes를 붙이면 볼륨과 그 안의 데이터까지 지운다.",
+    "parent": "ops.docker.compose-first-app",
+    "related": [
+      "ops.docker.volume"
+    ],
+    "aliases": [
+      "docker compose down --volumes",
+      "compose down -v",
+      "컴포즈 볼륨 삭제"
+    ],
+    "refs": [
+      "https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/"
+    ]
+  },
+  {
+    "id": "ops.k8s.kubectl-set-image",
+    "title": "kubectl set image로 컨테이너 이미지 바꾸기",
+    "en": "kubectl set image",
+    "kind": "term",
+    "level": 2,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "kubectl set image deployments/이름 컨테이너=이미지:태그로 Deployment가 쓰는 이미지를 바꾸면 새 버전으로 롤링 업데이트가 시작된다.",
+    "parent": "ops.k8s.update-app-image",
+    "related": [
+      "ops.k8s.kustomize-images"
+    ],
+    "aliases": [
+      "kubectl set image",
+      "이미지 태그 바꾸기 kubectl",
+      "Deployment 이미지 변경"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/",
+      "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_image/"
+    ]
+  },
+  {
     "id": "ops.k8s.kubeconfig-context",
     "title": "kubeconfig와 kubectl 컨텍스트",
     "en": "kubeconfig and kubectl Contexts",
@@ -5128,6 +5346,91 @@
     ],
     "refs": [
       "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
+    ]
+  },
+  {
+    "id": "ops.docker.rm-force",
+    "title": "docker rm -f로 실행 중인 컨테이너 지우기",
+    "en": "Force-Removing a Container with docker rm -f",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "Docker",
+    "summary": "docker rm은 멈춘 컨테이너만 지우고 실행 중이면 거부하며, -f를 붙이면 멈추기와 지우기를 한 번에 한다.",
+    "parent": "ops.docker.first-container",
+    "related": [
+      "ops.docker.run-rm"
+    ],
+    "aliases": [
+      "docker rm -f",
+      "docker rm --force",
+      "컨테이너 강제 삭제"
+    ],
+    "refs": [
+      "https://docs.docker.com/learn/content/run-your-first-container/"
+    ]
+  },
+  {
+    "id": "ops.network.ip-brief",
+    "title": "ip -br로 인터페이스 요약 보기",
+    "en": "Brief Output with ip -br",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "네트워크와 앞단",
+    "summary": "ip -br addr이나 ip -br link처럼 -br을 붙이면 장치 이름·상태·주소만 표 한 줄씩 짧게 보여 준다.",
+    "parent": "ops.network.ip-addr-interfaces",
+    "aliases": [
+      "ip -br addr",
+      "ip -brief",
+      "ip -br link",
+      "ip 요약 출력"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man8/ip.8.html"
+    ]
+  },
+  {
+    "id": "ops.network.ip-link-set-up-down",
+    "title": "ip link set으로 인터페이스 켜고 끄기",
+    "en": "Bringing Interfaces Up and Down with ip link set",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "네트워크와 앞단",
+    "summary": "sudo ip link set dev 장치이름 up이나 down으로 네트워크 장치를 UP 또는 DOWN 상태로 바꾸며, 이렇게 바꾼 설정은 재부팅하면 사라진다.",
+    "parent": "ops.network.ip-addr-interfaces",
+    "aliases": [
+      "ip link set up",
+      "ip link set down",
+      "인터페이스 켜기",
+      "인터페이스 끄기"
+    ],
+    "refs": [
+      "https://man7.org/linux/man-pages/man8/ip-link.8.html",
+      "https://ubuntu.com/server/docs/explanation/networking/configuring-networks/"
+    ]
+  },
+  {
+    "id": "ops.k8s.rollout-history",
+    "title": "kubectl rollout history로 배포 이력 보기",
+    "en": "kubectl rollout history",
+    "kind": "term",
+    "level": 2,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "kubectl rollout history deployment/이름으로 지난 리비전 목록을 보고, --revision=번호로 그 리비전의 파드 템플릿을 자세히 본다.",
+    "parent": "ops.k8s.update-app-image",
+    "related": [
+      "ops.deploy.deploy-rollback"
+    ],
+    "aliases": [
+      "kubectl rollout history",
+      "배포 리비전 목록",
+      "Deployment 리비전"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_history/"
     ]
   },
   {
