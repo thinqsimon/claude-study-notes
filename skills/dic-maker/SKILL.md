@@ -19,6 +19,7 @@ description: study-notes가 쓰는 AX 풀스택 개념사전(catalog/)을 단계
 | `apply` | 사람이 승인한 초안을 사전에 넣는다 → "적용 (apply)" |
 | `refresh` | 빨리 바뀌는 항목과 죽은 링크를 다시 확인한다 → "갱신 (refresh)" |
 | `d`, `status` | 현황과 진행 중인 실행·캠페인을 보여 주고 끝 |
+| `p`, `pause` | 캠페인을 지금 회차까지만 돌리고 멈춘다 → "정지 (p)" |
 | `s`, `cancel` | 진행 중인 실행과 초안을 버리고 끝. 캠페인도 닫는다. 사전은 그대로다(이미 커밋된 회차 포함) |
 | `h`, `help`, `?` | 아래 사용법을 그대로 출력하고 끝 |
 | 그 외 | `알 수 없는 옵션입니다: <인자>` 한 줄 뒤에 사용법을 출력하고 끝 |
@@ -36,6 +37,7 @@ dic-maker — study-notes의 개념사전을 단계·분야별로 늘리는 스�
   /dic-maker c            끊긴 실행이나 캠페인 이어 하기
   /dic-maker apply        검토표를 보고 승인한 뒤 사전에 넣기 (버전 올림·커밋)
   /dic-maker refresh      빨리 바뀌는 항목과 죽은 링크 다시 확인
+  /dic-maker p            캠페인을 지금 회차까지만 돌리고 멈추기 (이어 하기는 c)
   /dic-maker d            현황 보기   /dic-maker s  실행 취소   /dic-maker h  이 사용법
 
 메모
@@ -189,11 +191,13 @@ dic-maker — study-notes의 개념사전을 단계·분야별로 늘리는 스�
    ```bash
    $DM start
    ```
-   로 다음 회차를 열고(단계와 개수는 캠페인이 정한다) 2번부터 되풀이한다. 사용자에게 묻지 않는다. 출력에 `campaign_finished`가 있으면 캠페인이 닫힌 것이다. `stop`이거나 `campaign_finished`면 6번으로 간다. 멈추는 조건은 세 가지다: 목표 수 도달, 단계 목표치 도달(`--over-target`이 아니면), 두 회차 연속 산출이 몫의 절반 미만(좋은 항목이 고갈된 신호).
+   로 다음 회차를 열고(단계와 개수는 캠페인이 정한다) 2번부터 되풀이한다. 사용자에게 묻지 않는다. 출력에 `campaign_finished`가 있으면 캠페인이 닫힌 것이다. `stop`이거나 `campaign_finished`면 6번으로 간다. `campaign.next`가 `pause`이거나 `start` 출력에 `campaign_paused`가 있으면 사용자가 `/dic-maker p`로 정지를 요청한 것이다. 다음 회차를 열지 말고 6번처럼 보고하되, 푸시는 묻지 않고 "이어 하려면 `/dic-maker c`, 닫으려면 `/dic-maker s`"로 끝낸다. 멈추는 조건은 세 가지다: 목표 수 도달, 단계 목표치 도달(`--over-target`이 아니면), 두 회차 연속 산출이 몫의 절반 미만(좋은 항목이 고갈된 신호).
 
 6. **보고**: `$DM status`의 `campaign`을 보고 회차별 한 줄(버전, 넣은 수, 뺀 수), 누적 수와 멈춘 이유(`stop_reason`), 뺀 항목 중 다시 볼 만한 것(`campaign-dropped.json`에서 "확인하지 못했다"·"판정이 없다"인 것)을 알린다. 검토표가 `.dic-maker/campaign/`에 있다고 알린다. 그다음 **푸시할지 묻고**, study-notes 플러그인 사용자는 플러그인 버전을 올려 배포해야 새 사전을 받는다고 한 줄 덧붙인다.
 
-**이어 하기 (`c`)**: `$DM status`의 `campaign.status`가 `running`이면 캠페인이다. `run`이 있으면 그 회차를 잇는다(초안이 있으면 "절차" 3번부터, 판정 파일이 있으면 3번의 자동 적용부터). `run`이 없으면 `$DM start`로 다음 회차를 연다. `campaign.status`가 `finished`·`cancelled`면 캠페인이 아니라 보통 실행의 이어 하기다.
+**이어 하기 (`c`)**: `$DM status`의 `campaign.status`가 `running`이면 캠페인이다. `run`이 있으면 그 회차를 잇는다(초안이 있으면 "절차" 3번부터, 판정 파일이 있으면 3번의 자동 적용부터). `run`이 없으면 `$DM start`로 다음 회차를 연다. `campaign.status`가 `paused`이거나 `pause_requested`가 있으면 `$DM resume`으로 다시 연다(회차가 열려 있으면 정지 요청만 거두고 그 회차를 잇고, 없으면 다음 회차를 계획해 출력한다). 그다음 2번부터 이어 간다. `campaign.status`가 `finished`·`cancelled`면 캠페인이 아니라 보통 실행의 이어 하기다.
+
+**정지 (`p`)**: `$DM pause`를 실행하고 출력의 `message`를 그대로 전한다. 회차가 열려 있으면 정지 요청만 남긴다. 그러면 캠페인을 돌리는 세션이 그 회차를 적용·커밋한 뒤 다음 회차를 열지 않고 멈춘다(`apply --auto`의 `campaign.next`가 `pause`). 회차 사이면 바로 멈춘다. 초안은 버리지 않으므로 `c`로 이어 한다. 정지 요청을 거두려면 `c`(=`resume`)를 쓴다. 캠페인이 없으면 "진행 중인 캠페인이 없습니다"를 전하고 끝낸다. 바로 끊어야 하면 그 세션에서 Ctrl+C를 누른다.
 
 **취소 (`s`)**: `$DM cancel`이 진행 중인 회차의 초안을 버리고 캠페인을 닫는다. 이미 커밋된 회차는 사전에 남는다. 출력의 `message`를 그대로 전한다.
 
@@ -247,6 +251,7 @@ $DM cancel
 - `[단계 간]` 오류가 apply를 막으면 두 단계 중 한쪽 초안에서 그 항목을 지운다. 어느 쪽인지는 `review-findings_<낮은 단계>.md`의 판정을 따른다.
 - `review-verdicts.json이 없거나 객체가 아닙니다`: 캠페인의 검토 에이전트가 판정 파일을 쓰지 않았다. 검토를 다시 띄워 판정 파일을 쓰게 한 뒤 `apply --auto`를 다시 한다. 판정 없이 넣지 않는다.
 - `캠페인은 N단계입니다`·`캠페인이 진행 중이라 --all, --box를 쓸 수 없습니다`: 캠페인을 끝내거나 `/dic-maker s`로 닫은 뒤 한다.
+- `진행 중이거나 멈춘 캠페인이 있습니다`: 멈춘(`paused`) 캠페인도 새 캠페인을 막는다. `/dic-maker c`로 잇거나 `/dic-maker s`로 닫는다.
 - `캠페인을 열 수 없습니다: … 목표치에 도달했다`: 그 단계는 목표치가 찼다. 사용자가 넘기자고 하면 `--over-target`으로 다시 연다.
 - 캠페인에서 뺀 항목은 `.dic-maker/campaign-dropped.json`에 있다. 자료 미확인으로 빠진 것은 사람이 보고 `box`나 보통 실행으로 다시 넣을 수 있다.
 - 작업 폴더는 저장소의 `.dic-maker/`이고 git이 무시한다. 지난 적용 기록은 `.dic-maker/history/`에, 캠페인 회차별 검토표는 `.dic-maker/campaign/`에 남는다. `.dic-maker/lock`은 잠금용 빈 파일이라 지워도 된다.

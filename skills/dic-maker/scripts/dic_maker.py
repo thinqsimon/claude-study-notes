@@ -17,6 +17,7 @@ python3 -I <스킬>/scripts/dic_maker.py campaign --level N --total 240 [--round
 
 캠페인은 사람 승인 대신 자동 문(review-verdicts.json)을 쓴다. 회차마다 apply --auto가 사전에 넣고 campaign.json에 기록하며, 다음 회차는 start가 캠페인 값으로 계획한다.
 목표 수에 닿거나, 단계 목표치에 닿거나, 두 회차 연속 산출이 몫의 절반 미만이면 멈춘다.
+python3 -I <스킬>/scripts/dic_maker.py pause | resume              캠페인을 지금 회차까지만 돌리고 멈춤 | 멈춘 캠페인 다시 열기
 python3 -I <스킬>/scripts/dic_maker.py refresh [--days 90] [--links] 빨리 바뀌는 항목과 죽은 링크를 찾는다
 python3 -I <스킬>/scripts/dic_maker.py mark-checked --ids <id>...   확인 날짜를 오늘로 바꾼다
 python3 -I <스킬>/scripts/dic_maker.py status | cancel
@@ -373,9 +374,22 @@ def clear_drafts(repo: Repo) -> None:
 # ---------- 캠페인 (auto) ----------
 
 def read_campaign(repo: Repo) -> dict | None:
-    """진행 중인 캠페인. 끝났거나 취소된 기록은 None."""
+    """진행 중이거나 멈춘 캠페인. 끝났거나 취소된 기록은 None."""
     campaign = repo.read_json(CAMPAIGN_FILE, None)
-    return campaign if campaign and campaign.get("status") == "running" else None
+    return campaign if campaign and campaign.get("status") in ("running", "paused") else None
+
+
+def pause_campaign(repo: Repo, campaign: dict) -> None:
+    """다음 회차를 열지 않고 멈춘다. 끝난 회차는 그대로이고 resume으로 다시 연다."""
+    campaign.update({"status": "paused", "paused": today()})
+    campaign.pop("pause_requested", None)
+    repo.write_json(CAMPAIGN_FILE, campaign)
+
+
+def paused_output(campaign: dict) -> dict:
+    return {"campaign_paused": True, "campaign": campaign_brief(campaign),
+            "message": (f"캠페인({campaign['level']}단계 {campaign['total']}개)을 멈췄습니다. 끝난 {len(campaign['rounds'])}회차 "
+                        f"{campaign['done']}개는 사전에 남아 있습니다. 이어 하려면 resume, 닫으려면 cancel.")}
 
 
 def campaign_brief(campaign: dict, round_no: int | None = None) -> dict:
@@ -409,7 +423,7 @@ def finish_campaign(repo: Repo, campaign: dict, reason: str, status: str = "fini
 def cmd_campaign(repo: Repo, args) -> int:
     """캠페인을 열고 1회차를 계획한다. 이후 회차는 apply --auto 뒤에 start가 캠페인 값으로 연다."""
     if read_campaign(repo):
-        raise SystemExit("진행 중인 캠페인이 있습니다. 이어 하려면 status를, 닫으려면 cancel을 쓰세요.")
+        raise SystemExit("진행 중이거나 멈춘 캠페인이 있습니다. 이어 하려면 status·resume을, 닫으려면 cancel을 쓰세요.")
     if repo.read_json(RUN_FILE, None):
         raise SystemExit("진행 중인 실행이 있습니다. 끝내거나 cancel로 버린 뒤 캠페인을 여세요.")
     catalog = repo.catalog()
@@ -449,6 +463,12 @@ def cmd_start(repo: Repo, args) -> int:
         if reason:
             finish_campaign(repo, campaign, reason)
             print(json.dumps({"campaign_finished": True, "stop_reason": reason, "campaign": campaign}, ensure_ascii=False, indent=2))
+            return 0
+        if campaign["status"] == "paused" or campaign.get("pause_requested"):
+            # pause 요청이 있으면 다음 회차를 열지 않는다. 이어 하는 것은 resume이다.
+            if campaign["status"] != "paused":
+                pause_campaign(repo, campaign)
+            print(json.dumps(paused_output(campaign), ensure_ascii=False, indent=2))
             return 0
         args.level = campaign["level"]
         count = min(campaign["round_size"], campaign["total"] - campaign["done"])
@@ -1073,14 +1093,21 @@ def cmd_apply(repo: Repo, args) -> int:
         campaign["rounds"].append({"round": run.get("round") or len(campaign["rounds"]) + 1, "date": today(), "version": result["version"],
                                    "planned": run.get("count") or len(drafts) + len(dropped), "applied": len(drafts), "dropped": len(dropped)})
         campaign["done"] += len(drafts)
+        # 이 회차가 도는 동안 다른 창에서 pause를 했을 수 있다. 파일을 다시 읽어 요청을 잃지 않는다.
+        if (repo.read_json(CAMPAIGN_FILE, None) or {}).get("pause_requested"):
+            campaign["pause_requested"] = True
         reason = campaign_stop_reason(campaign, repo.catalog())
         if reason:
             finish_campaign(repo, campaign, reason)
+        elif campaign.get("pause_requested"):
+            pause_campaign(repo, campaign)
         else:
             repo.write_json(CAMPAIGN_FILE, campaign)
-        result["campaign"] = {**campaign_brief(campaign), "next": "stop" if reason else "continue"}
+        result["campaign"] = {**campaign_brief(campaign),
+                              "next": "stop" if reason else "pause" if campaign["status"] == "paused" else "continue"}
     result["next"] = ("python3 -I -m unittest discover -s tests 로 테스트한 뒤 커밋한다. " +
-                      ("캠페인이면 start로 다음 회차를 연다. 푸시는 캠페인이 끝날 때 사용자에게 묻는다." if args.auto else "푸시는 사용자에게 묻는다."))
+                      (("캠페인이 pause로 멈췄다. 커밋한 뒤 다음 회차를 열지 않고 보고한다. 이어 하기는 resume." if campaign and campaign["status"] == "paused"
+                        else "캠페인이면 start로 다음 회차를 연다. 푸시는 캠페인이 끝날 때 사용자에게 묻는다.") if args.auto else "푸시는 사용자에게 묻는다."))
     print(json.dumps(result, ensure_ascii=False, indent=1))
     return 0
 
@@ -1230,6 +1257,45 @@ def cmd_cancel(repo: Repo, args) -> int:
     return 0
 
 
+def cmd_pause(repo: Repo, args) -> int:
+    """캠페인을 지금 회차까지만 돌리고 멈추게 한다. 회차가 열려 있으면 그 회차를 커밋한 뒤 멈추고, 없으면 바로 멈춘다."""
+    campaign = read_campaign(repo)
+    if not campaign:
+        print(json.dumps({"paused": False, "message": "진행 중인 캠페인이 없습니다. 보통 실행을 버리려면 cancel."}, ensure_ascii=False))
+        return 0
+    if campaign["status"] == "paused":
+        print(json.dumps({**paused_output(campaign), "paused": True, "message": "이미 멈춘 캠페인입니다. 이어 하려면 resume, 닫으려면 cancel."},
+                         ensure_ascii=False))
+        return 0
+    run = repo.read_json(RUN_FILE, None)
+    if run:
+        campaign["pause_requested"] = True
+        repo.write_json(CAMPAIGN_FILE, campaign)
+        message = (f"{run.get('round') or len(campaign['rounds']) + 1}회차를 마치고(적용·커밋까지) 멈춥니다. "
+                   "다음 회차는 열리지 않습니다. 요청을 거두려면 resume.")
+        print(json.dumps({"paused": False, "pause_requested": True, "campaign": campaign_brief(campaign), "message": message}, ensure_ascii=False))
+        return 0
+    pause_campaign(repo, campaign)
+    print(json.dumps({**paused_output(campaign), "paused": True}, ensure_ascii=False))
+    return 0
+
+
+def cmd_resume(repo: Repo, args) -> int:
+    """멈춘 캠페인을 다시 열거나, 아직 처리되지 않은 정지 요청을 거둔다."""
+    campaign = read_campaign(repo)
+    if not campaign or (campaign["status"] == "running" and not campaign.get("pause_requested")):
+        raise SystemExit("멈춘 캠페인이 없습니다. 진행 중인 캠페인은 c로 이어 합니다.")
+    campaign["status"] = "running"
+    for key in ("pause_requested", "paused"):
+        campaign.pop(key, None)
+    repo.write_json(CAMPAIGN_FILE, campaign)
+    if repo.read_json(RUN_FILE, None):
+        print(json.dumps({"resumed": True, "campaign": campaign_brief(campaign),
+                          "message": "정지 요청을 거뒀습니다. 열려 있는 회차를 이어 합니다."}, ensure_ascii=False))
+        return 0
+    return cmd_start(repo, argparse.Namespace(level=None, count=None, box=False, all=False, force=False))
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -1280,6 +1346,8 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(fn=cmd_campaign)
     sub.add_parser("status", help="상태").set_defaults(fn=cmd_status)
     sub.add_parser("cancel", help="실행 취소").set_defaults(fn=cmd_cancel)
+    sub.add_parser("pause", help="캠페인을 지금 회차까지만 돌리고 멈춤").set_defaults(fn=cmd_pause)
+    sub.add_parser("resume", help="멈춘 캠페인 다시 열기(정지 요청 거두기)").set_defaults(fn=cmd_resume)
     args = parser.parse_args(argv)
     repo = Repo(find_repo(args.repo))
     return args.fn(repo, args)

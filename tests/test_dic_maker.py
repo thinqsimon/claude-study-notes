@@ -444,6 +444,44 @@ class DicMakerTest(unittest.TestCase):
         # 닫힌 뒤에는 새로 열 수 있다(실제 사전이 2단계 목표치를 채웠어도 돌도록 --over-target)
         self.assertEqual(self.run_cmd("campaign", "--level", "2", "--total", "3", "--over-target")["level"], 2)
 
+    def test_pause_finishes_current_round_then_resume_reopens(self):
+        self.assertFalse(self.run_cmd("pause")["paused"])   # 캠페인이 없으면 아무것도 하지 않는다
+        with self.assertRaises(SystemExit):
+            self.run_cmd("resume", ok=False)
+        self.run_cmd("campaign", "--level", "4", "--total", "10", "--round", "1", "--over-target")
+        out = self.run_cmd("pause")   # 회차가 열려 있으면 요청만 남긴다
+        self.assertEqual((out["paused"], out["pause_requested"]), (False, True))
+        self.assertIn("1회차를 마치고", out["message"])
+        self.write_draft("mlops", [draft_topic()])
+        self.verdicts(mlops__serve__test_fixture_serving="keep")
+        out = self.run_cmd("apply", "--auto")   # 회차는 끝까지 적용된다
+        self.assertEqual((out["topics"], out["campaign"]["next"], out["campaign"]["status"]), (1, "pause", "paused"))
+        self.assertIn("resume", out["next"])
+        out = self.run_cmd("start")   # 멈춘 캠페인은 다음 회차를 열지 않는다
+        self.assertTrue(out["campaign_paused"])
+        self.assertIsNone(self.run_cmd("status")["run"])
+        with self.assertRaises(SystemExit):   # 멈춘 캠페인이 있으면 새 캠페인을 열지 않는다
+            self.run_cmd("campaign", "--level", "2", "--total", "3", "--over-target", ok=False)
+        self.assertTrue(self.run_cmd("pause")["paused"])   # 다시 눌러도 그대로
+        out = self.run_cmd("resume")   # 다시 열면 2회차를 계획한다
+        self.assertEqual((out["round"], out["count"]), (2, 1))
+        campaign = self.run_cmd("status")["campaign"]
+        self.assertEqual(campaign["status"], "running")
+        self.assertNotIn("pause_requested", campaign)
+        self.run_cmd("pause")   # 회차가 열린 채 요청한 뒤 resume하면 요청만 거둔다
+        self.assertTrue(self.run_cmd("resume")["resumed"])
+        self.assertNotIn("pause_requested", self.run_cmd("status")["campaign"])
+        self.run_cmd("cancel")
+        self.run_cmd("campaign", "--level", "4", "--total", "10", "--round", "1", "--over-target")
+        self.run_cmd("cancel")   # 회차 사이에 pause하면 바로 멈추고, cancel은 멈춘 캠페인도 닫는다
+        self.run_cmd("campaign", "--level", "4", "--total", "10", "--round", "1", "--over-target")
+        self.write_draft("mlops", [draft_topic()])
+        self.verdicts(mlops__serve__test_fixture_serving="keep")
+        self.run_cmd("apply", "--auto")
+        self.assertTrue(self.run_cmd("pause")["paused"])
+        self.assertTrue(self.run_cmd("cancel")["campaign_cancelled"])
+        self.assertEqual(self.run_cmd("status")["campaign"]["status"], "cancelled")
+
     # ----- 전체 단계 (all) -----
 
     def write_level_draft(self, level: int, name: str, items: list[dict]) -> None:
