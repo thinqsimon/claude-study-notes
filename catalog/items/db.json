@@ -12646,6 +12646,42 @@
     ]
   },
   {
+    "id": "db.internals.collation-versions",
+    "title": "콜레이션 버전 변경과 텍스트 인덱스 손상",
+    "en": "Collation Version Changes and Text Index Corruption",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "운영체제나 ICU가 바뀌어 문자열 정렬 규칙이 달라지면 이미 정렬해 둔 텍스트 인덱스가 어긋나는 원리와 제공자별 안정성의 손익을 다룬다.",
+    "objectives": [
+      "B-tree 인덱스가 만들 때의 정렬 순서에 기대기 때문에 glibc·ICU 버전이 바뀐 뒤 인덱스가 손상되는 원리를 설명할 수 있다",
+      "버전 불일치 경고가 나면 collversion과 pg_collation_actual_version을 비교해 영향받는 객체를 찾고 다시 만든 뒤에만 REFRESH VERSION을 하는 순서를 지킬 수 있다",
+      "libc·ICU·builtin 제공자를 언어별 정렬 품질, 플랫폼 간 일관성, 업그레이드 안정성, 성능으로 비교해 고를 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.btree",
+      "db.sql.case-insensitive-text"
+    ],
+    "related": [
+      "db.sql.major-version-upgrade",
+      "db.sql.nondeterministic-collation"
+    ],
+    "aliases": [
+      "콜레이션 버전 불일치",
+      "collation version mismatch",
+      "ALTER COLLATION REFRESH VERSION",
+      "pg_collation_actual_version",
+      "REFRESH COLLATION VERSION",
+      "builtin 로케일 제공자"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/sql-altercollation.html",
+      "https://www.postgresql.org/docs/current/locale.html#LOCALE-PROVIDERS",
+      "https://www.postgresql.org/docs/current/collation.html#COLLATION-MANAGING-STANDARD"
+    ]
+  },
+  {
     "id": "db.internals.wal-replication",
     "title": "WAL과 복제",
     "en": "WAL and Replication",
@@ -13284,6 +13320,78 @@
     ]
   },
   {
+    "id": "db.nosql.mongodb-plan-cache",
+    "title": "MongoDB 쿼리 계획 선택과 계획 캐시의 내부",
+    "en": "MongoDB Query Plan Selection and Plan Cache Internals",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "NoSQL",
+    "summary": "후보 계획을 시험 실행해 승자를 고르고 쿼리 모양별 캐시 항목을 비활성·활성 상태로 오가며 재사용하는 MongoDB 플래너의 동작과 그 손익을 다룬다.",
+    "objectives": [
+      "다중 계획기가 시험 기간에 가장 적은 일로 가장 많은 결과를 낸 계획을 고르는 방식과 비용 기반 순위기가 대신 고르는 경우를 설명할 수 있다",
+      "캐시 항목이 없음·비활성·활성 상태를 오가는 규칙을 근거로 같은 모양의 쿼리가 다른 값에서 갑자기 느려지는 원인을 분석할 수 있다",
+      "인덱스 생성·삭제·숨김, 재시작, LRU 축출, PlanCache.clear()가 캐시를 비우는 시점을 알고 쿼리 설정으로 계획을 고정하는 손익을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "db.nosql.mongodb-index-explain"
+    ],
+    "related": [
+      "db.internals.prepared-statements",
+      "db.internals.sqlite-query-optimizer"
+    ],
+    "aliases": [
+      "MongoDB 계획 캐시",
+      "MongoDB plan cache",
+      "MongoDB 쿼리 플래너",
+      "MongoDB query planner",
+      "$planCacheStats",
+      "getPlanCache"
+    ],
+    "refs": [
+      "https://www.mongodb.com/docs/manual/core/query-plans/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "db.nosql.dynamodb-global-tables",
+    "title": "DynamoDB 글로벌 테이블: MREC와 MRSC의 손익",
+    "en": "DynamoDB Global Tables: MREC vs MRSC Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "NoSQL",
+    "summary": "여러 리전에 복제본을 두는 DynamoDB 글로벌 테이블에서 비동기 복제(MREC)와 동기 복제(MRSC)를 지연·RPO·충돌 처리·기능 제약으로 비교한다.",
+    "objectives": [
+      "MREC의 비동기 복제와 항목 단위 마지막 쓰기 승리 때문에 다른 리전의 쓰기가 늦게 보이거나 덮이는 경우를 설명할 수 있다",
+      "MRSC가 쓰기를 다른 리전 하나 이상에 복제한 뒤 응답하는 구조를 근거로 쓰기·강한 읽기 지연, RPO 0, 리전 고립 때 처리할 수 있는 요청을 분석할 수 있다",
+      "조건부 쓰기의 평가 기준, 트랜잭션·TTL·LSI 지원 차이를 따져 두 모드 가운데 하나를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "db.nosql.dynamodb-conditional-writes"
+    ],
+    "related": [
+      "cs.dist.last-writer-wins",
+      "db.internals.wal-replication"
+    ],
+    "aliases": [
+      "DynamoDB global tables",
+      "DynamoDB 글로벌 테이블",
+      "다중 리전 DynamoDB",
+      "multi-Region strong consistency",
+      "MRSC",
+      "MREC"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrec.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrsc.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
     "id": "db.internals.xid-wraparound",
     "title": "트랜잭션 ID 겹침과 동결(freeze)",
     "en": "Transaction ID Wraparound and Freezing",
@@ -13617,6 +13725,28 @@
     ],
     "refs": [
       "https://www.postgresql.org/docs/current/wal-internals.html"
+    ]
+  },
+  {
+    "id": "db.internals.vacuum-cost-delay",
+    "title": "비용 기반 VACUUM 지연: vacuum_cost_delay",
+    "en": "Cost-Based Vacuum Delay",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "VACUUM이 읽고 더럽힌 페이지에 비용을 매겨 한도에 닿으면 잠깐 쉬게 하는 장치로, autovacuum은 기본으로 켜져 있고 한도를 일꾼들이 나눠 쓴다.",
+    "parent": "db.internals.mvcc-vacuum",
+    "aliases": [
+      "vacuum_cost_delay",
+      "vacuum_cost_limit",
+      "autovacuum_vacuum_cost_limit",
+      "autovacuum_vacuum_cost_delay",
+      "cost-based vacuum delay",
+      "autovacuum 속도 제한"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/runtime-config-vacuum.html#RUNTIME-CONFIG-RESOURCE-VACUUM-COST"
     ]
   },
   {
@@ -14545,5 +14675,101 @@
     "refs": [
       "https://www.mongodb.com/docs/manual/core/transactions-production-consideration/"
     ]
+  },
+  {
+    "id": "db.internals.deadlock-timeout",
+    "title": "deadlock_timeout: 교착 검사 전 대기 시간",
+    "en": "deadlock_timeout",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "잠금을 이만큼 기다린 뒤에야 비싼 교착 검사를 돌리게 하는 설정으로, 기본 1초이며 log_lock_waits가 켜져 있으면 잠금 대기를 로그에 남기는 기준도 된다.",
+    "parent": "db.internals.locks",
+    "related": [
+      "db.sql.lock-timeout",
+      "db.sql.deadlock-detected"
+    ],
+    "aliases": [
+      "deadlock_timeout",
+      "교착 검사 지연",
+      "log_lock_waits",
+      "잠금 대기 로그"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/runtime-config-locks.html#GUC-DEADLOCK-TIMEOUT"
+    ]
+  },
+  {
+    "id": "db.internals.max-locks-per-transaction",
+    "title": "max_locks_per_transaction: 공유 잠금 표 크기",
+    "en": "max_locks_per_transaction",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "서버 프로세스마다 잠글 객체 수의 평균으로 공유 잠금 표 크기를 정하는 설정으로, 파티션이 많은 표를 조회하면 모자라기 쉽고 바꾸려면 재시작해야 한다.",
+    "parent": "db.internals.locks",
+    "related": [
+      "db.internals.partitioning",
+      "db.internals.max-prepared-transactions"
+    ],
+    "aliases": [
+      "max_locks_per_transaction",
+      "공유 잠금 표",
+      "shared lock table",
+      "잠금 표 부족"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/runtime-config-locks.html#GUC-MAX-LOCKS-PER-TRANSACTION"
+    ]
+  },
+  {
+    "id": "db.internals.synchronous-standby-names",
+    "title": "synchronous_standby_names: 동기 스탠바이와 쿼럼",
+    "en": "synchronous_standby_names",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "커밋이 기다릴 동기 스탠바이를 우선순위(FIRST)나 쿼럼(ANY) 방식으로 정하는 설정으로, 비워 두면 복제는 비동기로 돌고 맞는 스탠바이가 없으면 커밋이 멈춘다.",
+    "parent": "db.internals.wal-replication",
+    "related": [
+      "db.internals.synchronous-commit"
+    ],
+    "aliases": [
+      "synchronous_standby_names",
+      "동기 스탠바이",
+      "synchronous standby",
+      "PostgreSQL 쿼럼 커밋",
+      "PostgreSQL quorum commit",
+      "ANY num_sync"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/runtime-config-replication.html#GUC-SYNCHRONOUS-STANDBY-NAMES",
+      "https://www.postgresql.org/docs/current/warm-standby.html#SYNCHRONOUS-REPLICATION-HA"
+    ]
+  },
+  {
+    "id": "db.nosql.mongodb-plan-cache-key",
+    "title": "planCacheKey와 planCacheShapeHash",
+    "en": "planCacheKey and planCacheShapeHash",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "NoSQL",
+    "summary": "쿼리 모양만으로 만든 해시(planCacheShapeHash)와 그 모양에 쓸 수 있는 인덱스까지 더한 해시(planCacheKey)로, 느린 쿼리를 묶고 캐시 항목을 찾는 데 쓴다.",
+    "parent": "db.nosql.mongodb-plan-cache",
+    "aliases": [
+      "planCacheKey",
+      "planCacheShapeHash",
+      "MongoDB queryHash",
+      "MongoDB 쿼리 모양 해시"
+    ],
+    "refs": [
+      "https://www.mongodb.com/docs/manual/core/query-plans/#plancachekey"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
   }
 ]

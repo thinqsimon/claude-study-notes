@@ -13808,6 +13808,149 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "mlops.guardrail.nemo-guardrails-latency-internals",
+    "title": "NeMo Guardrails 처리 단계와 지연 손익",
+    "en": "NeMo Guardrails Processing Stages and Latency Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "한 턴이 의도 생성·다음 단계 결정·봇 메시지 생성마다 LLM을 부르는 구조와, 병렬 레일·추측 생성·캐시로 지연을 줄일 때의 대가를 분석한다.",
+    "objectives": [
+      "사용자 메시지가 정형 형태 생성·다음 단계 결정·봇 메시지 생성을 거치며 단계마다 벡터 검색으로 예시를 골라 LLM을 부르는 흐름을 근거로 한 턴의 호출 수와 지연을 추정할 수 있다",
+      "single_call(실패하면 다중 호출로 되돌아감)과 embeddings_only(LLM 없이 임베딩만으로 의도 맞추기)가 대화 레일의 LLM 호출 수와 지연을 어떻게 바꾸는지 설명하고 켤지 판단할 수 있다",
+      "입력·출력 레일 병렬 실행과 추측 생성이 감추는 지연과 늘리는 비용(버려지는 토큰, 입력을 바꾸는 레일과의 경쟁 상태)을 비교해 켤지 판단할 수 있다",
+      "가드 모델 메모리 캐시의 정확 일치 키·LFU 축출과 노드마다 캐시가 나뉘는 문제가 적중률에 주는 영향을 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.guardrail.nemo-guardrails-first-rail",
+      "mlops.guardrail.output-rail-streaming"
+    ],
+    "related": [
+      "mlops.guardrail.gateway-guardrails"
+    ],
+    "aliases": [
+      "NeMo Guardrails 내부 동작",
+      "NeMo Guardrails 지연",
+      "NeMo guardrails latency",
+      "Colang 처리 과정",
+      "NeMo 병렬 레일"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/nemo/guardrails/latest/reference/colang-architecture-guide",
+      "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/yaml-schema/guardrails-configuration",
+      "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/caching/model-memory-cache",
+      "https://docs.nvidia.com/nemo/guardrails/configure-guardrails/configuration-reference"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "mlops.serve.open-inference-protocol",
+    "title": "Open Inference Protocol과 텐서 전송 방식의 손익",
+    "en": "Open Inference Protocol and Tensor Transfer Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "여러 모델 서버가 함께 쓰는 V2 추론 규약의 텐서 표현과 상태 엔드포인트를 V1과 비교하고, JSON·바이너리·gRPC 전송의 비용을 따진다.",
+    "objectives": [
+      "V1의 instances·predictions JSON과 V2의 이름·shape·datatype을 가진 텐서 표현을 비교해 다중 입력·가변 형상 모델에서 V2가 주는 이점을 설명할 수 있다",
+      "V2의 서버·모델 준비 상태와 메타데이터 엔드포인트를 프로브와 클라이언트 검증에 쓰는 방법과 V1의 explain을 잃는 손실을 판단할 수 있다",
+      "JSON 숫자 배열, 바이너리 텐서 확장, gRPC protobuf, 공유 메모리 가운데 페이로드 크기와 직렬화 비용에 맞는 전송 방식을 고를 수 있다",
+      "JSON 머리 길이와 텐서별 binary_data_size, BYTES 원소의 4바이트 길이 접두 규칙을 근거로 잘못 만든 바이너리 요청의 오류 원인을 찾을 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.serve.kserve-first-inference-service"
+    ],
+    "related": [
+      "mlops.serve.kserve-v1-predict-protocol",
+      "mlops.serve.triton-shared-memory"
+    ],
+    "aliases": [
+      "V2 추론 프로토콜",
+      "KServe V2 protocol",
+      "OIP 추론 프로토콜",
+      "v2 infer 엔드포인트"
+    ],
+    "refs": [
+      "https://kserve.github.io/website/docs/concepts/architecture/data-plane/v2-protocol",
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/protocol/extension_binary_data.html"
+    ]
+  },
+  {
+    "id": "mlops.prompt.optimizer-internals",
+    "title": "프롬프트 최적화기 내부 비교: GEPA와 메타프롬프팅",
+    "en": "Prompt Optimizer Internals: GEPA vs Metaprompting",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "실패 사례를 되짚으며 후보를 진화시키는 GEPA와 한 번에 프롬프트를 재구성하는 메타프롬프팅을 데이터 요구·호출 비용·탐색 방식으로 비교한다.",
+    "objectives": [
+      "GEPA가 훈련 미니배치의 실행 기록과 글 피드백을 반성 모델에 보여 지시문을 고치고, 나아진 후보만 검증 세트로 평가하는 순환을 단계별로 설명할 수 있다",
+      "예시별 최고 후보를 남기는 파레토 선택이 평균 1등만 고치는 탐색보다 국소 최적에 덜 갇히는 이유와 그 대가를 설명할 수 있다",
+      "메타프롬프팅의 제로샷·퓨샷 방식과 GEPA를 필요한 학습 데이터, 속도, 반성 모델 비용으로 비교해 상황에 맞는 최적화기를 고를 수 있다",
+      "점수만 돌려주는 지표와 이유를 함께 돌려주는 피드백 지표가 최적화 신호에 주는 차이를 근거로 스코어러를 설계할 수 있다"
+    ],
+    "prerequisites": [
+      "mlops.prompt.optimize-prompts"
+    ],
+    "related": [
+      "mlops.prompt.gepa-optimizer",
+      "mlops.eval.mlflow-judge-align"
+    ],
+    "aliases": [
+      "MetaPromptOptimizer",
+      "MLflow 메타프롬프팅",
+      "GEPA 내부",
+      "반성적 프롬프트 진화",
+      "reflective prompt evolution"
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/genai/prompt-registry/optimize-prompts/",
+      "https://dspy.ai/current/api/optimizers/GEPA/overview/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "mlops.finetune.nccl-hang-diagnosis",
+    "title": "분산 학습 멈춤 진단: NCCL 워치독과 Flight Recorder",
+    "en": "Diagnosing Distributed Training Hangs: NCCL Watchdog and Flight Recorder",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "집합 통신이 멈춘 분산 학습에서 워치독의 시간 초과 처리와 랭크별 Flight Recorder 기록으로 어느 랭크가 어디서 어긋났는지 찾는 방법과 비용을 다룬다.",
+    "objectives": [
+      "집합 통신이 시간 제한을 넘을 때 워치독이 오류를 보고 설정값에 따라 통신기 중단과 프로세스 종료를 고르는 흐름과 각 방식의 손익을 설명할 수 있다",
+      "Flight Recorder 링 버퍼가 랭크마다 남기는 기록(프로세스 그룹·순번·연산·상태·스택)과 시간 초과 시 덤프 설정을 근거로 멈춘 작업의 증거를 남길 수 있다",
+      "모든 랭크의 덤프를 분석 도구로 모아 어느 랭크가 어느 집합 연산에 들어오지 않았는지 찾아 멈춤 원인을 좁힐 수 있다",
+      "버퍼 크기·타이밍 기록·C++ 스택 수집이 늘리는 메모리·CPU 비용과 하트비트 감시가 막는 자원 낭비를 비교해 운영 설정을 정할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.nn.distributed-data-parallel"
+    ],
+    "related": [
+      "mlops.finetune.distributed-checkpoint"
+    ],
+    "aliases": [
+      "PyTorch Flight Recorder",
+      "NCCL 타임아웃",
+      "NCCL timeout",
+      "NCCL watchdog",
+      "분산 학습 멈춤",
+      "fr_trace"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/tutorials/unstable/flight_recorder_tutorial.html",
+      "https://docs.pytorch.org/docs/stable/torch_nccl_environment_variables.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
     "id": "mlops.guardrail.torch-load-weights-only",
     "title": "torch.load weights_only(제한된 언피클링)",
     "en": "torch.load weights_only",
@@ -15147,5 +15290,112 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "mlops.guardrail.nemo-canonical-form",
+    "title": "정형 사용자 메시지(canonical form)",
+    "en": "Canonical Form (NeMo Guardrails User Intent)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "사용자의 자유로운 문장을 짧은 의도 표현으로 바꾼 것으로, NeMo Guardrails가 비슷한 예시를 벡터 검색해 LLM에게 만들게 하고 대화 흐름을 고르는 데 쓴다.",
+    "parent": "mlops.guardrail.nemo-guardrails-latency-internals",
+    "related": [
+      "mlops.guardrail.nemo-rail-types"
+    ],
+    "aliases": [
+      "NeMo 정형 형태",
+      "canonical user message",
+      "generate_user_intent",
+      "NeMo 사용자 의도 생성"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/nemo/guardrails/latest/reference/colang-architecture-guide"
+    ]
+  },
+  {
+    "id": "mlops.guardrail.nemo-speculative-generation",
+    "title": "추측 생성(speculative_generation)",
+    "en": "Speculative Generation (NeMo Guardrails Input Rails)",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "입력 레일 검사와 본 LLM 호출을 동시에 시작해 검사 지연을 감추되, 위험 요청이면 이미 만든 토큰을 버리는 NeMo Guardrails의 실험 기능이다.",
+    "parent": "mlops.guardrail.nemo-guardrails-latency-internals",
+    "related": [
+      "mlops.serve.vllm-speculative-decoding"
+    ],
+    "aliases": [
+      "가드레일 추측 생성",
+      "NeMo speculative_generation",
+      "IORails speculative generation"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/yaml-schema/guardrails-configuration"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "mlops.serve.binary-tensor-extension",
+    "title": "바이너리 텐서 확장(binary_tensor_data)",
+    "en": "Binary Tensor Data Extension",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "추론 요청·응답 본문에서 JSON 머리 뒤에 텐서를 원시 바이트로 붙이고 Inference-Header-Content-Length로 경계를 알리는 Triton·V2 프로토콜 확장이다.",
+    "parent": "mlops.serve.open-inference-protocol",
+    "aliases": [
+      "Inference-Header-Content-Length",
+      "binary_data_size",
+      "바이너리 텐서 전송",
+      "binary tensor data"
+    ],
+    "refs": [
+      "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/protocol/extension_binary_data.html"
+    ]
+  },
+  {
+    "id": "mlops.prompt.gepa-pareto-selection",
+    "title": "GEPA 파레토 후보 선택",
+    "en": "GEPA Pareto-based Candidate Selection",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "평가 예시 하나에서라도 최고 점수를 낸 후보들을 남겨 두고 그 안에서 다음에 고칠 후보를 뽑아, 서로 다른 강점을 가진 프롬프트를 지키는 GEPA의 선택 방식이다.",
+    "parent": "mlops.prompt.optimizer-internals",
+    "aliases": [
+      "GEPA 파레토 프런티어",
+      "Pareto candidate selection",
+      "파레토 기반 후보 선택"
+    ],
+    "refs": [
+      "https://dspy.ai/current/api/optimizers/GEPA/overview/"
+    ]
+  },
+  {
+    "id": "mlops.finetune.nccl-async-error-handling",
+    "title": "NCCL 비동기 오류 처리(ASYNC_ERROR_HANDLING)",
+    "en": "TORCH_NCCL_ASYNC_ERROR_HANDLING",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "LLM 운영",
+    "summary": "NCCL 워치독이 통신 오류나 시간 초과를 봤을 때 통신기만 중단할지 프로세스까지 내릴지를 0~3 값으로 정하는 PyTorch 환경 변수다.",
+    "parent": "mlops.finetune.nccl-hang-diagnosis",
+    "aliases": [
+      "TORCH_NCCL_ASYNC_ERROR_HANDLING",
+      "NCCL 오류 처리 방식",
+      "NCCL async error handling"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/docs/stable/torch_nccl_environment_variables.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
   }
 ]

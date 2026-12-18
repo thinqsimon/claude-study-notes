@@ -13007,6 +13007,79 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "ops.observe.histogram-vs-summary",
+    "title": "Prometheus 히스토그램과 서머리: 분위수 오차와 집계",
+    "en": "Prometheus Histograms vs Summaries",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "관측",
+    "summary": "지연 분포를 히스토그램과 서머리 중 무엇으로 잴지를 집계 가능성, 클라이언트·서버 비용, 분위수 오차가 생기는 차원으로 비교해 고른다.",
+    "objectives": [
+      "서머리가 미리 계산한 분위수는 인스턴스끼리 평균 내면 뜻이 없고, 히스토그램은 버킷을 합친 뒤 histogram_quantile로 계산해야 하는 이유를 설명할 수 있다",
+      "서머리 오차는 분위수(φ) 쪽에, 히스토그램 오차는 관측값 쪽에 생긴다는 차이로 SLO 경계 근처에서 판정이 틀어지는 경우를 분석할 수 있다",
+      "클래식 히스토그램이 버킷 안 관측값을 고르게 퍼져 있다고 보고 보간하는 데서 생기는 오차를 알고, SLO 임계값에 맞춰 버킷 경계를 정할 수 있다",
+      "네이티브 히스토그램·클래식 히스토그램·서머리 가운데 집계 필요성과 계측 라이브러리 지원을 따져 하나를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "ops.observe.metrics",
+      "ops.observe.prometheus-first-scrape"
+    ],
+    "related": [
+      "ops.observe.p95",
+      "ops.observe.slo-design"
+    ],
+    "aliases": [
+      "histogram_quantile",
+      "Prometheus summary",
+      "Prometheus 히스토그램",
+      "클래식 히스토그램",
+      "분위수 오차"
+    ],
+    "refs": [
+      "https://prometheus.io/docs/practices/histograms/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "ops.k8s.api-server-bypass",
+    "title": "API 서버 우회 경로: 정적 파드·kubelet API·etcd",
+    "en": "Kubernetes API Server Bypass Risks",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "정적 파드, kubelet API, etcd, 컨테이너 런타임 소켓처럼 API 서버의 인가·어드미션·감사를 거치지 않는 경로의 위험과 막는 방법을 분석한다.",
+    "objectives": [
+      "정적 파드 매니페스트 위치에 쓸 수 있으면 어드미션에 걸린 파드도 노드에서 돌고, 잘못된 네임스페이스로 미러 파드 없이 숨을 수 있는 경로를 설명할 수 있다",
+      "kubelet API와 etcd에 직접 닿은 요청은 어드미션과 감사 로그를 거치지 않는다는 점으로 감사 기록에 남지 않은 변경의 원인을 분석할 수 있다",
+      "nodes/proxy의 get 권한이 웹소켓 GET으로 컨테이너 명령 실행까지 허락하는 이유를 설명하고, 세분화된 nodes 하위 리소스 권한으로 바꿀 수 있다",
+      "etcd 전용 CA, kubelet의 webhook·인증서 인증, 런타임 소켓 hostPath 금지 같은 대책의 우선순위를 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.rbac-least-privilege",
+      "ops.k8s.audit-logging"
+    ],
+    "related": [
+      "ops.k8s.admission-webhook-chain",
+      "ops.docker.docker-group-root"
+    ],
+    "aliases": [
+      "API server bypass",
+      "API 서버 우회",
+      "kubelet API 10250",
+      "정적 파드 위험",
+      "etcd 직접 접근"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/",
+      "https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
     "id": "ops.observe.incident-analysis",
     "title": "장애 분석과 회고",
     "en": "Incident Analysis and Postmortems",
@@ -13607,6 +13680,73 @@
     ]
   },
   {
+    "id": "ops.observe.prometheus-tsdb",
+    "title": "Prometheus TSDB 저장 구조: 헤드 블록·WAL·압축",
+    "en": "Prometheus TSDB Storage Internals",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "관측",
+    "summary": "Prometheus가 표본을 메모리의 헤드 블록과 WAL로 받아 2시간 블록으로 내리고 합치는 구조가 디스크 용량과 장애 복구에 주는 영향을 분석한다.",
+    "objectives": [
+      "헤드 블록·WAL·체크포인트·2시간 블록으로 이어지는 저장 순서로 재시작 때 WAL 재생과 스냅샷 없는 백업에서 빠지는 구간을 설명할 수 있다",
+      "보존 시간·크기 한도가 영구 블록 단위로만 지우고 WAL과 헤드 청크도 크기에 센다는 규칙으로 디스크 여유를 잡을 수 있다",
+      "보존 기간×초당 표본 수×표본당 바이트로 디스크를 어림하고, 스크랩 주기를 늘리기보다 시계열 수를 줄이는 편이 효과가 큰 이유를 압축 성질로 설명할 수 있다",
+      "로컬 저장소가 단일 노드이고 NFS 같은 비POSIX 파일 시스템을 지원하지 않는다는 제약으로 원격 쓰기나 장기 저장소가 필요한 경우를 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.observe.prometheus-first-scrape",
+      "ops.observe.metric-cardinality"
+    ],
+    "related": [
+      "db.internals.wal-replication"
+    ],
+    "aliases": [
+      "Prometheus TSDB",
+      "프로메테우스 저장소",
+      "Prometheus 헤드 블록",
+      "Prometheus WAL",
+      "storage.tsdb"
+    ],
+    "refs": [
+      "https://prometheus.io/docs/prometheus/latest/storage/"
+    ]
+  },
+  {
+    "id": "ops.k8s.kms-v2-encryption",
+    "title": "KMS v2 봉투 암호화의 동작",
+    "en": "KMS v2 Envelope Encryption",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "원격 KMS의 KEK가 데이터 키를 감싸는 구조에서 KMS v2가 시드로 일회용 DEK를 파생하고 캐시하는 동작과 키 순환·성능 손익을 분석한다.",
+    "objectives": [
+      "원격 KMS의 KEK가 DEK를 감싸고 DEK가 etcd 객체를 암호화하는 봉투 구조와, v2가 비밀 시드와 난수로 암호화마다 일회용 DEK를 파생하는 방식을 설명할 수 있다",
+      "v1의 cachesize와 달리 v2는 한 번 푼 DEK를 평문으로 계속 캐시해 KMS 호출을 줄인다는 점에서 생기는 성능·보안 손익을 판단할 수 있다",
+      "Status 응답의 key_id 변화로 KEK 순환이 감지되고 기존 데이터는 다음 쓰기 때 다시 암호화된다는 흐름으로 순환 뒤 재암호화 시점을 계획할 수 있다",
+      "etcd 값의 k8s:enc:kms:v2: 접두사로 암호화를 확인하고, 모든 Secret을 다시 쓴 뒤에야 identity 제공자를 빼야 하는 이유를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ops.k8s.secrets-security"
+    ],
+    "related": [
+      "ops.k8s.secret-encryption-at-rest"
+    ],
+    "aliases": [
+      "KMS v2",
+      "k8s:enc:kms:v2",
+      "Kubernetes KMS 봉투 암호화",
+      "Kubernetes KMS plugin",
+      "kube-apiserver KMS 플러그인"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
     "id": "ops.k8s.resource-version-410-gone",
     "title": "resourceVersion 만료와 410 Gone",
     "en": "Expired resourceVersion and 410 Gone",
@@ -13992,6 +14132,29 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ops.k8s.nodes-proxy-get",
+    "title": "nodes/proxy get 권한의 명령 실행 위험",
+    "en": "nodes/proxy get Permission Risk",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "Kubernetes",
+    "summary": "kubelet API의 나머지 경로를 모두 덮는 nodes/proxy 하위 리소스는 get만 줘도 웹소켓 GET으로 노드의 모든 컨테이너에서 명령을 실행하게 한다.",
+    "parent": "ops.k8s.api-server-bypass",
+    "aliases": [
+      "nodes/proxy",
+      "nodes/proxy 권한",
+      "KubeletFineGrainedAuthz",
+      "kubelet 세분화 인가"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/",
+      "https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
   },
   {
     "id": "ops.observe.slo",
@@ -14848,6 +15011,95 @@
     ],
     "refs": [
       "https://kubernetes.io/docs/concepts/services-networking/cluster-ip-allocation/"
+    ]
+  },
+  {
+    "id": "ops.observe.tsdb-retention-size",
+    "title": "TSDB 크기 기준 보존(retention.size)",
+    "en": "TSDB Size-based Retention",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "관측",
+    "summary": "Prometheus 크기 기준 보존은 오래된 영구 블록만 지워 맞추고 WAL과 헤드 청크도 크기에 세므로, 압축 중 초과를 견디게 디스크의 80~85% 이하로 잡는다.",
+    "parent": "ops.observe.prometheus-tsdb",
+    "aliases": [
+      "retention.size",
+      "--storage.tsdb.retention.size",
+      "Prometheus 보존 크기",
+      "Prometheus 보존 크기 한도"
+    ],
+    "refs": [
+      "https://prometheus.io/docs/prometheus/latest/storage/"
+    ]
+  },
+  {
+    "id": "ops.observe.native-histogram",
+    "title": "네이티브 히스토그램",
+    "en": "Prometheus Native Histograms",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "관측",
+    "summary": "버킷 경계를 미리 정하지 않고 지수 스키마로 버킷을 만들어 한 시계열에 담는 Prometheus 히스토그램으로, 해상도를 낮춰 서로 합칠 수 있다.",
+    "parent": "ops.observe.histogram-vs-summary",
+    "aliases": [
+      "native histogram",
+      "Prometheus 네이티브 히스토그램",
+      "scrape_native_histograms",
+      "NHCB",
+      "NativeHistogramBucketFactor"
+    ],
+    "refs": [
+      "https://prometheus.io/docs/specs/native_histograms/",
+      "https://prometheus.io/docs/practices/histograms/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "ops.k8s.kms-key-id",
+    "title": "KMS v2 key_id와 KEK 순환 감지",
+    "en": "KMS v2 key_id",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "KMS 플러그인이 Status·Encrypt 응답에 싣는 KEK의 공개 이름으로, 값이 바뀌면 API 서버가 키 순환으로 보고 기존 데이터를 다음 쓰기 때 다시 암호화한다.",
+    "parent": "ops.k8s.kms-v2-encryption",
+    "aliases": [
+      "KMS key_id",
+      "KMS v2 key_id",
+      "Kubernetes KEK 순환"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "ops.k8s.enforce-node-allocatable",
+    "title": "노드 할당 가능량과 예약 강제(enforceNodeAllocatable)",
+    "en": "Node Allocatable and Reservation Enforcement",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "Kubernetes",
+    "summary": "용량에서 kubeReserved·systemReserved·축출 임계값을 뺀 할당 가능량을 kubelet이 cgroup으로 강제하는 범위로, system-reserved까지 강제하면 핵심 데몬이 죽을 수 있다.",
+    "related": [
+      "ops.k8s.node-pressure-eviction",
+      "ops.k8s.memory-manager"
+    ],
+    "aliases": [
+      "enforceNodeAllocatable",
+      "Node Allocatable",
+      "노드 할당 가능량",
+      "kubeReserved",
+      "systemReserved"
+    ],
+    "refs": [
+      "https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/"
     ]
   }
 ]

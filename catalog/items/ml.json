@@ -12563,6 +12563,83 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "ml.nn.forward-reverse-mode-autodiff",
+    "title": "순방향·역방향 자동 미분의 손익: jacfwd와 jacrev",
+    "en": "Forward- vs Reverse-Mode Automatic Differentiation: jacfwd and jacrev",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "야코비안을 열 단위로 채우는 순방향 모드와 행 단위로 채우는 역방향 모드가 입력·출력 차원과 메모리에 따라 비용이 어떻게 갈리는지 다룬다.",
+    "objectives": [
+      "순방향 모드가 JVP로 야코비안을 열 단위로, 역방향 모드가 VJP로 행 단위로 채우는 원리를 설명할 수 있다",
+      "입력과 출력 차원을 보고 jacfwd와 jacrev 중 빠른 쪽을 고르고, 스칼라 손실의 기울기에 역방향 모드를 쓰는 이유를 설명할 수 있다",
+      "역방향 모드는 중간값을 저장해 메모리가 계산 깊이에 비례하고 순방향 모드는 그렇지 않다는 손익을 분석할 수 있다",
+      "헤시안을 jacfwd(jacrev(f))로 구하는 이유와 헤시안 전체 대신 헤시안-벡터 곱으로 메모리를 아끼는 방법을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.training.backprop",
+      "ml.nn.autograd-internals"
+    ],
+    "related": [
+      "ml.nn.autograd",
+      "ml.nn.gradcheck-internals"
+    ],
+    "aliases": [
+      "순방향 모드 자동 미분",
+      "forward-mode AD",
+      "역방향 모드 자동 미분",
+      "reverse-mode AD",
+      "jacfwd",
+      "jacrev"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/tutorials/intermediate/jacobians_hessians.html#reverse-mode-jacobian-jacrev-vs-forward-mode-jacobian-jacfwd",
+      "https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html#jacobians-and-hessians-using-jacfwd-and-jacrev",
+      "https://docs.pytorch.org/docs/stable/func.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.hpo-sampler-tradeoffs",
+    "title": "하이퍼파라미터 최적화 샘플러의 손익: TPE·GP·CMA-ES",
+    "en": "Hyperparameter Optimization Samplers: TPE, GP, and CMA-ES Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "지난 시도 결과로 다음 후보를 고르는 TPE·가우시안 프로세스·CMA-ES 샘플러가 시도 수, 매개변수 종류, 시도당 계산 비용에서 어떻게 다른지 다룬다.",
+    "objectives": [
+      "TPE가 좋은 시도와 나머지 시도의 밀도 비로 후보를 고르는 원리와 처음 몇 번의 시도를 무작위로 뽑는 이유를 설명할 수 있다",
+      "시도당 계산 비용이 GP는 끝난 시도 수의 세제곱, CMA-ES는 탐색 차원의 세제곱으로 늘어나는 점을 근거로 예산에 맞는 샘플러를 고를 수 있다",
+      "범주형 매개변수·조건부 탐색 공간·다목적 최적화 여부에 따라 쓸 수 없거나 비효율적인 샘플러를 가려낼 수 있다",
+      "병렬 실행에서 진행 중인 시도를 반영하지 않으면 비슷한 후보가 겹쳐 뽑히는 문제와 constant liar의 역할을 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.hyperparameter-search"
+    ],
+    "related": [
+      "ml.supervised.successive-halving-search",
+      "ml.supervised.randomized-search",
+      "ml.supervised.gaussian-process-internals"
+    ],
+    "aliases": [
+      "Optuna 샘플러",
+      "Optuna sampler",
+      "베이즈 최적화",
+      "Bayesian optimization",
+      "GPSampler",
+      "CmaEsSampler"
+    ],
+    "refs": [
+      "https://optuna.readthedocs.io/en/stable/reference/samplers/index.html",
+      "https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.TPESampler.html",
+      "https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.GPSampler.html",
+      "https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.CmaEsSampler.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
     "id": "ml.training.backprop",
     "title": "역전파와 경사 하강법",
     "en": "Backpropagation and Gradient Descent",
@@ -13578,6 +13655,79 @@
     ]
   },
   {
+    "id": "ml.supervised.robust-regression-tradeoffs",
+    "title": "강건 회귀의 손익: RANSAC·Theil-Sen·Huber",
+    "en": "Robust Regression Trade-offs: RANSAC, Theil-Sen, and Huber",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "이상치가 섞인 회귀에서 부분집합으로 맞추는 RANSAC·Theil-Sen과 손실로 영향을 줄이는 Huber가 속도와 강건성을 어떻게 맞바꾸는지 다룬다.",
+    "objectives": [
+      "이상치가 y 방향인지 X 방향인지, 비율과 크기가 어떤지에 따라 RANSAC·Theil-Sen·HuberRegressor 중 알맞은 것을 근거를 들어 고를 수 있다",
+      "RANSAC이 무작위 부분집합 반복 횟수와 잔차 기준으로 성공 확률과 계산량을 맞바꾸는 방식을 설명할 수 있다",
+      "Theil-Sen의 계산량이 표본·부분표본 조합 수로 늘고 특성 차원이 커지면 강건성을 잃는 이유를 분석할 수 있다",
+      "HuberRegressor가 이상치를 버리지 않고 선형 손실로 덜 반영하며 척도를 함께 추정해 입력 크기 조정에 흔들리지 않는 점을 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.supervised.linear-regression"
+    ],
+    "related": [
+      "ml.data.outlier",
+      "ml.data.scaler-choice-outliers",
+      "ml.eval.pinball-loss"
+    ],
+    "aliases": [
+      "강건 회귀",
+      "robust regression",
+      "RANSACRegressor",
+      "TheilSenRegressor",
+      "HuberRegressor",
+      "로버스트 회귀"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/linear_model.html#robustness-regression-outliers-and-modeling-errors",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.TheilSenRegressor.html",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.HuberRegressor.html"
+    ]
+  },
+  {
+    "id": "ml.data.iterative-imputer-internals",
+    "title": "다변량 결측 대체 내부: IterativeImputer의 손익",
+    "en": "Multivariate Imputation Internals: IterativeImputer Trade-offs",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "결측이 있는 특성을 하나씩 나머지 특성으로 회귀해 채우기를 여러 바퀴 되풀이하는 다변량 대체의 동작과 계산 비용·수렴의 손익을 다룬다.",
+    "objectives": [
+      "초기 대체 뒤 특성별 회귀를 라운드 로빈으로 되풀이하는 과정과 대체 순서가 결과에 주는 영향을 설명할 수 있다",
+      "특성 수가 늘면 급격히 커지는 계산 비용을 n_nearest_features·skip_complete·tol로 줄일 때의 손익을 판단할 수 있다",
+      "반복이 고정점으로 수렴한다는 보장이 없으므로 예측 목적이면 적은 반복과 결측 표시를, 데이터 복원 목적이면 더 많은 반복을 고르는 이유를 설명할 수 있다",
+      "단순 대체·최근접 이웃 대체·결측값을 직접 다루는 트리 모델과 견줘 다변량 대체가 값어치 있는 상황을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ml.data.missing-values"
+    ],
+    "related": [
+      "ml.data.imputation",
+      "ml.data.missing-indicator"
+    ],
+    "aliases": [
+      "IterativeImputer",
+      "다변량 결측 대체",
+      "multivariate imputation",
+      "반복 결측 대체",
+      "missForest"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/impute.html#multivariate-feature-imputation",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.impute.IterativeImputer.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
     "id": "ml.nn.activation-checkpointing",
     "title": "활성화 체크포인팅(torch.utils.checkpoint)",
     "en": "Activation Checkpointing",
@@ -13770,6 +13920,51 @@
     "refs": [
       "https://docs.pytorch.org/docs/2.15/distributed.pipelining.html"
     ]
+  },
+  {
+    "id": "ml.nn.jvp-vjp",
+    "title": "JVP와 VJP(야코비안-벡터 곱과 벡터-야코비안 곱)",
+    "en": "Jacobian-Vector and Vector-Jacobian Products",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "딥러닝",
+    "summary": "야코비안에 벡터를 오른쪽에서 곱하는 JVP는 순방향 모드, 왼쪽에서 곱하는 VJP는 역방향 모드 자동 미분의 기본 연산이다.",
+    "parent": "ml.nn.forward-reverse-mode-autodiff",
+    "aliases": [
+      "JVP",
+      "VJP",
+      "야코비안-벡터 곱",
+      "벡터-야코비안 곱",
+      "torch.func.jvp",
+      "torch.func.vjp"
+    ],
+    "refs": [
+      "https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html#jacobian-vector-products-jvps-aka-forward-mode-autodiff",
+      "https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html#vector-jacobian-products-vjps-aka-reverse-mode-autodiff",
+      "https://docs.pytorch.org/docs/stable/generated/torch.func.jvp.html"
+    ]
+  },
+  {
+    "id": "ml.supervised.tpe",
+    "title": "TPE(트리 구조 파젠 추정기)",
+    "en": "Tree-structured Parzen Estimator",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "AI 기초",
+    "summary": "좋은 결과를 낸 시도와 나머지 시도로 각각 파젠 밀도를 세우고 두 밀도의 비가 큰 값을 다음 후보로 고르는 베이즈 최적화 방법이다.",
+    "parent": "ml.supervised.hpo-sampler-tradeoffs",
+    "aliases": [
+      "TPESampler",
+      "TPE 샘플러",
+      "TPE 알고리즘"
+    ],
+    "refs": [
+      "https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.TPESampler.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
   },
   {
     "id": "ml.eval.equality-of-opportunity",
@@ -14920,6 +15115,67 @@
     ],
     "refs": [
       "https://scikit-learn.org/stable/modules/covariance.html"
+    ]
+  },
+  {
+    "id": "ml.nn.hessian-vector-product",
+    "title": "헤시안-벡터 곱(HVP)",
+    "en": "Hessian-Vector Product",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "딥러닝",
+    "summary": "헤시안 행렬을 통째로 만들지 않고 기울기 함수에 JVP나 VJP를 한 번 더 적용해 헤시안과 벡터의 곱만 구하는 계산이다.",
+    "parent": "ml.nn.forward-reverse-mode-autodiff",
+    "aliases": [
+      "HVP",
+      "hessian-vector product",
+      "헤시안 벡터 곱",
+      "forward-over-reverse"
+    ],
+    "refs": [
+      "https://docs.pytorch.org/tutorials/intermediate/jacobians_hessians.html#computing-hessian-vector-products",
+      "https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html#hessian-vector-products-using-both-forward-and-reverse-mode"
+    ]
+  },
+  {
+    "id": "ml.supervised.breakdown-point",
+    "title": "붕괴점(breakdown point)",
+    "en": "Breakdown Point",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "추정 결과가 정상 데이터를 벗어나기 시작하기 전까지 견딜 수 있는 이상치의 최대 비율로, 강건 추정기가 얼마나 튼튼한지 재는 기준이다.",
+    "parent": "ml.supervised.robust-regression-tradeoffs",
+    "aliases": [
+      "breakdown point",
+      "파괴점",
+      "붕괴 비율"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/linear_model.html#different-scenario-and-useful-concepts",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.TheilSenRegressor.html"
+    ]
+  },
+  {
+    "id": "ml.data.multiple-imputation",
+    "title": "다중 대체(multiple imputation)",
+    "en": "Multiple Imputation",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 기초",
+    "summary": "결측값을 무작위성을 넣어 여러 번 채운 데이터셋마다 분석한 뒤 결과를 합쳐 결측에서 오는 불확실성까지 반영하는 방법이다.",
+    "parent": "ml.data.iterative-imputer-internals",
+    "aliases": [
+      "MICE",
+      "sample_posterior",
+      "다중 결측 대체",
+      "연쇄 방정식 다중 대체"
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/modules/impute.html#multiple-vs-single-imputation"
     ]
   }
 ]

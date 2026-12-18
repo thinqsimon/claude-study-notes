@@ -13010,6 +13010,81 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "rag.retrieval.semantic-cache-tradeoffs",
+    "title": "시맨틱 캐시의 손익: 거리 임계값·오적중·격리",
+    "en": "Semantic Cache Tradeoffs: Distance Threshold, False Hits and Isolation",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "검색 내부",
+    "summary": "프롬프트를 임베딩해 가까운 이전 질문의 답을 돌려주는 시맨틱 캐시가 거리 임계값·TTL·필터 설정에 따라 적중률과 틀린 답, 사용자 사이 유출을 어떻게 맞바꾸는지 분석한다.",
+    "objectives": [
+      "캐시 조회 한 번이 프롬프트 임베딩과 벡터 검색 두 단계로 나뉜다는 구조를 근거로 적중 때의 지연과 LLM 호출 지연을 비교해 캐시를 둘 가치가 있는지 판단할 수 있다",
+      "코사인 거리(0~2) 임계값을 넓히거나 좁힐 때 적중률과 뜻이 다른 질문에 옛 답을 주는 오적중이 어떻게 맞바뀌는지 설명하고, 적중과 빗나감의 최근접 거리 분포를 보고 임계값을 조정할 수 있다",
+      "사용자·테넌트 필드로 조회를 거르지 않으면 비슷한 질문에 다른 사람의 개인 답이 돌아가는 유출을 분석하고, 필터 필드와 캐시 분리 가운데 격리 방식을 고를 수 있다",
+      "적중할 때마다 TTL을 늘리는 슬라이딩 만료가 자주 묻는 답을 오래 살려 두는 대신 바뀐 사실을 늦게 반영하는 손익을 따져 만료 정책을 정할 수 있다"
+    ],
+    "prerequisites": [
+      "rag.vector-db.basics",
+      "db.cache.response-caching"
+    ],
+    "related": [
+      "llm.internals.prompt-caching",
+      "rag.embedding.model-tradeoffs"
+    ],
+    "aliases": [
+      "시맨틱 캐시",
+      "semantic cache",
+      "semantic caching",
+      "의미 기반 캐시",
+      "SemanticCache",
+      "LangCache"
+    ],
+    "refs": [
+      "https://redis.io/docs/latest/develop/ai/redisvl/user_guide/how_to_guides/llmcache/",
+      "https://redis.io/docs/latest/develop/ai/redisvl/user_guide/how_to_guides/observability/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "rag.retrieval.korean-nori-analysis",
+    "title": "한국어 전문 검색 분석: nori 형태소 분해와 n-gram의 손익",
+    "en": "Korean Full-Text Analysis: Nori Morphological Decomposition vs N-grams",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "검색 내부",
+    "summary": "mecab-ko-dic 사전으로 낱말을 형태소로 나누는 nori 분석기와 글자 조각으로 자르는 n-gram이 한국어 낱말 검색의 재현율과 정밀도를 어떻게 맞바꾸는지 분석한다.",
+    "objectives": [
+      "nori가 사전 기반 형태소 분석으로 조사·어미를 떼고 품사 태그를 붙이는 과정과, 기본 품사 필터가 접두사(XPN)를 지워 '비급여'가 '급여'로 검색되는 정밀도 문제를 설명할 수 있다",
+      "decompound_mode의 none·discard·mixed가 복합 명사 검색의 재현율과 정밀도를 어떻게 바꾸는지 비교하고, 사용자 사전에 복합어 분해를 적어 둘지 판단할 수 있다",
+      "복합어 분해가 여러 위치에 걸친 토큰을 만들지만 색인할 때는 positionLength가 무시된다는 점을 근거로 구문 검색이 예상과 다르게 맞거나 빗나가는 원인을 분석할 수 있다",
+      "사전에 없는 신조어·제품명에 강한 n-gram과 형태소 분석을 gram 길이와 일치 품질 기준으로 비교해 한 필드에 하나만 쓸지 다중 필드로 함께 둘지 고를 수 있다"
+    ],
+    "prerequisites": [
+      "rag.retrieval.bm25-scoring-internals"
+    ],
+    "related": [
+      "rag.retrieval.multi-field-bm25f",
+      "llm.internals.tokenizer-pipeline"
+    ],
+    "aliases": [
+      "nori 분석기",
+      "nori analyzer",
+      "nori_tokenizer",
+      "한국어 검색 분석기",
+      "Elasticsearch 한국어 분석",
+      "nori_part_of_speech"
+    ],
+    "refs": [
+      "https://www.elastic.co/docs/reference/elasticsearch/plugins/analysis-nori-tokenizer",
+      "https://www.elastic.co/docs/reference/elasticsearch/plugins/analysis-nori-speech",
+      "https://www.elastic.co/docs/manage-data/data-store/text-analysis/token-graphs",
+      "https://www.elastic.co/docs/reference/text-analysis/analysis-ngram-tokenizer"
+    ]
+  },
+  {
     "id": "rag.vector-db.qdrant-segment-optimizer",
     "title": "Qdrant 세그먼트와 최적화기: 색인·삭제 정리·읽기 쓰기 경합",
     "en": "Qdrant Segments and Optimizers",
@@ -13811,6 +13886,84 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "rag.embedding.contrastive-training-internals",
+    "title": "임베딩 대조 학습의 내부: 배치 내 음성과 하드 네거티브",
+    "en": "Contrastive Embedding Training Internals: In-Batch and Hard Negatives",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "검색 내부",
+    "summary": "질문·정답 쌍만으로 같은 배치의 다른 문서를 오답으로 삼아 임베딩 모델을 학습하는 대조 손실이 배치 크기·하드 네거티브·거짓 음성에 따라 품질과 메모리를 어떻게 맞바꾸는지 분석한다.",
+    "objectives": [
+      "MultipleNegativesRankingLoss가 배치 안의 다른 정답 문서를 음성으로 삼아 짝지은 정답의 점수가 가장 높도록 학습하는 방식과, scale(온도의 역수)이 점수 차를 키우는 효과를 설명할 수 있다",
+      "배치에 같은 문장이 겹치면 정답이 음성으로 잡히는 문제를 근거로 중복 없는 배치 샘플러가 필요한 까닭을 설명할 수 있다",
+      "하드 네거티브를 캘 때 상위 순위 건너뛰기·여유(margin)·최대 점수 기준으로 실제 정답인 거짓 음성을 거르는 정도와 학습 신호의 세기 사이의 손익을 따질 수 있다",
+      "메모리를 늘리지 않고 배치를 키우는 대신 느려지는 캐시된 손실(GradCache)과, 가이드 모델로 거짓 음성을 거르는 GISTEmbedLoss의 추가 비용을 비교해 손실 함수를 고를 수 있다"
+    ],
+    "prerequisites": [
+      "rag.embedding.sentence-transformers",
+      "rag.embedding.model-tradeoffs"
+    ],
+    "related": [
+      "rag.embedding.matryoshka-truncation",
+      "rag.retrieval.hybrid-rerank"
+    ],
+    "aliases": [
+      "임베딩 대조 학습",
+      "Sentence Transformers 손실 함수",
+      "CachedMultipleNegativesRankingLoss",
+      "GISTEmbedLoss"
+    ],
+    "refs": [
+      "https://sbert.net/docs/sentence_transformer/loss_overview.html",
+      "https://sbert.net/docs/package_reference/sentence_transformer/losses.html",
+      "https://sbert.net/docs/package_reference/util/hard_negatives.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "rag.agent.ag-ui-protocol-internals",
+    "title": "AG-UI 프로토콜의 구조: 이벤트 스트림·상태 동기화·중단 재개",
+    "en": "AG-UI Protocol Internals: Event Streams, State Sync and Interrupts",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "에이전트가 실행·메시지·도구 호출·상태를 타입이 정해진 이벤트로 흘려보내고, 스냅샷과 JSON Patch 델타로 화면 상태를 맞추며, 멈춘 실행을 새 실행으로 잇는 AG-UI의 구조와 손익을 다룬다.",
+    "objectives": [
+      "RunStarted로 열고 RunFinished나 RunError로 닫는 실행 안에서 Start·Content·End 이벤트를 같은 ID로 이어 붙여 메시지와 도구 인자를 조립하는 규칙을 설명하고, 조각이 섞이거나 빠진 화면 오류의 원인을 찾을 수 있다",
+      "전체를 바꾸는 STATE_SNAPSHOT과 JSON Patch로 고치는 STATE_DELTA의 전송량·복구 손익을 따지고, 패치 적용이 실패할 때 마지막 정상 상태를 지키고 스냅샷으로 다시 맞추는 설계를 고를 수 있다",
+      "interrupt 결과로 끝난 실행을 같은 스레드의 새 실행과 resume 배열로 잇는 계약(열린 중단 모두 응답, 재전송 멱등, 만료·스키마 위반 시 RunError)을 근거로 재개 실패를 분석할 수 있다",
+      "이벤트 기록 압축이 메시지·도구 호출 조각을 합치고 연속 STATE_DELTA를 마지막 STATE_SNAPSHOT으로 바꾸는 규칙과 parentRunId 갈래를 설명하고, protobuf가 2^53을 넘는 정수와 일부 이벤트를 담지 못한다는 점을 근거로 보관 형식(JSON 권장)을 고를 수 있다"
+    ],
+    "prerequisites": [
+      "rag.agent.streaming",
+      "rag.agent.frontend-stream-rejoin"
+    ],
+    "related": [
+      "rag.agent.ag-ui",
+      "rag.agent.acp-protocol-internals",
+      "rag.agent.a2a-protocol-internals",
+      "be.rest.patch-formats"
+    ],
+    "aliases": [
+      "AG-UI 이벤트",
+      "AG-UI events",
+      "AG-UI 상태 동기화",
+      "AG-UI state sync",
+      "AG-UI 직렬화"
+    ],
+    "refs": [
+      "https://docs.ag-ui.com/concepts/events",
+      "https://docs.ag-ui.com/concepts/state",
+      "https://docs.ag-ui.com/concepts/interrupts",
+      "https://docs.ag-ui.com/concepts/serialization"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
     "id": "rag.vector-index.recall",
     "title": "재현율",
     "en": "Recall",
@@ -13910,6 +14063,42 @@
     ],
     "volatile": true,
     "checked_at": "2026-11-13"
+  },
+  {
+    "id": "rag.retrieval.semantic-cache-distance-threshold",
+    "title": "시맨틱 캐시 거리 임계값",
+    "en": "Semantic Cache Distance Threshold",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "검색 내부",
+    "summary": "새 프롬프트와 저장된 프롬프트의 코사인 거리가 이 값 이하일 때만 캐시 적중으로 치는 기준으로, 넓히면 적중률이 오르는 대신 틀린 답을 돌려줄 위험이 커진다.",
+    "parent": "rag.retrieval.semantic-cache-tradeoffs",
+    "aliases": [
+      "시맨틱 캐시 임계값",
+      "semantic cache threshold",
+      "캐시 거리 임계값",
+      "캐시 유사도 임계값"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "rag.retrieval.nori-decompound-mode",
+    "title": "nori 복합어 분해 방식(decompound_mode)",
+    "en": "Nori decompound_mode",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "검색 내부",
+    "summary": "nori 토크나이저가 '가곡역' 같은 복합 명사를 그대로 둘지(none), 나눈 조각만 남길지(discard, 기본), 원형과 조각을 함께 낼지(mixed) 정하는 설정이다.",
+    "parent": "rag.retrieval.korean-nori-analysis",
+    "aliases": [
+      "decompound_mode",
+      "nori 복합 명사 분해",
+      "복합어 분해 모드",
+      "nori decompound"
+    ]
   },
   {
     "id": "rag.embedding.quantization",
@@ -15123,5 +15312,84 @@
       "ONNX 동적 양자화",
       "dynamic quantization ONNX"
     ]
+  },
+  {
+    "id": "rag.embedding.multiple-negatives-ranking-loss",
+    "title": "다중 음성 순위 손실(MNRL)",
+    "en": "MultipleNegativesRankingLoss",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "검색 내부",
+    "summary": "질문마다 짝지은 정답이 같은 배치의 다른 모든 문서와 덧붙인 하드 네거티브보다 높은 점수를 받게 학습하는 손실로, 배치가 클수록 음성이 많아진다.",
+    "parent": "rag.embedding.contrastive-training-internals",
+    "aliases": [
+      "MNRL",
+      "InfoNCE",
+      "in-batch negatives",
+      "배치 내 음성 손실"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "rag.embedding.hard-negative-mining",
+    "title": "하드 네거티브 마이닝(mine_hard_negatives)",
+    "en": "Hard Negative Mining",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "검색 내부",
+    "summary": "임베딩 모델로 질문과 가깝지만 정답이 아닌 문서를 찾아 학습용 음성으로 덧붙이는 작업으로, 너무 가까운 후보는 실제 정답일 수 있어 순위·여유·점수 기준으로 걸러 낸다.",
+    "parent": "rag.embedding.contrastive-training-internals",
+    "aliases": [
+      "하드 네거티브",
+      "hard negatives",
+      "mine_hard_negatives",
+      "어려운 음성 예"
+    ],
+    "refs": [
+      "https://sbert.net/docs/package_reference/util/hard_negatives.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "rag.agent.ag-ui-interrupt-resume",
+    "title": "AG-UI 중단 결과와 재개(interrupt·resume)",
+    "en": "AG-UI Interrupt Outcome and Resume",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "RunFinished의 outcome을 interrupt로 두어 사람 입력을 기다리며 끝낸 실행을, 같은 스레드의 새 실행에 열린 중단 전부에 답하는 resume 배열을 실어 이어 가는 AG-UI 규칙이다.",
+    "parent": "rag.agent.ag-ui-protocol-internals",
+    "aliases": [
+      "AG-UI interrupt",
+      "AG-UI 인터럽트",
+      "AG-UI resume",
+      "AG-UI 재개"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "rag.agent.ag-ui-event-compaction",
+    "title": "AG-UI 이벤트 기록 압축(event compaction)",
+    "en": "AG-UI Event Compaction",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "에이전트",
+    "summary": "저장한 AG-UI 이벤트 기록에서 메시지 조각을 하나로 합치고 연속된 상태 델타를 마지막 스냅샷 하나로 바꿔, 보이는 결과는 같게 두고 크기를 줄이는 직렬화 기법이다.",
+    "parent": "rag.agent.ag-ui-protocol-internals",
+    "aliases": [
+      "compactEvents",
+      "AG-UI compaction",
+      "AG-UI 이벤트 압축",
+      "AG-UI 기록 압축"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
   }
 ]

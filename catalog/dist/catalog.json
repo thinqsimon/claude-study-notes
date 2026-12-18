@@ -1,5 +1,5 @@
 {
- "version": "0.145.0",
+ "version": "0.146.0",
  "domains": [
   {
    "prefix": "dev",
@@ -73476,6 +73476,43 @@
    "domain": "db"
   },
   {
+   "id": "db.internals.collation-versions",
+   "title": "콜레이션 버전 변경과 텍스트 인덱스 손상",
+   "en": "Collation Version Changes and Text Index Corruption",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "운영체제나 ICU가 바뀌어 문자열 정렬 규칙이 달라지면 이미 정렬해 둔 텍스트 인덱스가 어긋나는 원리와 제공자별 안정성의 손익을 다룬다.",
+   "objectives": [
+    "B-tree 인덱스가 만들 때의 정렬 순서에 기대기 때문에 glibc·ICU 버전이 바뀐 뒤 인덱스가 손상되는 원리를 설명할 수 있다",
+    "버전 불일치 경고가 나면 collversion과 pg_collation_actual_version을 비교해 영향받는 객체를 찾고 다시 만든 뒤에만 REFRESH VERSION을 하는 순서를 지킬 수 있다",
+    "libc·ICU·builtin 제공자를 언어별 정렬 품질, 플랫폼 간 일관성, 업그레이드 안정성, 성능으로 비교해 고를 수 있다"
+   ],
+   "prerequisites": [
+    "db.internals.btree",
+    "db.sql.case-insensitive-text"
+   ],
+   "related": [
+    "db.sql.major-version-upgrade",
+    "db.sql.nondeterministic-collation"
+   ],
+   "aliases": [
+    "콜레이션 버전 불일치",
+    "collation version mismatch",
+    "ALTER COLLATION REFRESH VERSION",
+    "pg_collation_actual_version",
+    "REFRESH COLLATION VERSION",
+    "builtin 로케일 제공자"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/sql-altercollation.html",
+    "https://www.postgresql.org/docs/current/locale.html#LOCALE-PROVIDERS",
+    "https://www.postgresql.org/docs/current/collation.html#COLLATION-MANAGING-STANDARD"
+   ],
+   "domain": "db"
+  },
+  {
    "id": "db.internals.wal-replication",
    "title": "WAL과 복제",
    "en": "WAL and Replication",
@@ -74134,6 +74171,80 @@
    "domain": "db"
   },
   {
+   "id": "db.nosql.mongodb-plan-cache",
+   "title": "MongoDB 쿼리 계획 선택과 계획 캐시의 내부",
+   "en": "MongoDB Query Plan Selection and Plan Cache Internals",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "NoSQL",
+   "summary": "후보 계획을 시험 실행해 승자를 고르고 쿼리 모양별 캐시 항목을 비활성·활성 상태로 오가며 재사용하는 MongoDB 플래너의 동작과 그 손익을 다룬다.",
+   "objectives": [
+    "다중 계획기가 시험 기간에 가장 적은 일로 가장 많은 결과를 낸 계획을 고르는 방식과 비용 기반 순위기가 대신 고르는 경우를 설명할 수 있다",
+    "캐시 항목이 없음·비활성·활성 상태를 오가는 규칙을 근거로 같은 모양의 쿼리가 다른 값에서 갑자기 느려지는 원인을 분석할 수 있다",
+    "인덱스 생성·삭제·숨김, 재시작, LRU 축출, PlanCache.clear()가 캐시를 비우는 시점을 알고 쿼리 설정으로 계획을 고정하는 손익을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "db.nosql.mongodb-index-explain"
+   ],
+   "related": [
+    "db.internals.prepared-statements",
+    "db.internals.sqlite-query-optimizer"
+   ],
+   "aliases": [
+    "MongoDB 계획 캐시",
+    "MongoDB plan cache",
+    "MongoDB 쿼리 플래너",
+    "MongoDB query planner",
+    "$planCacheStats",
+    "getPlanCache"
+   ],
+   "refs": [
+    "https://www.mongodb.com/docs/manual/core/query-plans/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "db"
+  },
+  {
+   "id": "db.nosql.dynamodb-global-tables",
+   "title": "DynamoDB 글로벌 테이블: MREC와 MRSC의 손익",
+   "en": "DynamoDB Global Tables: MREC vs MRSC Trade-offs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "NoSQL",
+   "summary": "여러 리전에 복제본을 두는 DynamoDB 글로벌 테이블에서 비동기 복제(MREC)와 동기 복제(MRSC)를 지연·RPO·충돌 처리·기능 제약으로 비교한다.",
+   "objectives": [
+    "MREC의 비동기 복제와 항목 단위 마지막 쓰기 승리 때문에 다른 리전의 쓰기가 늦게 보이거나 덮이는 경우를 설명할 수 있다",
+    "MRSC가 쓰기를 다른 리전 하나 이상에 복제한 뒤 응답하는 구조를 근거로 쓰기·강한 읽기 지연, RPO 0, 리전 고립 때 처리할 수 있는 요청을 분석할 수 있다",
+    "조건부 쓰기의 평가 기준, 트랜잭션·TTL·LSI 지원 차이를 따져 두 모드 가운데 하나를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "db.nosql.dynamodb-conditional-writes"
+   ],
+   "related": [
+    "cs.dist.last-writer-wins",
+    "db.internals.wal-replication"
+   ],
+   "aliases": [
+    "DynamoDB global tables",
+    "DynamoDB 글로벌 테이블",
+    "다중 리전 DynamoDB",
+    "multi-Region strong consistency",
+    "MRSC",
+    "MREC"
+   ],
+   "refs": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrec.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrsc.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "db"
+  },
+  {
    "id": "db.internals.xid-wraparound",
    "title": "트랜잭션 ID 겹침과 동결(freeze)",
    "en": "Transaction ID Wraparound and Freezing",
@@ -74482,6 +74593,29 @@
    ],
    "refs": [
     "https://www.postgresql.org/docs/current/wal-internals.html"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.vacuum-cost-delay",
+   "title": "비용 기반 VACUUM 지연: vacuum_cost_delay",
+   "en": "Cost-Based Vacuum Delay",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "DB 내부",
+   "summary": "VACUUM이 읽고 더럽힌 페이지에 비용을 매겨 한도에 닿으면 잠깐 쉬게 하는 장치로, autovacuum은 기본으로 켜져 있고 한도를 일꾼들이 나눠 쓴다.",
+   "parent": "db.internals.mvcc-vacuum",
+   "aliases": [
+    "vacuum_cost_delay",
+    "vacuum_cost_limit",
+    "autovacuum_vacuum_cost_limit",
+    "autovacuum_vacuum_cost_delay",
+    "cost-based vacuum delay",
+    "autovacuum 속도 제한"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/runtime-config-vacuum.html#RUNTIME-CONFIG-RESOURCE-VACUUM-COST"
    ],
    "domain": "db"
   },
@@ -75456,6 +75590,106 @@
    "refs": [
     "https://www.mongodb.com/docs/manual/core/transactions-production-consideration/"
    ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.deadlock-timeout",
+   "title": "deadlock_timeout: 교착 검사 전 대기 시간",
+   "en": "deadlock_timeout",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "잠금을 이만큼 기다린 뒤에야 비싼 교착 검사를 돌리게 하는 설정으로, 기본 1초이며 log_lock_waits가 켜져 있으면 잠금 대기를 로그에 남기는 기준도 된다.",
+   "parent": "db.internals.locks",
+   "related": [
+    "db.sql.lock-timeout",
+    "db.sql.deadlock-detected"
+   ],
+   "aliases": [
+    "deadlock_timeout",
+    "교착 검사 지연",
+    "log_lock_waits",
+    "잠금 대기 로그"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/runtime-config-locks.html#GUC-DEADLOCK-TIMEOUT"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.max-locks-per-transaction",
+   "title": "max_locks_per_transaction: 공유 잠금 표 크기",
+   "en": "max_locks_per_transaction",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "서버 프로세스마다 잠글 객체 수의 평균으로 공유 잠금 표 크기를 정하는 설정으로, 파티션이 많은 표를 조회하면 모자라기 쉽고 바꾸려면 재시작해야 한다.",
+   "parent": "db.internals.locks",
+   "related": [
+    "db.internals.partitioning",
+    "db.internals.max-prepared-transactions"
+   ],
+   "aliases": [
+    "max_locks_per_transaction",
+    "공유 잠금 표",
+    "shared lock table",
+    "잠금 표 부족"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/runtime-config-locks.html#GUC-MAX-LOCKS-PER-TRANSACTION"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.internals.synchronous-standby-names",
+   "title": "synchronous_standby_names: 동기 스탠바이와 쿼럼",
+   "en": "synchronous_standby_names",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "DB 내부",
+   "summary": "커밋이 기다릴 동기 스탠바이를 우선순위(FIRST)나 쿼럼(ANY) 방식으로 정하는 설정으로, 비워 두면 복제는 비동기로 돌고 맞는 스탠바이가 없으면 커밋이 멈춘다.",
+   "parent": "db.internals.wal-replication",
+   "related": [
+    "db.internals.synchronous-commit"
+   ],
+   "aliases": [
+    "synchronous_standby_names",
+    "동기 스탠바이",
+    "synchronous standby",
+    "PostgreSQL 쿼럼 커밋",
+    "PostgreSQL quorum commit",
+    "ANY num_sync"
+   ],
+   "refs": [
+    "https://www.postgresql.org/docs/current/runtime-config-replication.html#GUC-SYNCHRONOUS-STANDBY-NAMES",
+    "https://www.postgresql.org/docs/current/warm-standby.html#SYNCHRONOUS-REPLICATION-HA"
+   ],
+   "domain": "db"
+  },
+  {
+   "id": "db.nosql.mongodb-plan-cache-key",
+   "title": "planCacheKey와 planCacheShapeHash",
+   "en": "planCacheKey and planCacheShapeHash",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "NoSQL",
+   "summary": "쿼리 모양만으로 만든 해시(planCacheShapeHash)와 그 모양에 쓸 수 있는 인덱스까지 더한 해시(planCacheKey)로, 느린 쿼리를 묶고 캐시 항목을 찾는 데 쓴다.",
+   "parent": "db.nosql.mongodb-plan-cache",
+   "aliases": [
+    "planCacheKey",
+    "planCacheShapeHash",
+    "MongoDB queryHash",
+    "MongoDB 쿼리 모양 해시"
+   ],
+   "refs": [
+    "https://www.mongodb.com/docs/manual/core/query-plans/#plancachekey"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
    "domain": "db"
   },
   {
@@ -120728,6 +120962,83 @@
    "domain": "rag"
   },
   {
+   "id": "rag.retrieval.semantic-cache-tradeoffs",
+   "title": "시맨틱 캐시의 손익: 거리 임계값·오적중·격리",
+   "en": "Semantic Cache Tradeoffs: Distance Threshold, False Hits and Isolation",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "검색 내부",
+   "summary": "프롬프트를 임베딩해 가까운 이전 질문의 답을 돌려주는 시맨틱 캐시가 거리 임계값·TTL·필터 설정에 따라 적중률과 틀린 답, 사용자 사이 유출을 어떻게 맞바꾸는지 분석한다.",
+   "objectives": [
+    "캐시 조회 한 번이 프롬프트 임베딩과 벡터 검색 두 단계로 나뉜다는 구조를 근거로 적중 때의 지연과 LLM 호출 지연을 비교해 캐시를 둘 가치가 있는지 판단할 수 있다",
+    "코사인 거리(0~2) 임계값을 넓히거나 좁힐 때 적중률과 뜻이 다른 질문에 옛 답을 주는 오적중이 어떻게 맞바뀌는지 설명하고, 적중과 빗나감의 최근접 거리 분포를 보고 임계값을 조정할 수 있다",
+    "사용자·테넌트 필드로 조회를 거르지 않으면 비슷한 질문에 다른 사람의 개인 답이 돌아가는 유출을 분석하고, 필터 필드와 캐시 분리 가운데 격리 방식을 고를 수 있다",
+    "적중할 때마다 TTL을 늘리는 슬라이딩 만료가 자주 묻는 답을 오래 살려 두는 대신 바뀐 사실을 늦게 반영하는 손익을 따져 만료 정책을 정할 수 있다"
+   ],
+   "prerequisites": [
+    "rag.vector-db.basics",
+    "db.cache.response-caching"
+   ],
+   "related": [
+    "llm.internals.prompt-caching",
+    "rag.embedding.model-tradeoffs"
+   ],
+   "aliases": [
+    "시맨틱 캐시",
+    "semantic cache",
+    "semantic caching",
+    "의미 기반 캐시",
+    "SemanticCache",
+    "LangCache"
+   ],
+   "refs": [
+    "https://redis.io/docs/latest/develop/ai/redisvl/user_guide/how_to_guides/llmcache/",
+    "https://redis.io/docs/latest/develop/ai/redisvl/user_guide/how_to_guides/observability/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.retrieval.korean-nori-analysis",
+   "title": "한국어 전문 검색 분석: nori 형태소 분해와 n-gram의 손익",
+   "en": "Korean Full-Text Analysis: Nori Morphological Decomposition vs N-grams",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "검색 내부",
+   "summary": "mecab-ko-dic 사전으로 낱말을 형태소로 나누는 nori 분석기와 글자 조각으로 자르는 n-gram이 한국어 낱말 검색의 재현율과 정밀도를 어떻게 맞바꾸는지 분석한다.",
+   "objectives": [
+    "nori가 사전 기반 형태소 분석으로 조사·어미를 떼고 품사 태그를 붙이는 과정과, 기본 품사 필터가 접두사(XPN)를 지워 '비급여'가 '급여'로 검색되는 정밀도 문제를 설명할 수 있다",
+    "decompound_mode의 none·discard·mixed가 복합 명사 검색의 재현율과 정밀도를 어떻게 바꾸는지 비교하고, 사용자 사전에 복합어 분해를 적어 둘지 판단할 수 있다",
+    "복합어 분해가 여러 위치에 걸친 토큰을 만들지만 색인할 때는 positionLength가 무시된다는 점을 근거로 구문 검색이 예상과 다르게 맞거나 빗나가는 원인을 분석할 수 있다",
+    "사전에 없는 신조어·제품명에 강한 n-gram과 형태소 분석을 gram 길이와 일치 품질 기준으로 비교해 한 필드에 하나만 쓸지 다중 필드로 함께 둘지 고를 수 있다"
+   ],
+   "prerequisites": [
+    "rag.retrieval.bm25-scoring-internals"
+   ],
+   "related": [
+    "rag.retrieval.multi-field-bm25f",
+    "llm.internals.tokenizer-pipeline"
+   ],
+   "aliases": [
+    "nori 분석기",
+    "nori analyzer",
+    "nori_tokenizer",
+    "한국어 검색 분석기",
+    "Elasticsearch 한국어 분석",
+    "nori_part_of_speech"
+   ],
+   "refs": [
+    "https://www.elastic.co/docs/reference/elasticsearch/plugins/analysis-nori-tokenizer",
+    "https://www.elastic.co/docs/reference/elasticsearch/plugins/analysis-nori-speech",
+    "https://www.elastic.co/docs/manage-data/data-store/text-analysis/token-graphs",
+    "https://www.elastic.co/docs/reference/text-analysis/analysis-ngram-tokenizer"
+   ],
+   "domain": "rag"
+  },
+  {
    "id": "rag.vector-db.qdrant-segment-optimizer",
    "title": "Qdrant 세그먼트와 최적화기: 색인·삭제 정리·읽기 쓰기 경합",
    "en": "Qdrant Segments and Optimizers",
@@ -121552,6 +121863,86 @@
    "domain": "rag"
   },
   {
+   "id": "rag.embedding.contrastive-training-internals",
+   "title": "임베딩 대조 학습의 내부: 배치 내 음성과 하드 네거티브",
+   "en": "Contrastive Embedding Training Internals: In-Batch and Hard Negatives",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "검색 내부",
+   "summary": "질문·정답 쌍만으로 같은 배치의 다른 문서를 오답으로 삼아 임베딩 모델을 학습하는 대조 손실이 배치 크기·하드 네거티브·거짓 음성에 따라 품질과 메모리를 어떻게 맞바꾸는지 분석한다.",
+   "objectives": [
+    "MultipleNegativesRankingLoss가 배치 안의 다른 정답 문서를 음성으로 삼아 짝지은 정답의 점수가 가장 높도록 학습하는 방식과, scale(온도의 역수)이 점수 차를 키우는 효과를 설명할 수 있다",
+    "배치에 같은 문장이 겹치면 정답이 음성으로 잡히는 문제를 근거로 중복 없는 배치 샘플러가 필요한 까닭을 설명할 수 있다",
+    "하드 네거티브를 캘 때 상위 순위 건너뛰기·여유(margin)·최대 점수 기준으로 실제 정답인 거짓 음성을 거르는 정도와 학습 신호의 세기 사이의 손익을 따질 수 있다",
+    "메모리를 늘리지 않고 배치를 키우는 대신 느려지는 캐시된 손실(GradCache)과, 가이드 모델로 거짓 음성을 거르는 GISTEmbedLoss의 추가 비용을 비교해 손실 함수를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "rag.embedding.sentence-transformers",
+    "rag.embedding.model-tradeoffs"
+   ],
+   "related": [
+    "rag.embedding.matryoshka-truncation",
+    "rag.retrieval.hybrid-rerank"
+   ],
+   "aliases": [
+    "임베딩 대조 학습",
+    "Sentence Transformers 손실 함수",
+    "CachedMultipleNegativesRankingLoss",
+    "GISTEmbedLoss"
+   ],
+   "refs": [
+    "https://sbert.net/docs/sentence_transformer/loss_overview.html",
+    "https://sbert.net/docs/package_reference/sentence_transformer/losses.html",
+    "https://sbert.net/docs/package_reference/util/hard_negatives.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.ag-ui-protocol-internals",
+   "title": "AG-UI 프로토콜의 구조: 이벤트 스트림·상태 동기화·중단 재개",
+   "en": "AG-UI Protocol Internals: Event Streams, State Sync and Interrupts",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "에이전트가 실행·메시지·도구 호출·상태를 타입이 정해진 이벤트로 흘려보내고, 스냅샷과 JSON Patch 델타로 화면 상태를 맞추며, 멈춘 실행을 새 실행으로 잇는 AG-UI의 구조와 손익을 다룬다.",
+   "objectives": [
+    "RunStarted로 열고 RunFinished나 RunError로 닫는 실행 안에서 Start·Content·End 이벤트를 같은 ID로 이어 붙여 메시지와 도구 인자를 조립하는 규칙을 설명하고, 조각이 섞이거나 빠진 화면 오류의 원인을 찾을 수 있다",
+    "전체를 바꾸는 STATE_SNAPSHOT과 JSON Patch로 고치는 STATE_DELTA의 전송량·복구 손익을 따지고, 패치 적용이 실패할 때 마지막 정상 상태를 지키고 스냅샷으로 다시 맞추는 설계를 고를 수 있다",
+    "interrupt 결과로 끝난 실행을 같은 스레드의 새 실행과 resume 배열로 잇는 계약(열린 중단 모두 응답, 재전송 멱등, 만료·스키마 위반 시 RunError)을 근거로 재개 실패를 분석할 수 있다",
+    "이벤트 기록 압축이 메시지·도구 호출 조각을 합치고 연속 STATE_DELTA를 마지막 STATE_SNAPSHOT으로 바꾸는 규칙과 parentRunId 갈래를 설명하고, protobuf가 2^53을 넘는 정수와 일부 이벤트를 담지 못한다는 점을 근거로 보관 형식(JSON 권장)을 고를 수 있다"
+   ],
+   "prerequisites": [
+    "rag.agent.streaming",
+    "rag.agent.frontend-stream-rejoin"
+   ],
+   "related": [
+    "rag.agent.ag-ui",
+    "rag.agent.acp-protocol-internals",
+    "rag.agent.a2a-protocol-internals",
+    "be.rest.patch-formats"
+   ],
+   "aliases": [
+    "AG-UI 이벤트",
+    "AG-UI events",
+    "AG-UI 상태 동기화",
+    "AG-UI state sync",
+    "AG-UI 직렬화"
+   ],
+   "refs": [
+    "https://docs.ag-ui.com/concepts/events",
+    "https://docs.ag-ui.com/concepts/state",
+    "https://docs.ag-ui.com/concepts/interrupts",
+    "https://docs.ag-ui.com/concepts/serialization"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "rag"
+  },
+  {
    "id": "rag.vector-index.recall",
    "title": "재현율",
    "en": "Recall",
@@ -121655,6 +122046,44 @@
    ],
    "volatile": true,
    "checked_at": "2026-11-13",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.retrieval.semantic-cache-distance-threshold",
+   "title": "시맨틱 캐시 거리 임계값",
+   "en": "Semantic Cache Distance Threshold",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "검색 내부",
+   "summary": "새 프롬프트와 저장된 프롬프트의 코사인 거리가 이 값 이하일 때만 캐시 적중으로 치는 기준으로, 넓히면 적중률이 오르는 대신 틀린 답을 돌려줄 위험이 커진다.",
+   "parent": "rag.retrieval.semantic-cache-tradeoffs",
+   "aliases": [
+    "시맨틱 캐시 임계값",
+    "semantic cache threshold",
+    "캐시 거리 임계값",
+    "캐시 유사도 임계값"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.retrieval.nori-decompound-mode",
+   "title": "nori 복합어 분해 방식(decompound_mode)",
+   "en": "Nori decompound_mode",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "검색 내부",
+   "summary": "nori 토크나이저가 '가곡역' 같은 복합 명사를 그대로 둘지(none), 나눈 조각만 남길지(discard, 기본), 원형과 조각을 함께 낼지(mixed) 정하는 설정이다.",
+   "parent": "rag.retrieval.korean-nori-analysis",
+   "aliases": [
+    "decompound_mode",
+    "nori 복합 명사 분해",
+    "복합어 분해 모드",
+    "nori decompound"
+   ],
    "domain": "rag"
   },
   {
@@ -122925,6 +123354,89 @@
     "ONNX 동적 양자화",
     "dynamic quantization ONNX"
    ],
+   "domain": "rag"
+  },
+  {
+   "id": "rag.embedding.multiple-negatives-ranking-loss",
+   "title": "다중 음성 순위 손실(MNRL)",
+   "en": "MultipleNegativesRankingLoss",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "검색 내부",
+   "summary": "질문마다 짝지은 정답이 같은 배치의 다른 모든 문서와 덧붙인 하드 네거티브보다 높은 점수를 받게 학습하는 손실로, 배치가 클수록 음성이 많아진다.",
+   "parent": "rag.embedding.contrastive-training-internals",
+   "aliases": [
+    "MNRL",
+    "InfoNCE",
+    "in-batch negatives",
+    "배치 내 음성 손실"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.embedding.hard-negative-mining",
+   "title": "하드 네거티브 마이닝(mine_hard_negatives)",
+   "en": "Hard Negative Mining",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "검색 내부",
+   "summary": "임베딩 모델로 질문과 가깝지만 정답이 아닌 문서를 찾아 학습용 음성으로 덧붙이는 작업으로, 너무 가까운 후보는 실제 정답일 수 있어 순위·여유·점수 기준으로 걸러 낸다.",
+   "parent": "rag.embedding.contrastive-training-internals",
+   "aliases": [
+    "하드 네거티브",
+    "hard negatives",
+    "mine_hard_negatives",
+    "어려운 음성 예"
+   ],
+   "refs": [
+    "https://sbert.net/docs/package_reference/util/hard_negatives.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.ag-ui-interrupt-resume",
+   "title": "AG-UI 중단 결과와 재개(interrupt·resume)",
+   "en": "AG-UI Interrupt Outcome and Resume",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "RunFinished의 outcome을 interrupt로 두어 사람 입력을 기다리며 끝낸 실행을, 같은 스레드의 새 실행에 열린 중단 전부에 답하는 resume 배열을 실어 이어 가는 AG-UI 규칙이다.",
+   "parent": "rag.agent.ag-ui-protocol-internals",
+   "aliases": [
+    "AG-UI interrupt",
+    "AG-UI 인터럽트",
+    "AG-UI resume",
+    "AG-UI 재개"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "rag"
+  },
+  {
+   "id": "rag.agent.ag-ui-event-compaction",
+   "title": "AG-UI 이벤트 기록 압축(event compaction)",
+   "en": "AG-UI Event Compaction",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "에이전트",
+   "summary": "저장한 AG-UI 이벤트 기록에서 메시지 조각을 하나로 합치고 연속된 상태 델타를 마지막 스냅샷 하나로 바꿔, 보이는 결과는 같게 두고 크기를 줄이는 직렬화 기법이다.",
+   "parent": "rag.agent.ag-ui-protocol-internals",
+   "aliases": [
+    "compactEvents",
+    "AG-UI compaction",
+    "AG-UI 이벤트 압축",
+    "AG-UI 기록 압축"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
    "domain": "rag"
   },
   {
@@ -152901,6 +153413,81 @@
    "domain": "ops"
   },
   {
+   "id": "ops.observe.histogram-vs-summary",
+   "title": "Prometheus 히스토그램과 서머리: 분위수 오차와 집계",
+   "en": "Prometheus Histograms vs Summaries",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "관측",
+   "summary": "지연 분포를 히스토그램과 서머리 중 무엇으로 잴지를 집계 가능성, 클라이언트·서버 비용, 분위수 오차가 생기는 차원으로 비교해 고른다.",
+   "objectives": [
+    "서머리가 미리 계산한 분위수는 인스턴스끼리 평균 내면 뜻이 없고, 히스토그램은 버킷을 합친 뒤 histogram_quantile로 계산해야 하는 이유를 설명할 수 있다",
+    "서머리 오차는 분위수(φ) 쪽에, 히스토그램 오차는 관측값 쪽에 생긴다는 차이로 SLO 경계 근처에서 판정이 틀어지는 경우를 분석할 수 있다",
+    "클래식 히스토그램이 버킷 안 관측값을 고르게 퍼져 있다고 보고 보간하는 데서 생기는 오차를 알고, SLO 임계값에 맞춰 버킷 경계를 정할 수 있다",
+    "네이티브 히스토그램·클래식 히스토그램·서머리 가운데 집계 필요성과 계측 라이브러리 지원을 따져 하나를 고를 수 있다"
+   ],
+   "prerequisites": [
+    "ops.observe.metrics",
+    "ops.observe.prometheus-first-scrape"
+   ],
+   "related": [
+    "ops.observe.p95",
+    "ops.observe.slo-design"
+   ],
+   "aliases": [
+    "histogram_quantile",
+    "Prometheus summary",
+    "Prometheus 히스토그램",
+    "클래식 히스토그램",
+    "분위수 오차"
+   ],
+   "refs": [
+    "https://prometheus.io/docs/practices/histograms/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.api-server-bypass",
+   "title": "API 서버 우회 경로: 정적 파드·kubelet API·etcd",
+   "en": "Kubernetes API Server Bypass Risks",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "정적 파드, kubelet API, etcd, 컨테이너 런타임 소켓처럼 API 서버의 인가·어드미션·감사를 거치지 않는 경로의 위험과 막는 방법을 분석한다.",
+   "objectives": [
+    "정적 파드 매니페스트 위치에 쓸 수 있으면 어드미션에 걸린 파드도 노드에서 돌고, 잘못된 네임스페이스로 미러 파드 없이 숨을 수 있는 경로를 설명할 수 있다",
+    "kubelet API와 etcd에 직접 닿은 요청은 어드미션과 감사 로그를 거치지 않는다는 점으로 감사 기록에 남지 않은 변경의 원인을 분석할 수 있다",
+    "nodes/proxy의 get 권한이 웹소켓 GET으로 컨테이너 명령 실행까지 허락하는 이유를 설명하고, 세분화된 nodes 하위 리소스 권한으로 바꿀 수 있다",
+    "etcd 전용 CA, kubelet의 webhook·인증서 인증, 런타임 소켓 hostPath 금지 같은 대책의 우선순위를 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.rbac-least-privilege",
+    "ops.k8s.audit-logging"
+   ],
+   "related": [
+    "ops.k8s.admission-webhook-chain",
+    "ops.docker.docker-group-root"
+   ],
+   "aliases": [
+    "API server bypass",
+    "API 서버 우회",
+    "kubelet API 10250",
+    "정적 파드 위험",
+    "etcd 직접 접근"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/",
+    "https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "ops"
+  },
+  {
    "id": "ops.observe.incident-analysis",
    "title": "장애 분석과 회고",
    "en": "Incident Analysis and Postmortems",
@@ -153520,6 +154107,75 @@
    "domain": "ops"
   },
   {
+   "id": "ops.observe.prometheus-tsdb",
+   "title": "Prometheus TSDB 저장 구조: 헤드 블록·WAL·압축",
+   "en": "Prometheus TSDB Storage Internals",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "관측",
+   "summary": "Prometheus가 표본을 메모리의 헤드 블록과 WAL로 받아 2시간 블록으로 내리고 합치는 구조가 디스크 용량과 장애 복구에 주는 영향을 분석한다.",
+   "objectives": [
+    "헤드 블록·WAL·체크포인트·2시간 블록으로 이어지는 저장 순서로 재시작 때 WAL 재생과 스냅샷 없는 백업에서 빠지는 구간을 설명할 수 있다",
+    "보존 시간·크기 한도가 영구 블록 단위로만 지우고 WAL과 헤드 청크도 크기에 센다는 규칙으로 디스크 여유를 잡을 수 있다",
+    "보존 기간×초당 표본 수×표본당 바이트로 디스크를 어림하고, 스크랩 주기를 늘리기보다 시계열 수를 줄이는 편이 효과가 큰 이유를 압축 성질로 설명할 수 있다",
+    "로컬 저장소가 단일 노드이고 NFS 같은 비POSIX 파일 시스템을 지원하지 않는다는 제약으로 원격 쓰기나 장기 저장소가 필요한 경우를 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.observe.prometheus-first-scrape",
+    "ops.observe.metric-cardinality"
+   ],
+   "related": [
+    "db.internals.wal-replication"
+   ],
+   "aliases": [
+    "Prometheus TSDB",
+    "프로메테우스 저장소",
+    "Prometheus 헤드 블록",
+    "Prometheus WAL",
+    "storage.tsdb"
+   ],
+   "refs": [
+    "https://prometheus.io/docs/prometheus/latest/storage/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.kms-v2-encryption",
+   "title": "KMS v2 봉투 암호화의 동작",
+   "en": "KMS v2 Envelope Encryption",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "원격 KMS의 KEK가 데이터 키를 감싸는 구조에서 KMS v2가 시드로 일회용 DEK를 파생하고 캐시하는 동작과 키 순환·성능 손익을 분석한다.",
+   "objectives": [
+    "원격 KMS의 KEK가 DEK를 감싸고 DEK가 etcd 객체를 암호화하는 봉투 구조와, v2가 비밀 시드와 난수로 암호화마다 일회용 DEK를 파생하는 방식을 설명할 수 있다",
+    "v1의 cachesize와 달리 v2는 한 번 푼 DEK를 평문으로 계속 캐시해 KMS 호출을 줄인다는 점에서 생기는 성능·보안 손익을 판단할 수 있다",
+    "Status 응답의 key_id 변화로 KEK 순환이 감지되고 기존 데이터는 다음 쓰기 때 다시 암호화된다는 흐름으로 순환 뒤 재암호화 시점을 계획할 수 있다",
+    "etcd 값의 k8s:enc:kms:v2: 접두사로 암호화를 확인하고, 모든 Secret을 다시 쓴 뒤에야 identity 제공자를 빼야 하는 이유를 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "ops.k8s.secrets-security"
+   ],
+   "related": [
+    "ops.k8s.secret-encryption-at-rest"
+   ],
+   "aliases": [
+    "KMS v2",
+    "k8s:enc:kms:v2",
+    "Kubernetes KMS 봉투 암호화",
+    "Kubernetes KMS plugin",
+    "kube-apiserver KMS 플러그인"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "ops"
+  },
+  {
    "id": "ops.k8s.resource-version-410-gone",
    "title": "resourceVersion 만료와 410 Gone",
    "en": "Expired resourceVersion and 410 Gone",
@@ -153923,6 +154579,30 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-16",
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.nodes-proxy-get",
+   "title": "nodes/proxy get 권한의 명령 실행 위험",
+   "en": "nodes/proxy get Permission Risk",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "Kubernetes",
+   "summary": "kubelet API의 나머지 경로를 모두 덮는 nodes/proxy 하위 리소스는 get만 줘도 웹소켓 GET으로 노드의 모든 컨테이너에서 명령을 실행하게 한다.",
+   "parent": "ops.k8s.api-server-bypass",
+   "aliases": [
+    "nodes/proxy",
+    "nodes/proxy 권한",
+    "KubeletFineGrainedAuthz",
+    "kubelet 세분화 인가"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/",
+    "https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
    "domain": "ops"
   },
   {
@@ -154822,6 +155502,99 @@
    ],
    "refs": [
     "https://kubernetes.io/docs/concepts/services-networking/cluster-ip-allocation/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.observe.tsdb-retention-size",
+   "title": "TSDB 크기 기준 보존(retention.size)",
+   "en": "TSDB Size-based Retention",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "관측",
+   "summary": "Prometheus 크기 기준 보존은 오래된 영구 블록만 지워 맞추고 WAL과 헤드 청크도 크기에 세므로, 압축 중 초과를 견디게 디스크의 80~85% 이하로 잡는다.",
+   "parent": "ops.observe.prometheus-tsdb",
+   "aliases": [
+    "retention.size",
+    "--storage.tsdb.retention.size",
+    "Prometheus 보존 크기",
+    "Prometheus 보존 크기 한도"
+   ],
+   "refs": [
+    "https://prometheus.io/docs/prometheus/latest/storage/"
+   ],
+   "domain": "ops"
+  },
+  {
+   "id": "ops.observe.native-histogram",
+   "title": "네이티브 히스토그램",
+   "en": "Prometheus Native Histograms",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "관측",
+   "summary": "버킷 경계를 미리 정하지 않고 지수 스키마로 버킷을 만들어 한 시계열에 담는 Prometheus 히스토그램으로, 해상도를 낮춰 서로 합칠 수 있다.",
+   "parent": "ops.observe.histogram-vs-summary",
+   "aliases": [
+    "native histogram",
+    "Prometheus 네이티브 히스토그램",
+    "scrape_native_histograms",
+    "NHCB",
+    "NativeHistogramBucketFactor"
+   ],
+   "refs": [
+    "https://prometheus.io/docs/specs/native_histograms/",
+    "https://prometheus.io/docs/practices/histograms/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.kms-key-id",
+   "title": "KMS v2 key_id와 KEK 순환 감지",
+   "en": "KMS v2 key_id",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "KMS 플러그인이 Status·Encrypt 응답에 싣는 KEK의 공개 이름으로, 값이 바뀌면 API 서버가 키 순환으로 보고 기존 데이터를 다음 쓰기 때 다시 암호화한다.",
+   "parent": "ops.k8s.kms-v2-encryption",
+   "aliases": [
+    "KMS key_id",
+    "KMS v2 key_id",
+    "Kubernetes KEK 순환"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "ops"
+  },
+  {
+   "id": "ops.k8s.enforce-node-allocatable",
+   "title": "노드 할당 가능량과 예약 강제(enforceNodeAllocatable)",
+   "en": "Node Allocatable and Reservation Enforcement",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "Kubernetes",
+   "summary": "용량에서 kubeReserved·systemReserved·축출 임계값을 뺀 할당 가능량을 kubelet이 cgroup으로 강제하는 범위로, system-reserved까지 강제하면 핵심 데몬이 죽을 수 있다.",
+   "related": [
+    "ops.k8s.node-pressure-eviction",
+    "ops.k8s.memory-manager"
+   ],
+   "aliases": [
+    "enforceNodeAllocatable",
+    "Node Allocatable",
+    "노드 할당 가능량",
+    "kubeReserved",
+    "systemReserved"
+   ],
+   "refs": [
+    "https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/"
    ],
    "domain": "ops"
   },
@@ -167881,6 +168654,85 @@
    "domain": "ml"
   },
   {
+   "id": "ml.nn.forward-reverse-mode-autodiff",
+   "title": "순방향·역방향 자동 미분의 손익: jacfwd와 jacrev",
+   "en": "Forward- vs Reverse-Mode Automatic Differentiation: jacfwd and jacrev",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "야코비안을 열 단위로 채우는 순방향 모드와 행 단위로 채우는 역방향 모드가 입력·출력 차원과 메모리에 따라 비용이 어떻게 갈리는지 다룬다.",
+   "objectives": [
+    "순방향 모드가 JVP로 야코비안을 열 단위로, 역방향 모드가 VJP로 행 단위로 채우는 원리를 설명할 수 있다",
+    "입력과 출력 차원을 보고 jacfwd와 jacrev 중 빠른 쪽을 고르고, 스칼라 손실의 기울기에 역방향 모드를 쓰는 이유를 설명할 수 있다",
+    "역방향 모드는 중간값을 저장해 메모리가 계산 깊이에 비례하고 순방향 모드는 그렇지 않다는 손익을 분석할 수 있다",
+    "헤시안을 jacfwd(jacrev(f))로 구하는 이유와 헤시안 전체 대신 헤시안-벡터 곱으로 메모리를 아끼는 방법을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.training.backprop",
+    "ml.nn.autograd-internals"
+   ],
+   "related": [
+    "ml.nn.autograd",
+    "ml.nn.gradcheck-internals"
+   ],
+   "aliases": [
+    "순방향 모드 자동 미분",
+    "forward-mode AD",
+    "역방향 모드 자동 미분",
+    "reverse-mode AD",
+    "jacfwd",
+    "jacrev"
+   ],
+   "refs": [
+    "https://docs.pytorch.org/tutorials/intermediate/jacobians_hessians.html#reverse-mode-jacobian-jacrev-vs-forward-mode-jacobian-jacfwd",
+    "https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html#jacobians-and-hessians-using-jacfwd-and-jacrev",
+    "https://docs.pytorch.org/docs/stable/func.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.supervised.hpo-sampler-tradeoffs",
+   "title": "하이퍼파라미터 최적화 샘플러의 손익: TPE·GP·CMA-ES",
+   "en": "Hyperparameter Optimization Samplers: TPE, GP, and CMA-ES Trade-offs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 2,
+   "group": "AI 기초",
+   "summary": "지난 시도 결과로 다음 후보를 고르는 TPE·가우시안 프로세스·CMA-ES 샘플러가 시도 수, 매개변수 종류, 시도당 계산 비용에서 어떻게 다른지 다룬다.",
+   "objectives": [
+    "TPE가 좋은 시도와 나머지 시도의 밀도 비로 후보를 고르는 원리와 처음 몇 번의 시도를 무작위로 뽑는 이유를 설명할 수 있다",
+    "시도당 계산 비용이 GP는 끝난 시도 수의 세제곱, CMA-ES는 탐색 차원의 세제곱으로 늘어나는 점을 근거로 예산에 맞는 샘플러를 고를 수 있다",
+    "범주형 매개변수·조건부 탐색 공간·다목적 최적화 여부에 따라 쓸 수 없거나 비효율적인 샘플러를 가려낼 수 있다",
+    "병렬 실행에서 진행 중인 시도를 반영하지 않으면 비슷한 후보가 겹쳐 뽑히는 문제와 constant liar의 역할을 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.supervised.hyperparameter-search"
+   ],
+   "related": [
+    "ml.supervised.successive-halving-search",
+    "ml.supervised.randomized-search",
+    "ml.supervised.gaussian-process-internals"
+   ],
+   "aliases": [
+    "Optuna 샘플러",
+    "Optuna sampler",
+    "베이즈 최적화",
+    "Bayesian optimization",
+    "GPSampler",
+    "CmaEsSampler"
+   ],
+   "refs": [
+    "https://optuna.readthedocs.io/en/stable/reference/samplers/index.html",
+    "https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.TPESampler.html",
+    "https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.GPSampler.html",
+    "https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.CmaEsSampler.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "ml"
+  },
+  {
    "id": "ml.training.backprop",
    "title": "역전파와 경사 하강법",
    "en": "Backpropagation and Gradient Descent",
@@ -168927,6 +169779,81 @@
    "domain": "ml"
   },
   {
+   "id": "ml.supervised.robust-regression-tradeoffs",
+   "title": "강건 회귀의 손익: RANSAC·Theil-Sen·Huber",
+   "en": "Robust Regression Trade-offs: RANSAC, Theil-Sen, and Huber",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "이상치가 섞인 회귀에서 부분집합으로 맞추는 RANSAC·Theil-Sen과 손실로 영향을 줄이는 Huber가 속도와 강건성을 어떻게 맞바꾸는지 다룬다.",
+   "objectives": [
+    "이상치가 y 방향인지 X 방향인지, 비율과 크기가 어떤지에 따라 RANSAC·Theil-Sen·HuberRegressor 중 알맞은 것을 근거를 들어 고를 수 있다",
+    "RANSAC이 무작위 부분집합 반복 횟수와 잔차 기준으로 성공 확률과 계산량을 맞바꾸는 방식을 설명할 수 있다",
+    "Theil-Sen의 계산량이 표본·부분표본 조합 수로 늘고 특성 차원이 커지면 강건성을 잃는 이유를 분석할 수 있다",
+    "HuberRegressor가 이상치를 버리지 않고 선형 손실로 덜 반영하며 척도를 함께 추정해 입력 크기 조정에 흔들리지 않는 점을 설명할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.supervised.linear-regression"
+   ],
+   "related": [
+    "ml.data.outlier",
+    "ml.data.scaler-choice-outliers",
+    "ml.eval.pinball-loss"
+   ],
+   "aliases": [
+    "강건 회귀",
+    "robust regression",
+    "RANSACRegressor",
+    "TheilSenRegressor",
+    "HuberRegressor",
+    "로버스트 회귀"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/linear_model.html#robustness-regression-outliers-and-modeling-errors",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.TheilSenRegressor.html",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.HuberRegressor.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.data.iterative-imputer-internals",
+   "title": "다변량 결측 대체 내부: IterativeImputer의 손익",
+   "en": "Multivariate Imputation Internals: IterativeImputer Trade-offs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "결측이 있는 특성을 하나씩 나머지 특성으로 회귀해 채우기를 여러 바퀴 되풀이하는 다변량 대체의 동작과 계산 비용·수렴의 손익을 다룬다.",
+   "objectives": [
+    "초기 대체 뒤 특성별 회귀를 라운드 로빈으로 되풀이하는 과정과 대체 순서가 결과에 주는 영향을 설명할 수 있다",
+    "특성 수가 늘면 급격히 커지는 계산 비용을 n_nearest_features·skip_complete·tol로 줄일 때의 손익을 판단할 수 있다",
+    "반복이 고정점으로 수렴한다는 보장이 없으므로 예측 목적이면 적은 반복과 결측 표시를, 데이터 복원 목적이면 더 많은 반복을 고르는 이유를 설명할 수 있다",
+    "단순 대체·최근접 이웃 대체·결측값을 직접 다루는 트리 모델과 견줘 다변량 대체가 값어치 있는 상황을 판단할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.data.missing-values"
+   ],
+   "related": [
+    "ml.data.imputation",
+    "ml.data.missing-indicator"
+   ],
+   "aliases": [
+    "IterativeImputer",
+    "다변량 결측 대체",
+    "multivariate imputation",
+    "반복 결측 대체",
+    "missForest"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/impute.html#multivariate-feature-imputation",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.impute.IterativeImputer.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "ml"
+  },
+  {
    "id": "ml.nn.activation-checkpointing",
    "title": "활성화 체크포인팅(torch.utils.checkpoint)",
    "en": "Activation Checkpointing",
@@ -169127,6 +170054,53 @@
    "refs": [
     "https://docs.pytorch.org/docs/2.15/distributed.pipelining.html"
    ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.nn.jvp-vjp",
+   "title": "JVP와 VJP(야코비안-벡터 곱과 벡터-야코비안 곱)",
+   "en": "Jacobian-Vector and Vector-Jacobian Products",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "딥러닝",
+   "summary": "야코비안에 벡터를 오른쪽에서 곱하는 JVP는 순방향 모드, 왼쪽에서 곱하는 VJP는 역방향 모드 자동 미분의 기본 연산이다.",
+   "parent": "ml.nn.forward-reverse-mode-autodiff",
+   "aliases": [
+    "JVP",
+    "VJP",
+    "야코비안-벡터 곱",
+    "벡터-야코비안 곱",
+    "torch.func.jvp",
+    "torch.func.vjp"
+   ],
+   "refs": [
+    "https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html#jacobian-vector-products-jvps-aka-forward-mode-autodiff",
+    "https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html#vector-jacobian-products-vjps-aka-reverse-mode-autodiff",
+    "https://docs.pytorch.org/docs/stable/generated/torch.func.jvp.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.supervised.tpe",
+   "title": "TPE(트리 구조 파젠 추정기)",
+   "en": "Tree-structured Parzen Estimator",
+   "kind": "term",
+   "level": 5,
+   "importance": 2,
+   "group": "AI 기초",
+   "summary": "좋은 결과를 낸 시도와 나머지 시도로 각각 파젠 밀도를 세우고 두 밀도의 비가 큰 값을 다음 후보로 고르는 베이즈 최적화 방법이다.",
+   "parent": "ml.supervised.hpo-sampler-tradeoffs",
+   "aliases": [
+    "TPESampler",
+    "TPE 샘플러",
+    "TPE 알고리즘"
+   ],
+   "refs": [
+    "https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.TPESampler.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
    "domain": "ml"
   },
   {
@@ -170332,6 +171306,70 @@
    ],
    "refs": [
     "https://scikit-learn.org/stable/modules/covariance.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.nn.hessian-vector-product",
+   "title": "헤시안-벡터 곱(HVP)",
+   "en": "Hessian-Vector Product",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "딥러닝",
+   "summary": "헤시안 행렬을 통째로 만들지 않고 기울기 함수에 JVP나 VJP를 한 번 더 적용해 헤시안과 벡터의 곱만 구하는 계산이다.",
+   "parent": "ml.nn.forward-reverse-mode-autodiff",
+   "aliases": [
+    "HVP",
+    "hessian-vector product",
+    "헤시안 벡터 곱",
+    "forward-over-reverse"
+   ],
+   "refs": [
+    "https://docs.pytorch.org/tutorials/intermediate/jacobians_hessians.html#computing-hessian-vector-products",
+    "https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html#hessian-vector-products-using-both-forward-and-reverse-mode"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.supervised.breakdown-point",
+   "title": "붕괴점(breakdown point)",
+   "en": "Breakdown Point",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "추정 결과가 정상 데이터를 벗어나기 시작하기 전까지 견딜 수 있는 이상치의 최대 비율로, 강건 추정기가 얼마나 튼튼한지 재는 기준이다.",
+   "parent": "ml.supervised.robust-regression-tradeoffs",
+   "aliases": [
+    "breakdown point",
+    "파괴점",
+    "붕괴 비율"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/linear_model.html#different-scenario-and-useful-concepts",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.TheilSenRegressor.html"
+   ],
+   "domain": "ml"
+  },
+  {
+   "id": "ml.data.multiple-imputation",
+   "title": "다중 대체(multiple imputation)",
+   "en": "Multiple Imputation",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "AI 기초",
+   "summary": "결측값을 무작위성을 넣어 여러 번 채운 데이터셋마다 분석한 뒤 결과를 합쳐 결측에서 오는 불확실성까지 반영하는 방법이다.",
+   "parent": "ml.data.iterative-imputer-internals",
+   "aliases": [
+    "MICE",
+    "sample_posterior",
+    "다중 결측 대체",
+    "연쇄 방정식 다중 대체"
+   ],
+   "refs": [
+    "https://scikit-learn.org/stable/modules/impute.html#multiple-vs-single-imputation"
    ],
    "domain": "ml"
   },
@@ -184669,6 +185707,153 @@
    "domain": "mlops"
   },
   {
+   "id": "mlops.guardrail.nemo-guardrails-latency-internals",
+   "title": "NeMo Guardrails 처리 단계와 지연 손익",
+   "en": "NeMo Guardrails Processing Stages and Latency Trade-offs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "한 턴이 의도 생성·다음 단계 결정·봇 메시지 생성마다 LLM을 부르는 구조와, 병렬 레일·추측 생성·캐시로 지연을 줄일 때의 대가를 분석한다.",
+   "objectives": [
+    "사용자 메시지가 정형 형태 생성·다음 단계 결정·봇 메시지 생성을 거치며 단계마다 벡터 검색으로 예시를 골라 LLM을 부르는 흐름을 근거로 한 턴의 호출 수와 지연을 추정할 수 있다",
+    "single_call(실패하면 다중 호출로 되돌아감)과 embeddings_only(LLM 없이 임베딩만으로 의도 맞추기)가 대화 레일의 LLM 호출 수와 지연을 어떻게 바꾸는지 설명하고 켤지 판단할 수 있다",
+    "입력·출력 레일 병렬 실행과 추측 생성이 감추는 지연과 늘리는 비용(버려지는 토큰, 입력을 바꾸는 레일과의 경쟁 상태)을 비교해 켤지 판단할 수 있다",
+    "가드 모델 메모리 캐시의 정확 일치 키·LFU 축출과 노드마다 캐시가 나뉘는 문제가 적중률에 주는 영향을 분석할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.guardrail.nemo-guardrails-first-rail",
+    "mlops.guardrail.output-rail-streaming"
+   ],
+   "related": [
+    "mlops.guardrail.gateway-guardrails"
+   ],
+   "aliases": [
+    "NeMo Guardrails 내부 동작",
+    "NeMo Guardrails 지연",
+    "NeMo guardrails latency",
+    "Colang 처리 과정",
+    "NeMo 병렬 레일"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/nemo/guardrails/latest/reference/colang-architecture-guide",
+    "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/yaml-schema/guardrails-configuration",
+    "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/caching/model-memory-cache",
+    "https://docs.nvidia.com/nemo/guardrails/configure-guardrails/configuration-reference"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.open-inference-protocol",
+   "title": "Open Inference Protocol과 텐서 전송 방식의 손익",
+   "en": "Open Inference Protocol and Tensor Transfer Trade-offs",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "여러 모델 서버가 함께 쓰는 V2 추론 규약의 텐서 표현과 상태 엔드포인트를 V1과 비교하고, JSON·바이너리·gRPC 전송의 비용을 따진다.",
+   "objectives": [
+    "V1의 instances·predictions JSON과 V2의 이름·shape·datatype을 가진 텐서 표현을 비교해 다중 입력·가변 형상 모델에서 V2가 주는 이점을 설명할 수 있다",
+    "V2의 서버·모델 준비 상태와 메타데이터 엔드포인트를 프로브와 클라이언트 검증에 쓰는 방법과 V1의 explain을 잃는 손실을 판단할 수 있다",
+    "JSON 숫자 배열, 바이너리 텐서 확장, gRPC protobuf, 공유 메모리 가운데 페이로드 크기와 직렬화 비용에 맞는 전송 방식을 고를 수 있다",
+    "JSON 머리 길이와 텐서별 binary_data_size, BYTES 원소의 4바이트 길이 접두 규칙을 근거로 잘못 만든 바이너리 요청의 오류 원인을 찾을 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.serve.kserve-first-inference-service"
+   ],
+   "related": [
+    "mlops.serve.kserve-v1-predict-protocol",
+    "mlops.serve.triton-shared-memory"
+   ],
+   "aliases": [
+    "V2 추론 프로토콜",
+    "KServe V2 protocol",
+    "OIP 추론 프로토콜",
+    "v2 infer 엔드포인트"
+   ],
+   "refs": [
+    "https://kserve.github.io/website/docs/concepts/architecture/data-plane/v2-protocol",
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/protocol/extension_binary_data.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.prompt.optimizer-internals",
+   "title": "프롬프트 최적화기 내부 비교: GEPA와 메타프롬프팅",
+   "en": "Prompt Optimizer Internals: GEPA vs Metaprompting",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "실패 사례를 되짚으며 후보를 진화시키는 GEPA와 한 번에 프롬프트를 재구성하는 메타프롬프팅을 데이터 요구·호출 비용·탐색 방식으로 비교한다.",
+   "objectives": [
+    "GEPA가 훈련 미니배치의 실행 기록과 글 피드백을 반성 모델에 보여 지시문을 고치고, 나아진 후보만 검증 세트로 평가하는 순환을 단계별로 설명할 수 있다",
+    "예시별 최고 후보를 남기는 파레토 선택이 평균 1등만 고치는 탐색보다 국소 최적에 덜 갇히는 이유와 그 대가를 설명할 수 있다",
+    "메타프롬프팅의 제로샷·퓨샷 방식과 GEPA를 필요한 학습 데이터, 속도, 반성 모델 비용으로 비교해 상황에 맞는 최적화기를 고를 수 있다",
+    "점수만 돌려주는 지표와 이유를 함께 돌려주는 피드백 지표가 최적화 신호에 주는 차이를 근거로 스코어러를 설계할 수 있다"
+   ],
+   "prerequisites": [
+    "mlops.prompt.optimize-prompts"
+   ],
+   "related": [
+    "mlops.prompt.gepa-optimizer",
+    "mlops.eval.mlflow-judge-align"
+   ],
+   "aliases": [
+    "MetaPromptOptimizer",
+    "MLflow 메타프롬프팅",
+    "GEPA 내부",
+    "반성적 프롬프트 진화",
+    "reflective prompt evolution"
+   ],
+   "refs": [
+    "https://mlflow.org/docs/latest/genai/prompt-registry/optimize-prompts/",
+    "https://dspy.ai/current/api/optimizers/GEPA/overview/"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.finetune.nccl-hang-diagnosis",
+   "title": "분산 학습 멈춤 진단: NCCL 워치독과 Flight Recorder",
+   "en": "Diagnosing Distributed Training Hangs: NCCL Watchdog and Flight Recorder",
+   "kind": "topic",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "집합 통신이 멈춘 분산 학습에서 워치독의 시간 초과 처리와 랭크별 Flight Recorder 기록으로 어느 랭크가 어디서 어긋났는지 찾는 방법과 비용을 다룬다.",
+   "objectives": [
+    "집합 통신이 시간 제한을 넘을 때 워치독이 오류를 보고 설정값에 따라 통신기 중단과 프로세스 종료를 고르는 흐름과 각 방식의 손익을 설명할 수 있다",
+    "Flight Recorder 링 버퍼가 랭크마다 남기는 기록(프로세스 그룹·순번·연산·상태·스택)과 시간 초과 시 덤프 설정을 근거로 멈춘 작업의 증거를 남길 수 있다",
+    "모든 랭크의 덤프를 분석 도구로 모아 어느 랭크가 어느 집합 연산에 들어오지 않았는지 찾아 멈춤 원인을 좁힐 수 있다",
+    "버퍼 크기·타이밍 기록·C++ 스택 수집이 늘리는 메모리·CPU 비용과 하트비트 감시가 막는 자원 낭비를 비교해 운영 설정을 정할 수 있다"
+   ],
+   "prerequisites": [
+    "ml.nn.distributed-data-parallel"
+   ],
+   "related": [
+    "mlops.finetune.distributed-checkpoint"
+   ],
+   "aliases": [
+    "PyTorch Flight Recorder",
+    "NCCL 타임아웃",
+    "NCCL timeout",
+    "NCCL watchdog",
+    "분산 학습 멈춤",
+    "fr_trace"
+   ],
+   "refs": [
+    "https://docs.pytorch.org/tutorials/unstable/flight_recorder_tutorial.html",
+    "https://docs.pytorch.org/docs/stable/torch_nccl_environment_variables.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "mlops"
+  },
+  {
    "id": "mlops.guardrail.torch-load-weights-only",
    "title": "torch.load weights_only(제한된 언피클링)",
    "en": "torch.load weights_only",
@@ -186073,6 +187258,118 @@
    ],
    "volatile": true,
    "checked_at": "2026-12-16",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.guardrail.nemo-canonical-form",
+   "title": "정형 사용자 메시지(canonical form)",
+   "en": "Canonical Form (NeMo Guardrails User Intent)",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "사용자의 자유로운 문장을 짧은 의도 표현으로 바꾼 것으로, NeMo Guardrails가 비슷한 예시를 벡터 검색해 LLM에게 만들게 하고 대화 흐름을 고르는 데 쓴다.",
+   "parent": "mlops.guardrail.nemo-guardrails-latency-internals",
+   "related": [
+    "mlops.guardrail.nemo-rail-types"
+   ],
+   "aliases": [
+    "NeMo 정형 형태",
+    "canonical user message",
+    "generate_user_intent",
+    "NeMo 사용자 의도 생성"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/nemo/guardrails/latest/reference/colang-architecture-guide"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.guardrail.nemo-speculative-generation",
+   "title": "추측 생성(speculative_generation)",
+   "en": "Speculative Generation (NeMo Guardrails Input Rails)",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "입력 레일 검사와 본 LLM 호출을 동시에 시작해 검사 지연을 감추되, 위험 요청이면 이미 만든 토큰을 버리는 NeMo Guardrails의 실험 기능이다.",
+   "parent": "mlops.guardrail.nemo-guardrails-latency-internals",
+   "related": [
+    "mlops.serve.vllm-speculative-decoding"
+   ],
+   "aliases": [
+    "가드레일 추측 생성",
+    "NeMo speculative_generation",
+    "IORails speculative generation"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/yaml-schema/guardrails-configuration"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.serve.binary-tensor-extension",
+   "title": "바이너리 텐서 확장(binary_tensor_data)",
+   "en": "Binary Tensor Data Extension",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "추론 요청·응답 본문에서 JSON 머리 뒤에 텐서를 원시 바이트로 붙이고 Inference-Header-Content-Length로 경계를 알리는 Triton·V2 프로토콜 확장이다.",
+   "parent": "mlops.serve.open-inference-protocol",
+   "aliases": [
+    "Inference-Header-Content-Length",
+    "binary_data_size",
+    "바이너리 텐서 전송",
+    "binary tensor data"
+   ],
+   "refs": [
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/protocol/extension_binary_data.html"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.prompt.gepa-pareto-selection",
+   "title": "GEPA 파레토 후보 선택",
+   "en": "GEPA Pareto-based Candidate Selection",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "평가 예시 하나에서라도 최고 점수를 낸 후보들을 남겨 두고 그 안에서 다음에 고칠 후보를 뽑아, 서로 다른 강점을 가진 프롬프트를 지키는 GEPA의 선택 방식이다.",
+   "parent": "mlops.prompt.optimizer-internals",
+   "aliases": [
+    "GEPA 파레토 프런티어",
+    "Pareto candidate selection",
+    "파레토 기반 후보 선택"
+   ],
+   "refs": [
+    "https://dspy.ai/current/api/optimizers/GEPA/overview/"
+   ],
+   "domain": "mlops"
+  },
+  {
+   "id": "mlops.finetune.nccl-async-error-handling",
+   "title": "NCCL 비동기 오류 처리(ASYNC_ERROR_HANDLING)",
+   "en": "TORCH_NCCL_ASYNC_ERROR_HANDLING",
+   "kind": "term",
+   "level": 5,
+   "importance": 3,
+   "group": "LLM 운영",
+   "summary": "NCCL 워치독이 통신 오류나 시간 초과를 봤을 때 통신기만 중단할지 프로세스까지 내릴지를 0~3 값으로 정하는 PyTorch 환경 변수다.",
+   "parent": "mlops.finetune.nccl-hang-diagnosis",
+   "aliases": [
+    "TORCH_NCCL_ASYNC_ERROR_HANDLING",
+    "NCCL 오류 처리 방식",
+    "NCCL async error handling"
+   ],
+   "refs": [
+    "https://docs.pytorch.org/docs/stable/torch_nccl_environment_variables.html"
+   ],
+   "volatile": true,
+   "checked_at": "2026-12-18",
    "domain": "mlops"
   }
  ]
