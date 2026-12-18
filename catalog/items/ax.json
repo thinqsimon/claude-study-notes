@@ -13637,6 +13637,82 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "ax.security.agentic-supply-chain",
+    "title": "에이전트 공급망: 실행 중 불러오는 구성 요소의 신뢰",
+    "en": "Agentic Supply Chain Vulnerabilities",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "에이전트가 실행 중에 불러오는 도구 서술자·프롬프트 템플릿·외부 에이전트·레지스트리가 바뀌거나 위장될 때의 위험과, 고정·서명·긴급 차단의 손익을 따진다.",
+    "objectives": [
+      "설치 때 정해지는 정적 의존성과 실행 중에 합쳐지는 도구·프롬프트·에이전트 카드의 차이를 근거로 매니페스트 검사만으로 부족한 이유를 설명할 수 있다",
+      "원격 프롬프트 템플릿 오염·도구 서술자 인젝션·이름 위장·레지스트리 변조·지식 플러그인 오염이 각각 어느 신뢰 지점을 노리는지 분석할 수 있다",
+      "콘텐츠 해시 고정·서명 검증·단계적 배포가 주는 무결성과 그 대가인 갱신 지연·운영 부담을 비교해 구성 요소별 정책을 고를 수 있다",
+      "실행 중 서명·해시 재검증과 공급망 킬 스위치를 설계해 오염된 구성 요소를 모든 배포에서 끊어 낼 수 있다"
+    ],
+    "prerequisites": [
+      "ax.security.third-party-mcp-risks",
+      "ax.security.model-supply-chain"
+    ],
+    "related": [
+      "ax.security.tool-name-impersonation",
+      "ax.security.mcp-rug-pull",
+      "rag.agent.a2a-trust-model"
+    ],
+    "aliases": [
+      "에이전트 공급망",
+      "agentic supply chain",
+      "ASI04",
+      "런타임 공급망",
+      "live supply chain"
+    ],
+    "refs": [
+      "https://genai.owasp.org/agentic-applications-2026/asi04-agentic-supply-chain-vulnerabilities/",
+      "https://genai.owasp.org/llmrisk/llm032025-supply-chain/"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "ax.security.instruction-authority-models",
+    "title": "모델의 지시 권한 체계 비교: 지시 계층과 주체 위계",
+    "en": "Instruction Authority Models: Chain of Command and Principal Hierarchy",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "모델이 플랫폼·개발자(운영자)·사용자 지시와 도구 결과·문서 속 지시를 어떤 권한 순서로 다루는지 두 회사의 명세로 비교하고, 권한 위임이 인젝션 위험과 닿는 지점을 분석한다.",
+    "objectives": [
+      "OpenAI 모델 명세의 루트·시스템·개발자·사용자·지침 단계와 Claude 헌법의 Anthropic·운영자·사용자 위계를 비교해 엄격한 계층인지, 위에서도 못 바꾸는 사용자 몫이 있는지 차이를 설명할 수 있다",
+      "도구 결과·첨부 파일·인용문·다른 에이전트의 메시지 속 지시가 기본적으로 권한 없는 정보로 다뤄진다는 규칙을 근거로 신뢰할 수 없는 입력을 넣는 프롬프트 구조를 설계할 수 있다",
+      "사용자가 프로젝트 파일 같은 도구 결과에 권한을 암묵적으로 넘길 때 출처 신뢰도·사용자 인지·부작용 크기에 따라 무시·실행·먼저 묻기가 갈리는 판단을 분석할 수 있다",
+      "운영자가 사용자 권한을 넓히거나 좁히는 층과, 오케스트레이터가 하위 에이전트의 운영자 역할을 하되 그 결과는 입력으로만 받는 구조가 다중 에이전트 신뢰에 주는 의미를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.security.prompt-injection-defense-tradeoffs",
+      "llm.api.message-roles"
+    ],
+    "related": [
+      "ax.coding.inter-agent-message-trust",
+      "llm.api.system-prompt",
+      "ax.security.agent-goal-hijack"
+    ],
+    "aliases": [
+      "chain of command",
+      "지시 계층",
+      "instruction hierarchy",
+      "principal hierarchy",
+      "주체 위계"
+    ],
+    "refs": [
+      "https://model-spec.openai.com/2026-10-29.html#chain_of_command",
+      "https://www.anthropic.com/constitution"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
     "id": "ax.security.evasion-defense-tradeoffs",
     "title": "회피 공격 방어의 손익: 적대적 학습·무작위 평활화·형식 검증",
     "en": "Trade-offs of Evasion Attack Mitigations",
@@ -14171,6 +14247,112 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "ax.security.web-scale-data-poisoning",
+    "title": "웹 규모 학습 데이터의 공급망 오염과 무결성 검증",
+    "en": "Web-Scale Training Data Supply Chain Poisoning",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "만료 도메인 매입이나 스냅숏 직전 편집처럼 싼 방법으로 웹 규모 데이터셋을 오염시키는 경로와, 해시 검증·스냅숏 조정·합의 기반 신뢰·제공자 인증의 한계를 비교한다.",
+    "objectives": [
+      "URL 목록으로 배포되는 큐레이션 데이터셋과 정해진 때에 스냅숏을 내는 크라우드소싱 데이터가 각각 어느 시점에 오염되는지 분석할 수 있다",
+      "원시 데이터 해시 첨부와 내려받기 때의 해시 대조가 막는 것과, 큐레이터가 없는 웹 크롤링 데이터에는 해시를 붙일 원본이 없어 쓸 수 없는 이유를 설명할 수 있다",
+      "여러 사이트에 같은 자료가 나타날 때만 믿는 합의 기반 방식과 데이터·모델 제공자 인증 요구의 비용과 효과를 비교해 수집 정책을 정할 수 있다",
+      "성능 변화가 점진적인지 갑작스러운지를 근거로 데이터 드리프트와 오염 공격을 구분해 대응할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.security.model-supply-chain",
+      "ax.security.poisoning-defense-tradeoffs"
+    ],
+    "related": [
+      "ax.security.data-poisoning",
+      "mlops.observe.data-drift"
+    ],
+    "aliases": [
+      "웹 데이터 오염",
+      "web-scale data poisoning",
+      "학습 데이터 공급망"
+    ],
+    "refs": [
+      "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-142a",
+      "https://www.ic3.gov/CSA/2025/250522.pdf"
+    ]
+  },
+  {
+    "id": "ax.governance.high-risk-data-governance",
+    "title": "고위험 AI 데이터 거버넌스와 편향 탐지(EU AI법 제10조)",
+    "en": "Data Governance for High-Risk AI and Bias Detection (EU AI Act Article 10)",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "고위험 AI의 학습·검증·시험 데이터에 요구되는 관리 관행과 품질 기준, 편향을 찾으려 민감한 개인정보를 예외로 쓸 때 공정성과 프라이버시를 맞바꾸는 조건이다.",
+    "objectives": [
+      "설계 선택·수집 출처·전처리·가정·편향 검토·데이터 공백 같은 데이터 관리 관행을 고위험 AI 개발 기록으로 정리할 수 있다",
+      "대표성·오류·완전성·통계적 특성 요구를 사용 지역과 맥락에 비추어 판단하고, 출력이 다음 입력이 되는 구조에서 편향이 커지는 지점을 분석할 수 있다",
+      "합성·익명 데이터로 편향을 찾을 수 없을 때만 민감 정보를 쓰게 하는 필요성 요건과 가명처리·접근 통제·이전 금지·삭제 조건이 주는 보호와 편향 탐지 효과의 손익을 판단할 수 있다",
+      "디지털 옴니버스 개정으로 민감 정보 처리 조항이 제4a조로 옮겨지고 고위험이 아닌 시스템까지 넓어진 범위를 근거로 적용 여부를 가릴 수 있다"
+    ],
+    "prerequisites": [
+      "ax.governance.harmful-bias-measurement",
+      "ax.governance.ai-act-risk-levels"
+    ],
+    "related": [
+      "ax.governance.proxy-feature",
+      "ax.governance.high-risk-deployer-duties",
+      "ax.governance.synthetic-data-privacy"
+    ],
+    "aliases": [
+      "AI Act Article 10",
+      "EU AI법 제10조",
+      "고위험 AI 데이터 품질",
+      "학습 데이터 거버넌스",
+      "AI Act data governance"
+    ],
+    "refs": [
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-10",
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4a"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "ax.security.automated-reasoning-checks",
+    "title": "자동 추론 검사: 형식 논리로 LLM 답을 검증하는 구조와 한계",
+    "en": "Automated Reasoning Checks for LLM Responses",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "규정 문서를 변수와 if-then 규칙으로 바꾸고 LLM 답을 논리식으로 번역해 SMT 솔버로 대조하는 검증층으로, 번역 단계의 오류와 정책 범위 밖 내용이 한계다.",
+    "objectives": [
+      "여러 모델이 자연어를 논리식으로 번역하는 단계와 SMT 솔버가 규칙과 대조하는 단계를 나눠, 결과가 틀렸을 때 어느 단계의 문제인지 가릴 수 있다",
+      "VALID·INVALID·SATISFIABLE·IMPOSSIBLE·TRANSLATION_AMBIGUOUS 판정마다 응답을 내보낼지, 고쳐 쓸지, 사용자에게 되물을지 정할 수 있다",
+      "VALID가 정책 변수로 번역된 주장만 보증하고 번역되지 않은 주장·인코딩된 글·주제 밖 내용은 보지 않는다는 점을 근거로 내용 필터·주제 정책과의 조합을 설계할 수 있다",
+      "변수 설명의 질·규칙 복잡도·추가 지연·요청당 비용을 따져 형식 검증을 적용할 응답 범위를 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "ax.security.misinformation-safeguards"
+    ],
+    "related": [
+      "mlops.guardrail.input-output-guardrails",
+      "rag.basics.groundedness"
+    ],
+    "aliases": [
+      "Automated Reasoning checks",
+      "Bedrock 자동 추론",
+      "Automated Reasoning policy",
+      "형식 논리 LLM 검증"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
     "id": "ax.security.model-provenance",
     "title": "모델 출처 검증",
     "en": "Model Provenance",
@@ -14648,6 +14830,27 @@
     "refs": [
       "https://www.nist.gov/publications/four-principles-explainable-artificial-intelligence"
     ]
+  },
+  {
+    "id": "ax.security.implicit-authority-delegation",
+    "title": "암묵적 권한 위임(implicit delegation)",
+    "en": "Implicit Authority Delegation",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "AI 보안과 윤리",
+    "summary": "사용자가 프로젝트 파일 같은 도구 결과에 지시 권한을 말없이 넘기는 것으로, 모델은 출처 신뢰도·사용자 인지·부작용 크기를 따져 그 지시를 따를지 정한다.",
+    "parent": "ax.security.instruction-authority-models",
+    "aliases": [
+      "도구 결과 권한 위임",
+      "프로젝트 파일 지시 위임",
+      "delegated instruction authority"
+    ],
+    "refs": [
+      "https://model-spec.openai.com/2026-10-29.html#ignore_untrusted_data"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
   },
   {
     "id": "ax.security.ai-bom",
@@ -15532,5 +15735,129 @@
     ],
     "volatile": true,
     "checked_at": "2026-12-16"
+  },
+  {
+    "id": "ax.security.supply-chain-kill-switch",
+    "title": "공급망 킬 스위치(supply chain kill switch)",
+    "en": "Supply Chain Kill Switch",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "오염이 확인된 도구·프롬프트·에이전트 연결을 모든 배포에서 한꺼번에 끊어 내는 긴급 철회 장치다.",
+    "parent": "ax.security.agentic-supply-chain",
+    "related": [
+      "ax.governance.ai-stop-button"
+    ],
+    "aliases": [
+      "공급망 긴급 차단",
+      "도구 긴급 철회",
+      "에이전트 연결 긴급 차단"
+    ],
+    "refs": [
+      "https://genai.owasp.org/agentic-applications-2026/asi04-agentic-supply-chain-vulnerabilities/"
+    ]
+  },
+  {
+    "id": "ax.security.split-view-poisoning",
+    "title": "분할 보기 오염(split-view poisoning)",
+    "en": "Split-View Poisoning",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "URL만 담은 데이터셋이 가리키는 만료 도메인을 사들여 내용을 바꿔치기하는 오염으로, 원시 데이터 해시를 붙이고 내려받을 때 대조해 막는다.",
+    "parent": "ax.security.web-scale-data-poisoning",
+    "aliases": [
+      "분할 뷰 오염",
+      "만료 도메인 오염",
+      "expired domain poisoning"
+    ],
+    "refs": [
+      "https://www.ic3.gov/CSA/2025/250522.pdf"
+    ]
+  },
+  {
+    "id": "ax.security.frontrunning-poisoning",
+    "title": "선행 오염(frontrunning poisoning)",
+    "en": "Frontrunning Poisoning",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "정해진 때에 스냅숏을 내는 크라우드소싱 자료를 스냅숏 직전에 고쳐, 되돌려지기 전에 배포 데이터셋에 실리게 하는 오염이다.",
+    "parent": "ax.security.web-scale-data-poisoning",
+    "aliases": [
+      "프런트러닝 오염",
+      "스냅숏 직전 편집 공격",
+      "위키 스냅숏 오염"
+    ],
+    "refs": [
+      "https://www.ic3.gov/CSA/2025/250522.pdf"
+    ]
+  },
+  {
+    "id": "ax.governance.bias-detection-sensitive-data",
+    "title": "편향 탐지용 특수 범주 개인정보 처리(EU AI법 제4a조)",
+    "en": "Processing Special Categories of Personal Data for Bias Detection",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "AI의 편향을 찾고 고치는 데 꼭 필요할 때만 민감한 개인정보를 쓰게 하는 예외로, 대체 데이터 불가·가명처리·이전 금지·교정 후 삭제·필요성 기록을 모두 요구한다.",
+    "parent": "ax.governance.high-risk-data-governance",
+    "aliases": [
+      "AI Act Article 4a",
+      "AI법 제4a조",
+      "편향 탐지 민감정보 처리",
+      "bias detection special category data"
+    ],
+    "refs": [
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4a"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "ax.security.translation-confidence-threshold",
+    "title": "자동 추론 번역 신뢰도 임계값",
+    "en": "Automated Reasoning Confidence Threshold",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "여러 번역 모델이 같은 논리식을 낸 비율이 이 값에 못 미치면 판정 대신 번역 모호 결과를 내게 하는 기준으로, 높일수록 판정은 정확해지고 모호 결과는 늘어난다.",
+    "parent": "ax.security.automated-reasoning-checks",
+    "aliases": [
+      "Automated Reasoning confidence threshold",
+      "번역 합의 임계값",
+      "TRANSLATION_AMBIGUOUS 임계값"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
+  },
+  {
+    "id": "ax.security.satisfiable-finding",
+    "title": "충족 가능 판정(SATISFIABLE)",
+    "en": "SATISFIABLE Finding",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "AI 보안과 윤리",
+    "summary": "답의 주장이 어떤 조건에서는 참이고 다른 조건에서는 거짓이라 답에 빠진 조건이 있음을 알리는 자동 추론 판정으로, 참·거짓 시나리오를 비교해 보완한다.",
+    "parent": "ax.security.automated-reasoning-checks",
+    "aliases": [
+      "SATISFIABLE 결과",
+      "충족 가능 결과",
+      "빠진 조건 판정"
+    ],
+    "refs": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html"
+    ],
+    "volatile": true,
+    "checked_at": "2026-12-18"
   }
 ]

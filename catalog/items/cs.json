@@ -11960,6 +11960,43 @@
     ]
   },
   {
+    "id": "cs.lang.generational-gc",
+    "title": "세대별 GC의 내부: 젊은 세대·늙은 세대와 승격",
+    "en": "Generational Garbage Collection Internals",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "언어의 실행",
+    "summary": "대부분의 객체가 일찍 죽는다는 관찰에 기대어 힙을 나이별로 나누고 젊은 세대만 자주 수집해 정지 시간·처리량·메모리를 맞바꾸는 GC 설계를 분석한다.",
+    "objectives": [
+      "부 수집의 비용이 젊은 세대에서 살아남은 객체 수에 비례해, 죽은 객체로 가득 찬 젊은 세대가 빨리 수집되는 이유를 설명할 수 있다",
+      "에덴과 두 생존 공간 사이의 복사로 객체의 나이를 세고, 문턱을 넘거나 생존 공간이 모자라면 늙은 세대로 승격하는 과정을 설명할 수 있다",
+      "젊은 세대를 크게 잡으면 처리량은 오르지만 정지 시간과 메모리 사용이 늘어나는 손익을 근거로 세대 크기 설정을 판단할 수 있다",
+      "늙은 객체가 젊은 객체를 가리키는 참조를 기억 집합으로 추적해 부 수집 때 힙 전체를 훑지 않는 방식을 알고, 전체 수집이 잦아지는 원인을 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.lang.garbage-collection",
+      "cs.lang.tracing-gc-cost"
+    ],
+    "related": [
+      "dev.debug.cyclic-gc-internals",
+      "cs.lang.mark-sweep"
+    ],
+    "aliases": [
+      "세대별 GC",
+      "generational GC",
+      "세대별 가비지 컬렉션",
+      "Young Generation",
+      "Minor GC",
+      "Old Generation"
+    ],
+    "refs": [
+      "https://docs.oracle.com/en/java/javase/25/gctuning/garbage-collector-implementation.html",
+      "https://docs.oracle.com/en/java/javase/25/gctuning/garbage-first-g1-garbage-collector1.html",
+      "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals"
+    ]
+  },
+  {
     "id": "cs.os.page-replacement",
     "title": "페이지 교체 정책: LRU 근사와 스래싱",
     "en": "Page Replacement Policies: Approximating LRU and Thrashing",
@@ -12790,6 +12827,112 @@
     ]
   },
   {
+    "id": "cs.algo.introsort",
+    "title": "인트로소트와 pdqsort: 퀵 정렬의 최악 막기",
+    "en": "Introsort and Pattern-Defeating Quicksort",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "알고리즘과 복잡도",
+    "summary": "퀵 정렬로 시작하되 분할이 나빠지면 힙 정렬로 바꿔 최악 O(n log n)을 지키는 혼합 정렬과, 정렬된 입력·중복 값까지 빠르게 처리하는 후속 설계를 분석한다.",
+    "objectives": [
+      "분할이 한쪽으로 치우쳐 퀵 정렬이 이차 시간으로 갈 조짐이 보이면 힙 정렬로 넘어가는 인트로소트의 구조를 설명할 수 있다",
+      "ipnsort 같은 후속 설계가 정렬·역순 입력을 선형 시간에, 서로 다른 값이 k개인 입력을 O(n log k) 기대 시간에 처리한다는 성질로 입력 분포별 성능을 예측할 수 있다",
+      "추가 메모리 없이 도는 제자리 불안정 정렬과 보조 버퍼를 쓰거나 비용이 더 드는 안정 정렬의 손익을 따져 정렬 함수를 고를 수 있다",
+      "비교 함수가 전순서를 지키지 않으면 결과 순서가 정해지지 않거나 실행이 중단될 수 있다는 규칙으로 정렬 관련 장애를 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.algo.sorting",
+      "cs.dsa.binary-heap"
+    ],
+    "related": [
+      "cs.algo.timsort-internals",
+      "cs.algo.quicksort",
+      "cs.algo.heapsort"
+    ],
+    "aliases": [
+      "introsort",
+      "인트로 정렬",
+      "introspective sort",
+      "sort_unstable"
+    ],
+    "refs": [
+      "https://xlinux.nist.gov/dads/HTML/introspectiveSort.html",
+      "https://doc.rust-lang.org/std/primitive.slice.html",
+      "https://pkg.go.dev/sort"
+    ]
+  },
+  {
+    "id": "cs.data.zstd-internals",
+    "title": "Zstandard의 내부: 시퀀스·FSE 부호·사전",
+    "en": "Zstandard Internals: Sequences, FSE and Dictionaries",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "데이터 표현",
+    "summary": "Zstandard가 블록을 리터럴과 (리터럴 길이·오프셋·일치 길이) 시퀀스로 나눠 허프만과 FSE로 부호화하고, 창 크기와 사전으로 압축률과 메모리를 맞바꾸는 방식을 분석한다.",
+    "objectives": [
+      "압축 블록을 리터럴 구역과 시퀀스 구역으로 나누고 최근 오프셋 3개를 다시 쓰는 구조를 DEFLATE의 길이·거리 쌍과 비교할 수 있다",
+      "리터럴은 허프만 부호로, 시퀀스 기호는 ANS 기반 FSE로 부호화하고 FSE 비트열을 끝에서부터 읽는 이유를 상태 전이로 설명할 수 있다",
+      "창 크기가 압축률과 해제 쪽 메모리를 맞바꾸고 HTTP의 zstd 콘텐츠 코딩은 창을 8MB 이하로 묶는다는 점으로 해제 실패 원인을 분석할 수 있다",
+      "작은 메시지를 많이 압축할 때 사전의 내용과 엔트로피 표가 주는 이득과, 사전 ID를 맞춰 따로 배포해야 하는 부담을 따질 수 있다"
+    ],
+    "prerequisites": [
+      "cs.data.deflate-internals"
+    ],
+    "related": [
+      "be.http.compression"
+    ],
+    "aliases": [
+      "zstd",
+      "Zstandard 압축",
+      "zstd 내부",
+      "RFC 8878",
+      "zstd 사전 압축"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc8878.html",
+      "https://www.rfc-editor.org/rfc/rfc9659.html"
+    ]
+  },
+  {
+    "id": "cs.net.aqm-codel",
+    "title": "능동 큐 관리: CoDel과 FQ-CoDel",
+    "en": "Active Queue Management: CoDel and FQ-CoDel",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "병목 버퍼에 늘 서 있는 큐가 지연을 키우는 문제를 패킷 체류 시간으로 알아채 버릴 때를 정하는 CoDel과, 흐름별 큐를 더한 FQ-CoDel의 원리와 손익을 분석한다.",
+    "objectives": [
+      "꼬리 버리기가 큐가 가득 찬 뒤에야 혼잡을 알려 버퍼가 클수록 큐가 오래 차 있고 지연이 늘어나는 과정을 설명할 수 있다",
+      "한 RTT 안에 빠지는 좋은 큐와 계속 남는 나쁜 큐를 체류 시간의 구간 최솟값으로 가르고, 목표 5ms를 100ms 넘게 웃돌면 interval/√count 간격으로 버리기를 늘리는 제어 법칙을 설명할 수 있다",
+      "흐름을 해시해 여러 큐에 나누고 결손 라운드 로빈과 새 흐름 우선으로 짧은 흐름의 지연을 낮추는 FQ-CoDel의 구조를 설명할 수 있다",
+      "해시 충돌, 암호화 터널로 묶인 흐름, 흐름 단위 공정성 같은 FQ-CoDel의 한계를 근거로 적용 여부를 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "cs.net.latency-bandwidth",
+      "ops.network.tcp-internals"
+    ],
+    "related": [
+      "cs.net.ecn-l4s",
+      "cs.net.bbr-congestion-control"
+    ],
+    "aliases": [
+      "AQM",
+      "active queue management",
+      "CoDel",
+      "FQ-CoDel",
+      "fq_codel",
+      "능동 대기열 관리"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc7567.html",
+      "https://www.rfc-editor.org/rfc/rfc8289.html",
+      "https://www.rfc-editor.org/rfc/rfc8290.html"
+    ]
+  },
+  {
     "id": "cs.os.tlb",
     "title": "TLB(주소 변환 캐시)",
     "en": "Translation Lookaside Buffer (TLB)",
@@ -12941,6 +13084,26 @@
     ],
     "refs": [
       "https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf"
+    ]
+  },
+  {
+    "id": "cs.lang.weak-generational-hypothesis",
+    "title": "약한 세대 가설",
+    "en": "Weak Generational Hypothesis",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "언어의 실행",
+    "summary": "대부분의 객체는 만들어진 뒤 얼마 지나지 않아 쓰이지 않게 된다는 경험적 관찰로, 세대별 GC가 젊은 객체만 자주 수집하는 근거다.",
+    "parent": "cs.lang.generational-gc",
+    "aliases": [
+      "objects die young",
+      "객체는 일찍 죽는다",
+      "세대 가설",
+      "generational hypothesis"
+    ],
+    "refs": [
+      "https://docs.oracle.com/en/java/javase/25/gctuning/garbage-collector-implementation.html"
     ]
   },
   {
@@ -13969,6 +14132,110 @@
     ],
     "refs": [
       "https://man7.org/linux/man-pages/man2/PR_SET_TIMERSLACK.2const.html"
+    ]
+  },
+  {
+    "id": "cs.lang.remembered-set",
+    "title": "기억 집합(remembered set)",
+    "en": "Remembered Set",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "언어의 실행",
+    "summary": "수집할 영역 밖에서 그 안을 가리키는 참조의 위치를 카드 단위로 모아 두어, 힙 일부만 수집할 때 전체를 훑지 않게 하는 GC 자료구조다.",
+    "parent": "cs.lang.generational-gc",
+    "aliases": [
+      "RSet",
+      "G1 remembered set",
+      "G1 기억 집합"
+    ],
+    "refs": [
+      "https://docs.oracle.com/en/java/javase/25/gctuning/garbage-first-g1-garbage-collector1.html"
+    ]
+  },
+  {
+    "id": "cs.algo.pdqsort",
+    "title": "패턴 무력화 퀵 정렬(pdqsort)",
+    "en": "Pattern-Defeating Quicksort",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "알고리즘과 복잡도",
+    "summary": "퀵 정렬에 같은 값이 많은 입력을 위한 분할과 여러 기법을 더해 흔한 입력 분포에서 크게 빨라지는 혼합 불안정 정렬로, Go 1.19의 sort 패키지가 이 방식으로 바뀌었다.",
+    "parent": "cs.algo.introsort",
+    "aliases": [
+      "pdqsort",
+      "pattern-defeating quicksort",
+      "패턴 무력화 퀵소트"
+    ],
+    "refs": [
+      "https://go.dev/doc/go1.19"
+    ]
+  },
+  {
+    "id": "cs.data.fse-entropy-coding",
+    "title": "FSE(유한 상태 엔트로피) 부호",
+    "en": "Finite State Entropy Coding",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "데이터 표현",
+    "summary": "비대칭 수 체계(ANS)에 바탕을 두고 기호 사이에 상태를 이어 가며 부호화하는 엔트로피 부호로, 2의 거듭제곱 크기 표로 풀고 비트열을 거꾸로 읽는다.",
+    "parent": "cs.data.zstd-internals",
+    "related": [
+      "cs.data.canonical-huffman-code"
+    ],
+    "aliases": [
+      "FSE",
+      "Finite State Entropy",
+      "ANS 부호화",
+      "asymmetric numeral systems"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc8878.html"
+    ]
+  },
+  {
+    "id": "cs.net.bufferbloat",
+    "title": "버퍼블로트(bufferbloat)",
+    "en": "Bufferbloat",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "병목 장비의 큰 버퍼가 혼잡 신호를 늦춰 큐가 늘 차 있게 되면서 처리량은 나아지지 않고 지연만 크게 늘어나는 현상이다.",
+    "parent": "cs.net.aqm-codel",
+    "aliases": [
+      "버퍼 비대",
+      "버퍼 팽창"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc8289.html",
+      "https://www.rfc-editor.org/rfc/rfc7567.html"
+    ]
+  },
+  {
+    "id": "cs.net.tcp-window-scale",
+    "title": "TCP 창 배율 옵션(window scale)",
+    "en": "TCP Window Scale Option",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "네트워크",
+    "summary": "SYN에서 양쪽이 합의한 2의 거듭제곱 배율로 16비트 창 칸을 넓혀 수신 창을 최대 1GiB까지 알리게 하는 TCP 옵션으로, 한쪽이라도 보내지 않으면 꺼진다.",
+    "related": [
+      "cs.net.bandwidth-delay-product",
+      "cs.net.tcp-zero-window"
+    ],
+    "aliases": [
+      "window scaling",
+      "WSopt",
+      "TCP 윈도 스케일",
+      "윈도 스케일링",
+      "RFC 7323"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc7323.html"
     ]
   }
 ]

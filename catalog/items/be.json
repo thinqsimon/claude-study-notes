@@ -11999,6 +11999,115 @@
     ]
   },
   {
+    "id": "be.auth.authorization-models",
+    "title": "인가 모델 비교: RBAC·ABAC·ReBAC",
+    "en": "Comparing Authorization Models: RBAC, ABAC and ReBAC",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "역할·속성·관계 가운데 무엇으로 접근을 판단하느냐에 따라 달라지는 표현력, 판단 비용, 감사 부담을 비교해 인가 모델을 고른다.",
+    "objectives": [
+      "역할 폭증과 객체 수준 판단의 어려움을 근거로 RBAC만으로 부족해지는 지점을 설명할 수 있다",
+      "주체·객체·동작·환경 속성으로 쓰는 ABAC 정책과 사용자와 자료의 관계로 쓰는 ReBAC 규칙의 표현력과 조회 비용을 비교할 수 있다",
+      "정책 결정과 집행을 나눈 구조에서 기본 거부와 매 요청 검사가 지켜지는지 점검할 수 있다"
+    ],
+    "prerequisites": [
+      "be.auth.object-level",
+      "be.auth.role-check"
+    ],
+    "related": [
+      "be.auth.oauth2-scopes",
+      "be.arch.multi-tenancy"
+    ],
+    "aliases": [
+      "인가 모델",
+      "access control model",
+      "접근 제어 모델",
+      "ReBAC",
+      "관계 기반 접근 제어",
+      "relationship-based access control"
+    ],
+    "refs": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#prefer-attribute-and-relationship-based-access-control-over-rbac",
+      "https://csrc.nist.gov/pubs/sp/800/162/upd2/final",
+      "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+    ]
+  },
+  {
+    "id": "be.security.timing-side-channel",
+    "title": "타이밍 부채널: 응답 시간으로 새는 비밀",
+    "en": "Timing Side Channels in Web Applications",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "비교가 일찍 끝나거나 계정 유무에 따라 처리 경로가 달라질 때 생기는 응답 시간 차이로 비밀값과 계정 존재가 새는 원리와 막는 법을 분석한다.",
+    "objectives": [
+      "첫 불일치에서 멈추는 문자열 비교가 비밀값의 길이와 글자를 하나씩 드러내는 원리를 설명할 수 있다",
+      "없는 계정이면 비밀번호 해시를 건너뛰는 로그인 코드에서 계정 존재가 새는 경로를 찾아 같은 처리 경로로 고칠 수 있다",
+      "compare_digest가 숨기는 값과 길이·형식처럼 여전히 드러날 수 있는 정보를 구분해 남는 위험을 판단할 수 있다"
+    ],
+    "prerequisites": [
+      "be.auth.login-abuse",
+      "be.security.crypto-basics"
+    ],
+    "related": [
+      "be.security.compare-digest",
+      "be.auth.password-hash-cost"
+    ],
+    "aliases": [
+      "타이밍 공격",
+      "timing attack",
+      "timing side channel",
+      "시간 차 공격",
+      "CWE-208"
+    ],
+    "refs": [
+      "https://cwe.mitre.org/data/definitions/208.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#authentication-responses",
+      "https://docs.python.org/3/library/hmac.html#hmac.compare_digest"
+    ]
+  },
+  {
+    "id": "be.async.threadpool-offload",
+    "title": "스레드풀 위임의 내부: 공유 토큰 한도와 고갈",
+    "en": "Threadpool Offloading Internals and Exhaustion",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "비동기·실시간",
+    "summary": "FastAPI·Starlette가 동기 코드를 AnyIO 작업 스레드로 넘길 때 모두가 나눠 쓰는 토큰 한도가 어떻게 줄 서기와 지연을 만드는지 분석한다.",
+    "objectives": [
+      "def 경로 함수·동기 의존성·FileResponse·동기 백그라운드 작업이 같은 작업 스레드 한도를 나눠 쓰는 구조를 설명할 수 있다",
+      "느린 동기 호출이 토큰을 모두 잡아 관계없는 요청까지 기다리게 되는 현상을 지연 양상으로 진단할 수 있다",
+      "작업 스레드 한도를 늘릴 때의 메모리·DB 연결 풀 부담과 비동기 라이브러리로 바꾸는 방안의 손익을 비교할 수 있다",
+      "취소된 요청이 작업 스레드를 멈추지 못하는 이유와 asyncio 기본 실행기가 따로 있다는 점을 근거로 남는 부하를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "be.async.blocking-diagnosis",
+      "be.async.concurrency-limits"
+    ],
+    "related": [
+      "be.async.event-loop-internals",
+      "be.async.gil"
+    ],
+    "aliases": [
+      "스레드풀 고갈",
+      "threadpool exhaustion",
+      "anyio 스레드 한도",
+      "to_thread.run_sync",
+      "작업 스레드 한도",
+      "default thread limiter"
+    ],
+    "refs": [
+      "https://starlette.dev/threadpool/",
+      "https://anyio.readthedocs.io/en/stable/threads.html",
+      "https://fastapi.tiangolo.com/async/#very-technical-details",
+      "https://docs.python.org/3/library/asyncio-eventloop.html#asyncio.loop.run_in_executor"
+    ]
+  },
+  {
     "id": "be.async.asgi",
     "title": "ASGI: 파이썬 비동기 서버의 약속",
     "en": "ASGI Specification",
@@ -12711,6 +12820,76 @@
     ]
   },
   {
+    "id": "be.http.connection-coalescing",
+    "title": "HTTP/2 연결 재사용과 421 Misdirected Request",
+    "en": "HTTP/2 Connection Coalescing and Misdirected Requests",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "HTTP",
+    "summary": "인증서 하나가 여러 호스트를 덮을 때 클라이언트가 한 연결에 다른 호스트의 요청을 싣는 규칙과, 서버가 421과 ORIGIN 프레임으로 그 범위를 바로잡는 방식을 다룬다.",
+    "objectives": [
+      "인증서 이름과 DNS 결과를 근거로 클라이언트가 기존 HTTP/2 연결을 다른 호스트에 다시 쓰는 조건을 설명할 수 있다",
+      "와일드카드 인증서와 SNI 기반 라우팅이 겹칠 때 요청이 엉뚱한 서버로 가는 원인을 분석하고 421 응답으로 막을 수 있다",
+      "ORIGIN 프레임으로 연결이 맡을 출처를 알릴 때 얻는 지연 감소와 DNS 확인을 건너뛰는 데 따른 보안 위험을 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "be.http.versions",
+      "be.http.tls"
+    ],
+    "related": [
+      "be.http.proxy-headers"
+    ],
+    "aliases": [
+      "connection coalescing",
+      "연결 병합",
+      "HTTP/2 연결 재사용",
+      "HTTP/2 connection reuse",
+      "출처 간 연결 재사용"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc9113.html#section-9.1.1",
+      "https://www.rfc-editor.org/rfc/rfc8336.html",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/421"
+    ]
+  },
+  {
+    "id": "be.rest.patch-formats",
+    "title": "JSON Merge Patch와 JSON Patch 비교",
+    "en": "Partial Update Formats: JSON Merge Patch and JSON Patch",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "REST API",
+    "summary": "PATCH 본문을 고칠 값만 담은 문서로 보낼지 연산 목록으로 보낼지에 따라 달라지는 null·배열 처리, 원자성, 동시 수정 위험을 비교한다.",
+    "objectives": [
+      "null을 삭제로 읽는 Merge Patch로는 값을 null로 바꾸거나 배열 원소 하나만 고칠 수 없는 이유를 설명할 수 있다",
+      "JSON Patch의 test 연산과 하나라도 실패하면 전체를 버리는 규칙으로 여러 변경을 원자적으로 적용하는 흐름을 추적할 수 있다",
+      "Content-Type·Accept-Patch와 415·422·409·412 응답으로 서버가 받는 패치 형식과 실패 이유를 알리도록 설계할 수 있다",
+      "보내지 않은 필드와 null로 보낸 필드를 구분하는 방식과 표준 패치 형식의 손익을 비교할 수 있다"
+    ],
+    "prerequisites": [
+      "be.rest.method-semantics",
+      "be.http.conditional-writes"
+    ],
+    "related": [
+      "be.rest.compat"
+    ],
+    "aliases": [
+      "JSON Merge Patch",
+      "JSON Patch",
+      "RFC 6902",
+      "RFC 7396",
+      "merge-patch+json",
+      "json-patch+json"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc7396.html",
+      "https://www.rfc-editor.org/rfc/rfc6902.html",
+      "https://www.rfc-editor.org/rfc/rfc5789.html"
+    ]
+  },
+  {
     "id": "be.http.tls-term",
     "title": "TLS",
     "en": "Transport Layer Security",
@@ -13081,6 +13260,47 @@
     ],
     "refs": [
       "https://starlette.dev/middleware/"
+    ]
+  },
+  {
+    "id": "be.auth.abac",
+    "title": "ABAC(속성 기반 접근 제어)",
+    "en": "Attribute-Based Access Control",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "인증·인가",
+    "summary": "사용자·자료·동작·환경의 속성을 정책에 대입해 요청마다 허용 여부를 계산하는 접근 제어 방식이다.",
+    "parent": "be.auth.authorization-models",
+    "aliases": [
+      "ABAC",
+      "속성 기반 접근 제어",
+      "attribute-based access control",
+      "속성 기반 인가"
+    ],
+    "refs": [
+      "https://csrc.nist.gov/pubs/sp/800/162/upd2/final"
+    ]
+  },
+  {
+    "id": "be.security.timing-enumeration",
+    "title": "시간 기반 계정 열거",
+    "en": "Timing-Based Account Enumeration",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "웹 보안",
+    "summary": "계정이 없을 때 해시 계산이나 메일 발송을 건너뛰어 처리 시간이 달라지면, 응답 시간만 재서 가입된 계정을 가려내는 공격이다.",
+    "parent": "be.security.timing-side-channel",
+    "aliases": [
+      "timing-based account enumeration",
+      "타이밍 계정 열거",
+      "응답 시간 계정 열거",
+      "time-based user enumeration"
+    ],
+    "refs": [
+      "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/03-Identity_Management_Testing/04-Testing_for_Account_Enumeration_and_Guessable_User_Account/",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#authentication-responses"
     ]
   },
   {
@@ -13871,6 +14091,111 @@
     ],
     "refs": [
       "https://www.rfc-editor.org/rfc/rfc9113.html#section-8.4"
+    ]
+  },
+  {
+    "id": "be.http.misdirected-request",
+    "title": "421 Misdirected Request",
+    "en": "421 Misdirected Request",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "HTTP",
+    "summary": "요청이 그 출처를 맡지 않는 서버에 닿았다고 알리는 상태 코드로, 클라이언트는 다른 연결로 요청을 다시 보낼 수 있다.",
+    "parent": "be.http.connection-coalescing",
+    "aliases": [
+      "421 상태 코드",
+      "421 오류",
+      "Misdirected Request",
+      "잘못 전달된 요청"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc9110.html#name-421-misdirected-request",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/421"
+    ]
+  },
+  {
+    "id": "be.http.origin-frame",
+    "title": "ORIGIN 프레임",
+    "en": "HTTP/2 ORIGIN Frame",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "HTTP",
+    "summary": "서버가 한 HTTP/2 연결로 응답할 수 있는 출처 목록을 클라이언트에 알려 연결 재사용 범위를 정하게 하는 프레임이다.",
+    "parent": "be.http.connection-coalescing",
+    "aliases": [
+      "ORIGIN frame",
+      "HTTP/2 ORIGIN 프레임",
+      "RFC 8336",
+      "Origin Set"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc8336.html"
+    ]
+  },
+  {
+    "id": "be.auth.pdp-pep",
+    "title": "정책 결정 지점과 집행 지점(PDP·PEP)",
+    "en": "Policy Decision Point and Policy Enforcement Point",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "인증·인가",
+    "summary": "접근 허용 여부를 계산하는 정책 결정 지점과 그 결정을 받아 요청을 막거나 통과시키는 정책 집행 지점으로 인가 책임을 나눈 구조다.",
+    "parent": "be.auth.authorization-models",
+    "aliases": [
+      "policy decision point",
+      "policy enforcement point",
+      "정책 결정 지점",
+      "정책 집행 지점"
+    ],
+    "refs": [
+      "https://csrc.nist.gov/glossary/term/policy_decision_point",
+      "https://csrc.nist.gov/glossary/term/policy_enforcement_point"
+    ]
+  },
+  {
+    "id": "be.async.capacity-limiter",
+    "title": "CapacityLimiter(용량 제한기)",
+    "en": "AnyIO CapacityLimiter",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "비동기·실시간",
+    "summary": "빌리는 쪽 하나가 토큰 하나만 쥐게 하고 전체 토큰 수를 실행 중에 바꿀 수 있는 AnyIO의 동시 실행 제한 도구로, 작업 스레드 수를 묶는 데 쓰인다.",
+    "parent": "be.async.threadpool-offload",
+    "related": [
+      "be.async.semaphore"
+    ],
+    "aliases": [
+      "CapacityLimiter",
+      "용량 제한기",
+      "anyio CapacityLimiter"
+    ],
+    "refs": [
+      "https://anyio.readthedocs.io/en/stable/synchronization.html#capacity-limiters",
+      "https://anyio.readthedocs.io/en/stable/threads.html"
+    ]
+  },
+  {
+    "id": "be.rest.accept-patch",
+    "title": "Accept-Patch 헤더",
+    "en": "Accept-Patch Header",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "REST API",
+    "summary": "자원이 PATCH 본문으로 받아들이는 미디어 타입 목록을 알리는 응답 헤더로, 지원하지 않는 형식을 받으면 415 응답에 함께 싣는다.",
+    "parent": "be.rest.patch-formats",
+    "aliases": [
+      "Accept-Patch",
+      "Accept-Patch 응답 헤더",
+      "지원 패치 형식"
+    ],
+    "refs": [
+      "https://www.rfc-editor.org/rfc/rfc5789.html#section-3.1",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Patch"
     ]
   }
 ]

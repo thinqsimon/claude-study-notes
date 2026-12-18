@@ -12545,6 +12545,107 @@
     "checked_at": "2026-12-16"
   },
   {
+    "id": "db.internals.subtransactions",
+    "title": "PostgreSQL 서브트랜잭션의 내부와 비용",
+    "en": "PostgreSQL Subtransactions Internals",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "SAVEPOINT와 예외 블록이 만드는 서브트랜잭션이 subxid와 pg_subtrans로 기록되는 방식과, 열린 서브트랜잭션이 많을 때 생기는 비용을 다룬다.",
+    "objectives": [
+      "SAVEPOINT·PL/pgSQL EXCEPTION 블록이 서브트랜잭션을 열고 첫 쓰기에서 subxid를 받는 과정을 설명할 수 있다",
+      "pg_subtrans에 부모 XID가 기록되고 최상위 커밋 때 pg_xact에 확정되는 흐름을 설명할 수 있다",
+      "백엔드마다 캐시되는 열린 subxid 수를 넘기면 pg_subtrans 조회 I/O가 늘어나는 원인을 근거로 행마다 예외 블록을 여는 반복문의 비용을 따질 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.transaction-basics",
+      "db.internals.mvcc-vacuum"
+    ],
+    "related": [
+      "db.orm.join-transaction-mode"
+    ],
+    "aliases": [
+      "서브트랜잭션",
+      "subtransaction",
+      "subxid",
+      "pg_subtrans",
+      "SAVEPOINT 비용",
+      "중첩 트랜잭션"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/subxacts.html"
+    ]
+  },
+  {
+    "id": "db.internals.unique-index-checks",
+    "title": "고유 인덱스 검사의 내부: 동시 삽입 대기와 지연 재검사",
+    "en": "Unique Index Checks Internals",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "MVCC 아래에서 고유 인덱스가 같은 키의 여러 행 버전을 품으면서도 중복을 막기 위해, 커밋되지 않은 삽입을 기다리거나 지연 제약을 나중에 다시 검사하는 방식을 다룬다.",
+    "objectives": [
+      "고유 인덱스에 같은 키 항목이 물리적으로 여럿 있을 수 있는 이유와 실제로 지키는 규칙을 설명할 수 있다",
+      "같은 키를 넣는 두 트랜잭션 중 하나가 상대의 커밋이나 롤백을 기다리는 동작을 근거로 삽입 대기 장애를 분석할 수 있다",
+      "즉시 검사와 지연 가능 제약의 부분 검사·재검사가 오류 시점과 대기 여부에서 어떻게 다른지 비교할 수 있다",
+      "ON CONFLICT DO UPDATE가 동시 실행에서도 삽입 또는 갱신 중 하나를 보장하는 근거와 한 명령이 같은 행을 두 번 건드리면 나는 오류를 설명할 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.mvcc-vacuum",
+      "db.sql.deferrable-constraints"
+    ],
+    "related": [
+      "db.sql.upsert-on-conflict",
+      "db.internals.btree"
+    ],
+    "aliases": [
+      "unique index check",
+      "UNIQUE_CHECK_PARTIAL",
+      "upsert 동시성"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/index-unique-checks.html",
+      "https://www.postgresql.org/docs/current/sql-insert.html"
+    ]
+  },
+  {
+    "id": "db.nosql.mongodb-transaction-internals",
+    "title": "MongoDB 다중 문서 트랜잭션의 운영 손익",
+    "en": "MongoDB Multi-Document Transactions in Production",
+    "kind": "topic",
+    "level": 5,
+    "importance": 2,
+    "group": "NoSQL",
+    "summary": "MongoDB 트랜잭션이 수명 한도, oplog 항목, WiredTiger 캐시 압박, 쓰기 충돌, 잠금 대기 시간 제한 때문에 중단되는 원인과 샤딩 환경의 제약을 다룬다.",
+    "objectives": [
+      "수명 한도·캐시 압박·쓰기 충돌·잠금 획득 시간 초과 중 어느 것이 트랜잭션을 중단시켰는지 오류로 구분할 수 있다",
+      "트랜잭션 안의 스냅숏 읽기가 낡은 값을 돌려줄 수 있는 이유와 문서에 쓰기 잠금을 걸어 막는 방법을 설명할 수 있다",
+      "대기 중인 DDL과 청크 이동이 트랜잭션과 서로를 기다리게 만드는 구조를 근거로 샤딩 클러스터의 트랜잭션 설계를 따질 수 있다"
+    ],
+    "prerequisites": [
+      "db.nosql.wiredtiger-internals",
+      "db.nosql.mongodb-replication-internals",
+      "db.internals.transaction-basics"
+    ],
+    "related": [
+      "db.nosql.mongodb-causal-consistency",
+      "db.nosql.mongodb-balancer-internals"
+    ],
+    "aliases": [
+      "MongoDB 트랜잭션",
+      "MongoDB transaction",
+      "다중 문서 트랜잭션",
+      "multi-document transaction",
+      "MongoDB 쓰기 충돌",
+      "TransactionTooLargeForCache"
+    ],
+    "refs": [
+      "https://www.mongodb.com/docs/manual/core/transactions-production-consideration/"
+    ]
+  },
+  {
     "id": "db.internals.wal-replication",
     "title": "WAL과 복제",
     "en": "WAL and Replication",
@@ -13150,6 +13251,39 @@
     ]
   },
   {
+    "id": "db.internals.wal-internals",
+    "title": "WAL의 내부: LSN·세그먼트 파일·재실행 복구",
+    "en": "WAL Internals: LSN, Segments and Redo",
+    "kind": "topic",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "WAL 위치를 나타내는 LSN, pg_wal의 세그먼트 파일 구성, 그리고 pg_control이 가리키는 체크포인트에서 시작하는 재실행 복구의 순서를 다룬다.",
+    "objectives": [
+      "LSN이 WAL 안의 바이트 위치라는 점을 이용해 두 LSN의 차로 복제 지연이나 WAL 양을 계산할 수 있다",
+      "세그먼트 파일의 크기·이름 규칙과 pg_wal을 다른 디스크로 옮기는 손익을 설명할 수 있다",
+      "시작 시 pg_control→체크포인트 레코드→REDO 순서로 복구가 진행되는 과정을 근거로 복구 시간이 길어지는 원인을 분석할 수 있다"
+    ],
+    "prerequisites": [
+      "db.internals.wal-replication",
+      "db.internals.checkpoints"
+    ],
+    "related": [
+      "db.internals.replication-slots"
+    ],
+    "aliases": [
+      "WAL 내부",
+      "WAL internals",
+      "WAL 세그먼트",
+      "WAL segment",
+      "pg_wal",
+      "pg_control"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/wal-internals.html"
+    ]
+  },
+  {
     "id": "db.internals.xid-wraparound",
     "title": "트랜잭션 ID 겹침과 동결(freeze)",
     "en": "Transaction ID Wraparound and Freezing",
@@ -13463,6 +13597,26 @@
     ],
     "refs": [
       "https://www.postgresql.org/docs/current/explicit-locking.html"
+    ]
+  },
+  {
+    "id": "db.internals.lsn",
+    "title": "LSN과 pg_lsn: WAL 위치 번호",
+    "en": "Log Sequence Number (pg_lsn)",
+    "kind": "term",
+    "level": 5,
+    "importance": 2,
+    "group": "DB 내부",
+    "summary": "WAL에 레코드가 들어간 바이트 위치를 단조 증가하는 수로 나타낸 값으로, pg_lsn 자료형으로 돌려받아 두 값을 빼면 그 사이 WAL 양이 된다.",
+    "parent": "db.internals.wal-internals",
+    "aliases": [
+      "LSN",
+      "pg_lsn",
+      "log sequence number",
+      "WAL 위치"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/wal-internals.html"
     ]
   },
   {
@@ -14312,6 +14466,84 @@
     "refs": [
       "https://www.sqlite.org/pragma.html",
       "https://www.sqlite.org/fileformat2.html"
+    ]
+  },
+  {
+    "id": "db.internals.subxid-overflow",
+    "title": "서브트랜잭션 캐시 넘침(subxid overflow)",
+    "en": "Subtransaction Cache Overflow",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "한 백엔드에서 열린 subxid가 공유 메모리 캐시 한도(64개)를 넘으면 가시성 판단 때 pg_subtrans를 자주 읽게 되어 I/O 부담이 크게 느는 현상이다.",
+    "parent": "db.internals.subtransactions",
+    "aliases": [
+      "subxid overflow",
+      "서브트랜잭션 넘침",
+      "subtransaction overflow",
+      "64 subxids"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/subxacts.html"
+    ]
+  },
+  {
+    "id": "db.internals.arbiter-index",
+    "title": "ON CONFLICT 중재 인덱스(arbiter index)",
+    "en": "ON CONFLICT Arbiter Index",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "DB 내부",
+    "summary": "ON CONFLICT가 충돌 여부를 판단할 고유 인덱스로, 충돌 대상 열과 술어로 추론하거나 제약 이름으로 지정하며 지연 가능 제약은 어떤 경우에도 중재자가 될 수 없다.",
+    "parent": "db.internals.unique-index-checks",
+    "aliases": [
+      "arbiter index",
+      "중재 인덱스",
+      "conflict_target",
+      "ON CONFLICT ON CONSTRAINT"
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/sql-insert.html"
+    ]
+  },
+  {
+    "id": "db.nosql.transaction-lifetime-limit",
+    "title": "MongoDB 트랜잭션 수명 한도",
+    "en": "transactionLifetimeLimitSeconds",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "NoSQL",
+    "summary": "기본 1분을 넘긴 MongoDB 트랜잭션을 만료로 보고 주기적 정리가 중단시키게 하는 mongod 설정으로, 샤딩 클러스터에서는 모든 샤드 멤버에 맞춰야 한다.",
+    "parent": "db.nosql.mongodb-transaction-internals",
+    "aliases": [
+      "transactionLifetimeLimitSeconds",
+      "MongoDB 트랜잭션 수명",
+      "MongoDB transaction timeout"
+    ],
+    "refs": [
+      "https://www.mongodb.com/docs/manual/core/transactions-production-consideration/"
+    ]
+  },
+  {
+    "id": "db.nosql.max-transaction-lock-request-timeout",
+    "title": "MongoDB 트랜잭션 잠금 대기 한도",
+    "en": "maxTransactionLockRequestTimeoutMillis",
+    "kind": "term",
+    "level": 5,
+    "importance": 3,
+    "group": "NoSQL",
+    "summary": "MongoDB 트랜잭션이 필요한 잠금을 기본 5ms만 기다리고 중단하게 하는 설정으로, 늘리면 짧은 경합으로 인한 중단은 줄지만 교착된 트랜잭션의 중단이 늦어진다.",
+    "parent": "db.nosql.mongodb-transaction-internals",
+    "aliases": [
+      "maxTransactionLockRequestTimeoutMillis",
+      "MongoDB 잠금 대기 시간",
+      "MongoDB lock request timeout"
+    ],
+    "refs": [
+      "https://www.mongodb.com/docs/manual/core/transactions-production-consideration/"
     ]
   }
 ]
